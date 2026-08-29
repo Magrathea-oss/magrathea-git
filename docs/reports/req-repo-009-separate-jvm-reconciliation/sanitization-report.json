@@ -1,0 +1,251 @@
+{
+  "algorithm": {
+    "absoluteLocations": "Project, private home, Maven repository/wrapper, temporary, data, and receipt locations replaced with stable placeholders",
+    "ansiSequences": "Removed",
+    "childInvocation": "Raw child argument vectors and raw classpaths replaced when present; hashes and entry counts retained",
+    "contentPolicy": "No line filtering, reordering, truncation, or causal-line removal",
+    "encoding": "UTF-8 strict decode and encode",
+    "identityLiterals": "All UUID-shaped literals replaced consistently; named REQ-REPO-009 identities use semantic placeholders and all others use deterministic generic placeholders",
+    "lineEndings": "LF retained; carriage-return bytes removed",
+    "sensitiveValues": "Test PHC, authorization/credential values, JDBC URLs, request fingerprint, and encoded hosted-directory identity replaced when present",
+    "trailingHorizontalWhitespace": "Removed per line"
+  },
+  "logs": [
+    {
+      "id": "focused-req-repo-009",
+      "inputBytes": 61372,
+      "inputCaptureRetainedInBundle": false,
+      "inputLfLines": 709,
+      "inputSha256": "bff6d0a6a4ee9af645e1843f736fce21d4635ea43bc4235329ad201e07c21294",
+      "outputBytes": 59315,
+      "outputLfLines": 709,
+      "outputSha256": "5059dcc61b1c7a27ea3e57df2fef3ea1371057355c981776e7073d89870fd777",
+      "path": "01-focused-req-repo-009.log",
+      "terminalLfRetained": true,
+      "transformations": {
+        "ansiSequencesRemoved": 0,
+        "carriageReturnsRemoved": 1,
+        "replacements": {
+          "authorizationValue": 0,
+          "credentialAssignment": 0,
+          "dataOrReceiptPath": 0,
+          "hostedRepositoryDirectory": 0,
+          "jdbcUrl": 0,
+          "mavenRepositoryPath": 1,
+          "mavenWrapperPath": 1,
+          "privateHomePath": 0,
+          "projectRootPath": 56,
+          "rawChildClasspath": 0,
+          "rawChildCommand": 0,
+          "requestFingerprint": 0,
+          "sensitiveUuidByRole": {
+            "ALTERNATE_GROUP_UUID": 0,
+            "ALTERNATE_PRINCIPAL_UUID": 0,
+            "IDEMPOTENCY_UUID": 0,
+            "INSTALLATION_UUID": 0,
+            "PARENT_GROUP_UUID": 0,
+            "PRINCIPAL_UUID": 0,
+            "REPOSITORY_UUID": 1,
+            "ROOT_GROUP_UUID": 0,
+            "WEB_PARENT_GROUP_UUID": 0
+          },
+          "sensitiveUuidGeneric": 0,
+          "temporaryPath": 0,
+          "testCredentialPhc": 0
+        },
+        "trailingWhitespaceCharactersRemoved": 167,
+        "trailingWhitespaceLines": 167
+      }
+    },
+    {
+      "id": "combined-regression",
+      "inputBytes": 137260,
+      "inputCaptureRetainedInBundle": false,
+      "inputLfLines": 1006,
+      "inputSha256": "f3ae4f2f48829548c0b7cceb51d1ef2201a22a2860cb005e38f26c93e0a27c9c",
+      "outputBytes": 133220,
+      "outputLfLines": 1006,
+      "outputSha256": "0301b0961261d2435ddc99cab0e83a6d22b98d72cef0ea6c2fa5ba48405ecd92",
+      "path": "02-combined-regression.log",
+      "terminalLfRetained": true,
+      "transformations": {
+        "ansiSequencesRemoved": 0,
+        "carriageReturnsRemoved": 1,
+        "replacements": {
+          "authorizationValue": 0,
+          "credentialAssignment": 0,
+          "dataOrReceiptPath": 0,
+          "hostedRepositoryDirectory": 6,
+          "jdbcUrl": 0,
+          "mavenRepositoryPath": 1,
+          "mavenWrapperPath": 1,
+          "privateHomePath": 0,
+          "projectRootPath": 56,
+          "rawChildClasspath": 0,
+          "rawChildCommand": 0,
+          "requestFingerprint": 7,
+          "sensitiveUuidByRole": {
+            "ALTERNATE_GROUP_UUID": 2,
+            "ALTERNATE_PRINCIPAL_UUID": 1,
+            "IDEMPOTENCY_UUID": 13,
+            "INSTALLATION_UUID": 0,
+            "PARENT_GROUP_UUID": 27,
+            "PRINCIPAL_UUID": 23,
+            "REPOSITORY_UUID": 17,
+            "ROOT_GROUP_UUID": 0,
+            "WEB_PARENT_GROUP_UUID": 0
+          },
+          "sensitiveUuidGeneric": 0,
+          "temporaryPath": 0,
+          "testCredentialPhc": 0
+        },
+        "trailingWhitespaceCharactersRemoved": 167,
+        "trailingWhitespaceLines": 167
+      }
+    },
+    {
+      "id": "reactor-test-compile",
+      "inputBytes": 37374,
+      "inputCaptureRetainedInBundle": false,
+      "inputLfLines": 557,
+      "inputSha256": "e4951d9cfbfd04a90b0aa9831af13c65b8913f81f2e22e2f89e81a9d15a7a938",
+      "outputBytes": 35376,
+      "outputLfLines": 557,
+      "outputSha256": "793fc3ab8401bbb45b9db84941c77688d97d9a29ff6623e87fcd496e9571b406",
+      "path": "03-test-compile.log",
+      "terminalLfRetained": true,
+      "transformations": {
+        "ansiSequencesRemoved": 0,
+        "carriageReturnsRemoved": 1,
+        "replacements": {
+          "authorizationValue": 0,
+          "credentialAssignment": 0,
+          "dataOrReceiptPath": 0,
+          "hostedRepositoryDirectory": 0,
+          "jdbcUrl": 0,
+          "mavenRepositoryPath": 0,
+          "mavenWrapperPath": 1,
+          "privateHomePath": 0,
+          "projectRootPath": 56,
+          "rawChildClasspath": 0,
+          "rawChildCommand": 0,
+          "requestFingerprint": 0,
+          "sensitiveUuidByRole": {
+            "ALTERNATE_GROUP_UUID": 0,
+            "ALTERNATE_PRINCIPAL_UUID": 0,
+            "IDEMPOTENCY_UUID": 0,
+            "INSTALLATION_UUID": 0,
+            "PARENT_GROUP_UUID": 0,
+            "PRINCIPAL_UUID": 0,
+            "REPOSITORY_UUID": 0,
+            "ROOT_GROUP_UUID": 0,
+            "WEB_PARENT_GROUP_UUID": 0
+          },
+          "sensitiveUuidGeneric": 0,
+          "temporaryPath": 0,
+          "testCredentialPhc": 0
+        },
+        "trailingWhitespaceCharactersRemoved": 138,
+        "trailingWhitespaceLines": 138
+      }
+    },
+    {
+      "id": "full-unfiltered-reactor-verify",
+      "inputBytes": 811845,
+      "inputCaptureRetainedInBundle": false,
+      "inputLfLines": 4436,
+      "inputSha256": "70ab035f1523d7fd244a69ab2607f479e6721d0263aae69538a95966aaa06b79",
+      "outputBytes": 804964,
+      "outputLfLines": 4436,
+      "outputSha256": "0700b9c679eca674ea5fabc3d3513790f6d49447249f60d588b23bcaafea3679",
+      "path": "04-full-reactor-verify.log",
+      "terminalLfRetained": true,
+      "transformations": {
+        "ansiSequencesRemoved": 0,
+        "carriageReturnsRemoved": 1,
+        "replacements": {
+          "authorizationValue": 0,
+          "credentialAssignment": 0,
+          "dataOrReceiptPath": 0,
+          "hostedRepositoryDirectory": 7,
+          "jdbcUrl": 0,
+          "mavenRepositoryPath": 1,
+          "mavenWrapperPath": 1,
+          "privateHomePath": 1,
+          "projectRootPath": 63,
+          "rawChildClasspath": 0,
+          "rawChildCommand": 0,
+          "requestFingerprint": 8,
+          "sensitiveUuidByRole": {
+            "ALTERNATE_GROUP_UUID": 4,
+            "ALTERNATE_PRINCIPAL_UUID": 1,
+            "IDEMPOTENCY_UUID": 19,
+            "INSTALLATION_UUID": 0,
+            "PARENT_GROUP_UUID": 44,
+            "PRINCIPAL_UUID": 39,
+            "REPOSITORY_UUID": 34,
+            "ROOT_GROUP_UUID": 0,
+            "WEB_PARENT_GROUP_UUID": 17
+          },
+          "sensitiveUuidGeneric": 70,
+          "temporaryPath": 0,
+          "testCredentialPhc": 0
+        },
+        "trailingWhitespaceCharactersRemoved": 217,
+        "trailingWhitespaceLines": 217
+      }
+    }
+  ],
+  "postSanitizationLogScan": {
+    "filesScanned": 4,
+    "findingCount": 0,
+    "result": "PASS",
+    "rules": [
+      "project/private-home/temporary/raw-target paths",
+      "UUID literals",
+      "PHC, authorization, credential, JDBC, SQL, and key material",
+      "raw child command/classpath",
+      "stack frames",
+      "ANSI, carriage returns, and trailing whitespace"
+    ]
+  },
+  "schemaVersion": 1,
+  "totals": {
+    "ansiSequencesRemoved": 0,
+    "carriageReturnsRemoved": 4,
+    "inputBytes": 1047851,
+    "inputLfLines": 6708,
+    "outputBytes": 1032875,
+    "outputLfLines": 6708,
+    "replacements": {
+      "authorizationValue": 0,
+      "credentialAssignment": 0,
+      "dataOrReceiptPath": 0,
+      "hostedRepositoryDirectory": 13,
+      "jdbcUrl": 0,
+      "mavenRepositoryPath": 3,
+      "mavenWrapperPath": 4,
+      "privateHomePath": 1,
+      "projectRootPath": 231,
+      "rawChildClasspath": 0,
+      "rawChildCommand": 0,
+      "requestFingerprint": 15,
+      "sensitiveUuidGeneric": 70,
+      "temporaryPath": 0,
+      "testCredentialPhc": 0
+    },
+    "sensitiveUuidByRole": {
+      "ALTERNATE_GROUP_UUID": 6,
+      "ALTERNATE_PRINCIPAL_UUID": 2,
+      "IDEMPOTENCY_UUID": 32,
+      "INSTALLATION_UUID": 0,
+      "PARENT_GROUP_UUID": 71,
+      "PRINCIPAL_UUID": 62,
+      "REPOSITORY_UUID": 52,
+      "ROOT_GROUP_UUID": 0,
+      "WEB_PARENT_GROUP_UUID": 17
+    },
+    "trailingWhitespaceCharactersRemoved": 689,
+    "trailingWhitespaceLines": 689
+  }
+}

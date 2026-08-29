@@ -1,0 +1,74 @@
+{
+  "authorityBoundary": {
+    "childReceiptIsProductRecoveryAuthority": false,
+    "claimLimitedToAcceptanceClasspathGracefulSequentialProcesses": true,
+    "derivedEvidenceOnly": true,
+    "durableRecoveryAuthorities": [
+      "Real file-backed SQLite state",
+      "UUID-addressed JGit state"
+    ],
+    "kind": "DERIVED_ACCEPTANCE_PROCESS_EVIDENCE",
+    "productRecoveryAuthority": false
+  },
+  "children": {
+    "phaseA": {
+      "pid": 579983,
+      "startInstant": "2026-08-29T19:55:42.910Z",
+      "terminatedBeforeParentLock": true
+    },
+    "phaseB": {
+      "pid": 580132,
+      "startInstant": "2026-08-29T19:55:48.340Z",
+      "startedAfterParentReleasedLock": true
+    }
+  },
+  "java": {
+    "childRuntimeFeature": 25,
+    "projectTargetRelease": 21,
+    "runtimeFeatureExceedsTargetReleaseInThisRun": true,
+    "runtimeFeatureMayExceedTargetRelease": true,
+    "targetReleaseSource": "pom.xml java.version and maven.compiler.release",
+    "targetReleaseSourceSha256": "6bd16f797bb767aea0a1679b337b91dcada2ff355e97e398ece53bc7ea7a3206"
+  },
+  "parser": {
+    "exactTokenSchemaMatched": true,
+    "expectedTokenCount": 14,
+    "observedTokenCount": 14,
+    "protocol": 1
+  },
+  "processAssertions": {
+    "distinctChildPids": true,
+    "installationLockTransfer": true,
+    "noDescendantProcesses": true,
+    "noForcedTermination": true,
+    "parentLockReleasedBeforePhaseB": true,
+    "phaseATerminatedBeforeParentLock": true,
+    "phaseBHasLaterStartInstant": true,
+    "strictSequentialOrdering": true
+  },
+  "receiptId": "REQ-REPO-009-SEPARATE-JVM-PROCESS-06685C42",
+  "requirementId": "REQ-REPO-009",
+  "result": "PASS",
+  "schemaVersion": 1,
+  "source": {
+    "commit": "06685c42c83650ed8f960e62b72b21da88341086",
+    "focusedRawCaptureSha256": "bff6d0a6a4ee9af645e1843f736fce21d4635ea43bc4235329ad201e07c21294",
+    "focusedSanitizedLog": "01-focused-req-repo-009.log",
+    "focusedSanitizedLogSha256": "5059dcc61b1c7a27ea3e57df2fef3ea1371057355c981776e7073d89870fd777",
+    "processEvidenceLineNumber": 663,
+    "processEvidenceLineRetained": true,
+    "processEvidenceLineSha256": "4bf1596df6c2091b596eb5b1dc3fcdae6e5d153860affe4a3249d30c06085947",
+    "tree": "162e65cafba2435d637a3ba295535960a2d6faf6"
+  },
+  "transportEvidence": {
+    "classpath": {
+      "entryCount": 164,
+      "sha256": "c2fa2bd9d012e1ad92bea20ee6edd32b0279ad11fcdff6b2ddbf37629a0304d1"
+    },
+    "descendantProcessCount": 0,
+    "forcedTermination": false,
+    "rawChildClasspathRetained": false,
+    "rawChildCommandRetained": false,
+    "shellFreeDirectCurrentJavaLaunch": true
+  }
+}

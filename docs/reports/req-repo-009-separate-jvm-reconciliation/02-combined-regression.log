@@ -1,0 +1,1006 @@
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::staticFieldBase has been called by com.google.inject.internal.aop.HiddenClassDefiner (file:<MAVEN_WRAPPER>/dists/apache-maven-3.9.11/a2d47e15/lib/guice-5.1.0-classes.jar)
+WARNING: Please consider reporting this to the maintainers of class com.google.inject.internal.aop.HiddenClassDefiner
+WARNING: sun.misc.Unsafe::staticFieldBase will be removed in a future release
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO]
+[INFO] Magrathea Git                                                      [pom]
+[INFO] Magrathea Git :: identity-access-domain                            [jar]
+[INFO] Magrathea Git :: identity-access-reactive-repository-application   [jar]
+[INFO] Magrathea Git :: identity-access-reactive-application              [jar]
+[INFO] Magrathea Git :: identity-access-reactive-infrastructure           [jar]
+[INFO] Magrathea Git :: namespace-catalog-domain                          [jar]
+[INFO] Magrathea Git :: namespace-catalog-reactive-repository-application [jar]
+[INFO] Magrathea Git :: namespace-catalog-reactive-application            [jar]
+[INFO] Magrathea Git :: namespace-catalog-reactive-infrastructure         [jar]
+[INFO] Magrathea Git :: git-repository-domain                             [jar]
+[INFO] Magrathea Git :: git-repository-reactive-repository-application    [jar]
+[INFO] Magrathea Git :: git-repository-reactive-application               [jar]
+[INFO] Magrathea Git :: git-repository-reactive-infrastructure            [jar]
+[INFO] Magrathea Git :: repository-governance-domain                      [jar]
+[INFO] repository-governance-reactive-repository-application              [jar]
+[INFO] repository-governance-reactive-application                         [jar]
+[INFO] repository-governance-reactive-infrastructure                      [jar]
+[INFO] Magrathea Git :: code-review-domain                                [jar]
+[INFO] Magrathea Git :: code-review-reactive-repository-application       [jar]
+[INFO] Magrathea Git :: code-review-reactive-application                  [jar]
+[INFO] Magrathea Git :: code-review-reactive-infrastructure               [jar]
+[INFO] Magrathea Git :: ssh-transport-reactive-application                [jar]
+[INFO] Magrathea Git :: ssh-transport-reactive-infrastructure             [jar]
+[INFO] Magrathea Git :: web-experience-adapter                            [jar]
+[INFO] Magrathea Git :: bootstrap-application                             [jar]
+[INFO] Magrathea Git :: acceptance-tests                                  [jar]
+[INFO]
+[INFO] --------------< works.magrathea.git:magrathea-git-parent >--------------
+[INFO] Building Magrathea Git 0.1.0-SNAPSHOT                             [1/26]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO]
+[INFO] -------------< works.magrathea.git:identity-access-domain >-------------
+[INFO] Building Magrathea Git :: identity-access-domain 0.1.0-SNAPSHOT   [2/26]
+[INFO]   from identity-access-domain/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] --- resources:3.3.1:resources (default-resources) @ identity-access-domain ---
+[INFO] skip non existing resourceDirectory <PROJECT_ROOT>/identity-access-domain/src/main/resources
+[INFO]
+[INFO] --- compiler:3.15.0:compile (default-compile) @ identity-access-domain ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO]
+[INFO] --- javaspec:1.0.0-RC4:generate (generate-javaspec-support) @ identity-access-domain ---
+[INFO] javaspec: generated support for 4 specification(s) in <PROJECT_ROOT>/identity-access-domain/target/generated-sources/javaspec.
+[INFO]
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ identity-access-domain ---
+[INFO] skip non existing resourceDirectory <PROJECT_ROOT>/identity-access-domain/src/test/resources
+[INFO]
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ identity-access-domain ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO]
+[INFO] --- surefire:3.5.4:test (default-test) @ identity-access-domain ---
+[INFO]
+[INFO] --< works.magrathea.git:identity-access-reactive-repository-application >--
+[INFO] Building Magrathea Git :: identity-access-reactive-repository-application 0.1.0-SNAPSHOT [3/26]
+[INFO]   from identity-access-reactive-repository-application/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] --- resources:3.3.1:resources (default-resources) @ identity-access-reactive-repository-application ---
+[INFO] skip non existing resourceDirectory <PROJECT_ROOT>/identity-access-reactive-repository-application/src/main/resources
+[INFO]
+[INFO] --- compiler:3.15.0:compile (default-compile) @ identity-access-reactive-repository-application ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO]
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ identity-access-reactive-repository-application ---
+[INFO] skip non existing resourceDirectory <PROJECT_ROOT>/identity-access-reactive-repository-application/src/test/resources
+[INFO]
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ identity-access-reactive-repository-application ---
+[INFO] No sources to compile
+[INFO]
+[INFO] --- surefire:3.5.4:test (default-test) @ identity-access-reactive-repository-application ---
+[INFO] No tests to run.
+[INFO]
+[INFO] ------< works.magrathea.git:identity-access-reactive-application >------
+[INFO] Building Magrathea Git :: identity-access-reactive-application 0.1.0-SNAPSHOT [4/26]
+[INFO]   from identity-access-reactive-application/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] --- resources:3.3.1:resources (default-resources) @ identity-access-reactive-application ---
+[INFO] skip non existing resourceDirectory <PROJECT_ROOT>/identity-access-reactive-application/src/main/resources
+[INFO]
+[INFO] --- compiler:3.15.0:compile (default-compile) @ identity-access-reactive-application ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO]
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ identity-access-reactive-application ---
+[INFO] skip non existing resourceDirectory <PROJECT_ROOT>/identity-access-reactive-application/src/test/resources
+[INFO]
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ identity-access-reactive-application ---
+[INFO] No sources to compile
+[INFO]
+[INFO] --- surefire:3.5.4:test (default-test) @ identity-access-reactive-application ---
+[INFO] No tests to run.
+[INFO]
+[INFO] ----< works.magrathea.git:identity-access-reactive-infrastructure >-----
+[INFO] Building Magrathea Git :: identity-access-reactive-infrastructure 0.1.0-SNAPSHOT [5/26]
+[INFO]   from identity-access-reactive-infrastructure/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] --- resources:3.3.1:resources (default-resources) @ identity-access-reactive-infrastructure ---
+[INFO] skip non existing resourceDirectory <PROJECT_ROOT>/identity-access-reactive-infrastructure/src/main/resources
+[INFO]
+[INFO] --- compiler:3.15.0:compile (default-compile) @ identity-access-reactive-infrastructure ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO]
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ identity-access-reactive-infrastructure ---
+[INFO] skip non existing resourceDirectory <PROJECT_ROOT>/identity-access-reactive-infrastructure/src/test/resources
+[INFO]
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ identity-access-reactive-infrastructure ---
+[INFO] No sources to compile
+[INFO]
+[INFO] --- surefire:3.5.4:test (default-test) @ identity-access-reactive-infrastructure ---
+[INFO] No tests to run.
+[INFO]
+[INFO] ------------< works.magrathea.git:namespace-catalog-domain >------------
+[INFO] Building Magrathea Git :: namespace-catalog-domain 0.1.0-SNAPSHOT [6/26]
+[INFO]   from namespace-catalog-domain/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] --- resources:3.3.1:resources (default-resources) @ namespace-catalog-domain ---
+[INFO] skip non existing resourceDirectory <PROJECT_ROOT>/namespace-catalog-domain/src/main/resources
+[INFO]
+[INFO] --- compiler:3.15.0:compile (default-compile) @ namespace-catalog-domain ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO]
+[INFO] --- javaspec:1.0.0-RC4:generate (generate-javaspec-support) @ namespace-catalog-domain ---
+[INFO] javaspec: generated support for 9 specification(s) in <PROJECT_ROOT>/namespace-catalog-domain/target/generated-sources/javaspec.
+[INFO]
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ namespace-catalog-domain ---
+[INFO] skip non existing resourceDirectory <PROJECT_ROOT>/namespace-catalog-domain/src/test/resources
+[INFO]
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ namespace-catalog-domain ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO]
+[INFO] --- surefire:3.5.4:test (default-test) @ namespace-catalog-domain ---
+[INFO]
+[INFO] --< works.magrathea.git:namespace-catalog-reactive-repository-application >--
+[INFO] Building Magrathea Git :: namespace-catalog-reactive-repository-application 0.1.0-SNAPSHOT [7/26]
+[INFO]   from namespace-catalog-reactive-repository-application/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] --- resources:3.3.1:resources (default-resources) @ namespace-catalog-reactive-repository-application ---
+[INFO] skip non existing resourceDirectory <PROJECT_ROOT>/namespace-catalog-reactive-repository-application/src/main/resources
+[INFO]
+[INFO] --- compiler:3.15.0:compile (default-compile) @ namespace-catalog-reactive-repository-application ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO]
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ namespace-catalog-reactive-repository-application ---
+[INFO] skip non existing resourceDirectory <PROJECT_ROOT>/namespace-catalog-reactive-repository-application/src/test/resources
+[INFO]
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ namespace-catalog-reactive-repository-application ---
+[INFO] No sources to compile
+[INFO]
+[INFO] --- surefire:3.5.4:test (default-test) @ namespace-catalog-reactive-repository-application ---
+[INFO] No tests to run.
+[INFO]
+[INFO] -----< works.magrathea.git:namespace-catalog-reactive-application >-----
+[INFO] Building Magrathea Git :: namespace-catalog-reactive-application 0.1.0-SNAPSHOT [8/26]
+[INFO]   from namespace-catalog-reactive-application/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] --- resources:3.3.1:resources (default-resources) @ namespace-catalog-reactive-application ---
+[INFO] skip non existing resourceDirectory <PROJECT_ROOT>/namespace-catalog-reactive-application/src/main/resources
+[INFO]
+[INFO] --- compiler:3.15.0:compile (default-compile) @ namespace-catalog-reactive-application ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO]
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ namespace-catalog-reactive-application ---
+[INFO] skip non existing resourceDirectory <PROJECT_ROOT>/namespace-catalog-reactive-application/src/test/resources
+[INFO]
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ namespace-catalog-reactive-application ---
+[INFO] No sources to compile
+[INFO]
+[INFO] --- surefire:3.5.4:test (default-test) @ namespace-catalog-reactive-application ---
+[INFO] No tests to run.
+[INFO]
+[INFO] ---< works.magrathea.git:namespace-catalog-reactive-infrastructure >----
+[INFO] Building Magrathea Git :: namespace-catalog-reactive-infrastructure 0.1.0-SNAPSHOT [9/26]
+[INFO]   from namespace-catalog-reactive-infrastructure/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] --- resources:3.3.1:resources (default-resources) @ namespace-catalog-reactive-infrastructure ---
+[INFO] skip non existing resourceDirectory <PROJECT_ROOT>/namespace-catalog-reactive-infrastructure/src/main/resources
+[INFO]
+[INFO] --- compiler:3.15.0:compile (default-compile) @ namespace-catalog-reactive-infrastructure ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO]
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ namespace-catalog-reactive-infrastructure ---
+[INFO] skip non existing resourceDirectory <PROJECT_ROOT>/namespace-catalog-reactive-infrastructure/src/test/resources
+[INFO]
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ namespace-catalog-reactive-infrastructure ---
+[INFO] No sources to compile
+[INFO]
+[INFO] --- surefire:3.5.4:test (default-test) @ namespace-catalog-reactive-infrastructure ---
+[INFO] No tests to run.
+[INFO]
+[INFO] -------------< works.magrathea.git:git-repository-domain >--------------
+[INFO] Building Magrathea Git :: git-repository-domain 0.1.0-SNAPSHOT   [10/26]
+[INFO]   from git-repository-domain/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] --- resources:3.3.1:resources (default-resources) @ git-repository-domain ---
+[INFO] skip non existing resourceDirectory <PROJECT_ROOT>/git-repository-domain/src/main/resources
+[INFO]
+[INFO] --- compiler:3.15.0:compile (default-compile) @ git-repository-domain ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO]
+[INFO] --- javaspec:1.0.0-RC4:generate (generate-javaspec-support) @ git-repository-domain ---
+[INFO] javaspec: no specifications found for generation in <PROJECT_ROOT>/git-repository-domain/src/test/java.
+[INFO]
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ git-repository-domain ---
+[INFO] skip non existing resourceDirectory <PROJECT_ROOT>/git-repository-domain/src/test/resources
+[INFO]
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ git-repository-domain ---
+[INFO] No sources to compile
+[INFO]
+[INFO] --- surefire:3.5.4:test (default-test) @ git-repository-domain ---
+[INFO] No tests to run.
+[INFO]
+[INFO] --< works.magrathea.git:git-repository-reactive-repository-application >--
+[INFO] Building Magrathea Git :: git-repository-reactive-repository-application 0.1.0-SNAPSHOT [11/26]
+[INFO]   from git-repository-reactive-repository-application/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] --- resources:3.3.1:resources (default-resources) @ git-repository-reactive-repository-application ---
+[INFO] skip non existing resourceDirectory <PROJECT_ROOT>/git-repository-reactive-repository-application/src/main/resources
+[INFO]
+[INFO] --- compiler:3.15.0:compile (default-compile) @ git-repository-reactive-repository-application ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO]
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ git-repository-reactive-repository-application ---
+[INFO] skip non existing resourceDirectory <PROJECT_ROOT>/git-repository-reactive-repository-application/src/test/resources
+[INFO]
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ git-repository-reactive-repository-application ---
+[INFO] No sources to compile
+[INFO]
+[INFO] --- surefire:3.5.4:test (default-test) @ git-repository-reactive-repository-application ---
+[INFO] No tests to run.
+[INFO]
+[INFO] ------< works.magrathea.git:git-repository-reactive-application >-------
+[INFO] Building Magrathea Git :: git-repository-reactive-application 0.1.0-SNAPSHOT [12/26]
+[INFO]   from git-repository-reactive-application/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] --- resources:3.3.1:resources (default-resources) @ git-repository-reactive-application ---
+[INFO] skip non existing resourceDirectory <PROJECT_ROOT>/git-repository-reactive-application/src/main/resources
+[INFO]
+[INFO] --- compiler:3.15.0:compile (default-compile) @ git-repository-reactive-application ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO]
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ git-repository-reactive-application ---
+[INFO] skip non existing resourceDirectory <PROJECT_ROOT>/git-repository-reactive-application/src/test/resources
+[INFO]
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ git-repository-reactive-application ---
+[INFO] No sources to compile
+[INFO]
+[INFO] --- surefire:3.5.4:test (default-test) @ git-repository-reactive-application ---
+[INFO] No tests to run.
+[INFO]
+[INFO] -----< works.magrathea.git:git-repository-reactive-infrastructure >-----
+[INFO] Building Magrathea Git :: git-repository-reactive-infrastructure 0.1.0-SNAPSHOT [13/26]
+[INFO]   from git-repository-reactive-infrastructure/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] --- resources:3.3.1:resources (default-resources) @ git-repository-reactive-infrastructure ---
+[INFO] skip non existing resourceDirectory <PROJECT_ROOT>/git-repository-reactive-infrastructure/src/main/resources
+[INFO]
+[INFO] --- compiler:3.15.0:compile (default-compile) @ git-repository-reactive-infrastructure ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO]
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ git-repository-reactive-infrastructure ---
+[INFO] skip non existing resourceDirectory <PROJECT_ROOT>/git-repository-reactive-infrastructure/src/test/resources
+[INFO]
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ git-repository-reactive-infrastructure ---
+[INFO] No sources to compile
+[INFO]
+[INFO] --- surefire:3.5.4:test (default-test) @ git-repository-reactive-infrastructure ---
+[INFO] No tests to run.
+[INFO]
+[INFO] ----------< works.magrathea.git:repository-governance-domain >----------
+[INFO] Building Magrathea Git :: repository-governance-domain 0.1.0-SNAPSHOT [14/26]
+[INFO]   from repository-governance-domain/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] --- resources:3.3.1:resources (default-resources) @ repository-governance-domain ---
+[INFO] skip non existing resourceDirectory <PROJECT_ROOT>/repository-governance-domain/src/main/resources
+[INFO]
+[INFO] --- compiler:3.15.0:compile (default-compile) @ repository-governance-domain ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO]
+[INFO] --- javaspec:1.0.0-RC4:generate (generate-javaspec-support) @ repository-governance-domain ---
+[INFO] javaspec: generated support for 22 specification(s) in <PROJECT_ROOT>/repository-governance-domain/target/generated-sources/javaspec.
+[INFO]
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ repository-governance-domain ---
+[INFO] skip non existing resourceDirectory <PROJECT_ROOT>/repository-governance-domain/src/test/resources
+[INFO]
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ repository-governance-domain ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO]
+[INFO] --- surefire:3.5.4:test (default-test) @ repository-governance-domain ---
+[INFO]
+[INFO] --< works.magrathea.git:repository-governance-reactive-repository-application >--
+[INFO] Building repository-governance-reactive-repository-application 0.1.0-SNAPSHOT [15/26]
+[INFO]   from repository-governance-reactive-repository-application/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] --- resources:3.3.1:resources (default-resources) @ repository-governance-reactive-repository-application ---
+[INFO] skip non existing resourceDirectory <PROJECT_ROOT>/repository-governance-reactive-repository-application/src/main/resources
+[INFO]
+[INFO] --- compiler:3.15.0:compile (default-compile) @ repository-governance-reactive-repository-application ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO]
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ repository-governance-reactive-repository-application ---
+[INFO] skip non existing resourceDirectory <PROJECT_ROOT>/repository-governance-reactive-repository-application/src/test/resources
+[INFO]
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ repository-governance-reactive-repository-application ---
+[INFO] No sources to compile
+[INFO]
+[INFO] --- surefire:3.5.4:test (default-test) @ repository-governance-reactive-repository-application ---
+[INFO] No tests to run.
+[INFO]
+[INFO] ---< works.magrathea.git:repository-governance-reactive-application >---
+[INFO] Building repository-governance-reactive-application 0.1.0-SNAPSHOT [16/26]
+[INFO]   from repository-governance-reactive-application/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] --- resources:3.3.1:resources (default-resources) @ repository-governance-reactive-application ---
+[INFO] skip non existing resourceDirectory <PROJECT_ROOT>/repository-governance-reactive-application/src/main/resources
+[INFO]
+[INFO] --- compiler:3.15.0:compile (default-compile) @ repository-governance-reactive-application ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO]
+[INFO] --- javaspec:1.0.0-RC4:generate (generate-javaspec-support) @ repository-governance-reactive-application ---
+[INFO] javaspec: generated support for 1 specification(s) in <PROJECT_ROOT>/repository-governance-reactive-application/target/generated-sources/javaspec.
+[INFO]
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ repository-governance-reactive-application ---
+[INFO] skip non existing resourceDirectory <PROJECT_ROOT>/repository-governance-reactive-application/src/test/resources
+[INFO]
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ repository-governance-reactive-application ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO]
+[INFO] --- surefire:3.5.4:test (default-test) @ repository-governance-reactive-application ---
+[INFO]
+[INFO] --< works.magrathea.git:repository-governance-reactive-infrastructure >--
+[INFO] Building repository-governance-reactive-infrastructure 0.1.0-SNAPSHOT [17/26]
+[INFO]   from repository-governance-reactive-infrastructure/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] --- resources:3.3.1:resources (default-resources) @ repository-governance-reactive-infrastructure ---
+[INFO] Copying 4 resources from src/main/resources to target/classes
+[INFO]
+[INFO] --- compiler:3.15.0:compile (default-compile) @ repository-governance-reactive-infrastructure ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO]
+[INFO] --- javaspec:1.0.0-RC4:generate (generate-javaspec-support) @ repository-governance-reactive-infrastructure ---
+[INFO] javaspec: generated support for 1 specification(s) in <PROJECT_ROOT>/repository-governance-reactive-infrastructure/target/generated-sources/javaspec.
+[INFO]
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ repository-governance-reactive-infrastructure ---
+[INFO] skip non existing resourceDirectory <PROJECT_ROOT>/repository-governance-reactive-infrastructure/src/test/resources
+[INFO]
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ repository-governance-reactive-infrastructure ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO]
+[INFO] --- surefire:3.5.4:test (default-test) @ repository-governance-reactive-infrastructure ---
+[INFO]
+[INFO] ---------------< works.magrathea.git:code-review-domain >---------------
+[INFO] Building Magrathea Git :: code-review-domain 0.1.0-SNAPSHOT      [18/26]
+[INFO]   from code-review-domain/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] --- resources:3.3.1:resources (default-resources) @ code-review-domain ---
+[INFO] skip non existing resourceDirectory <PROJECT_ROOT>/code-review-domain/src/main/resources
+[INFO]
+[INFO] --- compiler:3.15.0:compile (default-compile) @ code-review-domain ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO]
+[INFO] --- javaspec:1.0.0-RC4:generate (generate-javaspec-support) @ code-review-domain ---
+[INFO] javaspec: generated support for 4 specification(s) in <PROJECT_ROOT>/code-review-domain/target/generated-sources/javaspec.
+[INFO]
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ code-review-domain ---
+[INFO] skip non existing resourceDirectory <PROJECT_ROOT>/code-review-domain/src/test/resources
+[INFO]
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ code-review-domain ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO]
+[INFO] --- surefire:3.5.4:test (default-test) @ code-review-domain ---
+[INFO]
+[INFO] --< works.magrathea.git:code-review-reactive-repository-application >---
+[INFO] Building Magrathea Git :: code-review-reactive-repository-application 0.1.0-SNAPSHOT [19/26]
+[INFO]   from code-review-reactive-repository-application/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] --- resources:3.3.1:resources (default-resources) @ code-review-reactive-repository-application ---
+[INFO] skip non existing resourceDirectory <PROJECT_ROOT>/code-review-reactive-repository-application/src/main/resources
+[INFO]
+[INFO] --- compiler:3.15.0:compile (default-compile) @ code-review-reactive-repository-application ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO]
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ code-review-reactive-repository-application ---
+[INFO] skip non existing resourceDirectory <PROJECT_ROOT>/code-review-reactive-repository-application/src/test/resources
+[INFO]
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ code-review-reactive-repository-application ---
+[INFO] No sources to compile
+[INFO]
+[INFO] --- surefire:3.5.4:test (default-test) @ code-review-reactive-repository-application ---
+[INFO] No tests to run.
+[INFO]
+[INFO] --------< works.magrathea.git:code-review-reactive-application >--------
+[INFO] Building Magrathea Git :: code-review-reactive-application 0.1.0-SNAPSHOT [20/26]
+[INFO]   from code-review-reactive-application/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] --- resources:3.3.1:resources (default-resources) @ code-review-reactive-application ---
+[INFO] skip non existing resourceDirectory <PROJECT_ROOT>/code-review-reactive-application/src/main/resources
+[INFO]
+[INFO] --- compiler:3.15.0:compile (default-compile) @ code-review-reactive-application ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO]
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ code-review-reactive-application ---
+[INFO] skip non existing resourceDirectory <PROJECT_ROOT>/code-review-reactive-application/src/test/resources
+[INFO]
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ code-review-reactive-application ---
+[INFO] No sources to compile
+[INFO]
+[INFO] --- surefire:3.5.4:test (default-test) @ code-review-reactive-application ---
+[INFO] No tests to run.
+[INFO]
+[INFO] ------< works.magrathea.git:code-review-reactive-infrastructure >-------
+[INFO] Building Magrathea Git :: code-review-reactive-infrastructure 0.1.0-SNAPSHOT [21/26]
+[INFO]   from code-review-reactive-infrastructure/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] --- resources:3.3.1:resources (default-resources) @ code-review-reactive-infrastructure ---
+[INFO] skip non existing resourceDirectory <PROJECT_ROOT>/code-review-reactive-infrastructure/src/main/resources
+[INFO]
+[INFO] --- compiler:3.15.0:compile (default-compile) @ code-review-reactive-infrastructure ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO]
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ code-review-reactive-infrastructure ---
+[INFO] skip non existing resourceDirectory <PROJECT_ROOT>/code-review-reactive-infrastructure/src/test/resources
+[INFO]
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ code-review-reactive-infrastructure ---
+[INFO] No sources to compile
+[INFO]
+[INFO] --- surefire:3.5.4:test (default-test) @ code-review-reactive-infrastructure ---
+[INFO] No tests to run.
+[INFO]
+[INFO] -------< works.magrathea.git:ssh-transport-reactive-application >-------
+[INFO] Building Magrathea Git :: ssh-transport-reactive-application 0.1.0-SNAPSHOT [22/26]
+[INFO]   from ssh-transport-reactive-application/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] --- resources:3.3.1:resources (default-resources) @ ssh-transport-reactive-application ---
+[INFO] skip non existing resourceDirectory <PROJECT_ROOT>/ssh-transport-reactive-application/src/main/resources
+[INFO]
+[INFO] --- compiler:3.15.0:compile (default-compile) @ ssh-transport-reactive-application ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO]
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ ssh-transport-reactive-application ---
+[INFO] skip non existing resourceDirectory <PROJECT_ROOT>/ssh-transport-reactive-application/src/test/resources
+[INFO]
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ ssh-transport-reactive-application ---
+[INFO] No sources to compile
+[INFO]
+[INFO] --- surefire:3.5.4:test (default-test) @ ssh-transport-reactive-application ---
+[INFO] No tests to run.
+[INFO]
+[INFO] -----< works.magrathea.git:ssh-transport-reactive-infrastructure >------
+[INFO] Building Magrathea Git :: ssh-transport-reactive-infrastructure 0.1.0-SNAPSHOT [23/26]
+[INFO]   from ssh-transport-reactive-infrastructure/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] --- resources:3.3.1:resources (default-resources) @ ssh-transport-reactive-infrastructure ---
+[INFO] skip non existing resourceDirectory <PROJECT_ROOT>/ssh-transport-reactive-infrastructure/src/main/resources
+[INFO]
+[INFO] --- compiler:3.15.0:compile (default-compile) @ ssh-transport-reactive-infrastructure ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO]
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ ssh-transport-reactive-infrastructure ---
+[INFO] skip non existing resourceDirectory <PROJECT_ROOT>/ssh-transport-reactive-infrastructure/src/test/resources
+[INFO]
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ ssh-transport-reactive-infrastructure ---
+[INFO] No sources to compile
+[INFO]
+[INFO] --- surefire:3.5.4:test (default-test) @ ssh-transport-reactive-infrastructure ---
+[INFO] No tests to run.
+[INFO]
+[INFO] -------------< works.magrathea.git:web-experience-adapter >-------------
+[INFO] Building Magrathea Git :: web-experience-adapter 0.1.0-SNAPSHOT  [24/26]
+[INFO]   from web-experience-adapter/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] --- exec:3.6.3:exec (install-graphical-web-dependencies) @ web-experience-adapter ---
+
+added 46 packages in 376ms
+[INFO]
+[INFO] --- exec:3.6.3:exec (build-graphical-web) @ web-experience-adapter ---
+
+> @magrathea-git/graphical-web@0.1.0 build
+> vite build && npm run verify:icon-build
+
+vite v8.1.4 building client environment for production...
+transforming...✓ 20 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                  2.82 kB │ gzip:  0.92 kB
+dist/assets/index-RRphaBW6.css  35.91 kB │ gzip:  7.33 kB
+dist/assets/index-B7Bd-WqB.js   86.45 kB │ gzip: 23.81 kB
+
+✓ built in 40ms
+
+> @magrathea-git/graphical-web@0.1.0 verify:icon-build
+> node scripts/verify-icon-build.mjs
+
+PASS emitted icon inventory: 14 assets (3 authorized Semantic Icons, 11 original Magrathea icons) plus manifest
+PASS emitted manifest SHA-256 bbda2ac16f129812db387d88820a31a940e3fdb132f31a07221245e3a3ccf147
+PASS emitted icon inventory SHA-256 35f6938f8272a248e8369052016661b0e574fe1cc8c3e323d8e75ad6cea3d051
+PASS emitted path policy scanned 20 CSS/HTML/JS/JSON/SVG files
+PASS retained bytes and approved V8 chevron provenance match production output
+PASS removed repository reread artwork is absent from production output
+[INFO]
+[INFO] --- resources:3.3.1:resources (default-resources) @ web-experience-adapter ---
+[INFO] skip non existing resourceDirectory <PROJECT_ROOT>/web-experience-adapter/src/main/resources
+[INFO]
+[INFO] --- exec:3.6.3:exec (stage-graphical-web) @ web-experience-adapter ---
+
+> @magrathea-git/graphical-web@0.1.0 package:static
+> node scripts/copy-dist.mjs
+
+copied <PROJECT_ROOT>/graphical-web-frontend/dist -> <PROJECT_ROOT>/web-experience-adapter/target/classes/graphical-web
+[INFO]
+[INFO] --- compiler:3.15.0:compile (default-compile) @ web-experience-adapter ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO]
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ web-experience-adapter ---
+[INFO] skip non existing resourceDirectory <PROJECT_ROOT>/web-experience-adapter/src/test/resources
+[INFO]
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ web-experience-adapter ---
+[INFO] No sources to compile
+[INFO]
+[INFO] --- surefire:3.5.4:test (default-test) @ web-experience-adapter ---
+[INFO] No tests to run.
+[INFO]
+[INFO] -------------< works.magrathea.git:bootstrap-application >--------------
+[INFO] Building Magrathea Git :: bootstrap-application 0.1.0-SNAPSHOT   [25/26]
+[INFO]   from bootstrap-application/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] --- resources:3.3.1:resources (default-resources) @ bootstrap-application ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO]
+[INFO] --- compiler:3.15.0:compile (default-compile) @ bootstrap-application ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO]
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ bootstrap-application ---
+[INFO] skip non existing resourceDirectory <PROJECT_ROOT>/bootstrap-application/src/test/resources
+[INFO]
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ bootstrap-application ---
+[INFO] No sources to compile
+[INFO]
+[INFO] --- surefire:3.5.4:test (default-test) @ bootstrap-application ---
+[INFO] No tests to run.
+[INFO]
+[INFO] ----------------< works.magrathea.git:acceptance-tests >----------------
+[INFO] Building Magrathea Git :: acceptance-tests 0.1.0-SNAPSHOT        [26/26]
+[INFO]   from acceptance-tests/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] --- resources:3.3.1:resources (default-resources) @ acceptance-tests ---
+[INFO] skip non existing resourceDirectory <PROJECT_ROOT>/acceptance-tests/src/main/resources
+[INFO]
+[INFO] --- compiler:3.15.0:compile (default-compile) @ acceptance-tests ---
+[INFO] No sources to compile
+[INFO]
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ acceptance-tests ---
+[INFO] Copying 2 resources from src/test/resources to target/test-classes
+[INFO] Copying 22 resources from ../src/test/resources to target/test-classes
+[INFO]
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ acceptance-tests ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO]
+[INFO] --- surefire:3.5.4:test (default-test) @ acceptance-tests ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO]
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running works.magrathea.git.acceptance.ReqRepo005AcceptanceTest
+
+@UC-REPOSITORY-COLLABORATION @REQ-REPO-005 @functional-requirement @non-functional-requirement @implemented-and-validated
+Scenario: Complete online VANILLA creation only after UUID-addressed Git and current grants are verified                                                                                                                                                                                                                 # classpath:features/repository-creation-and-browsing.feature:17
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by org.sqlite.SQLiteJDBCLoader in an unnamed module (file:<MAVEN_REPOSITORY>/org/xerial/sqlite-jdbc/3.50.3.0/sqlite-jdbc-3.50.3.0.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+  ✔ Given REQ-SQLITE-011 has committed one exact online VANILLA Repository creation INTENT with these frozen request and result facts                                                                                                                                                                                    # works.magrathea.git.reqrepo005.acceptance.OnlineVanillaRepositoryCompletionSteps.reqSqlite011CommittedExactIntent(io.cucumber.datatable.DataTable)
+      | WAL fact                  | exact value                                                             |
+      | operation                 | CREATE_VANILLA_REPOSITORY                                               |
+      | canonical idempotency key | <IDEMPOTENCY_UUID>                                    |
+      | contract version          | 1                                                                       |
+      | request fingerprint       | <REQUEST_FINGERPRINT> |
+      | principal ID              | <PRINCIPAL_UUID>                                    |
+      | stable parent GroupId     | <PARENT_GROUP_UUID>                                    |
+      | allocated RepositoryId    | <REPOSITORY_UUID>                                    |
+      | exact RepositoryName      | road-runner                                                             |
+      | RepositoryKind            | VANILLA                                                                 |
+      | canonical route snapshot  | engineering/platform/road-runner                                        |
+      | WAL status and revision   | INTENT at revision 1                                                    |
+      | result RepositoryState    | RECOVERY_REQUIRED                                                       |
+  ✔ And that begin commit contains exactly this creation-specific current state                                                                                                                                                                                                                                          # works.magrathea.git.reqrepo005.acceptance.OnlineVanillaRepositoryCompletionSteps.beginCommitContainsExactCurrentState(io.cucumber.datatable.DataTable)
+      | durable record                  | exact current facts                                                                                                                                                                                     |
+      | Repository aggregate            | RepositoryId "<REPOSITORY_UUID>"; parent GroupId "<PARENT_GROUP_UUID>"; RepositoryName "road-runner"; RepositoryKind "VANILLA"; RepositoryState "RECOVERY_REQUIRED" |
+      | stable sibling reservation      | parent GroupId "<PARENT_GROUP_UUID>"; exact name "road-runner"; owner type "REPOSITORY"; the same RepositoryId                                                                         |
+      | creator direct Repository grant | principal ID "<PRINCIPAL_UUID>"; the same RepositoryId; "REPOSITORY_READ"                                                                                                           |
+      | creator direct Repository grant | principal ID "<PRINCIPAL_UUID>"; the same RepositoryId; "REPOSITORY_PUSH"                                                                                                           |
+      | creation WAL                    | the exact frozen request fingerprint and recovery result above                                                                                                                                          |
+  ✔ And UUID-addressed hosted storage for RepositoryId "<REPOSITORY_UUID>" is exactly the established directory "<HOSTED_REPOSITORY_DIRECTORY>" under the configured hosted-storage root, derived as URL-safe Base64 without padding of the RepositoryId UUID text plus ".git" # works.magrathea.git.reqrepo005.acceptance.OnlineVanillaRepositoryCompletionSteps.hostedStorageUsesEstablishedDerivedAddress(java.lang.String,java.lang.String,java.lang.String)
+  ✔ And that established derived hosted Git directory is initially absent                                                                                                                                                                                                                                                # works.magrathea.git.reqrepo005.acceptance.OnlineVanillaRepositoryCompletionSteps.establishedHostedDirectoryIsInitiallyAbsent()
+  ✔ When the online VANILLA completion process loads that exact INTENT and frozen result by its canonical idempotency key                                                                                                                                                                                                # works.magrathea.git.reqrepo005.acceptance.OnlineVanillaRepositoryCompletionSteps.completeOnlineVanillaCreation()
+  ✔ Then principal "<PRINCIPAL_UUID>" is reauthorized for "CREATE_REPOSITORY" against current stable parent GroupId "<PARENT_GROUP_UUID>" immediately before any hosted-Git mutation                                                                                                # works.magrathea.git.reqrepo005.acceptance.OnlineVanillaRepositoryCompletionSteps.principalIsReauthorizedBeforeGit(java.lang.String,java.lang.String,java.lang.String)
+  ✔ And the Namespace-owned Git anti-corruption layer passes only RepositoryId "<REPOSITORY_UUID>" to the real JGit adapter bounded to its configured hosted-storage root                                                                                                                             # works.magrathea.git.reqrepo005.acceptance.OnlineVanillaRepositoryCompletionSteps.gitAclPassesOnlyRepositoryId(java.lang.String)
+  ✔ And no route, principal, grant, or governance-profile fact crosses that boundary or enters hosted storage                                                                                                                                                                                                            # works.magrathea.git.reqrepo005.acceptance.OnlineVanillaRepositoryCompletionSteps.noNamespaceOrGovernanceFactsCrossGitBoundary()
+  ✔ And that adapter idempotently provisions and verifies exactly this compatible hosted repository                                                                                                                                                                                                                      # works.magrathea.git.reqrepo005.acceptance.OnlineVanillaRepositoryCompletionSteps.adapterProvisionsAndVerifiesCompatibleRepository(io.cucumber.datatable.DataTable)
+      | verified property | exact value                                                                                                                                                                                  |
+      | storage address   | directory "<HOSTED_REPOSITORY_DIRECTORY>" under the configured hosted-storage root; exactly URL-safe Base64 without padding of the RepositoryId UUID text plus ".git" |
+      | path safety       | the derived ".git" directory is not a symbolic link                                                                                                                                          |
+      | repository shape  | bare repository; repository format version 1; reftable ref storage                                                                                                                           |
+      | symbolic HEAD     | refs/heads/main                                                                                                                                                                              |
+      | tenant refs       | empty                                                                                                                                                                                        |
+      | tenant objects    | empty                                                                                                                                                                                        |
+  ✔ And the configured hosted-storage root contains only derived directory "<HOSTED_REPOSITORY_DIRECTORY>" for that RepositoryId, with neither raw UUID directory "<REPOSITORY_UUID>" nor any second directory                                                                 # works.magrathea.git.reqrepo005.acceptance.OnlineVanillaRepositoryCompletionSteps.hostedRootContainsOnlyEstablishedDerivedDirectory(java.lang.String,java.lang.String)
+  ✔ And the trusted storage verification returned by that adapter carries exactly RepositoryId "<REPOSITORY_UUID>"                                                                                                                                                                                    # works.magrathea.git.reqrepo005.acceptance.OnlineVanillaRepositoryCompletionSteps.trustedVerificationCarriesRepositoryId(java.lang.String)
+  ✔ And after storage verification, principal "<PRINCIPAL_UUID>" is reauthorized again for "CREATE_REPOSITORY" against the same current stable parent GroupId immediately before catalog completion                                                                                                  # works.magrathea.git.reqrepo005.acceptance.OnlineVanillaRepositoryCompletionSteps.principalIsReauthorizedBeforeCompletion(java.lang.String,java.lang.String)
+  ✔ And one short SQLite writer transaction reloads and matches exactly this completion evidence                                                                                                                                                                                                                         # works.magrathea.git.reqrepo005.acceptance.OnlineVanillaRepositoryCompletionSteps.transactionReloadsExactCompletionEvidence(io.cucumber.datatable.DataTable)
+      | completion evidence          | required match                                                                                                                                                       |
+      | creation INTENT              | the same idempotency key, contract version, fingerprint, immutable request facts, frozen result, status "INTENT", and revision 1                                     |
+      | Repository aggregate         | the same RepositoryId, parent GroupId, exact RepositoryName, RepositoryKind "VANILLA", and RepositoryState "RECOVERY_REQUIRED"                                       |
+      | stable sibling reservation   | the same parent GroupId and exact name reserved for owner type "REPOSITORY" and the same RepositoryId                                                                |
+      | current Repository grants    | exactly the creator's current "REPOSITORY_READ" and "REPOSITORY_PUSH" grants for the same RepositoryId                                                               |
+      | trusted storage verification | the same RepositoryId and the verified non-symlink, bare format-version-1 reftable repository with symbolic HEAD "refs/heads/main" and empty tenant refs and objects |
+  ✔ And only after every match that transaction constructs this complete RepositoryReadinessVerification                                                                                                                                                                                                                 # works.magrathea.git.reqrepo005.acceptance.OnlineVanillaRepositoryCompletionSteps.transactionConstructsCompleteReadinessVerification(io.cucumber.datatable.DataTable)
+      | RepositoryId                         | parent GroupId                       | exact RepositoryName | RepositoryKind |
+      | <REPOSITORY_UUID> | <PARENT_GROUP_UUID> | road-runner          | VANILLA        |
+  ✔ And the transaction executes the Repository aggregate's RECOVERY_REQUIRED-to-READY domain transition with that verification                                                                                                                                                                                          # works.magrathea.git.reqrepo005.acceptance.OnlineVanillaRepositoryCompletionSteps.transactionExecutesReadyTransition()
+  ✔ And only while the WAL still has status "INTENT", the exact frozen fingerprint, and revision 1, that transaction atomically commits this exact state                                                                                                                                                                 # works.magrathea.git.reqrepo005.acceptance.OnlineVanillaRepositoryCompletionSteps.transactionConditionallyCommitsReady(java.lang.String,long,io.cucumber.datatable.DataTable)
+      | durable record       | exact committed change                                                                                                                               |
+      | Repository aggregate | RepositoryState becomes "READY" and every identity and immutable fact remains unchanged                                                              |
+      | creation WAL         | status becomes "COMPLETED"; result RepositoryState becomes "READY"; revision becomes 2; every other frozen request and result fact remains unchanged |
+  ✔ And no creation result is emitted before that transaction commits                                                                                                                                                                                                                                                    # works.magrathea.git.reqrepo005.acceptance.OnlineVanillaRepositoryCompletionSteps.noResultBeforeCommit()
+  ✔ And only after the commit exactly one result with outcome "READY" is emitted with the same RepositoryId, parent GroupId, exact RepositoryName, RepositoryKind, and canonical route                                                                                                                                   # works.magrathea.git.reqrepo005.acceptance.OnlineVanillaRepositoryCompletionSteps.oneReadyResultIsEmitted(java.lang.String)
+  ✔ And after that READY result the existing LocalBareHostedRepositoryReadAdapter resolves RepositoryId "<REPOSITORY_UUID>" to that same derived ".git" repository, where a bounded history read of unborn "refs/heads/main" fails with typed reason "INVALID_REF" rather than "STORAGE_UNAVAILABLE"  # works.magrathea.git.reqrepo005.acceptance.OnlineVanillaRepositoryCompletionSteps.hostedReadAdapterReusesEstablishedDirectory(java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String)
+  ✔ And the existing LocalBareSshGitProtocolAdapter opens upload-pack for that same RepositoryId and completes successfully when client input is only the Git flush packet "0000"                                                                                                                                        # works.magrathea.git.reqrepo005.acceptance.OnlineVanillaRepositoryCompletionSteps.sshUploadPackReusesEstablishedDirectory(java.lang.String)
+  ✔ And neither compatibility check provisions storage, and afterward the configured hosted-storage root still contains only derived directory "<HOSTED_REPOSITORY_DIRECTORY>"                                                                                                                    # works.magrathea.git.reqrepo005.acceptance.OnlineVanillaRepositoryCompletionSteps.compatibilityChecksDoNotProvision(java.lang.String)
+  ✔ And no governance metadata, SSH-key mapping, catalog_repository row, route-keyed namespace_sibling_reservation, or vanilla_repository_provisioning row is created or changed                                                                                                                                         # works.magrathea.git.reqrepo005.acceptance.OnlineVanillaRepositoryCompletionSteps.noExcludedStateIsChanged()
+  ✔ And fixed transport username assignment, clone URI publication, REST exposure, and full SSH-listener end-to-end validation remain later requirements and are not inferred from this completion                                                                                                                       # works.magrathea.git.reqrepo005.acceptance.OnlineVanillaRepositoryCompletionSteps.laterRequirementsRemainExcluded()
+
+1 scenarios (1 passed)
+24 steps (24 passed)
+0m 0.525s
+[WARNING] Tests run: 217, Failures: 0, Errors: 0, Skipped: 216, Time elapsed: 0.568 s -- in works.magrathea.git.acceptance.ReqRepo005AcceptanceTest
+[INFO] Running works.magrathea.git.acceptance.ReqRepo007AcceptanceTest
+
+@UC-REPOSITORY-COLLABORATION @REQ-REPO-007 @functional-requirement @non-functional-requirement @implemented-and-validated
+Scenario: Replay the exact completed online VANILLA creation result without another effect                                                                                                                                                                                                                                                                      # classpath:features/repository-creation-and-browsing.feature:203
+  ✔ Given a real file-backed SQLite catalog retains stable parent GroupId "<PARENT_GROUP_UUID>" at canonical route "engineering/platform"                                                                                                                                                                                                      # works.magrathea.git.reqrepo007.acceptance.CompletedOnlineVanillaRepositoryCreationReplaySteps.catalogRetainsStableParent(java.lang.String,java.lang.String)
+  ✔ And REQ-REPO-005 has committed exactly one contract-version-1 online VANILLA creation WAL row at COMPLETED and READY revision 2 with these retained request and result facts                                                                                                                                                                                # works.magrathea.git.reqrepo007.acceptance.CompletedOnlineVanillaRepositoryCreationReplaySteps.reqRepo005CommittedCompletedReadyResult(io.cucumber.datatable.DataTable)
+      | WAL fact                  | exact retained value                                                    |
+      | operation                 | CREATE_VANILLA_REPOSITORY                                               |
+      | canonical idempotency key | <IDEMPOTENCY_UUID>                                    |
+      | contract version          | 1                                                                       |
+      | request fingerprint       | <REQUEST_FINGERPRINT> |
+      | principal ID              | <PRINCIPAL_UUID>                                    |
+      | stable parent GroupId     | <PARENT_GROUP_UUID>                                    |
+      | exact RepositoryName      | road-runner                                                             |
+      | RepositoryKind            | VANILLA                                                                 |
+      | result RepositoryId       | <REPOSITORY_UUID>                                    |
+      | result canonical route    | engineering/platform/road-runner                                        |
+      | WAL status                | COMPLETED                                                               |
+      | result RepositoryState    | READY                                                                   |
+      | monotonic revision        | 2                                                                       |
+  ✔ And the same catalog contains exactly this matching completed creation state                                                                                                                                                                                                                                                                                # works.magrathea.git.reqrepo007.acceptance.CompletedOnlineVanillaRepositoryCreationReplaySteps.catalogContainsMatchingCompletedState(io.cucumber.datatable.DataTable)
+      | durable record                       | exact current facts                                                                                                                                                                         |
+      | READY Repository aggregate           | RepositoryId "<REPOSITORY_UUID>"; parent GroupId "<PARENT_GROUP_UUID>"; RepositoryName "road-runner"; RepositoryKind "VANILLA"; RepositoryState "READY" |
+      | immutable stable sibling reservation | parent GroupId "<PARENT_GROUP_UUID>"; exact name "road-runner"; owner type "REPOSITORY"; the same RepositoryId                                                             |
+  ✔ And current Identity and Access state authorizes principal "<PRINCIPAL_UUID>" for "CREATE_REPOSITORY" against that stable parent GroupId                                                                                                                                                                                                # works.magrathea.git.reqrepo007.acceptance.CompletedOnlineVanillaRepositoryCreationReplaySteps.currentIdentityAndAccessAuthorizes(java.lang.String,java.lang.String)
+  ✔ And after REQ-REPO-005 completed, current direct Repository grants for principal "<PRINCIPAL_UUID>" and RepositoryId "<REPOSITORY_UUID>" independently changed from the completion-time pair "REPOSITORY_READ" and "REPOSITORY_PUSH" to exactly one retained "REPOSITORY_READ" grant, with "REPOSITORY_PUSH" revoked # works.magrathea.git.reqrepo007.acceptance.CompletedOnlineVanillaRepositoryCreationReplaySteps.currentRepositoryGrantsChanged(java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String)
+  ✔ And the real UUID-addressed hosted repository verified by REQ-REPO-005 remains at derived directory "<HOSTED_REPOSITORY_DIRECTORY>" under the configured hosted-storage root                                                                                                                                                         # works.magrathea.git.reqrepo007.acceptance.CompletedOnlineVanillaRepositoryCreationReplaySteps.hostedRepositoryRemains(java.lang.String)
+  ✔ And the original production creation-process and application objects and their request-fingerprint and SQLite adapter instances are discarded                                                                                                                                                                                                               # works.magrathea.git.reqrepo007.acceptance.CompletedOnlineVanillaRepositoryCreationReplaySteps.originalCreationObjectsAreDiscarded()
+  ✔ And fresh production creation-process, request-fingerprint, and SQLite adapter instances are reconstructed against the same SQLite database file                                                                                                                                                                                                            # works.magrathea.git.reqrepo007.acceptance.CompletedOnlineVanillaRepositoryCreationReplaySteps.freshCreationObjectsAreReconstructed()
+  ✔ When online VANILLA creation is invoked again with exactly these unchanged canonical command facts                                                                                                                                                                                                                                                          # works.magrathea.git.reqrepo007.acceptance.CompletedOnlineVanillaRepositoryCreationReplaySteps.onlineCreationIsInvokedAgain(io.cucumber.datatable.DataTable)
+      | canonical UUID idempotency key       | exact principal ID                   | stable parent GroupId                | exact RepositoryName | RepositoryKind |
+      | <IDEMPOTENCY_UUID> | <PRINCIPAL_UUID> | <PARENT_GROUP_UUID> | road-runner          | VANILLA        |
+  ✔ Then the current principal is reauthorized for "CREATE_REPOSITORY" against current stable parent GroupId "<PARENT_GROUP_UUID>" before the replay decision                                                                                                                                                                                  # works.magrathea.git.reqrepo007.acceptance.CompletedOnlineVanillaRepositoryCreationReplaySteps.currentPrincipalIsReauthorizedBeforeReplay(java.lang.String,java.lang.String)
+  ✔ And the fresh versioned request-fingerprint adapter recomputes the exact contract-version-1 fingerprint "<REQUEST_FINGERPRINT>" from those unchanged canonical facts                                                                                                                                      # works.magrathea.git.reqrepo007.acceptance.CompletedOnlineVanillaRepositoryCreationReplaySteps.freshFingerprintIsRecomputed(java.lang.String)
+  ✔ And one coherent read-only SQLite snapshot validates all of this completed state together                                                                                                                                                                                                                                                                   # works.magrathea.git.reqrepo007.acceptance.CompletedOnlineVanillaRepositoryCreationReplaySteps.oneReadOnlySnapshotValidatesCompletedState(io.cucumber.datatable.DataTable)
+      | durable evidence                     | exact required match                                                                                                                                        |
+      | retained WAL request                 | the same idempotency key, operation, contract version, fingerprint, principal ID, stable parent GroupId, exact RepositoryName, and RepositoryKind "VANILLA" |
+      | retained WAL completed result        | the same RepositoryId and canonical route; status "COMPLETED"; result RepositoryState "READY"; monotonic revision 2                                         |
+      | READY Repository aggregate           | the same RepositoryId, stable parent GroupId, exact RepositoryName, RepositoryKind "VANILLA", and RepositoryState "READY"                                   |
+      | immutable stable sibling reservation | the same stable parent GroupId and exact name reserved for owner type "REPOSITORY" and the same RepositoryId                                                |
+  ✔ And the replay neither reads nor compares current direct Repository grants in that snapshot as creation-WAL facts or other immutable completed evidence                                                                                                                                                                                                     # works.magrathea.git.reqrepo007.acceptance.CompletedOnlineVanillaRepositoryCreationReplaySteps.replayDoesNotReadCurrentRepositoryGrants()
+  ✔ And only after every match exactly one result is emitted with these values, identical to the retained completed result except for its replay outcome                                                                                                                                                                                                        # works.magrathea.git.reqrepo007.acceptance.CompletedOnlineVanillaRepositoryCreationReplaySteps.oneReplayedReadyResultIsEmitted(io.cucumber.datatable.DataTable)
+      | outcome  | RepositoryId                         | parent GroupId                       | exact RepositoryName | RepositoryKind | RepositoryState | canonical route                  |
+      | REPLAYED | <REPOSITORY_UUID> | <PARENT_GROUP_UUID> | road-runner          | VANILLA        | READY           | engineering/platform/road-runner |
+  ✔ And after that result the current direct Repository grants remain unchanged: principal "<PRINCIPAL_UUID>" still has exactly one grant for RepositoryId "<REPOSITORY_UUID>", "REPOSITORY_READ", and no "REPOSITORY_PUSH" grant                                                                                        # works.magrathea.git.reqrepo007.acceptance.CompletedOnlineVanillaRepositoryCreationReplaySteps.currentRepositoryGrantsRemainUnchanged(java.lang.String,java.lang.String,java.lang.String,java.lang.String)
+  ✔ And the replay performs or invokes zero of every repeated effect below                                                                                                                                                                                                                                                                                      # works.magrathea.git.reqrepo007.acceptance.CompletedOnlineVanillaRepositoryCreationReplaySteps.replayPerformsNoRepeatedEffect(io.cucumber.datatable.DataTable)
+      | repeated effect                                                                                                |
+      | RepositoryId allocation                                                                                        |
+      | SQLite insert, update, or delete                                                                               |
+      | Identity-and-Access grant write                                                                                |
+      | JGit or hosted-repository provisioning call                                                                    |
+      | hosted-repository readiness call                                                                               |
+      | Repository Governance call or write                                                                            |
+      | legacy catalog_repository, route-keyed namespace_sibling_reservation, or vanilla_repository_provisioning write |
+      | duplicate aggregate, reservation, WAL, grant, hosted-repository, governance, or legacy effect                  |
+  ✔ And all durable logical state retains exactly its pre-invocation values and counts after the result is emitted                                                                                                                                                                                                                                              # works.magrathea.git.reqrepo007.acceptance.CompletedOnlineVanillaRepositoryCreationReplaySteps.allDurableLogicalStateIsUnchanged()
+  ✔ And endpoint cutover, restart validation, and reconciliation remain later requirements and are not exercised or inferred by this replay                                                                                                                                                                                                                     # works.magrathea.git.reqrepo007.acceptance.CompletedOnlineVanillaRepositoryCreationReplaySteps.laterRequirementsRemainExcluded()
+
+1 scenarios (1 passed)
+19 steps (19 passed)
+0m 0.111s
+[WARNING] Tests run: 217, Failures: 0, Errors: 0, Skipped: 216, Time elapsed: 0.120 s -- in works.magrathea.git.acceptance.ReqRepo007AcceptanceTest
+[INFO] Running works.magrathea.git.acceptance.ReqRepo008AcceptanceTest
+
+@UC-REPOSITORY-COLLABORATION @REQ-REPO-008 @functional-requirement @non-functional-requirement @implemented-and-validated
+Scenario: Automatically complete one pending VANILLA creation after application-context reconstruction                                                                                                                                                                       # classpath:features/repository-creation-and-browsing.feature:80
+  ✔ Given a first fully production-wired application context opens a fresh real file-backed SQLite database and an initially empty real hosted-storage root                                                                                                                  # works.magrathea.git.reqrepo008.acceptance.VanillaRepositoryStartupReconciliationSteps.openFirstProductionContext()
+  ✔ And through that context REQ-SQLITE-011 has committed exactly this online VANILLA begin state at revision 1                                                                                                                                                              # works.magrathea.git.reqrepo008.acceptance.VanillaRepositoryStartupReconciliationSteps.commitExactBeginState(io.cucumber.datatable.DataTable)
+      | durable record                   | exact committed state                                                                                                                                                                                          |
+      | Repository aggregate             | RepositoryId "<REPOSITORY_UUID>"; parent GroupId "<PARENT_GROUP_UUID>"; RepositoryName "road-runner"; RepositoryKind "VANILLA"; RepositoryState "RECOVERY_REQUIRED"        |
+      | stable sibling reservation       | the same parent GroupId and exact name reserved for owner type "REPOSITORY" and the same RepositoryId                                                                                                          |
+      | creator direct Repository grants | principal ID "<PRINCIPAL_UUID>" has exactly "REPOSITORY_READ" and "REPOSITORY_PUSH" for the same RepositoryId                                                                              |
+      | creation WAL                     | canonical idempotency key "<IDEMPOTENCY_UUID>"; contract version 1; RepositoryKind "VANILLA"; status "INTENT"; result RepositoryState "RECOVERY_REQUIRED"; revision 1; blocked reason absent |
+  ✔ And current Identity and Access state authorizes retained principal "<PRINCIPAL_UUID>" for "CREATE_REPOSITORY" against retained stable parent GroupId "<PARENT_GROUP_UUID>"                                                         # works.magrathea.git.reqrepo008.acceptance.VanillaRepositoryStartupReconciliationSteps.authorizeRetainedPrincipal(java.lang.String,java.lang.String,java.lang.String)
+  ✔ And a controlled acceptance fault is armed only after trusted hosted-Git verification returns and before any SQLite completion transaction begins                                                                                                                        # works.magrathea.git.reqrepo008.acceptance.VanillaRepositoryStartupReconciliationSteps.armControlledFault()
+  ✔ When the first context delegates canonical idempotency key "<IDEMPOTENCY_UUID>" to the existing REQ-REPO-005 online completion path                                                                                                                    # works.magrathea.git.reqrepo008.acceptance.VanillaRepositoryStartupReconciliationSteps.delegateFirstCompletion(java.lang.String)
+  ✔ Then the retained principal is reauthorized for current "CREATE_REPOSITORY" against the retained stable parent immediately before Git collaboration                                                                                                                      # works.magrathea.git.reqrepo008.acceptance.VanillaRepositoryStartupReconciliationSteps.requireFirstAuthorizationBeforeGit(java.lang.String)
+  ✔ And the Namespace-owned Git anti-corruption layer passes only retained RepositoryId "<REPOSITORY_UUID>" to the real JGit adapter                                                                                                                      # works.magrathea.git.reqrepo008.acceptance.VanillaRepositoryStartupReconciliationSteps.requireFirstUuidOnlyGitBoundary(java.lang.String)
+  ✔ And that adapter provisions and verifies the exact compatible UUID-addressed repository at derived directory "<HOSTED_REPOSITORY_DIRECTORY>" under the configured hosted-storage root according to the established REQ-REPO-005 contract          # works.magrathea.git.reqrepo008.acceptance.VanillaRepositoryStartupReconciliationSteps.requireFirstCompatibleHostedRepository(java.lang.String)
+  ✔ And the controlled fault terminates completion after that verification and before the completion transaction                                                                                                                                                             # works.magrathea.git.reqrepo008.acceptance.VanillaRepositoryStartupReconciliationSteps.requireControlledFaultBoundary()
+  ✔ And no READY result or onNext signal is emitted                                                                                                                                                                                                                          # works.magrathea.git.reqrepo008.acceptance.VanillaRepositoryStartupReconciliationSteps.requireNoFirstReadySignal()
+  ✔ And the real SQLite database retains exactly the preceding aggregate, reservation, grant pair, and INTENT WAL values and counts, with no READY aggregate or COMPLETED WAL state                                                                                          # works.magrathea.git.reqrepo008.acceptance.VanillaRepositoryStartupReconciliationSteps.requireRecoveryStateRetained()
+  ✔ When the first fully production-wired application context is closed                                                                                                                                                                                                      # works.magrathea.git.reqrepo008.acceptance.VanillaRepositoryStartupReconciliationSteps.closeFirstProductionContext()
+  ✔ Then every application, port, adapter, scheduler, and lifecycle instance owned by that first context is discarded                                                                                                                                                        # works.magrathea.git.reqrepo008.acceptance.VanillaRepositoryStartupReconciliationSteps.requireFirstContextDiscarded()
+  ✔ When a fresh fully production-wired application context opens the same SQLite database file and the same hosted-storage root                                                                                                                                             # works.magrathea.git.reqrepo008.acceptance.VanillaRepositoryStartupReconciliationSteps.openFreshProductionContext()
+  ✔ Then no first-context object, cached result, in-memory queue, route, or raw filesystem path acts as recovery authority                                                                                                                                                   # works.magrathea.git.reqrepo008.acceptance.VanillaRepositoryStartupReconciliationSteps.requireOnlyDurableRecoveryAuthority()
+  ✔ And the production Bootstrap startup lifecycle automatically triggers one cold Namespace Catalog reconciler and owns its sole runtime subscription                                                                                                                       # works.magrathea.git.reqrepo008.acceptance.VanillaRepositoryStartupReconciliationSteps.requireAutomaticStartupLifecycle()
+  ✔ And application code neither subscribes nor blocks, and the reconciliation chain preserves 0..1 `Mono` cardinality                                                                                                                                                       # works.magrathea.git.reqrepo008.acceptance.VanillaRepositoryStartupReconciliationSteps.requireColdMonoApplicationChain()
+  ✔ And the production SQLite discovery adapter uses the existing reconciliation index, deterministic ordering, and LIMIT 1 to return at most one immutable candidate                                                                                                        # works.magrathea.git.reqrepo008.acceptance.VanillaRepositoryStartupReconciliationSteps.requireBoundedIndexedDiscovery()
+  ✔ And for this state that 0..1 `Mono` emits exactly one candidate containing only canonical idempotency key "<IDEMPOTENCY_UUID>", selected by this exact contract                                                                                        # works.magrathea.git.reqrepo008.acceptance.VanillaRepositoryStartupReconciliationSteps.requireExactCandidate(java.lang.String,io.cucumber.datatable.DataTable)
+      | candidate predicate    | exact required value |
+      | contract version       | 1                    |
+      | RepositoryKind         | VANILLA              |
+      | WAL status             | INTENT               |
+      | result RepositoryState | RECOVERY_REQUIRED    |
+      | monotonic revision     | 1                    |
+      | blocked reason         | absent               |
+  ✔ And the candidate exposes no principal, parent, route, grant provenance, raw filesystem path, SQL detail, or duplicate retained-intent snapshot                                                                                                                          # works.magrathea.git.reqrepo008.acceptance.VanillaRepositoryStartupReconciliationSteps.requireKeyOnlyCandidate()
+  ✔ When the startup reconciler delegates that discovered key exactly once to the existing REQ-REPO-005 online completion path                                                                                                                                               # works.magrathea.git.reqrepo008.acceptance.VanillaRepositoryStartupReconciliationSteps.requireOneCompletionDelegation()
+  ✔ Then that completion path reloads and matches the same retained intent, aggregate, reservation, and grant pair under the established REQ-SQLITE-011 and REQ-REPO-005 contracts                                                                                           # works.magrathea.git.reqrepo008.acceptance.VanillaRepositoryStartupReconciliationSteps.requireReloadedRetainedState()
+  ✔ And it reauthorizes retained principal "<PRINCIPAL_UUID>" for current "CREATE_REPOSITORY" against retained stable parent GroupId "<PARENT_GROUP_UUID>" immediately before Git collaboration                                         # works.magrathea.git.reqrepo008.acceptance.VanillaRepositoryStartupReconciliationSteps.requireFreshAuthorizationBeforeGit(java.lang.String,java.lang.String,java.lang.String)
+  ✔ And only retained RepositoryId "<REPOSITORY_UUID>" crosses the UUID-only Git boundary                                                                                                                                                                 # works.magrathea.git.reqrepo008.acceptance.VanillaRepositoryStartupReconciliationSteps.requireFreshUuidOnlyGitBoundary(java.lang.String)
+  ✔ And the real JGit adapter verifies the same already present compatible repository without provisioning a second directory or changing its refs or objects                                                                                                                # works.magrathea.git.reqrepo008.acceptance.VanillaRepositoryStartupReconciliationSteps.requireExistingGitUnchanged()
+  ✔ And the completion path reauthorizes the same retained principal again for current "CREATE_REPOSITORY" against the same retained stable parent immediately before SQLite completion                                                                                      # works.magrathea.git.reqrepo008.acceptance.VanillaRepositoryStartupReconciliationSteps.requireFreshAuthorizationBeforeCompletion(java.lang.String)
+  ✔ And one short SQLite writer transaction atomically commits only these changes to the same durable identities                                                                                                                                                             # works.magrathea.git.reqrepo008.acceptance.VanillaRepositoryStartupReconciliationSteps.requireAtomicReadyCommit(io.cucumber.datatable.DataTable)
+      | durable record       | exact committed change                                                                                                                          |
+      | Repository aggregate | the same aggregate changes from "RECOVERY_REQUIRED" to "READY" while every identity and immutable fact remains unchanged                        |
+      | creation WAL         | the same row changes from "INTENT" to "COMPLETED", its result changes from "RECOVERY_REQUIRED" to "READY", and its revision changes from 1 to 2 |
+  ✔ And no completion result is emitted before that transaction commits                                                                                                                                                                                                      # works.magrathea.git.reqrepo008.acceptance.VanillaRepositoryStartupReconciliationSteps.requireNoPreCommitResult()
+  ✔ And only after commit exactly one result with outcome "READY" is emitted for the same RepositoryId, parent GroupId, exact RepositoryName, RepositoryKind, and canonical route "engineering/platform/road-runner"                                                         # works.magrathea.git.reqrepo008.acceptance.VanillaRepositoryStartupReconciliationSteps.requireOneExactReadyResult(java.lang.String,java.lang.String)
+  ✔ And across the failed first completion and startup reconciliation the durable and hosted authorities contain exactly these totals                                                                                                                                        # works.magrathea.git.reqrepo008.acceptance.VanillaRepositoryStartupReconciliationSteps.requireExactTotals(io.cucumber.datatable.DataTable)
+      | retained authority or effect               | exact total                                            |
+      | Repository aggregate                       | 1; the same RepositoryId in READY                      |
+      | stable sibling reservation                 | 1; the same parent, name, owner type, and RepositoryId |
+      | creator direct Repository grants           | 2; the same READ and PUSH pair                         |
+      | VANILLA creation WAL                       | 1; the same key at COMPLETED and READY revision 2      |
+      | UUID-addressed hosted repository directory | 1; the same derived directory                          |
+      | READY post-commit result                   | 1                                                      |
+  ✔ And startup reconciliation performs zero RepositoryId allocation, begin transaction, reservation insert, grant write, WAL insert, second Git provisioning or Git mutation, governance query or write, and legacy write                                                   # works.magrathea.git.reqrepo008.acceptance.VanillaRepositoryStartupReconciliationSteps.requireNoDuplicateEffects()
+  ✔ And no catalog_repository, route-keyed namespace_sibling_reservation, vanilla_repository_provisioning, or repository_governance_metadata row is created or changed                                                                                                       # works.magrathea.git.reqrepo008.acceptance.VanillaRepositoryStartupReconciliationSteps.requireNoExcludedPersistenceChange()
+  ✔ And within this startup boundary empty discovery completes the 0..1 Mono without mutation, and the controlled post-Git completion failure terminates without a false READY result                                                                                        # works.magrathea.git.reqrepo008.acceptance.VanillaRepositoryStartupReconciliationSteps.requireEmptyAndFailClosedBoundaries()
+  ✔ And detailed empty-discovery, authorization-denial, retained-intent mismatch, aggregate mismatch, reservation mismatch, grant mismatch, hosted-storage mismatch, blocked or corrupt row, incompatible-storage, and completion-failure matrices remain later requirements # works.magrathea.git.reqrepo008.acceptance.VanillaRepositoryStartupReconciliationSteps.requireNegativeMatricesExcluded()
+  ✔ And this scenario proves application-context reconstruction only, not a separate JVM, process, packaged application, container, crash, or deployment restart                                                                                                             # works.magrathea.git.reqrepo008.acceptance.VanillaRepositoryStartupReconciliationSteps.requireContextReconstructionClaimOnly()
+  ✔ And scheduled or multi-intent reconciliation, polling, batching, backoff, public REST or HAL, browser behavior, live-socket validation, changed-principal or changed-parent variants, new security semantics, and release claims are not exercised or inferred           # works.magrathea.git.reqrepo008.acceptance.VanillaRepositoryStartupReconciliationSteps.requireRemainingScopeExcluded()
+
+1 scenarios (1 passed)
+37 steps (37 passed)
+0m 6.195s
+[WARNING] Tests run: 217, Failures: 0, Errors: 0, Skipped: 216, Time elapsed: 6.200 s -- in works.magrathea.git.acceptance.ReqRepo008AcceptanceTest
+[INFO] Running works.magrathea.git.acceptance.ReqRepo009AcceptanceTest
+
+@UC-REPOSITORY-COLLABORATION @REQ-REPO-009 @functional-requirement @non-functional-requirement @implemented-not-e2e-validated
+Scenario: Recover one pending VANILLA creation across graceful sequential JVM processes                                                                                                                                                                                                                     # classpath:features/repository-creation-and-browsing.feature:141
+  ✔ Given a parent acceptance oracle owns fresh private filesystem identities for the production installation lock, real file-backed SQLite database, and real UUID-addressed JGit hosted-storage root                                                                                                      # works.magrathea.git.reqrepo009.acceptance.SeparateJvmRepositoryRecoverySteps.ownFreshFilesystemIdentities()
+  ✔ And bounded immutable oracle inputs select the exact contract-version-1 pending creation used by REQ-REPO-008 for RepositoryId "<REPOSITORY_UUID>"                                                                                                                                   # works.magrathea.git.reqrepo009.acceptance.SeparateJvmRepositoryRecoverySteps.selectExactOracleInput(java.lang.String)
+  ✔ And each child launch obeys this acceptance transport contract                                                                                                                                                                                                                                          # works.magrathea.git.reqrepo009.acceptance.SeparateJvmRepositoryRecoverySteps.acceptTransportContract(io.cucumber.datatable.DataTable)
+      | concern            | required process evidence                                                                                                                                               |
+      | invocation         | a direct Java 21 ProcessBuilder argument vector without a shell                                                                                                         |
+      | inherited settings | unsafe ambient Java options, Spring configuration and profile overrides, authentication or credential inputs, and proxy settings are removed unless explicitly admitted |
+      | input              | only the shared installation paths and bounded immutable oracle inputs                                                                                                  |
+      | time               | finite bounds for startup, recovery, normal shutdown, output draining, and cleanup                                                                                      |
+      | output             | stdout and stderr are drained without deadlock into finite sanitized buffers rather than accumulated without bound                                                      |
+      | cleanup            | forced termination is cleanup only and invalidates successful evidence                                                                                                  |
+  ✔ And each child may emit only bounded sanitized logs and one versioned immutable test receipt containing its phase, operating-system PID and start evidence, opaque correlation, outcome, and non-sensitive counts or state names                                                                        # works.magrathea.git.reqrepo009.acceptance.SeparateJvmRepositoryRecoverySteps.acceptReceiptContract()
+  ✔ And no child output, environment dump, log, receipt, exception, or report exposes credentials, bearer values, signing or SSH keys, raw private paths, JDBC URLs, SQL, idempotency keys, principal identities, grant provenance, stack traces, command lines, or argument vectors                        # works.magrathea.git.reqrepo009.acceptance.SeparateJvmRepositoryRecoverySteps.acceptSensitiveOutputExclusions()
+  ✔ When the parent launches child JVM A with that direct argument vector                                                                                                                                                                                                                                   # works.magrathea.git.reqrepo009.acceptance.SeparateJvmRepositoryRecoverySteps.launchChildA()
+  ✔ Then child A has an operating-system PID distinct from the parent and a recorded start instant                                                                                                                                                                                                          # works.magrathea.git.reqrepo009.acceptance.SeparateJvmRepositoryRecoverySteps.requireChildAProcessIdentity()
+  ✔ And child A starts the production Spring application with LOCAL wiring, acquires the real owner-only installation lock, and opens the fresh SQLite database and hosted-storage root                                                                                                                     # works.magrathea.git.reqrepo009.acceptance.SeparateJvmRepositoryRecoverySteps.requireChildAProductionWiring()
+  ✔ When child A establishes the REQ-REPO-008 pending state through the existing REQ-SQLITE-011 begin and REQ-REPO-005 completion collaborators                                                                                                                                                             # works.magrathea.git.reqrepo009.acceptance.SeparateJvmRepositoryRecoverySteps.requireChildAEstablishedPendingState()
+  ✔ Then a child-A-only acceptance fault occurs exactly once after current authorization and trusted real-JGit verification and before the real SQLite completion port                                                                                                                                      # works.magrathea.git.reqrepo009.acceptance.SeparateJvmRepositoryRecoverySteps.requireChildAExactFault()
+  ✔ And child A emits no READY result or onNext signal                                                                                                                                                                                                                                                      # works.magrathea.git.reqrepo009.acceptance.SeparateJvmRepositoryRecoverySteps.requireChildANoReadyResult()
+  ✔ And the durable and hosted authorities retain exactly this concise REQ-REPO-008 recovery boundary                                                                                                                                                                                                       # works.magrathea.git.reqrepo009.acceptance.SeparateJvmRepositoryRecoverySteps.requireChildARecoveryBoundary(io.cucumber.datatable.DataTable)
+      | retained authority               | exact post-A state                                                                |
+      | Repository aggregate             | 1; the same RepositoryId in RECOVERY_REQUIRED with every immutable fact unchanged |
+      | stable sibling reservation       | 1; the exact REQ-REPO-008 parent, name, owner type, and RepositoryId              |
+      | creator direct Repository grants | 2; the exact retained REPOSITORY_READ and REPOSITORY_PUSH pair                    |
+      | contract-version-1 creation WAL  | 1; the same row at INTENT, result RECOVERY_REQUIRED, and revision 1               |
+      | UUID-addressed hosted repository | 1; the same compatible derived directory already verified by real JGit            |
+      | READY result                     | 0                                                                                 |
+  ✔ When child A closes its production Spring application context normally                                                                                                                                                                                                                                  # works.magrathea.git.reqrepo009.acceptance.SeparateJvmRepositoryRecoverySteps.requireChildANormalContextClose()
+  ✔ Then child A releases every context-owned scheduler, adapter, file, SQLite, JGit, and installation-lock resource                                                                                                                                                                                        # works.magrathea.git.reqrepo009.acceptance.SeparateJvmRepositoryRecoverySteps.requireChildAResourcesReleased()
+  ✔ And child A exits successfully within its bound without forced termination and leaves no descendant process                                                                                                                                                                                             # works.magrathea.git.reqrepo009.acceptance.SeparateJvmRepositoryRecoverySteps.requireChildAExitedWithoutDescendants()
+  ✔ When the parent independently acquires the same production installation lock after child A has exited                                                                                                                                                                                                   # works.magrathea.git.reqrepo009.acceptance.SeparateJvmRepositoryRecoverySteps.acquireParentInstallationLock()
+  ✔ Then the parent verifies the exact post-A recovery boundary directly from SQLite and JGit rather than trusting child A's receipt                                                                                                                                                                        # works.magrathea.git.reqrepo009.acceptance.SeparateJvmRepositoryRecoverySteps.verifyExactPostAState()
+  ✔ And the parent records a bounded immutable comparison of the compatible hosted repository's directory, refs, objects, and content bytes                                                                                                                                                                 # works.magrathea.git.reqrepo009.acceptance.SeparateJvmRepositoryRecoverySteps.recordHostedComparison()
+  ✔ When the parent releases that installation lock                                                                                                                                                                                                                                                         # works.magrathea.git.reqrepo009.acceptance.SeparateJvmRepositoryRecoverySteps.releaseParentInstallationLock()
+  ✔ And only then the parent launches child JVM B with a direct ProcessBuilder argument vector                                                                                                                                                                                                              # works.magrathea.git.reqrepo009.acceptance.SeparateJvmRepositoryRecoverySteps.launchChildB()
+  ✔ Then child B has a different operating-system PID, a later start instant, and no lifetime overlap with child A                                                                                                                                                                                          # works.magrathea.git.reqrepo009.acceptance.SeparateJvmRepositoryRecoverySteps.requireChildBSeparateProcessIdentity()
+  ✔ And child B opens the same installation-lock, SQLite-database, and hosted-storage filesystem identities used by child A                                                                                                                                                                                 # works.magrathea.git.reqrepo009.acceptance.SeparateJvmRepositoryRecoverySteps.requireChildBSameFilesystemConfiguration()
+  ✔ And from child A into child B only the parent-supplied installation paths and bounded immutable oracle inputs are reused; no product object, Spring context, bean, adapter, scheduler, subscription, cached result, queue, fault state, or child-A receipt is passed to B or acts as recovery authority # works.magrathea.git.reqrepo009.acceptance.SeparateJvmRepositoryRecoverySteps.requireNoProductStatePassedToB()
+  ✔ And child B uses production Spring and LOCAL wiring without the acceptance fault, a data initializer, or any explicit reconciler or completion invocation                                                                                                                                               # works.magrathea.git.reqrepo009.acceptance.SeparateJvmRepositoryRecoverySteps.requireChildBProductionOnlyInputs()
+  ✔ When child B reaches the production ApplicationReadyEvent lifecycle                                                                                                                                                                                                                                     # works.magrathea.git.reqrepo009.acceptance.SeparateJvmRepositoryRecoverySteps.requireChildBApplicationReadyLifecycle()
+  ✔ Then that lifecycle alone owns the sole runtime subscription and recovers the exact candidate through the established REQ-REPO-008 discovery and completion contract                                                                                                                                    # works.magrathea.git.reqrepo009.acceptance.SeparateJvmRepositoryRecoverySteps.requireChildBLifecycleRecovery()
+  ✔ And the existing completion path changes the same RepositoryId from RECOVERY_REQUIRED to READY and its same WAL row from INTENT revision 1 to COMPLETED with result READY at revision 2                                                                                                                 # works.magrathea.git.reqrepo009.acceptance.SeparateJvmRepositoryRecoverySteps.requireChildBExactCompletion()
+  ✔ And exactly one READY result is observed only after that completion commit                                                                                                                                                                                                                              # works.magrathea.git.reqrepo009.acceptance.SeparateJvmRepositoryRecoverySteps.requireChildBOnePostCommitReadyResult()
+  ✔ When child B closes its production Spring application context normally                                                                                                                                                                                                                                  # works.magrathea.git.reqrepo009.acceptance.SeparateJvmRepositoryRecoverySteps.requireChildBNormalContextClose()
+  ✔ Then child B releases every context-owned scheduler, adapter, file, SQLite, JGit, and installation-lock resource                                                                                                                                                                                        # works.magrathea.git.reqrepo009.acceptance.SeparateJvmRepositoryRecoverySteps.requireChildBResourcesReleased()
+  ✔ And child B exits successfully within its bound without forced termination and leaves no descendant process                                                                                                                                                                                             # works.magrathea.git.reqrepo009.acceptance.SeparateJvmRepositoryRecoverySteps.requireChildBExitedWithoutDescendants()
+  ✔ When the parent opens the released durable authorities independently without using either child receipt as product evidence                                                                                                                                                                             # works.magrathea.git.reqrepo009.acceptance.SeparateJvmRepositoryRecoverySteps.openFinalAuthoritiesIndependently()
+  ✔ Then it verifies exactly this final state                                                                                                                                                                                                                                                               # works.magrathea.git.reqrepo009.acceptance.SeparateJvmRepositoryRecoverySteps.requireExactFinalState(io.cucumber.datatable.DataTable)
+      | retained authority               | exact final evidence                                                  |
+      | Repository aggregate             | 1; the same RepositoryId in READY with every immutable fact unchanged |
+      | stable sibling reservation       | 1; the same parent, name, owner type, and RepositoryId                |
+      | creator direct Repository grants | 2; the same REPOSITORY_READ and REPOSITORY_PUSH pair                  |
+      | contract-version-1 creation WAL  | 1; the same row at COMPLETED, result READY, and revision 2            |
+      | UUID-addressed hosted repository | 1; the same compatible derived directory                              |
+  ✔ And the final hosted repository has the same refs, objects, and content bytes recorded after child A, with no second provisioning or Git mutation                                                                                                                                                       # works.magrathea.git.reqrepo009.acceptance.SeparateJvmRepositoryRecoverySteps.requireHostedRepositoryUnchanged()
+  ✔ And there is no duplicate Repository aggregate, reservation, grant, creation WAL, hosted directory, or recovery effect                                                                                                                                                                                  # works.magrathea.git.reqrepo009.acceptance.SeparateJvmRepositoryRecoverySteps.requireNoDuplicateRecoveryEffect()
+  ✔ And the parent finds no catalog_repository, route-keyed namespace_sibling_reservation, vanilla_repository_provisioning, or repository_governance_metadata row created or changed and no legacy or governance durable effect                                                                             # works.magrathea.git.reqrepo009.acceptance.SeparateJvmRepositoryRecoverySteps.requireNoLegacyOrGovernanceEffect()
+  ✔ And this scenario proves only a graceful sequential separate-JVM/process restart of the existing REQ-REPO-008 production capability on the acceptance classpath                                                                                                                                         # works.magrathea.git.reqrepo009.acceptance.SeparateJvmRepositoryRecoverySteps.requireAcceptanceClasspathClaimOnly()
+  ✔ And abrupt crash, forced kill, power loss, corrupt shutdown, host reboot, and filesystem-failure behavior are not exercised or inferred                                                                                                                                                                 # works.magrathea.git.reqrepo009.acceptance.SeparateJvmRepositoryRecoverySteps.requireCrashBehaviorExcluded()
+REQ-REPO-009 PROCESS_EVIDENCE protocol=1 phaseA.pid=580961 phaseA.start=2026-08-29T19:56:15.450Z phaseB.pid=581101 phaseB.start=2026-08-29T19:56:20.770Z phaseA.terminatedBeforeParentLock=true parentLockReleasedBeforePhaseB=true sequential=true lockTransfer=true descendants=0 forcedTermination=false classpathEntries=164 classpathSha256=c2fa2bd9d012e1ad92bea20ee6edd32b0279ad11fcdff6b2ddbf37629a0304d1 javaFeature=25
+  ✔ And packaged application, container, deployment, live-socket, scheduled or batched reconciliation, polling, multi-intent, detailed negative matrices, security changes, legacy cutover, and release behavior are not exercised or inferred                                                              # works.magrathea.git.reqrepo009.acceptance.SeparateJvmRepositoryRecoverySteps.requireRemainingScopeExcluded()
+
+1 scenarios (1 passed)
+40 steps (40 passed)
+0m 10.623s
+[WARNING] Tests run: 217, Failures: 0, Errors: 0, Skipped: 216, Time elapsed: 10.63 s -- in works.magrathea.git.acceptance.ReqRepo009AcceptanceTest
+[INFO] Running works.magrathea.git.acceptance.ReqSqlite011AcceptanceTest
+
+@UC-SQLITE-OPERATIONS @REQ-SQLITE-011 @functional-requirement @non-functional-requirement @implemented-and-validated
+Scenario: Begin one authorized online VANILLA Repository creation and replay its exact recovery result                                                                                                                    # classpath:features/sqlite-operational-boundaries.feature:214
+  ✔ Given a real migrated file-backed SQLite catalog contains stable parent GroupId "<PARENT_GROUP_UUID>" at current canonical route "engineering/platform"                                              # works.magrathea.git.reqsqlite011.acceptance.SqliteOnlineVanillaCreationSteps.migratedCatalogContainsStableParent(java.lang.String,java.lang.String)
+  ✔ And canonical local-administrator principal UUID "<PRINCIPAL_UUID>" is currently authorized for "CREATE_REPOSITORY" against that non-null stable parent GroupId                                   # works.magrathea.git.reqsqlite011.acceptance.SqliteOnlineVanillaCreationSteps.principalIsCurrentlyAuthorized(java.lang.String,java.lang.String)
+  ✔ And the online VANILLA Repository creation command has exactly these canonical facts                                                                                                                                  # works.magrathea.git.reqsqlite011.acceptance.SqliteOnlineVanillaCreationSteps.commandHasCanonicalFacts(io.cucumber.datatable.DataTable)
+      | canonical UUID idempotency key       | exact principal ID                   | stable parent GroupId                | exact RepositoryName |
+      | <IDEMPOTENCY_UUID> | <PRINCIPAL_UUID> | <PARENT_GROUP_UUID> | road-runner          |
+  ✔ And no target row exists initially in any durable state below                                                                                                                                                         # works.magrathea.git.reqsqlite011.acceptance.SqliteOnlineVanillaCreationSteps.noTargetRowExists(io.cucumber.datatable.DataTable)
+      | authoritative creation state                                                                                                             | legacy or subordinate state                                                                                                    |
+      | namespace_repository_catalog; namespace_stable_sibling_reservation; current_repository_permission_grant; vanilla_repository_creation_wal | catalog_repository; route-keyed namespace_sibling_reservation; vanilla_repository_provisioning; repository_governance_metadata |
+  ✔ When that command begins online VANILLA Repository creation                                                                                                                                                           # works.magrathea.git.reqsqlite011.acceptance.SqliteOnlineVanillaCreationSteps.beginOnlineVanillaCreation()
+  ✔ Then the exact principal is reauthorized for "CREATE_REPOSITORY" against the current non-null stable parent GroupId before the writer transaction                                                                     # works.magrathea.git.reqsqlite011.acceptance.SqliteOnlineVanillaCreationSteps.principalIsReauthorizedBeforeWriter(java.lang.String)
+  ✔ And the server's versioned request-fingerprint port deterministically computes one value with lowercase prefix "sha256:" followed by exactly 64 lowercase hexadecimal digits from only these canonical contract facts # works.magrathea.git.reqsqlite011.acceptance.SqliteOnlineVanillaCreationSteps.fingerprintIsComputedFromCanonicalFacts(java.lang.String,io.cucumber.datatable.DataTable)
+      | operation                 | contract version | principal ID                         | parent GroupId                       | exact RepositoryName | RepositoryKind |
+      | CREATE_VANILLA_REPOSITORY | 1                | <PRINCIPAL_UUID> | <PARENT_GROUP_UUID> | road-runner          | VANILLA        |
+  ✔ And contract version 1 canonical bytes are exactly this 227-byte compact UTF-8 JSON in the fixed member order shown, with no byte-order mark, whitespace, newline, or type metadata                                   # works.magrathea.git.reqsqlite011.acceptance.SqliteOnlineVanillaCreationSteps.canonicalBytesAreExact(int,int,java.lang.String)
+      """json
+      {"operation":"CREATE_VANILLA_REPOSITORY","contractVersion":1,"principalId":"<PRINCIPAL_UUID>","parentGroupId":"<PARENT_GROUP_UUID>","repositoryName":"road-runner","repositoryKind":"VANILLA"}
+      """
+  ✔ And SHA-256 over exactly those 227 bytes is "<REQUEST_FINGERPRINT>"                                                                                                 # works.magrathea.git.reqsqlite011.acceptance.SqliteOnlineVanillaCreationSteps.sha256OverCanonicalBytesIsExact(int,java.lang.String)
+  ✔ And the production process manager obtains the fingerprint only through the specialized request-fingerprint port whose adapter emits those bytes with a maintained Jackson Core JsonGenerator                         # works.magrathea.git.reqsqlite011.acceptance.SqliteOnlineVanillaCreationSteps.processManagerDelegatesToJacksonCoreFingerprintPort()
+  ✔ And that adapter uses neither ObjectOutputStream nor Serializable, emits no type metadata, and uses no manual byte framing, raw JSON literals, or structured-string concatenation                                     # works.magrathea.git.reqsqlite011.acceptance.SqliteOnlineVanillaCreationSteps.adapterUsesNoRejectedEncodingMechanism()
+  ✔ And the fingerprint input excludes every value below                                                                                                                                                                  # works.magrathea.git.reqsqlite011.acceptance.SqliteOnlineVanillaCreationSteps.fingerprintExcludesValues(io.cucumber.datatable.DataTable)
+      | excluded value                                                                                                          |
+      | idempotency key, generated RepositoryId, route, authorization evidence, timestamps, and server or adapter configuration |
+  ✔ And one SQLite writer transaction allocates exactly one canonical RepositoryId and atomically commits this exact current state                                                                                        # works.magrathea.git.reqsqlite011.acceptance.SqliteOnlineVanillaCreationSteps.writerTransactionCommitsCurrentState(io.cucumber.datatable.DataTable)
+      | durable record                  | exact committed facts                                                                                                                                                      |
+      | Repository aggregate            | allocated RepositoryId; parent GroupId "<PARENT_GROUP_UUID>"; RepositoryName "road-runner"; RepositoryKind "VANILLA"; RepositoryState "RECOVERY_REQUIRED" |
+      | stable sibling reservation      | parent GroupId "<PARENT_GROUP_UUID>"; exact name "road-runner"; owner type "REPOSITORY"; allocated RepositoryId                                           |
+      | creator direct Repository grant | principal ID "<PRINCIPAL_UUID>"; allocated RepositoryId; "REPOSITORY_READ"                                                                             |
+      | creator direct Repository grant | principal ID "<PRINCIPAL_UUID>"; allocated RepositoryId; "REPOSITORY_PUSH"                                                                             |
+  ✔ And that same transaction commits exactly one vanilla_repository_creation_wal row                                                                                                                                     # works.magrathea.git.reqsqlite011.acceptance.SqliteOnlineVanillaCreationSteps.sameTransactionCommitsWal(io.cucumber.datatable.DataTable)
+      | WAL fact group        | exact persisted values                                                                                                                                                                                                                                                          |
+      | request contract      | idempotency_key "<IDEMPOTENCY_UUID>"; contract_version 1; computed request_fingerprint; principal_id "<PRINCIPAL_UUID>"; parent_group_id "<PARENT_GROUP_UUID>"; repository_name "road-runner"; repository_kind "VANILLA" |
+      | exact recovery result | allocated repository_id; canonical_route "engineering/platform/road-runner"; status "INTENT"; result_repository_state "RECOVERY_REQUIRED"; exact initial monotonic revision                                                                                                     |
+  ✔ And only after that transaction commits exactly one recovery result is emitted                                                                                                                                        # works.magrathea.git.reqsqlite011.acceptance.SqliteOnlineVanillaCreationSteps.recoveryResultIsEmittedAfterCommit(io.cucumber.datatable.DataTable)
+      | outcome | RepositoryId               | parent GroupId                       | exact RepositoryName | RepositoryKind | RepositoryState   | canonical route                  |
+      | STARTED | the allocated RepositoryId | <PARENT_GROUP_UUID> | road-runner          | VANILLA        | RECOVERY_REQUIRED | engineering/platform/road-runner |
+  ✔ Given the first process-manager and request-fingerprint adapter instances are discarded                                                                                                                               # works.magrathea.git.reqsqlite011.acceptance.SqliteOnlineVanillaCreationSteps.firstApplicationInstancesAreDiscarded()
+  ✔ And fresh process-manager and request-fingerprint adapter instances are reconstructed against the same SQLite file                                                                                                    # works.magrathea.git.reqsqlite011.acceptance.SqliteOnlineVanillaCreationSteps.freshApplicationInstancesAreReconstructed()
+  ✔ When the exact same command is invoked a second time with the same canonical idempotency key and every request fact unchanged                                                                                         # works.magrathea.git.reqsqlite011.acceptance.SqliteOnlineVanillaCreationSteps.invokeExactCommandAgain()
+  ✔ Then the exact principal is reauthorized again for "CREATE_REPOSITORY" against the current non-null stable parent GroupId                                                                                             # works.magrathea.git.reqsqlite011.acceptance.SqliteOnlineVanillaCreationSteps.principalIsReauthorizedAgain(java.lang.String)
+  ✔ And the fresh versioned request-fingerprint port recomputes exactly the same 227-byte canonical UTF-8 vector and exact digest "<REQUEST_FINGERPRINT>"               # works.magrathea.git.reqsqlite011.acceptance.SqliteOnlineVanillaCreationSteps.freshFingerprintRecomputesExactVector(int,java.lang.String)
+  ✔ And one SQLite snapshot validates the exact aggregate, stable reservation, two creator grants, and WAL contract version, fingerprint, request facts, route, result state, and revision                                # works.magrathea.git.reqsqlite011.acceptance.SqliteOnlineVanillaCreationSteps.oneSnapshotValidatesExactState()
+  ✔ And exactly one result with outcome "REPLAYED" is emitted whose recovery-result fields are identical to the "STARTED" result                                                                                          # works.magrathea.git.reqsqlite011.acceptance.SqliteOnlineVanillaCreationSteps.exactReplayResultIsEmitted(java.lang.String,java.lang.String)
+  ✔ And the second invocation performs zero inserts, updates, or deletes and leaves exactly these record counts without duplicates                                                                                        # works.magrathea.git.reqsqlite011.acceptance.SqliteOnlineVanillaCreationSteps.replayPerformsZeroDml(io.cucumber.datatable.DataTable)
+      | durable record                         | exact count |
+      | Repository aggregate                   | 1           |
+      | stable sibling reservation             | 1           |
+      | creator direct Repository grants       | 2           |
+      | VANILLA Repository creation WAL INTENT | 1           |
+  ✔ And across both invocations no catalog_repository, route-keyed namespace_sibling_reservation, vanilla_repository_provisioning, or repository_governance_metadata row is written                                       # works.magrathea.git.reqsqlite011.acceptance.SqliteOnlineVanillaCreationSteps.noLegacyProvisioningOrGovernanceRowsAreWritten()
+  ✔ And across both invocations no SSH-key, hosted-Git, or readiness boundary is invoked, and READY is neither inferred nor persisted                                                                                     # works.magrathea.git.reqsqlite011.acceptance.SqliteOnlineVanillaCreationSteps.noExternalOrReadinessBoundaryIsInvoked()
+
+1 scenarios (1 passed)
+26 steps (26 passed)
+0m 0.64s
+[WARNING] Tests run: 217, Failures: 0, Errors: 0, Skipped: 216, Time elapsed: 0.073 s -- in works.magrathea.git.acceptance.ReqSqlite011AcceptanceTest
+[INFO] Running works.magrathea.git.acceptance.ReqSqlite012AcceptanceTest
+
+@UC-SQLITE-OPERATIONS @REQ-SQLITE-012 @functional-requirement @non-functional-requirement @implemented-and-validated
+Scenario: Reject same-key online VANILLA creation when canonical request facts change                                                                                                                                                                                                # classpath:features/sqlite-operational-boundaries.feature:268
+  ✔ Given a real migrated file-backed SQLite catalog contains these current stable parents                                                                                                                                                                                           # works.magrathea.git.reqsqlite012.acceptance.SqliteOnlineVanillaCreationConflictSteps.catalogContainsCurrentStableParents(io.cucumber.datatable.DataTable)
+      | parent role | stable parent GroupId                | current canonical route |
+      | original    | <PARENT_GROUP_UUID> | engineering/platform    |
+      | alternate   | <ALTERNATE_GROUP_UUID> | engineering/runtime     |
+  ✔ And REQ-SQLITE-011 has fully committed one online VANILLA creation INTENT and its recovery result for exactly these retained command facts                                                                                                                                       # works.magrathea.git.reqsqlite012.acceptance.SqliteOnlineVanillaCreationConflictSteps.reqSqlite011HasCommittedRetainedFacts(io.cucumber.datatable.DataTable)
+      | operation                 | contract version | canonical UUID idempotency key       | exact principal ID                   | stable parent GroupId                | exact RepositoryName | RepositoryKind | retained request fingerprint                                            |
+      | CREATE_VANILLA_REPOSITORY | 1                | <IDEMPOTENCY_UUID> | <PRINCIPAL_UUID> | <PARENT_GROUP_UUID> | road-runner          | VANILLA        | <REQUEST_FINGERPRINT> |
+  ✔ And that committed baseline has one allocated Repository aggregate in RECOVERY_REQUIRED, its stable sibling reservation, exactly its two creator READ and PUSH grants, and one INTENT WAL exact-result row                                                                       # works.magrathea.git.reqsqlite012.acceptance.SqliteOnlineVanillaCreationConflictSteps.baselineHasExactCommittedState()
+  ✔ And its committed recovery result retains that allocated RepositoryId and canonical route "engineering/platform/road-runner"                                                                                                                                                     # works.magrathea.git.reqsqlite012.acceptance.SqliteOnlineVanillaCreationConflictSteps.baselineRetainsRecoveryResult(java.lang.String)
+  ✔ And each same-key command below is evaluated independently against a fresh copy of that fully committed baseline using fresh process-manager and request-fingerprint adapter instances                                                                                           # works.magrathea.git.reqsqlite012.acceptance.SqliteOnlineVanillaCreationConflictSteps.defineIndependentChangedCommands(io.cucumber.datatable.DataTable)
+      | changed canonical fact | canonical UUID idempotency key       | exact principal ID                   | stable parent GroupId                | exact RepositoryName |
+      | principal ID           | <IDEMPOTENCY_UUID> | <ALTERNATE_PRINCIPAL_UUID> | <PARENT_GROUP_UUID> | road-runner          |
+      | parent GroupId         | <IDEMPOTENCY_UUID> | <PRINCIPAL_UUID> | <ALTERNATE_GROUP_UUID> | road-runner          |
+      | exact RepositoryName   | <IDEMPOTENCY_UUID> | <PRINCIPAL_UUID> | <PARENT_GROUP_UUID> | coyote               |
+  ✔ And each command changes exactly its named canonical fact while retaining every other command fact                                                                                                                                                                               # works.magrathea.git.reqsqlite012.acceptance.SqliteOnlineVanillaCreationConflictSteps.eachCommandChangesExactlyItsNamedFact()
+  ✔ And current authorization explicitly allows "CREATE_REPOSITORY" for each supplied principal against its supplied non-null stable parent GroupId                                                                                                                                  # works.magrathea.git.reqsqlite012.acceptance.SqliteOnlineVanillaCreationConflictSteps.currentAuthorizationExplicitlyAllowsEachCommand(java.lang.String)
+  ✔ And each fresh copy's database-file bytes and logical aggregate, reservation, two-grant, and WAL state are captured before invocation                                                                                                                                            # works.magrathea.git.reqsqlite012.acceptance.SqliteOnlineVanillaCreationConflictSteps.captureEachFreshCopyBeforeInvocation()
+  ✔ When each changed command invokes online VANILLA Repository creation                                                                                                                                                                                                             # works.magrathea.git.reqsqlite012.acceptance.SqliteOnlineVanillaCreationConflictSteps.invokeEachChangedCommand()
+  ✔ Then each supplied principal is reauthorized for "CREATE_REPOSITORY" against its supplied stable parent GroupId before the idempotency comparison                                                                                                                                # works.magrathea.git.reqsqlite012.acceptance.SqliteOnlineVanillaCreationConflictSteps.eachPrincipalIsReauthorizedBeforeComparison(java.lang.String)
+  ✔ And for each command the fresh versioned request-fingerprint port uses the contract-version-1 Jackson Core JsonGenerator codec to recompute a valid fingerprint with lowercase prefix "sha256:" followed by exactly 64 lowercase hexadecimal digits                              # works.magrathea.git.reqsqlite012.acceptance.SqliteOnlineVanillaCreationConflictSteps.eachFreshPortUsesJacksonCoreCodec(java.lang.String)
+  ✔ And every recomputed fingerprint differs from retained fingerprint "<REQUEST_FINGERPRINT>"                                                                                                                                     # works.magrathea.git.reqsqlite012.acceptance.SqliteOnlineVanillaCreationConflictSteps.eachFingerprintDiffersFromRetained(java.lang.String)
+  ✔ And each invocation terminates with exact OnlineVanillaRepositoryCreationIntegrityException reason "REQUEST_FINGERPRINT_CONFLICT" and idempotency key "<IDEMPOTENCY_UUID>"                                                                                     # works.magrathea.git.reqsqlite012.acceptance.SqliteOnlineVanillaCreationConflictSteps.eachInvocationTerminatesWithExactTypedConflict(java.lang.String,java.lang.String)
+  ✔ And each invocation emits zero recovery results and zero onNext signals before termination                                                                                                                                                                                       # works.magrathea.git.reqsqlite012.acceptance.SqliteOnlineVanillaCreationConflictSteps.eachInvocationEmitsNoResult()
+  ✔ And the RepositoryId allocator is invoked zero times for every changed command                                                                                                                                                                                                   # works.magrathea.git.reqsqlite012.acceptance.SqliteOnlineVanillaCreationConflictSteps.allocatorIsNeverInvoked()
+  ✔ And each invocation performs zero inserts, updates, or deletes and makes zero downstream external calls                                                                                                                                                                          # works.magrathea.git.reqsqlite012.acceptance.SqliteOnlineVanillaCreationConflictSteps.eachInvocationPerformsNoDmlOrDownstreamCalls()
+  ✔ And only the required current-authorization decision, local canonical fingerprint computation, and read-only SQLite idempotency comparison occur                                                                                                                                 # works.magrathea.git.reqsqlite012.acceptance.SqliteOnlineVanillaCreationConflictSteps.onlyRequiredLocalOperationsOccur()
+  ✔ And each exception message is exactly "Online VANILLA Repository creation integrity failure: REQUEST_FINGERPRINT_CONFLICT" and contains no idempotency key, principal ID, parent GroupId, RepositoryName, fingerprint, canonical route, RepositoryId, SQL text, or database path # works.magrathea.git.reqsqlite012.acceptance.SqliteOnlineVanillaCreationConflictSteps.eachExceptionIsExactlySanitized(java.lang.String)
+  ✔ And after each termination the database file is byte-for-byte identical to that fresh copy's pre-invocation snapshot                                                                                                                                                             # works.magrathea.git.reqsqlite012.acceptance.SqliteOnlineVanillaCreationConflictSteps.eachDatabaseFileIsByteIdentical()
+  ✔ And the original Repository aggregate, stable sibling reservation, two creator grants, and INTENT WAL row retain exactly their pre-invocation logical values and counts                                                                                                          # works.magrathea.git.reqsqlite012.acceptance.SqliteOnlineVanillaCreationConflictSteps.originalLogicalStateIsUnchanged()
+  ✔ And no invocation follows a fallback path or generates, substitutes, or retries with a new idempotency key                                                                                                                                                                       # works.magrathea.git.reqsqlite012.acceptance.SqliteOnlineVanillaCreationConflictSteps.noInvocationUsesFallbackOrAnotherKey()
+
+1 scenarios (1 passed)
+22 steps (22 passed)
+0m 0.81s
+[WARNING] Tests run: 217, Failures: 0, Errors: 0, Skipped: 216, Time elapsed: 0.086 s -- in works.magrathea.git.acceptance.ReqSqlite012AcceptanceTest
+[INFO]
+[INFO] Results:
+[INFO]
+[WARNING] Tests run: 810, Failures: 0, Errors: 0, Skipped: 804
+[INFO]
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for Magrathea Git 0.1.0-SNAPSHOT:
+[INFO]
+[INFO] Magrathea Git ...................................... SUCCESS [  0.001 s]
+[INFO] Magrathea Git :: identity-access-domain ............ SUCCESS [  0.397 s]
+[INFO] Magrathea Git :: identity-access-reactive-repository-application SUCCESS [  0.016 s]
+[INFO] Magrathea Git :: identity-access-reactive-application SUCCESS [  0.012 s]
+[INFO] Magrathea Git :: identity-access-reactive-infrastructure SUCCESS [  0.030 s]
+[INFO] Magrathea Git :: namespace-catalog-domain .......... SUCCESS [  0.062 s]
+[INFO] Magrathea Git :: namespace-catalog-reactive-repository-application SUCCESS [  0.011 s]
+[INFO] Magrathea Git :: namespace-catalog-reactive-application SUCCESS [  0.009 s]
+[INFO] Magrathea Git :: namespace-catalog-reactive-infrastructure SUCCESS [  0.014 s]
+[INFO] Magrathea Git :: git-repository-domain ............. SUCCESS [  0.008 s]
+[INFO] Magrathea Git :: git-repository-reactive-repository-application SUCCESS [  0.007 s]
+[INFO] Magrathea Git :: git-repository-reactive-application SUCCESS [  0.014 s]
+[INFO] Magrathea Git :: git-repository-reactive-infrastructure SUCCESS [  0.019 s]
+[INFO] Magrathea Git :: repository-governance-domain ...... SUCCESS [  0.163 s]
+[INFO] repository-governance-reactive-repository-application SUCCESS [  0.012 s]
+[INFO] repository-governance-reactive-application ......... SUCCESS [  0.024 s]
+[INFO] repository-governance-reactive-infrastructure ...... SUCCESS [  0.031 s]
+[INFO] Magrathea Git :: code-review-domain ................ SUCCESS [  0.021 s]
+[INFO] Magrathea Git :: code-review-reactive-repository-application SUCCESS [  0.007 s]
+[INFO] Magrathea Git :: code-review-reactive-application .. SUCCESS [  0.009 s]
+[INFO] Magrathea Git :: code-review-reactive-infrastructure SUCCESS [  0.010 s]
+[INFO] Magrathea Git :: ssh-transport-reactive-application  SUCCESS [  0.008 s]
+[INFO] Magrathea Git :: ssh-transport-reactive-infrastructure SUCCESS [  0.018 s]
+[INFO] Magrathea Git :: web-experience-adapter ............ SUCCESS [  1.020 s]
+[INFO] Magrathea Git :: bootstrap-application ............. SUCCESS [  0.028 s]
+[INFO] Magrathea Git :: acceptance-tests .................. SUCCESS [ 18.479 s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  20.597 s
+[INFO] Finished at: 2026-08-29T21:56:26+02:00
+[INFO] ------------------------------------------------------------------------

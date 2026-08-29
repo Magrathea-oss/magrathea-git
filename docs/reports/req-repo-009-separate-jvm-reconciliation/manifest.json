@@ -1,0 +1,85 @@
+{
+  "algorithms": {
+    "bytes": "exact file length",
+    "digest": "SHA-256",
+    "lines": "count of LF bytes"
+  },
+  "entries": [
+    {
+      "bytes": 59315,
+      "lines": 709,
+      "path": "01-focused-req-repo-009.log",
+      "sha256": "5059dcc61b1c7a27ea3e57df2fef3ea1371057355c981776e7073d89870fd777"
+    },
+    {
+      "bytes": 133220,
+      "lines": 1006,
+      "path": "02-combined-regression.log",
+      "sha256": "0301b0961261d2435ddc99cab0e83a6d22b98d72cef0ea6c2fa5ba48405ecd92"
+    },
+    {
+      "bytes": 35376,
+      "lines": 557,
+      "path": "03-test-compile.log",
+      "sha256": "793fc3ab8401bbb45b9db84941c77688d97d9a29ff6623e87fcd496e9571b406"
+    },
+    {
+      "bytes": 804964,
+      "lines": 4436,
+      "path": "04-full-reactor-verify.log",
+      "sha256": "0700b9c679eca674ea5fabc3d3513790f6d49447249f60d588b23bcaafea3679"
+    },
+    {
+      "bytes": 8106,
+      "lines": 78,
+      "path": "README.md",
+      "sha256": "9e81c88a9b3cb4c3f88188888ab80aead658ffb77494bd09fe0699870ada9e1b"
+    },
+    {
+      "bytes": 17568,
+      "lines": 475,
+      "path": "acceptance-receipt.json",
+      "sha256": "2bef6d5a1b5ed5e9f86ef282805d984a8fc2e11887e5bd17643893d4491f4db5"
+    },
+    {
+      "bytes": 5399,
+      "lines": 64,
+      "path": "harness-trajectory-summary.md",
+      "sha256": "6ecc4f1aef74eb41e4d268eee7216998252680dc578a1e84eddb25f4b924dfc9"
+    },
+    {
+      "bytes": 2585,
+      "lines": 74,
+      "path": "process-receipt.json",
+      "sha256": "168fadea96a652f6d4300fe9cfcfc7d50dc5627596e59e8a51c23b1d0cb26e2a"
+    },
+    {
+      "bytes": 8779,
+      "lines": 251,
+      "path": "sanitization-report.json",
+      "sha256": "2e3d4fe779991ad6b9295d1d78fca4aaf584c527976f1a4dd704cb2f1e705c0b"
+    },
+    {
+      "bytes": 13326,
+      "lines": 308,
+      "path": "validate-manifest.py",
+      "sha256": "75e04d70d47bfe1ec433d189d9670f152e273a9a4e8d96df63159c805a352100"
+    }
+  ],
+  "excludedSelfReferentialFiles": [
+    "manifest.json",
+    "manifest-validation-1.json",
+    "manifest-validation-2.json"
+  ],
+  "manifestScope": "SHA-256, exact-byte, and LF-line inventory for the bounded immutable evidence payload",
+  "requirementSource": {
+    "declaredStatus": "implemented-not-e2e-validated",
+    "featureSha256": "4e7a86b8347af454a22eb338ccb63d12615a508808cae47d84c957974ee74936",
+    "requirementId": "REQ-REPO-009"
+  },
+  "schemaVersion": 1,
+  "source": {
+    "commit": "06685c42c83650ed8f960e62b72b21da88341086",
+    "tree": "162e65cafba2435d637a3ba295535960a2d6faf6"
+  }
+}
