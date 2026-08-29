@@ -76,7 +76,7 @@ Ability: Create and browse hosted repositories
     And no governance metadata, SSH-key mapping, catalog_repository row, route-keyed namespace_sibling_reservation, or vanilla_repository_provisioning row is created or changed
     And fixed transport username assignment, clone URI publication, REST exposure, and full SSH-listener end-to-end validation remain later requirements and are not inferred from this completion
 
-  @REQ-REPO-008 @functional-requirement @non-functional-requirement @not-implemented
+  @REQ-REPO-008 @functional-requirement @non-functional-requirement @implemented-and-validated
   Scenario: Automatically complete one pending VANILLA creation after application-context reconstruction
     Given a first fully production-wired application context opens a fresh real file-backed SQLite database and an initially empty real hosted-storage root
     And through that context REQ-SQLITE-011 has committed exactly this online VANILLA begin state at revision 1
