@@ -357,6 +357,22 @@ Status: *implemented-and-validated for one exact success-only completion / overa
 
 At commit `405c3c07903620f46823ad2898101b61d747e326` (tree `80765f78fb5e371fd4dad0d2801aeeb9b0c9294b`), focused evidence passes 1 scenario/24 steps with SHA-256 `eb3d5fc773650e380cd91ce239fed2397fb7a950ac012636f3663b13d4150c62`; relevant regression passes 17/200, SQLite-focused verification passes 2/48, and full verification is PASS. The runtime realizes the existing planned `VanillaRepositoryCreation` responsibilities without a new participant, relationship, store authority, or C4 artifact change.
 
+[[repository-startup-reconciliation-runtime]]
+== Planned Startup Reconciliation after Application-context Reconstruction
+
+Status: *approved EARLY runtime architecture / planned / implementation-pending; no Gherkin or production evidence*. Authority is xref:../baseline-repository-startup-reconciliation-receipt.md[`BL-REPOSITORY-STARTUP-RECONCILIATION-v1`] (SHA-256 `c636d7dbce7f6827437c580e08e342f6ba8b8aa5014f00a4ffb054bb269909f8`). Default Structurizr view: `StartupVanillaRepositoryReconciliation`.
+
+. A first production-wired application context commits one exact current-state Repository in `RECOVERY_REQUIRED`, its stable sibling reservation, the creator's READ/PUSH grants, and one contract-version-1 WAL `INTENT` at revision 1. Real UUID-addressed Git provisioning and verification succeeds; a controlled failure before the SQLite completion transaction emits no READY result and leaves committed SQLite state unchanged.
+. The first application context and every application, port, adapter, scheduler, and lifecycle instance it owns are closed and discarded. A fresh production-wired context opens the same durable SQLite file and hosted-storage root. No first-context object, cached result, in-memory queue, route, or raw filesystem path is recovery authority.
+. Bootstrap automatically invokes the startup lifecycle adapter and owns the sole runtime subscription. It triggers one cold Namespace Catalog application `Mono` reconciler; application code neither subscribes nor blocks.
+. The reconciler delegates candidate discovery to a purpose-specific query port. Its SQLite adapter runs blocking work on the bounded database scheduler and uses the existing reconciliation index, deterministic ordering, and `LIMIT 1` to select zero or one exact row: contract version 1, kind `VANILLA`, WAL status `INTENT`, WAL result `RECOVERY_REQUIRED`, revision 1, and no blocked reason. Only the canonical idempotency key crosses back to application.
+. No candidate completes empty without mutation. One candidate delegates to the existing online completion use case rather than re-entering begin or creating another recovery policy.
+. Existing completion reloads the exact retained intent, reauthorizes the retained principal for current `CREATE_REPOSITORY` against the retained stable parent, verifies only the existing compatible Git repository addressed by the retained `RepositoryId`, and reauthorizes again immediately before SQLite completion.
+. One short SQLite writer transaction advances only that same aggregate to `READY` and that same WAL row to `COMPLETED`/`READY` revision 2, then emits one post-commit result. There is no new allocation, reservation, grant, WAL, Git directory, governance, legacy, event, outbox, or compensating effect.
+. Authorization denial, intent/current-state mismatch, incompatible storage, or completion failure terminates without a false READY result. Detailed negative matrices, batching, polling, backoff, operator retry, and public error mapping remain later behaviors.
+
+This view proves only automatic recovery after a fresh application-context reconstruction in one test process. It does not prove a separate JVM/process, packaged application, container, crash, live-socket, or public deployment restart. The C4 refinement adds planned C3 relationships and this dynamic view but no C2 container, store authority, deployment node, or ADR.
+
 [[req-repo-007-completed-result-replay]]
 == Verified Reconstructed Completed-result Replay (`REQ-REPO-007`)
 
