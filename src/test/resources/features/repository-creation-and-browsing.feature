@@ -132,8 +132,8 @@ Ability: Create and browse hosted repositories
       | READY post-commit result                              | 1                                                                           |
     And startup reconciliation performs zero RepositoryId allocation, begin transaction, reservation insert, grant write, WAL insert, second Git provisioning or Git mutation, governance query or write, and legacy write
     And no catalog_repository, route-keyed namespace_sibling_reservation, vanilla_repository_provisioning, or repository_governance_metadata row is created or changed
-    And within this startup boundary empty discovery completes the 0..1 `Mono` without mutation, while authorization, retained-intent, aggregate, reservation, grant, or hosted-storage mismatch terminates without a false READY result
-    And detailed empty-discovery, denial, mismatch, blocked or corrupt row, incompatible-storage, and completion-failure matrices remain later requirements
+    And within this startup boundary empty discovery completes the 0..1 Mono without mutation, and the controlled post-Git completion failure terminates without a false READY result
+    And detailed empty-discovery, authorization-denial, retained-intent mismatch, aggregate mismatch, reservation mismatch, grant mismatch, hosted-storage mismatch, blocked or corrupt row, incompatible-storage, and completion-failure matrices remain later requirements
     And this scenario proves application-context reconstruction only, not a separate JVM, process, packaged application, container, crash, or deployment restart
     And scheduled or multi-intent reconciliation, polling, batching, backoff, public REST or HAL, browser behavior, live-socket validation, changed-principal or changed-parent variants, new security semantics, and release claims are not exercised or inferred
 
