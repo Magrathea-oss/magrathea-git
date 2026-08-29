@@ -49,6 +49,7 @@ final class SeparateJvmRepositoryRecoveryHarness implements AutoCloseable {
     private BoundedChildJvm.CompletedChild childB;
     private OwnerOnlyInstallationLock parentLock;
     private RepositoryRecoveryStateInspector.Snapshot postA;
+    private RepositoryRecoveryStateInspector.Snapshot postB;
     private RepositoryRecoveryStateInspector.Snapshot finalSnapshot;
     private Instant parentLockReleaseInstant;
     private boolean transportContractAccepted;
@@ -298,13 +299,21 @@ final class SeparateJvmRepositoryRecoveryHarness implements AutoCloseable {
                 "Child A termination did not precede parent lock transfer and child B launch");
     }
 
-    void requireChildBSameFilesystemConfiguration() {
+    void requireChildBSameFilesystemConfiguration() throws Exception {
+        require(postA != null
+                        && childB != null
+                        && childB.exitCode() == 0
+                        && !childB.cleanupTermination()
+                        && childB.descendantPids().isEmpty(),
+                "Child B must exit naturally before the parent inspects its filesystem identities");
         require(childB.receipt().configurationSha256()
-                        .equals(childA.receipt().configurationSha256())
-                        && fileIdentity(dataDirectory).equals(initialDataIdentity)
-                        && fileIdentity(dataDirectory.resolve(".installation.lock"))
-                                .equals(initialLockIdentity),
-                "Child B did not open the shared installation filesystem identities");
+                        .equals(childA.receipt().configurationSha256()),
+                "Child B did not reuse the shared installation configuration");
+        postB = RepositoryRecoveryStateInspector.inspect(dataDirectory);
+        requireSameFilesystemIdentities(
+                postA.identities(),
+                postB.identities(),
+                "Child B changed a shared durable filesystem identity");
     }
 
     void requireNoProductStatePassedToB() {
@@ -379,13 +388,21 @@ final class SeparateJvmRepositoryRecoveryHarness implements AutoCloseable {
     }
 
     void openFinalAuthoritiesIndependently() throws Exception {
-        require(parentLock == null && childB != null,
+        require(parentLock == null && childB != null && postA != null && postB != null,
                 "The final parent authority inspection is out of sequence");
         parentLock = OwnerOnlyInstallationLock.acquire(dataDirectory);
         require(parentLock.isHeld(),
                 "The parent could not acquire the released final installation lock");
         finalSnapshot = RepositoryRecoveryStateInspector.inspect(dataDirectory);
         finalSnapshot.requireReady();
+        requireSameFilesystemIdentities(
+                postA.identities(),
+                finalSnapshot.identities(),
+                "The final inspection changed a post-A durable filesystem identity");
+        requireSameFilesystemIdentities(
+                postB.identities(),
+                finalSnapshot.identities(),
+                "The final inspection changed a post-B durable filesystem identity");
         finalAuthorityOpened = true;
     }
 
@@ -543,6 +560,18 @@ final class SeparateJvmRepositoryRecoveryHarness implements AutoCloseable {
                         && !output.contains("<stack-trace-redacted>")
                         && !UUID_TEXT.matcher(output).find(),
                 "Child output was not bounded sanitized process evidence");
+    }
+
+    private static void requireSameFilesystemIdentities(
+            RepositoryRecoveryStateInspector.FileIdentities expected,
+            RepositoryRecoveryStateInspector.FileIdentities actual,
+            String failureMessage) {
+        require(expected.dataDirectory().equals(actual.dataDirectory())
+                        && expected.installationLock().equals(actual.installationLock())
+                        && expected.catalogDatabase().equals(actual.catalogDatabase())
+                        && expected.hostedRoot().equals(actual.hostedRoot())
+                        && expected.hostedRepository().equals(actual.hostedRepository()),
+                failureMessage);
     }
 
     private static UUID canonicalUuid(String value) {

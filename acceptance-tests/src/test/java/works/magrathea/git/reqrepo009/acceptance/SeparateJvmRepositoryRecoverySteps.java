@@ -123,7 +123,7 @@ public final class SeparateJvmRepositoryRecoverySteps {
     }
 
     @Then("child B opens the same installation-lock, SQLite-database, and hosted-storage filesystem identities used by child A")
-    public void requireChildBSameFilesystemConfiguration() {
+    public void requireChildBSameFilesystemConfiguration() throws Exception {
         harness.requireChildBSameFilesystemConfiguration();
     }
 
