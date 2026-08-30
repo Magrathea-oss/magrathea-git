@@ -292,6 +292,116 @@ Ability: Create and browse hosted repositories
     And the finite deadline is failure containment only, not retry, retry-backoff, hard termination, or a recovery SLO, and does not prove physical termination of non-cooperative JDBC, JGit, filesystem, or driver work
     And batching or multi-intent processing, physical termination of non-cooperative work, active-close races, detailed timeout, driver, scheduler-saturation, or repeated-timeout matrices, detailed authorization, mismatch, corruption, storage, or repeated-failure negatives, abrupt crash or kill, power loss, corrupt shutdown, host reboot, filesystem failure, packaged application, container or orchestrator, supported deployment, security changes, legacy cutover, and release behavior are not exercised or inferred
 
+  @REQ-REPO-011 @functional-requirement @non-functional-requirement @not-implemented
+  Scenario: Reconcile at most two pending VANILLA creations serially in each scheduled cycle
+    Given production configuration admits "maximum-candidates-per-cycle" only as an integer in the closed interval 1 through 32 before readiness
+    And these exact normal-path configuration cases select one immutable mode for the application context
+      | supplied configuration                                                                                          | effective maximum | selected reconciliation source                                      | readiness boundary                                      |
+      | reconciliation schedule omitted                                                                                | 1                 | the exact unchanged REQ-REPO-010 cold Mono with 0..1 cardinality    | the context may reach readiness                          |
+      | maximum omitted from an otherwise explicit schedule with fixed delay PT3S and maximum cycle duration PT30S    | 1                 | the exact unchanged REQ-REPO-010 cold Mono with 0..1 cardinality    | the context may reach readiness                          |
+      | maximum supplied as 1                                                                                          | 1                 | the exact unchanged REQ-REPO-010 cold Mono with 0..1 cardinality    | the context may reach readiness                          |
+      | maximum supplied as 2                                                                                          | 2                 | one finite serial batch Flux with 0..2 cardinality                  | the context may reach readiness                          |
+      | maximum supplied as non-integer "two"                                                                         | none              | none                                                                | binding fails before any ready event or subscription     |
+      | maximum supplied as 0                                                                                          | none              | none                                                                | validation fails before any ready event or subscription  |
+      | maximum supplied as 33                                                                                         | none              | none                                                                | validation fails before any ready event or subscription  |
+      | maximum supplied as overflowing integer 2147483648                                                             | none              | none                                                                | binding fails before any ready event or subscription     |
+    And the exercised production context uses the supplied maximum 2, fixed delay PT3S, maximum cycle duration PT30S, bounded context-owned timing resources, a private real file-backed SQLite catalog, and a private real hosted-storage root
+    And the real catalog retains exactly these three distinct contract-version-1 online VANILLA creations, inserted in order C, A, B while the existing SQL order by RepositoryId then canonical idempotency key is A, B, C
+      | candidate | insertion ordinal | deterministic SQL ordinal | canonical idempotency key                 | allocated RepositoryId                 |
+      | C         | 1                 | 3                         | c9999999-9999-4999-8999-999999999999      | 99999999-9999-4999-8999-999999999999   |
+      | A         | 2                 | 1                         | a1111111-1111-4111-8111-111111111111      | 11111111-1111-4111-8111-111111111111   |
+      | B         | 3                 | 2                         | b5555555-5555-4555-8555-555555555555      | 55555555-5555-4555-8555-555555555555   |
+    And those retained creations have these exact distinct immutable facts
+      | candidate | request fingerprint                                                            | retained principal ID                  | stable parent GroupId                  | exact RepositoryName | canonical route snapshot                    |
+      | A         | sha256:495fc55da8a76b01010fd93be9110a6361a31919b5d3110454939636f2d40b0d | a0a0a0a0-0a0a-4a0a-8a0a-a0a0a0a0a0a0 | 0a111111-1111-4a11-8a11-111111111111   | amber-lantern       | engineering/alpha/amber-lantern             |
+      | B         | sha256:9c3d307ed6bfa8e87ef94a4dff1a2118d8496e25275dee7474610b03f5519d34 | b0b0b0b0-0b0b-4b0b-8b0b-b0b0b0b0b0b0 | 0b555555-5555-4b55-8b55-555555555555   | brass-orchard       | engineering/beta/brass-orchard               |
+      | C         | sha256:e0cb8ae9cb495585634e38a774aad685e331866a9442f626fb5424b9ba7f39f4 | c0c0c0c0-0c0c-4c0c-8c0c-c0c0c0c0c0c0 | 0c999999-9999-4c99-8c99-999999999999   | cobalt-harbor       | engineering/gamma/cobalt-harbor              |
+    And each candidate has exactly this matching current SQLite state with no other creation state
+      | durable record                  | exact per-candidate state                                                                                                                                                                                                                 | exact total |
+      | Repository aggregate            | its allocated RepositoryId, stable parent GroupId, exact RepositoryName, VANILLA kind, and RECOVERY_REQUIRED state                                                                                                                       | 3           |
+      | stable sibling reservation      | its stable parent GroupId and exact RepositoryName reserved for owner type REPOSITORY and its same RepositoryId                                                                                                                         | 3           |
+      | creator direct Repository grants | its retained principal has exactly REPOSITORY_READ and REPOSITORY_PUSH for its same RepositoryId                                                                                                                                         | 6           |
+      | creation WAL                    | operation CREATE_VANILLA_REPOSITORY; its canonical key, contract version 1, exact fingerprint and immutable request and result facts; INTENT status; RECOVERY_REQUIRED result; revision 1; SQL NULL blocked reason                       | 3           |
+    And current Identity and Access state authorizes each retained principal for CREATE_REPOSITORY against that candidate's retained stable parent GroupId
+    And hosted storage contains exactly these three already-compatible UUID-addressed real JGit repositories and no other hosted repository
+      | candidate | RepositoryId                         | exact derived directory                                                |
+      | A         | 11111111-1111-4111-8111-111111111111 | MTExMTExMTEtMTExMS00MTExLTgxMTEtMTExMTExMTExMTEx.git                   |
+      | B         | 55555555-5555-4555-8555-555555555555 | NTU1NTU1NTUtNTU1NS00NTU1LTg1NTUtNTU1NTU1NTU1NTU1.git                   |
+      | C         | 99999999-9999-4999-8999-999999999999 | OTk5OTk5OTktOTk5OS00OTk5LTg5OTktOTk5OTk5OTk5OTk5.git                   |
+    And each derived directory is the URL-safe Base64 without padding of its RepositoryId UUID text plus ".git" and is a non-symbolic-link bare format-version-1 reftable repository with symbolic HEAD "refs/heads/main" and empty tenant refs and objects
+    And a one-shot acceptance-only decorator targets only candidate B's first completion attempt, observes and delegates every real intent load, authorization, and UUID-only JGit verification, then fails before invoking real SQLite completion and delegates unchanged thereafter
+    And acceptance-only observers record subscriptions, demand, signals, actual source termination, fixed-delay boundaries, and excluded effects while delegating the real cold sources unchanged and never supplying production timing or recovery authority
+    When the context publishes exactly one production ApplicationReadyEvent
+    Then Bootstrap starts exactly one outer recurring reconciliation subscription and no second lifecycle, timer, tick stream, or production subscription boundary
+    And cycle 1 begins immediately through one finite cold batch Flux that emits from zero through two post-commit READY results
+    And every candidate lookup is a fresh key-only cold Mono with 0..1 cardinality using the existing reconciliation index, the deterministic SQL order above, and LIMIT 1
+    And the batch requests and completes one lookup and one candidate at a time, with no list or result collection, key or result retention, prefetch, fan-out, parallel flatMap, flatMapSequential eager subscription, concurrent Git or SQLite work, or work beyond maximum 2
+    And one positive finite deadline and one actual-source-quiescence fence enclose the whole batch rather than each candidate, and no cycle may overlap another
+    And cycle 1 observes this exact signal and collaboration order
+      | order | exact observation                                                                                                                                                                                                                       |
+      | 1     | a fresh lookup Mono is subscribed and emits only candidate A's canonical key                                                                                                                                                               |
+      | 2     | A reloads its exact intent, performs its first current stable-parent authorization, passes only A's RepositoryId to real JGit for compatible verification, and performs its second current authorization                                  |
+      | 3     | A's real short SQLite completion commits only A's aggregate as READY and A's WAL as COMPLETED with result READY at revision 2                                                                                                             |
+      | 4     | only after A's commit, A's completion Mono emits one READY result with onNext                                                                                                                                                                |
+      | 5     | A's READY onNext does not terminate the candidate; A's completion Mono then signals onComplete                                                                                                                                              |
+      | 6     | only after both A's READY onNext and following onComplete is a fresh lookup Mono generated and subscribed; it emits only candidate B's canonical key                                                                                       |
+      | 7     | B reloads its exact intent, performs its first current stable-parent authorization, passes only B's RepositoryId to real JGit for compatible verification, and performs its second current authorization                                  |
+      | 8     | the one-shot decorator raises its controlled error after those real collaborations and before B's real SQLite completion is invoked                                                                                                        |
+    And cycle 1's finite batch Flux actually terminates with onError after forwarding A's truthful READY result, and the whole-cycle operational outcome is exactly FAILED_SAFELY rather than successful, empty, delayed-error, or READY
+    And the batch is non-atomic: A remains durably READY with its WAL COMPLETED and READY at revision 2, while B and C remain unchanged at RECOVERY_REQUIRED with INTENT and RECOVERY_REQUIRED at revision 1
+    And cycle 1 emits no READY result for B, never generates or subscribes a lookup for C, performs no rollback or compensation for A, and starts no immediate retry
+    When cycle 1's actual batch-source onError has closed the whole-batch quiescence fence and the complete PT3S ordinary fixed delay has elapsed
+    Then cycle 2 starts no earlier than that actual terminal boundary plus the full delay, with no intervening or overlapping cycle
+    And cycle 2 observes this exact fresh serial order
+      | order | exact observation                                                                                                                                                                                                                       |
+      | 1     | a fresh SQLite-backed lookup Mono is subscribed and rediscovers candidate B rather than using scheduler memory                                                                                                                             |
+      | 2     | B reloads its exact intent, performs both current stable-parent authorizations around UUID-only compatible real JGit verification, and its real SQLite completion commits B as READY and its WAL as COMPLETED and READY at revision 2       |
+      | 3     | only after B's commit, B's completion Mono emits one READY result with onNext and then signals onComplete                                                                                                                                  |
+      | 4     | only after both B's READY onNext and following onComplete is a fresh lookup Mono generated and subscribed; it emits only candidate C's canonical key                                                                                       |
+      | 5     | C reloads its exact intent, performs both current stable-parent authorizations around UUID-only compatible real JGit verification, and its real SQLite completion commits C as READY and its WAL as COMPLETED and READY at revision 2       |
+      | 6     | only after C's commit, C's completion Mono emits one READY result with onNext and then signals onComplete                                                                                                                                  |
+      | 7     | reaching maximum 2 terminates the finite batch Flux with onComplete and outcome COMPLETED without generating or subscribing a third lookup                                                                                                  |
+    When cycle 2's actual batch-source onComplete has closed the whole-batch quiescence fence and another complete PT3S ordinary fixed delay has elapsed
+    Then cycle 3 starts no earlier than that actual terminal boundary plus the full delay and subscribes exactly one fresh SQLite-backed lookup Mono
+    And that lookup is empty and signals onComplete without onNext, so cycle 3 stops early with zero completion attempt, zero result, zero mutation, no second empty lookup, and outcome EMPTY
+    When the production application context closes while the recurring lifecycle is waiting after cycle 3's actual terminal boundary
+    Then the pending cycle 4 is cancelled, the sole outer subscription and bounded timing resources are disposed, and a bounded observation beyond PT3S sees no cycle 4 or later cycle
+    And bounded acceptance evidence records exactly these cycle observations
+      | cycle | lookup subscriptions | completion attempts | READY results | actual batch terminal | sanitized outcome class |
+      | 1     | 2                    | A, B                | A             | onError               | FAILED_SAFELY            |
+      | 2     | 2                    | B, C                | B, C          | onComplete            | COMPLETED                |
+      | 3     | 1                    | none                | none          | onComplete            | EMPTY                    |
+    And bounded acceptance evidence records exactly these global totals
+      | observed fact                           | exact total |
+      | matching ready events                   | 1           |
+      | outer recurring subscriptions           | 1           |
+      | cycles started                          | 3           |
+      | cold lookup Mono subscriptions          | 5           |
+      | candidate A completion attempts         | 1           |
+      | candidate B completion attempts         | 2           |
+      | candidate C completion attempts         | 1           |
+      | current stable-parent authorizations    | 8           |
+      | real UUID-only JGit verifications       | 4           |
+      | committed and emitted READY results     | 3           |
+      | maximum candidate completions in flight | 1           |
+      | overlapping cycles                      | 0           |
+      | deadline outcomes                       | 0           |
+    And after cycle 3 the real SQLite and hosted-Git authorities contain exactly these totals and no duplicate identity
+      | retained authority                     | exact final state                                                                                                                                                       |
+      | Repository aggregates                  | 3; the original A, B, and C RepositoryIds are READY with every immutable fact unchanged                                                                               |
+      | stable sibling reservations            | 3; each original parent, exact name, owner type, and RepositoryId is unchanged                                                                                         |
+      | creator direct Repository grants       | 6; each original principal retains exactly its REPOSITORY_READ and REPOSITORY_PUSH pair                                                                               |
+      | contract-version-1 creation WAL rows   | 3; each original key and frozen request is COMPLETED with result READY at revision 2 and SQL NULL blocked reason                                                       |
+      | UUID-addressed hosted repositories     | 3; each original compatible derived repository retains the same directory, repository shape, symbolic HEAD, refs, objects, and bytes                                  |
+      | committed and emitted READY results    | 3; exactly one truthful post-commit result for each original candidate                                                                                                |
+    And reconciliation performs exactly zero new RepositoryId allocation, online creation-begin operation, aggregate or reservation insert, grant write, WAL insert, Git provisioning or mutation, legacy write, governance query or write, domain event, outbox, durable queue, compensating effect, or fourth-candidate effect
+    And the whole-batch deadline and actual-quiescence fence remain failure containment only; no deadline fires here, and timing, ordinals, counters, logs, receipts, and scheduler memory never become discovery or recovery authority
+    And operational output emits only the stable outcome classes FAILED_SAFELY, COMPLETED, and EMPTY and exposes no candidate count, batch maximum, key, ID, principal, parent, name, route, grant provenance, path, JDBC or SQL detail, credential, exception text or stack, source detail, or scheduler internal
+    And the `@not-implemented` status cannot advance until current pinned test compilation and the relevant REQ-REPO-005/008/009/010 plus REQ-SQLITE-011/012 runners pass, a fully bound meaningful REQ-REPO-011 batch RED is preserved before production edits, focused and combined recovery, affected-reactor, full-reactor, and aggregate coverage evidence is current, inventory and ARC42/C4 are synchronized, and independent pre-promotion and final same-revision reviews pass
+    And this source authoring, parser and inventory validation, and Cucumber dry-run are requirement evidence only, cannot count as the meaningful production RED, and cannot upgrade status
+    And batch atomicity or rollback, skip-on-error, dead letter, fairness or starvation prevention, throughput or latency targets, production-load suitability of 32, more than three pending candidates, detailed timeout, cancellation, non-cooperation, saturation, repeated-failure, authorization, mismatch, corruption, or storage matrices are not exercised or inferred
+    And abrupt crash or kill, power loss, corrupt shutdown, filesystem or backup recovery, multiple application instances, multi-node scheduling, leader election, leases, distributed locks, packaged application, container or orchestrator, supported deployment, public REST or HAL, browser, live socket, security changes, legacy cutover, ADR-0017 completion, release, or recovery SLO behavior are not exercised or inferred
+
   @REQ-REPO-007 @functional-requirement @non-functional-requirement @implemented-and-validated
   Scenario: Replay the exact completed online VANILLA creation result without another effect
     Given a real file-backed SQLite catalog retains stable parent GroupId "a1b2c3d4-5e6f-4a8b-9c0d-1e2f3a4b5c6d" at canonical route "engineering/platform"
