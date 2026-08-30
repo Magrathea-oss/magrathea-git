@@ -1,0 +1,238 @@
+{
+  "schemaVersion": 1,
+  "requirementId": "REQ-SQLITE-013",
+  "result": "PASS",
+  "status": "implemented-and-validated-not-promoted",
+  "sourceBoundary": {
+    "baseCommit": "e994e704284b079242eed5653100d719b1e202b0",
+    "baseTree": "495b293c26d5bf6f2dadd8744784457221e738fd",
+    "baselineId": "BL-STABLE-GROUP-PERMISSION-GRANT-MIGRATION-v1",
+    "baselineSha256": "d82d8de149189215c1888865aabb26d8f3d671a7972cf6f582efe5c9d049ce1b",
+    "featureSha256": "b3cb18a234356795b0b3d0a92e92597f3190bf531e3f503badbfbb7723e5b3df",
+    "declaredStatus": "not-implemented",
+    "promotionPerformed": false
+  },
+  "redEvidence": {
+    "classification": "MEANINGFUL_PRODUCTION_RED",
+    "sanitizedLog": "fully-bound-red.log",
+    "sanitizedLogSha256": "09256cd82b571d517003a3df3675c87dbf908ee9e3a68f0fbdbaf4a1be31ead2",
+    "receipt": "fully-bound-red-receipt.json",
+    "receiptSha256": "8bd4756af3599622c3001c35604e9a718b3d9b72d6d1ecb6e125e578f139c341",
+    "scenarioCount": 1,
+    "concreteStepCount": 59,
+    "undefinedStepCount": 0,
+    "passedBeforeFailure": 13,
+    "failure": "Meaningful RED: production retained permission_scope, the namespace_group foreign key, and route-keyed current authorization"
+  },
+  "focusedPasses": [
+    {
+      "sequence": 1,
+      "command": "./mvnw -q -pl acceptance-tests -am -Dtest=ReqSqlite013AcceptanceTest -Dsurefire.failIfNoSpecifiedTests=false test",
+      "exitCode": 0,
+      "result": "PASS",
+      "scenarios": 1,
+      "steps": 59,
+      "sanitizedLog": "focused-green-run-1.log",
+      "sanitizedLogSha256": "50cc39830dc8ccb4c097cb5f048cec77c9ed5b8f303af72f4c83134629fee69b",
+      "ephemeralProducerLogSha256": "125130f80219b3530deba3d5f34b411c220f0a61e37ed99fd06d2b15f90ca73b"
+    },
+    {
+      "sequence": 2,
+      "command": "./mvnw -q -pl acceptance-tests -am -Dtest=ReqSqlite013AcceptanceTest -Dsurefire.failIfNoSpecifiedTests=false test",
+      "exitCode": 0,
+      "result": "PASS",
+      "scenarios": 1,
+      "steps": 59,
+      "sanitizedLog": "focused-green-run-2.log",
+      "sanitizedLogSha256": "5a6359c5603143be8af2d4ea9473c85f6765d48b3ec770fc617f98819310a0d2",
+      "ephemeralProducerLogSha256": "1ee31086382e198380190067e2e05d85b4b6fa7d7552a687adb9b8dde2d9c54c"
+    }
+  ],
+  "migrationEvidence": {
+    "persistenceClassification": "current-state repository",
+    "admittedSourceShapes": ["absent", "exact legacy", "exact stable"],
+    "legacyTupleCount": 5,
+    "stableMappedTupleCount": 5,
+    "sourceMinusTargetCount": 0,
+    "targetMinusSourceCount": 0,
+    "binaryExactRouteMapping": true,
+    "generatedOrDerivedGroupIds": 0,
+    "temporaryTableName": "current_group_permission_grant_migration",
+    "temporaryObjectsAfterSuccess": 0,
+    "stableReplayTupleChangingDml": 0,
+    "freshSchemaUsesStableShapeDirectly": true,
+    "emptyLegacyMigrationPassed": true,
+    "foreignKeysAfterMigration": 0,
+    "foreignKeyCheckPassed": true,
+    "integrityCheckPassed": true,
+    "unrelatedAuthorityChanges": 0,
+    "externalEffects": 0
+  },
+  "runtimeEvidence": {
+    "stableGrantTupleCountAfterCurrentWrites": 7,
+    "authoritativeOnlyGroupLegacyRows": 0,
+    "javaPushRejections": 1,
+    "databasePushRejections": 1,
+    "nearestReadTarget": "7d1e2f3a-4b5c-6d7e-8f9a-0b1c2d3e4f5a",
+    "nearestReadResult": "a1b2c3d4-5e6f-7a8b-9c0d-1e2f3a4b5c6d",
+    "missingReadResult": "empty",
+    "creationCompatibilityRouteResolutions": 1,
+    "creationStablePermissionQueries": 1,
+    "creationNearestCreateResult": "e1b2c3d4-5f6a-7b8c-9d0e-f1a2b3c4d5e6",
+    "repositoryDetailDecision": "direct Repository READ",
+    "publicAuthorizationProvenanceFields": 0
+  },
+  "rejectionEvidence": {
+    "independentFixtures": 20,
+    "mappingRejections": 4,
+    "shapeRejections": 14,
+    "sourceIntegrityRejections": 2,
+    "typedFailures": 20,
+    "safeMessageMatches": 20,
+    "completeRollbacks": 20,
+    "retainedPartialStableCopies": 0,
+    "retainedMigrationObjects": 0,
+    "fallbackMappings": 0,
+    "retries": 0
+  },
+  "verification": [
+    {
+      "sequence": 1,
+      "id": "baseline-26-project-test-compile",
+      "command": "./mvnw -q test-compile",
+      "exitCode": 0,
+      "result": "PASS",
+      "ephemeralLogSha256": "9aae65b97ed75475124d98fac7b995d38306b929dcda771e43ce22fadd0140b8",
+      "reactorProjects": 26
+    },
+    {
+      "sequence": 2,
+      "id": "baseline-parent-semantics",
+      "command": "./mvnw -q -pl acceptance-tests -am -Dtest=ReqSqlite010AcceptanceTest,ReqNs002AcceptanceTest,ReqNs003AcceptanceTest,ReqWeb027AcceptanceTest,ReqRepo001AcceptanceTest,ReqRepo002AcceptanceTest,ReqRepo003AcceptanceTest,ReqRepo006AcceptanceTest -Dsurefire.failIfNoSpecifiedTests=false test",
+      "exitCode": 0,
+      "result": "PASS",
+      "ephemeralLogSha256": "d2124a27f65f286da4f103ddda20264fa2600025c01e90713d932d190efeef28",
+      "scenarios": 8,
+      "steps": 126
+    },
+    {
+      "sequence": 3,
+      "id": "focused-req-sqlite-013-pass-1",
+      "exitCode": 0,
+      "result": "PASS",
+      "ephemeralLogSha256": "125130f80219b3530deba3d5f34b411c220f0a61e37ed99fd06d2b15f90ca73b",
+      "scenarios": 1,
+      "steps": 59
+    },
+    {
+      "sequence": 4,
+      "id": "parents-plus-req-sqlite-013",
+      "command": "./mvnw -q -pl acceptance-tests -am -Dtest=ReqSqlite010AcceptanceTest,ReqSqlite013AcceptanceTest,ReqNs002AcceptanceTest,ReqNs003AcceptanceTest,ReqWeb027AcceptanceTest,ReqRepo001AcceptanceTest,ReqRepo002AcceptanceTest,ReqRepo003AcceptanceTest,ReqRepo006AcceptanceTest -Dsurefire.failIfNoSpecifiedTests=false test",
+      "exitCode": 0,
+      "result": "PASS",
+      "ephemeralLogSha256": "676c37d441d58ebd37c80e1ace50be14c70895773aa2f55abe7322e26935a4fb",
+      "scenarios": 9,
+      "steps": 185
+    },
+    {
+      "sequence": 5,
+      "id": "cqrs-sqlite-rest-regressions",
+      "command": "./mvnw -q -pl acceptance-tests -am -Dtest=ReqCqrs001AcceptanceTest,ReqCqrs002AcceptanceTest,ReqCqrs003AcceptanceTest,ReqSqlite003AcceptanceTest,ReqSqlite009AcceptanceTest,ReqWeb001AcceptanceTest -Dsurefire.failIfNoSpecifiedTests=false test",
+      "exitCode": 0,
+      "result": "PASS",
+      "ephemeralLogSha256": "7536fb12ca954f5809e6c3c48f2cf9c3d45fd6d3a41fb0b34f2cdbe9d552f9b1",
+      "scenarios": 6,
+      "steps": 72
+    },
+    {
+      "sequence": 6,
+      "id": "req-web-003-browser-regression",
+      "command": "./mvnw -q -pl acceptance-tests -am -Dtest=ReqWeb003AcceptanceTest -Dsurefire.failIfNoSpecifiedTests=false test",
+      "exitCode": 0,
+      "result": "PASS",
+      "ephemeralLogSha256": "8421cf9273bed8ef152f39fd623d0c3c1eb92cc0293197303b87f03b01eb26ed",
+      "scenarios": 1,
+      "steps": 68
+    },
+    {
+      "sequence": 7,
+      "id": "final-26-project-test-compile",
+      "command": "./mvnw -q test-compile",
+      "exitCode": 0,
+      "result": "PASS",
+      "ephemeralLogSha256": "eabcbbd8a92f7130374410fb20f5087d80aef881a8bd120963ffa1083e6b90e4",
+      "reactorProjects": 26
+    },
+    {
+      "sequence": 8,
+      "id": "affected-reactor-verify",
+      "command": "./mvnw -q -pl namespace-catalog-reactive-repository-application,namespace-catalog-reactive-application,namespace-catalog-reactive-infrastructure,bootstrap-application -am verify",
+      "exitCode": 0,
+      "result": "PASS",
+      "ephemeralLogSha256": "b0dec47b781a62c3242d06afb0955e276e299c80879ef25c3ae7747ff4a337e6"
+    },
+    {
+      "sequence": 9,
+      "id": "full-unfiltered-reactor-verify",
+      "command": "./mvnw -q verify",
+      "exitCode": 0,
+      "result": "PASS",
+      "ephemeralLogSha256": "5cbecf78e6d799c9777319563919708446ec4c23f3caaed020478fff73e11c51",
+      "cucumberScenarios": 174,
+      "cucumberSteps": 2313
+    },
+    {
+      "sequence": 10,
+      "id": "focused-req-sqlite-013-pass-2",
+      "exitCode": 0,
+      "result": "PASS",
+      "ephemeralLogSha256": "1ee31086382e198380190067e2e05d85b4b6fa7d7552a687adb9b8dde2d9c54c",
+      "scenarios": 1,
+      "steps": 59
+    }
+  ],
+  "architectureChecks": {
+    "identityAndAccessOwnsCurrentGroupGrants": true,
+    "namespaceCatalogPublishesStableIdentityAndAncestry": true,
+    "colocationTransfersOwnership": false,
+    "currentGrantPortUsesGroupId": true,
+    "currentRouteKeyedApiSites": 0,
+    "permissionScopeProductionFiles": [
+      "namespace-catalog-reactive-infrastructure/src/main/java/works/magrathea/git/namespace/catalog/infrastructure/SqliteCurrentGroupPermissionGrantSchema.java"
+    ],
+    "repositoryDetailDirectFirstSingleSnapshot": true,
+    "applicationBlockingCallsAdded": false,
+    "applicationInternalSubscriptionsAdded": false,
+    "unboundedMaterializationAdded": false,
+    "crossContextForeignKeyAdded": false,
+    "eventStoreAdded": false,
+    "migrationWalAdded": false,
+    "outboxOrQueueAdded": false,
+    "refactorKitPreview": "REVIEWED_LEXICAL_FALLBACK_APPLY_REFUSED",
+    "refactorKitDiagnostics": "TOOL_LIMITATION_UNRELATED_JAVASPEC_CLASSPATH_ERRORS_NO_CHANGED_TYPE_NAMED",
+    "refactorKitDiagnosticsLogSha256": "ab89adbc917d21b42d37b6e1c4367f9042fb81077ddd0a4abb3cd7be0a11694e",
+    "mavenCompilerAndVerify": "PASS"
+  },
+  "coverage": {
+    "cleanCommandRun": false,
+    "coverageRunPerformed": false,
+    "coverageClaimMade": false,
+    "status": "PENDING_JAVA_COVERAGE_TOOL"
+  },
+  "implementationProvenance": {
+    "implementationPromptVersion": "bdd-java-story-driven-v6",
+    "workflowName": "bdd-java",
+    "toolRegistryStatus": "TOOL_REGISTRY_UNAVAILABLE",
+    "toolRegistryReason": "The story-driven harness supplied no tool-registry fingerprint.",
+    "captureMode": "UNAVAILABLE",
+    "implementationTraceId": "UNAVAILABLE_STORY_DRIVEN_NO_RAW_EVENT_STREAM",
+    "rawEventStreamLocation": "UNAVAILABLE_STORY_DRIVEN_NO_RAW_EVENT_STREAM",
+    "datasetRecordingRequested": false,
+    "datasetWriterStatus": "NOT_APPLICABLE_STORY_DRIVEN"
+  },
+  "sourceHashInventory": {
+    "path": "source-hashes.json",
+    "sha256": "427c6d87b23d5a2ec1b202e7eb1993d64949b5814f4593cf5f3974ecb6f3bc10",
+    "entries": 29
+  }
+}

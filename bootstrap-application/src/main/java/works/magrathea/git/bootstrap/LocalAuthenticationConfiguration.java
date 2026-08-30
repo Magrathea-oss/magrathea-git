@@ -439,7 +439,9 @@ public class LocalAuthenticationConfiguration {
     RepositoryReadAuthorizationPort repositoryReadAuthorizationPort(
             SqliteNamespaceCatalogAdapter namespaceCatalogSqliteAdapter) {
         RequestRepositorySummaryUseCase summaries =
-                new RequestRepositorySummaryUseCase(namespaceCatalogSqliteAdapter);
+                new RequestRepositorySummaryUseCase(
+                        namespaceCatalogSqliteAdapter,
+                        namespaceCatalogSqliteAdapter);
         return (principalId, canonicalRoute) -> summaries.request(
                         principalId,
                         new NamespacePath(List.of(canonicalRoute.split("/"))))

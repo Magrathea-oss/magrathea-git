@@ -1,0 +1,8 @@
+{
+  "findings": [],
+  "manifestSha256": "9c9574860aeca34a7a8539e3fc0f84ea380bebfd16cea1ccfe58f696695603c2",
+  "requirementId": "REQ-SQLITE-013",
+  "result": "PASS",
+  "schemaVersion": 1,
+  "validatedPayloadCount": 9
+}

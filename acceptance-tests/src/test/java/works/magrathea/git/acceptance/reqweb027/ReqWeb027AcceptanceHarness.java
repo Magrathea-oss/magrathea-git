@@ -243,13 +243,15 @@ final class ReqWeb027AcceptanceHarness implements AutoCloseable {
                 }
                 String inherited = row.get("current inherited group \"REPOSITORY_READ\"");
                 if (inherited.contains(parentGroupId)) {
-                    insertGroupGrant(connection, matrixRow.principal(), PARENT_ROUTE);
+                    insertGroupGrant(connection, matrixRow.principal(), parentGroupId);
                 }
                 if (inherited.contains(nearerAncestorGroupId)) {
-                    insertGroupGrant(connection, matrixRow.principal(), "engineering/platform");
+                    insertGroupGrant(
+                            connection, matrixRow.principal(), nearerAncestorGroupId);
                 }
                 if (inherited.contains(rootAncestorGroupId)) {
-                    insertGroupGrant(connection, matrixRow.principal(), "engineering");
+                    insertGroupGrant(
+                            connection, matrixRow.principal(), rootAncestorGroupId);
                 }
                 connection.commit();
             }
@@ -879,14 +881,15 @@ final class ReqWeb027AcceptanceHarness implements AutoCloseable {
     }
 
     private static void insertGroupGrant(
-            Connection connection, String principal, String scope) throws SQLException {
+            Connection connection, String principal, String groupId) throws SQLException {
         try (PreparedStatement statement = connection.prepareStatement("""
-                INSERT OR IGNORE INTO current_group_permission_grant(
-                    principal_id, permission_scope, permission)
+                INSERT INTO current_group_permission_grant(
+                    principal_id, group_id, permission)
                 VALUES (?, ?, 'REPOSITORY_READ')
+                ON CONFLICT(principal_id, group_id, permission) DO NOTHING
                 """)) {
             statement.setString(1, principal);
-            statement.setString(2, scope);
+            statement.setString(2, groupId);
             statement.executeUpdate();
         }
     }

@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "requirementId": "REQ-SQLITE-013",
+  "baselineId": "BL-STABLE-GROUP-PERMISSION-GRANT-MIGRATION-v1",
+  "classification": "MEANINGFUL_PRODUCTION_RED",
+  "result": "EXPECTED_RED_CONFIRMED",
+  "productionEditBoundary": "BEFORE_PRODUCTION_EDITS",
+  "baseCommit": "e994e704284b079242eed5653100d719b1e202b0",
+  "baseTree": "495b293c26d5bf6f2dadd8744784457221e738fd",
+  "command": "./mvnw -q -pl acceptance-tests -am -Dtest=ReqSqlite013AcceptanceTest -Dsurefire.failIfNoSpecifiedTests=false test",
+  "exitCode": 1,
+  "cucumber": {
+    "scenarios": 1,
+    "failedScenarios": 1,
+    "concreteSteps": 59,
+    "passedStepsBeforeFailure": 13,
+    "failedSteps": 1,
+    "skippedSteps": 45,
+    "undefinedSteps": 0
+  },
+  "failure": {
+    "step": "exactly one SQLite transaction validates, maps, rebuilds, proves, swaps, checks, and commits the migration",
+    "message": "Meaningful RED: production retained permission_scope, the namespace_group foreign key, and route-keyed current authorization",
+    "meaning": "The fully bound real SQLite journey reached unchanged production schema and query behavior; it was not an undefined-step, parser, setup, or test-oracle failure."
+  },
+  "evidence": {
+    "sanitizedLog": "fully-bound-red.log",
+    "sanitizedLogSha256": "09256cd82b571d517003a3df3675c87dbf908ee9e3a68f0fbdbaf4a1be31ead2",
+    "ephemeralProducerLogSha256": "accaeb51db4e38dd40f18bf0eda1b7e7d18bcb27c3556b788b36a5540f65b157",
+    "credentialsFound": false,
+    "privateAbsolutePathsFoundAfterSanitization": false
+  },
+  "sourceHashes": {
+    "baseline": "d82d8de149189215c1888865aabb26d8f3d671a7972cf6f582efe5c9d049ce1b",
+    "feature": "b3cb18a234356795b0b3d0a92e92597f3190bf531e3f503badbfbb7723e5b3df",
+    "runnerCurrentUnchangedSinceRed": "8e3b4c1974bac57d6305211ee98f7034943e27c714fcacf8133de4877c1925ac",
+    "stepsCurrentUnchangedSinceRed": "6b6a45d0e5e64ed47b81dfc8e909763219b7cc335520ed9d96618ee53943ceec",
+    "harnessCurrentPostGreen": "52de0818ba7bb8446dbea4f0774a394b8d54557d24dcb3d4a98456df47a14f6e",
+    "harnessAtRedBoundary": "UNAVAILABLE_NOT_CAPTURED_BEFORE_LATER_ACCEPTANCE_ORACLE_REFINEMENT"
+  },
+  "productionPreEditHashInventory": "source-hashes.json",
+  "implementationProvenance": {
+    "implementationPromptVersion": "bdd-java-story-driven-v6",
+    "workflowName": "bdd-java",
+    "toolRegistryStatus": "TOOL_REGISTRY_UNAVAILABLE",
+    "toolRegistryReason": "The story-driven harness supplied no tool-registry fingerprint.",
+    "captureMode": "UNAVAILABLE",
+    "implementationTraceId": "UNAVAILABLE_STORY_DRIVEN_NO_RAW_EVENT_STREAM",
+    "rawEventStreamLocation": "UNAVAILABLE_STORY_DRIVEN_NO_RAW_EVENT_STREAM",
+    "datasetRecordingRequested": false,
+    "datasetWriterStatus": "NOT_APPLICABLE_STORY_DRIVEN"
+  }
+}

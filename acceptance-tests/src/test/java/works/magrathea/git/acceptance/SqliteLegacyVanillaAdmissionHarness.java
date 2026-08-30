@@ -511,7 +511,7 @@ final class SqliteLegacyVanillaAdmissionHarness implements AutoCloseable {
             connection.setAutoCommit(false);
             try (PreparedStatement groupGrant = connection.prepareStatement("""
                             INSERT INTO current_group_permission_grant(
-                                principal_id, permission_scope, permission)
+                                principal_id, group_id, permission)
                             VALUES ('admission-read-probe', ?, 'REPOSITORY_READ')
                             """);
                     PreparedStatement repositoryGrant = connection.prepareStatement("""
@@ -520,7 +520,7 @@ final class SqliteLegacyVanillaAdmissionHarness implements AutoCloseable {
                             VALUES ('admission-read-probe', ?, 'REPOSITORY_READ')
                             """);
                     Statement statement = connection.createStatement()) {
-                groupGrant.setString(1, parentRoute);
+                groupGrant.setString(1, parentGroupId.value().toString());
                 groupGrant.executeUpdate();
                 repositoryGrant.setString(1, repositoryId.value().toString());
                 repositoryGrant.executeUpdate();
@@ -762,9 +762,9 @@ final class SqliteLegacyVanillaAdmissionHarness implements AutoCloseable {
         List<String> rows = new ArrayList<>();
         try (Connection connection = openFixtureConnection()) {
             appendRows(connection, rows, "current_group_permission_grant", """
-                    SELECT principal_id, permission_scope, permission
+                    SELECT principal_id, group_id, permission
                     FROM current_group_permission_grant
-                    ORDER BY principal_id, permission_scope, permission
+                    ORDER BY principal_id, group_id, permission
                     """, 3);
             appendRows(connection, rows, "current_repository_permission_grant", """
                     SELECT principal_id, repository_id, permission

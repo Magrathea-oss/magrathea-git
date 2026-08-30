@@ -89,7 +89,7 @@ import works.magrathea.git.namespace.catalog.domain.GroupSlug;
 import works.magrathea.git.namespace.catalog.domain.NamespacePath;
 import works.magrathea.git.namespace.catalog.domain.SubgroupScope;
 import works.magrathea.git.namespace.catalog.infrastructure.SqliteNamespaceCatalogAdapter;
-import works.magrathea.git.namespace.catalog.repository.application.GroupPermissionGrantRow;
+import works.magrathea.git.namespace.catalog.repository.application.CurrentGroupPermissionGrantRow;
 import works.magrathea.git.namespace.catalog.repository.application.GroupRow;
 import works.magrathea.git.namespace.catalog.repository.application.NamespaceGroupRow;
 import works.magrathea.git.namespace.catalog.repository.application.RepositoryPermission;
@@ -3710,7 +3710,7 @@ final class ReqWeb003RepositoryFirstAcceptanceHarness implements AutoCloseable {
 
         startLiveSocket();
         RequestRepositorySummaryUseCase summaries =
-                new RequestRepositorySummaryUseCase(catalogStore);
+                new RequestRepositorySummaryUseCase(catalogStore, catalogStore);
         RepositoryReadAuthorizationPort readAuthorization =
                 (principalId, canonicalRoute) -> summaries.request(
                         principalId, path(canonicalRoute))
@@ -3808,8 +3808,11 @@ final class ReqWeb003RepositoryFirstAcceptanceHarness implements AutoCloseable {
                 REPOSITORY_NAME,
                 new NamespacePath(List.copyOf(segments))))
                 .block();
-        catalogStore.saveCurrentGroupPermissionGrant(new GroupPermissionGrantRow(
-                        PRINCIPAL, group, RepositoryPermission.REPOSITORY_READ))
+        catalogStore.saveCurrentGroupPermissionGrant(
+                        new CurrentGroupPermissionGrantRow(
+                                PRINCIPAL,
+                                platformGroupId,
+                                RepositoryPermission.REPOSITORY_READ))
                 .block();
         provisioning.provision(repositoryId).block();
         seedGitRepository();

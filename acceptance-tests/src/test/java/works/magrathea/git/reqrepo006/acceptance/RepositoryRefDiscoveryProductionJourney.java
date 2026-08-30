@@ -47,6 +47,7 @@ import works.magrathea.git.git.repository.infrastructure.LocalBareHostedReposito
 import works.magrathea.git.git.repository.infrastructure.LocalBareHostedRepositoryReadAdapter;
 import works.magrathea.git.git.repository.infrastructure.LocalBareHostedRepositoryReadAdapter.RefDiscoveryObserver;
 import works.magrathea.git.git.repository.infrastructure.LocalBareHostedRepositoryReadAdapter.RefDiscoveryStage;
+import works.magrathea.git.acceptance.StableNamespaceGroupFixture;
 import works.magrathea.git.namespace.catalog.application.NamespaceCatalogService;
 import works.magrathea.git.namespace.catalog.application.RepositoryAuthorizationOutcome;
 import works.magrathea.git.namespace.catalog.application.RepositorySummaryAvailable;
@@ -54,7 +55,7 @@ import works.magrathea.git.namespace.catalog.application.RepositorySummaryReques
 import works.magrathea.git.namespace.catalog.application.RequestRepositorySummaryUseCase;
 import works.magrathea.git.namespace.catalog.domain.NamespacePath;
 import works.magrathea.git.namespace.catalog.infrastructure.SqliteNamespaceCatalogAdapter;
-import works.magrathea.git.namespace.catalog.repository.application.GroupPermissionGrantRow;
+import works.magrathea.git.namespace.catalog.repository.application.CurrentGroupPermissionGrantRow;
 import works.magrathea.git.namespace.catalog.repository.application.RepositoryPermission;
 import works.magrathea.git.namespace.catalog.repository.application.RepositoryRow;
 
@@ -120,11 +121,13 @@ final class RepositoryRefDiscoveryProductionJourney
             catalogStore.initialize().block();
             NamespaceCatalogService catalog = new NamespaceCatalogService(catalogStore, catalogStore);
             catalog.createHierarchy(groupPath).block();
+            StableNamespaceGroupFixture.ensure(catalogStore, groupPath);
             RepositoryRow expected = new RepositoryRow(
                     repositoryId, groupPath, repositoryName, canonicalPath);
             RepositoryRow created = catalogStore.createRepository(expected).block();
             requireEqual(expected, created, "fixed repository catalog row");
-            repositorySummaries = new RequestRepositorySummaryUseCase(catalogStore);
+            repositorySummaries = new RequestRepositorySummaryUseCase(
+                    catalogStore, catalogStore);
 
             RepositoryRow resolved = catalogStore.findRepositoryByCanonicalPath(canonicalPath).block();
             require(resolved != null, "canonical catalog route resolves");
@@ -144,17 +147,20 @@ final class RepositoryRefDiscoveryProductionJourney
         requireEqual(READ_PERMISSION, permission, "fixed current permission");
         requireEqual(repositoryId, UUID.fromString(selectedRepositoryId), "grant RepositoryId");
         allowedPrincipal = principalId;
-        catalogStore.saveCurrentGroupPermissionGrant(new GroupPermissionGrantRow(
-                        principalId,
-                        groupPath,
-                        RepositoryPermission.REPOSITORY_READ))
+        var groupId = StableNamespaceGroupFixture.ensure(catalogStore, groupPath);
+        catalogStore.saveCurrentGroupPermissionGrant(
+                        new CurrentGroupPermissionGrantRow(
+                                principalId,
+                                groupId,
+                                RepositoryPermission.REPOSITORY_READ))
                 .block();
-        NamespacePath scope = catalogStore.findCurrentPermissionScope(
+        var grantedGroupId = catalogStore.findCurrentPermissionGroup(
                         principalId,
                         repositoryId,
                         RepositoryPermission.REPOSITORY_READ)
                 .block();
-        requireEqual(groupPath, scope, "current inherited repository read scope");
+        requireEqual(groupId, grantedGroupId,
+                "current inherited repository read GroupId");
     }
 
     @Override

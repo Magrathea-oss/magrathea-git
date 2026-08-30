@@ -1,0 +1,183 @@
+{
+  "schemaVersion": 1,
+  "requirementId": "REQ-SQLITE-013",
+  "baseCommit": "e994e704284b079242eed5653100d719b1e202b0",
+  "baseTree": "495b293c26d5bf6f2dadd8744784457221e738fd",
+  "entryCount": 29,
+  "entries": [
+    {
+      "path": "acceptance-tests/src/test/java/works/magrathea/git/acceptance/PragmaticCqrsMetadataSteps.java",
+      "status": "modified",
+      "preEditSha256": "295a9278d2ef10b5206290979f46cd6a82344f4f8ccc0e0fab747f8a9d933d19",
+      "postEditSha256": "fe86c766fe4dcf3141fb070e0b6cdc7e551fb4845776f1a40c3ee72f96d9de2f"
+    },
+    {
+      "path": "acceptance-tests/src/test/java/works/magrathea/git/acceptance/SqliteLegacyVanillaAdmissionHarness.java",
+      "status": "modified",
+      "preEditSha256": "ad655799d5c0351116e10820aa654323277efbe62a9f5457cce0454b80cf911c",
+      "postEditSha256": "5b67a159aeab68ec4aa611e4f44db652a61b1ea53b2254e494693819e557ae40"
+    },
+    {
+      "path": "acceptance-tests/src/test/java/works/magrathea/git/acceptance/SqliteWriterContentionSteps.java",
+      "status": "modified",
+      "preEditSha256": "58ec434d795d43695a5c5b5555b22dc5da2fecb0c48704f0682bdcc4aaa5ff4e",
+      "postEditSha256": "3d129b14667fdd74cd84fe270314a1452948cd8cdf504d2859bc543681dc9379"
+    },
+    {
+      "path": "acceptance-tests/src/test/java/works/magrathea/git/acceptance/StableNamespaceGroupFixture.java",
+      "status": "added",
+      "preEditSha256": "ABSENT",
+      "postEditSha256": "6ee73948ee194987bc6d56473a9614bc11eca88f5540f6a489bf92d6f04d37af"
+    },
+    {
+      "path": "acceptance-tests/src/test/java/works/magrathea/git/acceptance/reqweb003/ReqWeb003RepositoryFirstAcceptanceHarness.java",
+      "status": "modified",
+      "preEditSha256": "15d1418056798e045f9b64783c4e3b0800db3991d0af7c45e8959c74e63d7a16",
+      "postEditSha256": "d8b9b636e737d396cf0c6a403df82314ea531e5e3b0a0fd88d95c64255d586cc"
+    },
+    {
+      "path": "acceptance-tests/src/test/java/works/magrathea/git/acceptance/reqweb027/ReqWeb027AcceptanceHarness.java",
+      "status": "modified",
+      "preEditSha256": "5ef6757e720f950c2cd9437a0f6a20498f2fce0cbfb67de10b35ac19ff11a242",
+      "postEditSha256": "5e783eea0a017749ef8fa8eb694e9392707c83f7177610d3fef24cd08d8ec474"
+    },
+    {
+      "path": "acceptance-tests/src/test/java/works/magrathea/git/namespace/acceptance/NestedNamespaceAuthorizationHarness.java",
+      "status": "modified",
+      "preEditSha256": "d1b877ede8055a74977945eb59973720c105bfb5568634c1435ccc80f9195130",
+      "postEditSha256": "0722e34851c73e41e2eb4ac436acf1deea2ae000f8668aed5e700c8b353e6a1a"
+    },
+    {
+      "path": "acceptance-tests/src/test/java/works/magrathea/git/repository/acceptance/RepositoryCreationAcceptanceHarness.java",
+      "status": "modified",
+      "preEditSha256": "3855f6a8553f83bc1c6307bdb64b6c1d5c054477c184696153860e7a392fac3d",
+      "postEditSha256": "b65cac33f8daa459f38a809fd1c60cb39506f898821544657b7741b5f938c711"
+    },
+    {
+      "path": "acceptance-tests/src/test/java/works/magrathea/git/repository/browsing/acceptance/RepositoryBrowsingProductionJourney.java",
+      "status": "modified",
+      "preEditSha256": "a0148a0f3bcb859fe817a0f513db2598a093eb6386bf0c2896edc07c9926e528",
+      "postEditSha256": "a809cee38f9609c3ec4e194552691cff52dba4a3ff9001474e4ff0e70545a5b3"
+    },
+    {
+      "path": "acceptance-tests/src/test/java/works/magrathea/git/repository/browsing/rest/acceptance/RepositoryBrowsingRestAcceptanceHarness.java",
+      "status": "modified",
+      "preEditSha256": "731635f0efd8a9649d634b917e52e4737efd654c848e9ad8dcb6923f4a308e08",
+      "postEditSha256": "8af9efa0fe18c254dc626f7a50b7e333a7ce37541ca1fa395e4e955bb8e909c8"
+    },
+    {
+      "path": "acceptance-tests/src/test/java/works/magrathea/git/reqrepo006/acceptance/RepositoryRefDiscoveryProductionJourney.java",
+      "status": "modified",
+      "preEditSha256": "034a31a8ddf6e6c1e4752fd85d6ecc25e4759ed780f47a6bf8040d4542f640b4",
+      "postEditSha256": "9a8287200284b5b26ffb9f69ca3d91b2846693f4c8f31cfebbbced3685fc2c7a"
+    },
+    {
+      "path": "acceptance-tests/src/test/java/works/magrathea/git/reqsqlite013/acceptance/ReqSqlite013AcceptanceTest.java",
+      "status": "added",
+      "preEditSha256": "ABSENT",
+      "postEditSha256": "8e3b4c1974bac57d6305211ee98f7034943e27c714fcacf8133de4877c1925ac"
+    },
+    {
+      "path": "acceptance-tests/src/test/java/works/magrathea/git/reqsqlite013/acceptance/SqliteGroupPermissionGrantMigrationHarness.java",
+      "status": "added",
+      "preEditSha256": "ABSENT",
+      "postEditSha256": "52de0818ba7bb8446dbea4f0774a394b8d54557d24dcb3d4a98456df47a14f6e"
+    },
+    {
+      "path": "acceptance-tests/src/test/java/works/magrathea/git/reqsqlite013/acceptance/SqliteGroupPermissionGrantMigrationSteps.java",
+      "status": "added",
+      "preEditSha256": "ABSENT",
+      "postEditSha256": "6b6a45d0e5e64ed47b81dfc8e909763219b7cc335520ed9d96618ee53943ceec"
+    },
+    {
+      "path": "bootstrap-application/src/main/java/works/magrathea/git/bootstrap/LocalAuthenticationConfiguration.java",
+      "status": "modified",
+      "preEditSha256": "8cdde357b3bb3aa06c929ef38ef71236838c81eedffe921b961755f9693d0973",
+      "postEditSha256": "0e5264755b1ce4b2286f313c25978c7f54c4f38729bae7b2f5e466263e779ed6"
+    },
+    {
+      "path": "namespace-catalog-reactive-application/src/main/java/works/magrathea/git/namespace/catalog/application/CurrentGroupPermissionGrantMigrationException.java",
+      "status": "added",
+      "preEditSha256": "ABSENT",
+      "postEditSha256": "11f57f5d17b7a84dd14f70a95d63c9a3ed8fdfd6728ff1179a468346f364cea6"
+    },
+    {
+      "path": "namespace-catalog-reactive-application/src/main/java/works/magrathea/git/namespace/catalog/application/CurrentGroupRepositoryCreationAuthorization.java",
+      "status": "modified",
+      "preEditSha256": "0aa8d8649a64771ec9c07f4120b3f01b7df982ba58ea547fe4c7def1bbacb85b",
+      "postEditSha256": "d891ee9075a5f059327c4a465b33a2b7244782470eb3c726ff8a7c931a1d4478"
+    },
+    {
+      "path": "namespace-catalog-reactive-application/src/main/java/works/magrathea/git/namespace/catalog/application/RequestRepositorySummaryUseCase.java",
+      "status": "modified",
+      "preEditSha256": "15d5465650cb3bdd2548323e1bdc491a1d84cbb6aa3d17f51eb5caf5cca2c664",
+      "postEditSha256": "eee3fed7215a84ab37bbc0f7659c46ea179b30b532faaf03da62ed85c359bb16"
+    },
+    {
+      "path": "namespace-catalog-reactive-infrastructure/src/main/java/works/magrathea/git/namespace/catalog/infrastructure/SqliteCurrentGroupPermissionAccess.java",
+      "status": "added",
+      "preEditSha256": "ABSENT",
+      "postEditSha256": "7f63baa673ac783e9fc01c865e60680f2c25197509d501985342a2cb259e8ed9"
+    },
+    {
+      "path": "namespace-catalog-reactive-infrastructure/src/main/java/works/magrathea/git/namespace/catalog/infrastructure/SqliteCurrentGroupPermissionGrantSchema.java",
+      "status": "added",
+      "preEditSha256": "ABSENT",
+      "postEditSha256": "db7e3e042d8e285253a7473e85cc2d6b1fc3e292dda870d60077a1fe38da4d12"
+    },
+    {
+      "path": "namespace-catalog-reactive-infrastructure/src/main/java/works/magrathea/git/namespace/catalog/infrastructure/SqliteNamespaceCatalogAdapter.java",
+      "status": "modified",
+      "preEditSha256": "809f0aded62cd8ac027381cb42133dacc9b852ab381f7f5e8b23428fca634cdc",
+      "postEditSha256": "6dfa68f108eb1ded69d9f3b9f045651fc4a7e261b8e190ace2f938ca9e667543"
+    },
+    {
+      "path": "namespace-catalog-reactive-infrastructure/src/main/java/works/magrathea/git/namespace/catalog/infrastructure/SqliteRepositoryDetailAccess.java",
+      "status": "modified",
+      "preEditSha256": "9b0b3635385ac5615598cf0a9ef0850bb8853d1f25c0a98032d5e5bb47016aec",
+      "postEditSha256": "61e478683e45c15c516b84db262ac47b5fbfc475cc48f83439be81b9c519308f"
+    },
+    {
+      "path": "namespace-catalog-reactive-repository-application/src/main/java/works/magrathea/git/namespace/catalog/repository/application/CurrentGroupPermissionCommandRepository.java",
+      "status": "added",
+      "preEditSha256": "ABSENT",
+      "postEditSha256": "95e4213d3d5702c1ad6bc8e930316baaa01a45893f1ba8f0d9bdb76d0a098ee6"
+    },
+    {
+      "path": "namespace-catalog-reactive-repository-application/src/main/java/works/magrathea/git/namespace/catalog/repository/application/CurrentGroupPermissionGrantRow.java",
+      "status": "added",
+      "preEditSha256": "ABSENT",
+      "postEditSha256": "680161f08b64de2f717caeb3d28d9bdd1486f3963a06bbd8127290ec76495062"
+    },
+    {
+      "path": "namespace-catalog-reactive-repository-application/src/main/java/works/magrathea/git/namespace/catalog/repository/application/CurrentGroupPermissionQueryRepository.java",
+      "status": "modified",
+      "preEditSha256": "57d72d3581c6ccbdf0ae10422bdc58abca31a109f9c58b2f12dceb195476e4bb",
+      "postEditSha256": "36a356a349bb747f3edc994e8f968fb5ffd088831c47d6541d7d960ccd837ce6"
+    },
+    {
+      "path": "namespace-catalog-reactive-repository-application/src/main/java/works/magrathea/git/namespace/catalog/repository/application/GroupPermissionGrantRow.java",
+      "status": "deleted",
+      "preEditSha256": "ffed75c26dfd592937d25b98d2a0bc472a0ecec8dba83183332a7f95a7c5804a",
+      "postEditSha256": "DELETED"
+    },
+    {
+      "path": "namespace-catalog-reactive-repository-application/src/main/java/works/magrathea/git/namespace/catalog/repository/application/NamespaceCatalogCommandRepository.java",
+      "status": "modified",
+      "preEditSha256": "afe0a8e27f575a3723ba6237fb4f930046f8477462fc674c70fe00c3d0212c68",
+      "postEditSha256": "9b50ff588154feced3451d469ed53ee2bc6670bf7f1e8d7e6ae0ded660bcd330"
+    },
+    {
+      "path": "namespace-catalog-reactive-repository-application/src/main/java/works/magrathea/git/namespace/catalog/repository/application/NamespaceCatalogQueryRepository.java",
+      "status": "modified",
+      "preEditSha256": "383f663dddb1a8030ae8078c9dd2c62ed666833afc9da2110d03f34036ff4ba4",
+      "postEditSha256": "a714eb7c951db04b23d8a0dd45e13e00bf0b81cda20594249e660e88b7243b24"
+    },
+    {
+      "path": "namespace-catalog-reactive-repository-application/src/main/java/works/magrathea/git/namespace/catalog/repository/application/NamespaceGroupCatalogQueryRepository.java",
+      "status": "modified",
+      "preEditSha256": "604cbe8f7f10170798e06a1e1939e2b8e1895895b3c47734e3bb766bf57ccee5",
+      "postEditSha256": "a2bae71f0ac91a37e4e7c6a8472f334ff15f3ae139cf7b1a91db979e6ffcf555"
+    }
+  ]
+}

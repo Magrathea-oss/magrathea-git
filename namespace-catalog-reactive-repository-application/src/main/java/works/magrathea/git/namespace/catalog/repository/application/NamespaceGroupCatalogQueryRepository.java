@@ -43,9 +43,10 @@ public interface NamespaceGroupCatalogQueryRepository {
     /**
      * Resolves one group by its canonical namespace route.
      *
-     * <p>Used to map a repository's parent-group canonical path back to a stable
-     * {@link GroupId} for HATEOAS navigation links. Returns {@code Mono.empty()}
-     * when no group row carries that canonical route.</p>
+     * <p>Maps a compatibility canonical path exactly once to stable {@link GroupId} before
+     * authorization queries and also supports HATEOAS navigation projection. Returns
+     * {@code Mono.empty()} when no group row carries that canonical route; ambiguous current
+     * routes fail as integrity errors rather than selecting a first row.</p>
      *
      * @param path the canonical route (namespace path) of the group
      * @return the row, or empty when absent

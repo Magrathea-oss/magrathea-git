@@ -3,6 +3,7 @@ package works.magrathea.git.namespace.catalog.repository.application;
 import java.util.UUID;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
+import works.magrathea.git.namespace.catalog.domain.GroupId;
 import works.magrathea.git.namespace.catalog.domain.NamespacePath;
 
 public interface NamespaceCatalogQueryRepository {
@@ -23,7 +24,12 @@ public interface NamespaceCatalogQueryRepository {
      */
     Mono<RepositoryRow> findRepositoryById(java.util.UUID repositoryId);
 
-    Mono<NamespacePath> findCurrentPermissionScope(
+    /**
+     * Resolves a Repository's current parent to stable Group identity and returns the nearest
+     * current positive Group grant. Any compatibility route is mapped exactly once before the
+     * stable Identity and Access query.
+     */
+    Mono<GroupId> findCurrentPermissionGroup(
             String principalId,
             UUID repositoryId,
             RepositoryPermission permission);

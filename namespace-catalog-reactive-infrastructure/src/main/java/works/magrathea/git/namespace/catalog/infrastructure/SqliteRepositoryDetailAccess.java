@@ -26,6 +26,9 @@ import works.magrathea.git.namespace.catalog.repository.application.RepositoryCa
  */
 final class SqliteRepositoryDetailAccess {
 
+    private final SqliteCurrentGroupPermissionAccess groupPermissions =
+            new SqliteCurrentGroupPermissionAccess();
+
     RepositoryId resolveRepositoryId(Connection connection, UUID repositoryId)
             throws SQLException {
         RepositoryId expectedId = new RepositoryId(repositoryId);
@@ -68,8 +71,12 @@ final class SqliteRepositoryDetailAccess {
                     new RepositoryReadDecision.DirectRepositoryGrant());
         }
         GroupId parentGroupId = resolveAuthorizationParent(connection, repositoryId);
-        GroupId inheritedGroupId = findNearestInheritedReadGrant(
-                connection, principalId, parentGroupId);
+        GroupId inheritedGroupId = groupPermissions.findNearest(
+                connection,
+                principalId,
+                parentGroupId,
+                works.magrathea.git.namespace.catalog.repository.application
+                        .RepositoryPermission.REPOSITORY_READ);
         return inheritedGroupId == null
                 ? new RepositoryReadDecision.Denied()
                 : new RepositoryReadDecision.Allowed(
@@ -116,7 +123,7 @@ final class SqliteRepositoryDetailAccess {
         }
     }
 
-    private static GroupId resolveAuthorizationParent(
+    GroupId resolveAuthorizationParent(
             Connection connection, RepositoryId repositoryId) throws SQLException {
         AuthorizationParentRow authoritative = readAuthoritativeParent(
                 connection, repositoryId);
@@ -162,44 +169,6 @@ final class SqliteRepositoryDetailAccess {
                                 result.getString("parent_group_id"))),
                         result.getString("repository_name"),
                         result.getString("canonical_route"));
-            }
-        }
-    }
-
-    private static GroupId findNearestInheritedReadGrant(
-            Connection connection,
-            String principalId,
-            GroupId parentGroupId) throws SQLException {
-        try (PreparedStatement statement = connection.prepareStatement("""
-                WITH RECURSIVE group_ancestor(
-                        group_id, parent_group_id, canonical_route, distance) AS (
-                    SELECT group_id, parent_group_id, canonical_route, 0
-                    FROM namespace_group_catalog
-                    WHERE group_id = ?
-                    UNION ALL
-                    SELECT parent.group_id, parent.parent_group_id,
-                           parent.canonical_route, group_ancestor.distance + 1
-                    FROM namespace_group_catalog parent
-                    JOIN group_ancestor
-                      ON parent.group_id = group_ancestor.parent_group_id
-                )
-                SELECT group_ancestor.group_id
-                FROM group_ancestor
-                JOIN current_group_permission_grant permission_grant
-                  ON permission_grant.permission_scope =
-                     group_ancestor.canonical_route
-                WHERE permission_grant.principal_id = ?
-                  AND permission_grant.permission = 'REPOSITORY_READ'
-                ORDER BY group_ancestor.distance ASC,
-                         group_ancestor.group_id ASC
-                LIMIT 1
-                """)) {
-            statement.setString(1, parentGroupId.value().toString());
-            statement.setString(2, principalId);
-            try (ResultSet result = statement.executeQuery()) {
-                return result.next()
-                        ? GroupId.of(UUID.fromString(result.getString("group_id")))
-                        : null;
             }
         }
     }

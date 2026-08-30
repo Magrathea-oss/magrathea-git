@@ -26,11 +26,12 @@ import works.magrathea.git.governance.infrastructure.LocalBareGovernanceGitStore
 import works.magrathea.git.governance.infrastructure.StrictPolicyYamlValidator;
 import works.magrathea.git.governance.repository.application.PublishedProfileVersion;
 import works.magrathea.git.governance.repository.application.RepositoryProfileBinding;
+import works.magrathea.git.acceptance.StableNamespaceGroupFixture;
 import works.magrathea.git.namespace.catalog.application.CurrentGroupRepositoryCreationAuthorization;
 import works.magrathea.git.namespace.catalog.application.NamespaceCatalogService;
 import works.magrathea.git.namespace.catalog.domain.NamespacePath;
 import works.magrathea.git.namespace.catalog.infrastructure.SqliteNamespaceCatalogAdapter;
-import works.magrathea.git.namespace.catalog.repository.application.GroupPermissionGrantRow;
+import works.magrathea.git.namespace.catalog.repository.application.CurrentGroupPermissionGrantRow;
 import works.magrathea.git.namespace.catalog.repository.application.RepositoryPermission;
 
 final class RepositoryCreationAcceptanceHarness {
@@ -63,7 +64,8 @@ final class RepositoryCreationAcceptanceHarness {
                 scenario.resolve("hosted"), 1, 16);
 
         var governedCreation = new CreateGovernedRepositoryUseCase(
-                new CurrentGroupRepositoryCreationAuthorization(catalogSqlite),
+                new CurrentGroupRepositoryCreationAuthorization(
+                        catalogSqlite, catalogSqlite),
                 catalog,
                 (family, version) -> governanceGit.resolve(family, version)
                         .map(profile -> new ExactInstalledProfile(
@@ -97,6 +99,7 @@ final class RepositoryCreationAcceptanceHarness {
 
     void createGroup(String canonicalPath) {
         catalog.createHierarchy(path(canonicalPath)).block();
+        StableNamespaceGroupFixture.ensure(catalogSqlite, path(canonicalPath));
     }
 
     void authorizeRepositoryCreation(String principalId, String canonicalGroupPath) {
@@ -104,21 +107,28 @@ final class RepositoryCreationAcceptanceHarness {
         authorizedGroup = path(canonicalGroupPath);
         NamespacePath ancestor = new NamespacePath(List.of(
                 authorizedGroup.segments().getFirst()));
-        catalogSqlite.saveCurrentGroupPermissionGrant(new GroupPermissionGrantRow(
-                        principalId,
-                        ancestor,
-                        RepositoryPermission.REPOSITORY_CREATE))
-                .then(catalogSqlite.saveCurrentGroupPermissionGrant(new GroupPermissionGrantRow(
-                        principalId,
-                        authorizedGroup,
-                        RepositoryPermission.REPOSITORY_CREATE)))
+        var ancestorGroupId = StableNamespaceGroupFixture.ensure(
+                catalogSqlite, ancestor);
+        var authorizedGroupId = StableNamespaceGroupFixture.ensure(
+                catalogSqlite, authorizedGroup);
+        catalogSqlite.saveCurrentGroupPermissionGrant(
+                        new CurrentGroupPermissionGrantRow(
+                                principalId,
+                                ancestorGroupId,
+                                RepositoryPermission.REPOSITORY_CREATE))
+                .then(catalogSqlite.saveCurrentGroupPermissionGrant(
+                        new CurrentGroupPermissionGrantRow(
+                                principalId,
+                                authorizedGroupId,
+                                RepositoryPermission.REPOSITORY_CREATE)))
                 .block();
-        NamespacePath selectedScope = catalogSqlite.findCurrentGroupPermissionScope(
+        var selectedGroupId = catalogSqlite.findNearestCurrentGroupPermission(
                         principalId,
-                        authorizedGroup,
+                        authorizedGroupId,
                         RepositoryPermission.REPOSITORY_CREATE)
                 .block();
-        requireEqual(authorizedGroup, selectedScope, "deepest current positive creation grant");
+        requireEqual(authorizedGroupId, selectedGroupId,
+                "deepest current positive creation grant");
     }
 
     void selectExactInstalledProfile(String principalId) {

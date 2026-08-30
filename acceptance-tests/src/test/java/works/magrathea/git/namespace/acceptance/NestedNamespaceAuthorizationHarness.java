@@ -19,10 +19,12 @@ import works.magrathea.git.namespace.catalog.application.RepositorySummaryAvaila
 import works.magrathea.git.namespace.catalog.application.RepositorySummaryDenied;
 import works.magrathea.git.namespace.catalog.application.RepositorySummaryRequestResult;
 import works.magrathea.git.namespace.catalog.application.RequestRepositorySummaryUseCase;
+import works.magrathea.git.acceptance.StableNamespaceGroupFixture;
+import works.magrathea.git.namespace.catalog.domain.GroupId;
 import works.magrathea.git.namespace.catalog.domain.NamespacePath;
 import works.magrathea.git.namespace.catalog.infrastructure.SqliteNamespaceCatalogAdapter;
+import works.magrathea.git.namespace.catalog.repository.application.CurrentGroupPermissionGrantRow;
 import works.magrathea.git.namespace.catalog.repository.application.GovernedRepositoryMetadataRow;
-import works.magrathea.git.namespace.catalog.repository.application.GroupPermissionGrantRow;
 import works.magrathea.git.namespace.catalog.repository.application.NamespaceCatalogQueryRepository;
 import works.magrathea.git.namespace.catalog.repository.application.RepositoryPermission;
 import works.magrathea.git.namespace.catalog.repository.application.RepositoryRow;
@@ -49,7 +51,8 @@ final class NestedNamespaceAuthorizationHarness implements AutoCloseable {
         adapter.initialize().block();
         catalog = new NamespaceCatalogService(adapter, adapter);
         authorizationQueries = new RecordingNamespaceCatalogQueries(adapter);
-        requestRepositorySummary = new RequestRepositorySummaryUseCase(authorizationQueries);
+        requestRepositorySummary = new RequestRepositorySummaryUseCase(
+                authorizationQueries, adapter);
     }
 
     void createRepository(String canonicalPath) {
@@ -57,6 +60,7 @@ final class NestedNamespaceAuthorizationHarness implements AutoCloseable {
         String groupPath = canonicalPath.substring(0, separator);
         String repositoryName = canonicalPath.substring(separator + 1);
         catalog.createHierarchy(path(groupPath)).block();
+        StableNamespaceGroupFixture.ensure(adapter, path(groupPath));
         RepositoryCreationResult created = catalog.createForAuthorizedCollaborator(
                         new CreateRepositoryCommand(path(groupPath), repositoryName))
                 .block();
@@ -78,23 +82,23 @@ final class NestedNamespaceAuthorizationHarness implements AutoCloseable {
     }
 
     void grantInheritedRepositoryRead(String principalId, String permissionScope) {
-        adapter.saveCurrentGroupPermissionGrant(new GroupPermissionGrantRow(
+        adapter.saveCurrentGroupPermissionGrant(new CurrentGroupPermissionGrantRow(
                         principalId,
-                        path(permissionScope),
+                        StableNamespaceGroupFixture.ensure(adapter, path(permissionScope)),
                         READ))
                 .block();
     }
 
     void recordNoRepositoryRead(String principalId, String repositoryLabel) {
         expectedRepositoryId = requireKnownLabel(repositoryLabel);
-        NamespacePath matchedScope = adapter.findCurrentPermissionScope(
+        GroupId matchedGroupId = adapter.findCurrentPermissionGroup(
                         principalId,
                         expectedRepositoryId,
                         READ)
                 .block();
-        if (matchedScope != null) {
-            throw new AssertionError("Principal unexpectedly had a current repository-read grant at "
-                    + matchedScope.canonicalPath());
+        if (matchedGroupId != null) {
+            throw new AssertionError(
+                    "Principal unexpectedly had a current repository-read grant");
         }
     }
 
@@ -262,7 +266,7 @@ final class NestedNamespaceAuthorizationHarness implements AutoCloseable {
         }
 
         @Override
-        public Mono<NamespacePath> findCurrentPermissionScope(
+        public Mono<GroupId> findCurrentPermissionGroup(
                 String principalId,
                 UUID repositoryId,
                 RepositoryPermission permission) {
@@ -270,7 +274,7 @@ final class NestedNamespaceAuthorizationHarness implements AutoCloseable {
                 authorizationSequence = ++sequence;
                 lastAuthorizationCall = new AuthorizationCall(
                         principalId, repositoryId, permission);
-                return delegate.findCurrentPermissionScope(
+                return delegate.findCurrentPermissionGroup(
                         principalId, repositoryId, permission);
             });
         }

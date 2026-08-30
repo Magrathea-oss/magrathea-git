@@ -58,7 +58,7 @@ import works.magrathea.git.namespace.catalog.domain.InstallationRootScope;
 import works.magrathea.git.namespace.catalog.domain.NamespacePath;
 import works.magrathea.git.namespace.catalog.domain.SubgroupScope;
 import works.magrathea.git.namespace.catalog.infrastructure.SqliteNamespaceCatalogAdapter;
-import works.magrathea.git.namespace.catalog.repository.application.GroupPermissionGrantRow;
+import works.magrathea.git.namespace.catalog.repository.application.CurrentGroupPermissionGrantRow;
 import works.magrathea.git.namespace.catalog.repository.application.GroupRow;
 import works.magrathea.git.namespace.catalog.repository.application.NamespaceGroupRow;
 import works.magrathea.git.namespace.catalog.repository.application.RepositoryPermission;
@@ -142,7 +142,7 @@ final class RepositoryBrowsingRestAcceptanceHarness implements AutoCloseable {
         hostedReads = new LocalBareHostedRepositoryReadAdapter(hostedRoot, 2, 32);
 
         RequestRepositorySummaryUseCase summaries =
-                new RequestRepositorySummaryUseCase(catalogStore);
+                new RequestRepositorySummaryUseCase(catalogStore, catalogStore);
         RepositoryReadAuthorizationPort readAuthorization =
                 (principalIdValue, canonicalRoute) -> summaries.request(
                         principalIdValue, path(canonicalRoute))
@@ -245,8 +245,11 @@ final class RepositoryBrowsingRestAcceptanceHarness implements AutoCloseable {
         catalogStore.createRepository(new RepositoryRow(
                 roadRunnerId, path(groupPathValue), repositoryName, roadRunnerPath))
                 .block();
-        catalogStore.saveCurrentGroupPermissionGrant(new GroupPermissionGrantRow(
-                        principalId, path(groupPathValue), RepositoryPermission.REPOSITORY_READ))
+        catalogStore.saveCurrentGroupPermissionGrant(
+                        new CurrentGroupPermissionGrantRow(
+                                principalId,
+                                platformGroupId,
+                                RepositoryPermission.REPOSITORY_READ))
                 .block();
         provisioning.provision(roadRunnerId).block();
         seedRoadRunnerCommits();

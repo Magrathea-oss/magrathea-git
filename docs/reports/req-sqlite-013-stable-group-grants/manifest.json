@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "requirementId": "REQ-SQLITE-013",
+  "result": "PASS_CANDIDATE",
+  "sourceBoundary": {
+    "baseCommit": "e994e704284b079242eed5653100d719b1e202b0",
+    "baseTree": "495b293c26d5bf6f2dadd8744784457221e738fd",
+    "baselineId": "BL-STABLE-GROUP-PERMISSION-GRANT-MIGRATION-v1",
+    "baselineSha256": "d82d8de149189215c1888865aabb26d8f3d671a7972cf6f582efe5c9d049ce1b",
+    "featureSha256": "b3cb18a234356795b0b3d0a92e92597f3190bf531e3f503badbfbb7723e5b3df",
+    "declaredStatus": "not-implemented"
+  },
+  "entries": [
+    {
+      "path": "README.md",
+      "sha256": "6ff8e6fff281417fb4645749e61b8de3db7a6b6116c5cb7f3537b699aaf5a648",
+      "bytes": 4379,
+      "lines": 46
+    },
+    {
+      "path": "focused-green-run-1.log",
+      "sha256": "50cc39830dc8ccb4c097cb5f048cec77c9ed5b8f303af72f4c83134629fee69b",
+      "bytes": 40844,
+      "lines": 165
+    },
+    {
+      "path": "focused-green-run-2.log",
+      "sha256": "5a6359c5603143be8af2d4ea9473c85f6765d48b3ec770fc617f98819310a0d2",
+      "bytes": 40844,
+      "lines": 165
+    },
+    {
+      "path": "fully-bound-red-receipt.json",
+      "sha256": "8bd4756af3599622c3001c35604e9a718b3d9b72d6d1ecb6e125e578f139c341",
+      "bytes": 2765,
+      "lines": 53
+    },
+    {
+      "path": "fully-bound-red.log",
+      "sha256": "09256cd82b571d517003a3df3675c87dbf908ee9e3a68f0fbdbaf4a1be31ead2",
+      "bytes": 44721,
+      "lines": 201
+    },
+    {
+      "path": "sanitization-report.json",
+      "sha256": "91327cdaa49906ee697821ce2cb54bf9ba0c878e692abbae98333479b9c3e106",
+      "bytes": 1604,
+      "lines": 38
+    },
+    {
+      "path": "source-hashes.json",
+      "sha256": "427c6d87b23d5a2ec1b202e7eb1993d64949b5814f4593cf5f3974ecb6f3bc10",
+      "bytes": 10419,
+      "lines": 183
+    },
+    {
+      "path": "validate-manifest.py",
+      "sha256": "a1b9fc611ebc1d0b8adbc4249f08e028bfdd95786ccb15837577fff81b7beb4a",
+      "bytes": 14221,
+      "lines": 337
+    },
+    {
+      "path": "verification-receipt.json",
+      "sha256": "16ab31e45068a0dc4cde88b678530bd09176bd157e589d1f11ce8082e7450cc0",
+      "bytes": 9912,
+      "lines": 238
+    }
+  ],
+  "excludedFromSelfHash": [
+    "manifest.json",
+    "manifest-validation-1.json",
+    "manifest-validation-2.json"
+  ],
+  "datasetRecordingRequested": false,
+  "datasetWriterStatus": "NOT_APPLICABLE_STORY_DRIVEN"
+}

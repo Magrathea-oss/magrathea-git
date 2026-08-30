@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "requirementId": "REQ-SQLITE-013",
+  "result": "PASS",
+  "scope": [
+    "README.md",
+    "focused-green-run-1.log",
+    "focused-green-run-2.log",
+    "fully-bound-red-receipt.json",
+    "fully-bound-red.log",
+    "source-hashes.json",
+    "verification-receipt.json"
+  ],
+  "transformations": [
+    "Replaced the private project root with <PROJECT_ROOT> in retained logs.",
+    "Replaced the private Maven repository root with <MAVEN_REPOSITORY> in retained logs.",
+    "Replaced any remaining private home prefix with <PRIVATE_HOME> in retained logs.",
+    "Replaced any temporary absolute path with <TEMPORARY_PATH> in retained logs.",
+    "Removed carriage-return progress control bytes from retained logs.",
+    "Expanded stack-trace tabs and removed trailing whitespace from retained logs."
+  ],
+  "rules": {
+    "privateHomePath": 0,
+    "temporaryRootPath": 0,
+    "jdbcUrl": 0,
+    "phcCredentialValue": 0,
+    "authorizationHeaderValue": 0,
+    "credentialAssignment": 0,
+    "privateKeyMaterial": 0,
+    "ansiEscape": 0,
+    "carriageReturn": 0
+  },
+  "notes": [
+    "Pinned requirement fixture principal labels, stable UUIDs, routes, and permissions remain because they are deterministic public test data, not credentials or operational authority.",
+    "The RED log retains the bounded failure stack needed to prove chronology. Production migration failures expose only the fixed safe message and typed category.",
+    "The validator source contains scan-rule literals and is therefore excluded from scanning itself; every other manifest payload is scanned."
+  ]
+}

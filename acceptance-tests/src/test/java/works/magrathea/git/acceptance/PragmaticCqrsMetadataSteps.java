@@ -35,10 +35,10 @@ import works.magrathea.git.namespace.catalog.application.NamespaceCatalogService
 import works.magrathea.git.namespace.catalog.application.ProjectionLagStatus;
 import works.magrathea.git.namespace.catalog.application.QueryRepositoriesForAuthorizedPrincipalUseCase;
 import works.magrathea.git.namespace.catalog.application.RepositoryQueryResult;
+import works.magrathea.git.namespace.catalog.domain.GroupId;
 import works.magrathea.git.namespace.catalog.domain.NamespacePath;
 import works.magrathea.git.namespace.catalog.infrastructure.SqliteNamespaceCatalogAdapter;
 import works.magrathea.git.namespace.catalog.repository.application.GovernedRepositoryMetadataRow;
-import works.magrathea.git.namespace.catalog.repository.application.GroupPermissionGrantRow;
 import works.magrathea.git.namespace.catalog.repository.application.GroupRow;
 import works.magrathea.git.namespace.catalog.repository.application.NamespaceCatalogCommandRepository;
 import works.magrathea.git.namespace.catalog.repository.application.NamespaceCatalogQueryRepository;
@@ -530,11 +530,11 @@ public final class PragmaticCqrsMetadataSteps {
         }
 
         @Override
-        public Mono<NamespacePath> findCurrentPermissionScope(
+        public Mono<GroupId> findCurrentPermissionGroup(
                 String principalId,
                 UUID repositoryId,
                 RepositoryPermission permission) {
-            return Mono.defer(() -> queries.findCurrentPermissionScope(
+            return Mono.defer(() -> queries.findCurrentPermissionGroup(
                     principalId, repositoryId, permission));
         }
 
@@ -588,11 +588,6 @@ public final class PragmaticCqrsMetadataSteps {
         }
 
         @Override
-        public Mono<Void> saveCurrentGroupPermissionGrant(GroupPermissionGrantRow grant) {
-            return Mono.defer(() -> commands.saveCurrentGroupPermissionGrant(grant));
-        }
-
-        @Override
         public Mono<GovernedRepositoryMetadataRow> createGovernedRepositoryPending(
                 RepositoryRow repository,
                 GovernedRepositoryMetadataRow governanceMetadata) {
@@ -622,11 +617,11 @@ public final class PragmaticCqrsMetadataSteps {
         }
 
         @Override
-        public Mono<NamespacePath> findCurrentPermissionScope(
+        public Mono<GroupId> findCurrentPermissionGroup(
                 String principalId,
                 UUID repositoryId,
                 RepositoryPermission permission) {
-            return Mono.defer(() -> queries.findCurrentPermissionScope(
+            return Mono.defer(() -> queries.findCurrentPermissionGroup(
                     principalId, repositoryId, permission));
         }
 

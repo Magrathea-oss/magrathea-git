@@ -36,6 +36,8 @@ import works.magrathea.git.namespace.catalog.domain.RepositoryKind;
 import works.magrathea.git.namespace.catalog.domain.RepositoryName;
 import works.magrathea.git.namespace.catalog.domain.RepositoryState;
 import works.magrathea.git.namespace.catalog.domain.SubgroupScope;
+import works.magrathea.git.namespace.catalog.repository.application.CurrentGroupPermissionCommandRepository;
+import works.magrathea.git.namespace.catalog.repository.application.CurrentGroupPermissionGrantRow;
 import works.magrathea.git.namespace.catalog.repository.application.CurrentGroupPermissionQueryRepository;
 import works.magrathea.git.namespace.catalog.repository.application.CurrentRepositoryPermissionCommandRepository;
 import works.magrathea.git.namespace.catalog.repository.application.CurrentRepositoryPermissionGrantRow;
@@ -43,7 +45,6 @@ import works.magrathea.git.namespace.catalog.repository.application.CurrentRepos
 import works.magrathea.git.namespace.catalog.repository.application.CurrentRepositoryPushAuthorityQueryRepository;
 import works.magrathea.git.namespace.catalog.repository.application.CurrentRepositoryPushAuthorityRow;
 import works.magrathea.git.namespace.catalog.repository.application.GovernedRepositoryMetadataRow;
-import works.magrathea.git.namespace.catalog.repository.application.GroupPermissionGrantRow;
 import works.magrathea.git.namespace.catalog.repository.application.GroupRow;
 import works.magrathea.git.namespace.catalog.repository.application.LegacyRepositoryAdmissionRepository;
 import works.magrathea.git.namespace.catalog.repository.application.LegacyRepositoryMutationBlockReason;
@@ -70,6 +71,7 @@ public final class SqliteNamespaceCatalogAdapter
                 NamespaceCatalogQueryRepository,
                 NamespaceGroupCatalogCommandRepository,
                 NamespaceGroupCatalogQueryRepository,
+                CurrentGroupPermissionCommandRepository,
                 CurrentGroupPermissionQueryRepository,
                 CurrentRepositoryPermissionCommandRepository,
                 CurrentRepositoryPermissionQueryRepository,
@@ -95,6 +97,8 @@ public final class SqliteNamespaceCatalogAdapter
     private final Scheduler blockingScheduler;
     private final SqliteRepositoryDetailAccess repositoryDetailAccess =
             new SqliteRepositoryDetailAccess();
+    private final SqliteCurrentGroupPermissionAccess groupPermissionAccess =
+            new SqliteCurrentGroupPermissionAccess();
 
     public SqliteNamespaceCatalogAdapter(String jdbcUrl, int threadCap, int queueCap) {
         this(jdbcUrl, threadCap, queueCap, DEFAULT_BUSY_TIMEOUT_MILLISECONDS);
@@ -170,23 +174,6 @@ public final class SqliteNamespaceCatalogAdapter
                         )
                         """);
             statement.executeUpdate("""
-                        CREATE TABLE IF NOT EXISTS current_group_permission_grant (
-                            principal_id TEXT NOT NULL,
-                            permission_scope TEXT NOT NULL REFERENCES namespace_group(path),
-                            permission TEXT NOT NULL
-                                CHECK (permission IN (
-                                    'REPOSITORY_CREATE',
-                                    'REPOSITORY_READ')),
-                            PRIMARY KEY (principal_id, permission_scope, permission)
-                        )
-                        """);
-            statement.executeUpdate("""
-                        CREATE INDEX IF NOT EXISTS current_group_permission_scope_lookup
-                        ON current_group_permission_grant(
-                            permission_scope, permission, principal_id)
-                        """);
-            SqliteCurrentRepositoryPermissionGrantSchema.ensure(connection);
-            statement.executeUpdate("""
                         CREATE TABLE IF NOT EXISTS vanilla_repository_provisioning (
                             repository_id TEXT PRIMARY KEY
                                 REFERENCES catalog_repository(repository_id),
@@ -232,6 +219,8 @@ public final class SqliteNamespaceCatalogAdapter
                         CREATE INDEX IF NOT EXISTS namespace_group_catalog_parent_lookup
                         ON namespace_group_catalog(parent_group_id, slug)
                         """);
+            SqliteCurrentGroupPermissionGrantSchema.ensure(connection);
+            SqliteCurrentRepositoryPermissionGrantSchema.ensure(connection);
             // Complete-only Repository aggregate current state. Kind and state
             // deliberately have no defaults, and no legacy row is backfilled by
             // schema application: presence of this complete row is admission.
@@ -600,7 +589,9 @@ public final class SqliteNamespaceCatalogAdapter
             try (Connection connection = open(); PreparedStatement statement = connection.prepareStatement("""
                     SELECT group_id, slug, scope, parent_group_id, canonical_route
                     FROM namespace_group_catalog
-                    WHERE canonical_route = ?
+                    WHERE canonical_route = ? COLLATE BINARY
+                    ORDER BY group_id
+                    LIMIT 2
                     """)) {
                 statement.setString(1, path.canonicalPath());
                 try (ResultSet result = statement.executeQuery()) {
@@ -608,10 +599,14 @@ public final class SqliteNamespaceCatalogAdapter
                         return null;
                     }
                     String scope = result.getString("scope");
-                    if ("INSTALLATION_ROOT".equals(scope)) {
-                        return rootRowFrom(result);
+                    NamespaceGroupRow row = "INSTALLATION_ROOT".equals(scope)
+                            ? rootRowFrom(result)
+                            : subgroupRowFrom(result);
+                    if (result.next()) {
+                        throw new SQLException(
+                                "Current Group canonical-route resolution is ambiguous");
                     }
-                    return subgroupRowFrom(result);
+                    return row;
                 }
             }
         });
@@ -837,20 +832,50 @@ public final class SqliteNamespaceCatalogAdapter
     }
 
     @Override
-    public Mono<Void> saveCurrentGroupPermissionGrant(GroupPermissionGrantRow grant) {
+    public Mono<Void> saveCurrentGroupPermissionGrant(
+            CurrentGroupPermissionGrantRow grant) {
+        Objects.requireNonNull(grant, "grant");
         return blocking(() -> {
-            try (Connection connection = open(); PreparedStatement statement = connection.prepareStatement("""
-                    INSERT OR IGNORE INTO current_group_permission_grant(
-                        principal_id, permission_scope, permission)
+            try (Connection connection = open();
+                    PreparedStatement statement = connection.prepareStatement("""
+                    INSERT INTO current_group_permission_grant(
+                        principal_id, group_id, permission)
                     VALUES (?, ?, ?)
+                    ON CONFLICT(principal_id, group_id, permission) DO NOTHING
                     """)) {
                 statement.setString(1, grant.principalId());
-                statement.setString(2, grant.permissionScope().canonicalPath());
+                statement.setString(2, grant.groupId().value().toString());
                 statement.setString(3, grant.permission().name());
                 statement.executeUpdate();
             }
             return null;
         }).then();
+    }
+
+    @Override
+    public Mono<CurrentGroupPermissionGrantRow> findCurrentGroupPermission(
+            String principalId,
+            GroupId groupId,
+            RepositoryPermission permission) {
+        return blocking(() -> {
+            try (Connection connection = open()) {
+                return groupPermissionAccess.findExact(
+                        connection, principalId, groupId, permission);
+            }
+        });
+    }
+
+    @Override
+    public Mono<GroupId> findNearestCurrentGroupPermission(
+            String principalId,
+            GroupId targetGroupId,
+            RepositoryPermission permission) {
+        return blocking(() -> {
+            try (Connection connection = open()) {
+                return groupPermissionAccess.findNearest(
+                        connection, principalId, targetGroupId, permission);
+            }
+        });
     }
 
     @Override
@@ -1459,45 +1484,30 @@ public final class SqliteNamespaceCatalogAdapter
     }
 
     @Override
-    public Mono<NamespacePath> findCurrentPermissionScope(
+    public Mono<GroupId> findCurrentPermissionGroup(
             String principalId,
             UUID repositoryId,
             RepositoryPermission permission) {
+        Objects.requireNonNull(principalId, "principalId");
+        Objects.requireNonNull(repositoryId, "repositoryId");
+        Objects.requireNonNull(permission, "permission");
         return blocking(() -> {
-            try (Connection connection = open(); PreparedStatement statement = connection.prepareStatement("""
-                    WITH RECURSIVE repository_ancestor(
-                            permission_scope, parent_scope, distance) AS (
-                        SELECT repository_group.path, repository_group.parent_path, 0
-                        FROM catalog_repository repository
-                        JOIN namespace_group repository_group
-                          ON repository_group.path = repository.group_path
-                        WHERE repository.repository_id = ?
-                        UNION ALL
-                        SELECT parent_group.path, parent_group.parent_path,
-                               repository_ancestor.distance + 1
-                        FROM namespace_group parent_group
-                        JOIN repository_ancestor
-                          ON parent_group.path = repository_ancestor.parent_scope
-                    )
-                    SELECT repository_ancestor.permission_scope
-                    FROM repository_ancestor
-                    JOIN current_group_permission_grant permission_grant
-                      ON permission_grant.permission_scope =
-                         repository_ancestor.permission_scope
-                    WHERE permission_grant.principal_id = ?
-                      AND permission_grant.permission = ?
-                    ORDER BY repository_ancestor.distance ASC,
-                             repository_ancestor.permission_scope ASC
-                    LIMIT 1
-                    """)) {
-                statement.setString(1, repositoryId.toString());
-                statement.setString(2, principalId);
-                statement.setString(3, permission.name());
-                try (ResultSet result = statement.executeQuery()) {
-                    if (!result.next()) {
-                        return null;
-                    }
-                    return parsePath(result.getString("permission_scope"));
+            try (Connection connection = open()) {
+                connection.setAutoCommit(false);
+                try {
+                    GroupId parentGroupId = repositoryDetailAccess
+                            .resolveAuthorizationParent(
+                                    connection, new RepositoryId(repositoryId));
+                    GroupId grantedGroupId = groupPermissionAccess.findNearest(
+                            connection, principalId, parentGroupId, permission);
+                    connection.commit();
+                    return grantedGroupId;
+                } catch (SQLException failure) {
+                    rollbackPreservingOriginalFailure(connection, failure);
+                    throw failure;
+                } catch (RuntimeException failure) {
+                    rollbackPreservingOriginalFailure(connection, failure);
+                    throw failure;
                 }
             }
         });
@@ -1529,49 +1539,6 @@ public final class SqliteNamespaceCatalogAdapter
                             UUID.fromString(result.getString("repository_id")),
                             RepositoryPermission.valueOf(result.getString("permission")),
                             result.getString("write_state"));
-                }
-            }
-        });
-    }
-
-    @Override
-    public Mono<NamespacePath> findCurrentGroupPermissionScope(
-            String principalId,
-            NamespacePath targetGroupPath,
-            RepositoryPermission permission) {
-        return blocking(() -> {
-            try (Connection connection = open(); PreparedStatement statement = connection.prepareStatement("""
-                    WITH RECURSIVE group_ancestor(
-                            permission_scope, parent_scope, distance) AS (
-                        SELECT target_group.path, target_group.parent_path, 0
-                        FROM namespace_group target_group
-                        WHERE target_group.path = ?
-                        UNION ALL
-                        SELECT parent_group.path, parent_group.parent_path,
-                               group_ancestor.distance + 1
-                        FROM namespace_group parent_group
-                        JOIN group_ancestor
-                          ON parent_group.path = group_ancestor.parent_scope
-                    )
-                    SELECT group_ancestor.permission_scope
-                    FROM group_ancestor
-                    JOIN current_group_permission_grant permission_grant
-                      ON permission_grant.permission_scope =
-                         group_ancestor.permission_scope
-                    WHERE permission_grant.principal_id = ?
-                      AND permission_grant.permission = ?
-                    ORDER BY group_ancestor.distance ASC,
-                             group_ancestor.permission_scope ASC
-                    LIMIT 1
-                    """)) {
-                statement.setString(1, targetGroupPath.canonicalPath());
-                statement.setString(2, principalId);
-                statement.setString(3, permission.name());
-                try (ResultSet result = statement.executeQuery()) {
-                    if (!result.next()) {
-                        return null;
-                    }
-                    return parsePath(result.getString("permission_scope"));
                 }
             }
         });
