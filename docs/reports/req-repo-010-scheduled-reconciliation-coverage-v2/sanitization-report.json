@@ -1,0 +1,37 @@
+{
+  "algorithm": {
+    "absoluteLocations": "project and Maven-home paths replaced with stable placeholders",
+    "encoding": "strict UTF-8",
+    "lineEndings": "carriage returns removed; terminal LF state retained",
+    "lineOrder": "preserved; no line filtering, reordering, or truncation",
+    "sensitiveLiterals": "UUID-shaped values, fingerprints, encoded hosted identities, PHC values, and JDBC URLs replaced",
+    "whitespace": "tabs expanded to four spaces and trailing spaces removed"
+  },
+  "log": {
+    "id": "clean-dual-bdd-coverage",
+    "inputBytes": 234384,
+    "inputLfLines": 1580,
+    "inputSha256": "f82fcc92fcbb690b3222456224fb3f33a9589d2081a48a029619ad4a2b751955",
+    "outputBytes": 223108,
+    "outputLfLines": 1580,
+    "outputPath": "00-clean-dual-bdd-coverage.log",
+    "outputSha256": "371698b3506b8458266f94a3b90d8583847a79848fdf528d5fe70f398e8694f7",
+    "sourceLabel": "req-repo-010-coverage-v2-clean-verify.raw.log",
+    "terminalLfRetained": true,
+    "transformations": {
+      "ansiSequencesRemoved": 0,
+      "carriageReturnsRemoved": 1,
+      "fingerprintReplacements": 7,
+      "hostedIdentityReplacements": 7,
+      "jdbcReplacements": 0,
+      "mavenHomeReplacements": 56,
+      "phcReplacements": 0,
+      "privateHomeReplacements": 0,
+      "projectRootReplacements": 220,
+      "tabCharactersExpanded": 0,
+      "trailingWhitespaceCharactersRemoved": 280,
+      "uuidReplacements": 93
+    }
+  },
+  "schemaVersion": 1
+}

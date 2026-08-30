@@ -1,0 +1,61 @@
+{
+  "algorithms": {
+    "bytes": "exact file length",
+    "digest": "SHA-256",
+    "lines": "count of LF bytes"
+  },
+  "entries": [
+    {
+      "bytes": 223108,
+      "lines": 1580,
+      "path": "00-clean-dual-bdd-coverage.log",
+      "sha256": "371698b3506b8458266f94a3b90d8583847a79848fdf528d5fe70f398e8694f7"
+    },
+    {
+      "bytes": 1521,
+      "lines": 16,
+      "path": "README.md",
+      "sha256": "86ad4da8d801cd95af1223a9b917253442f56bf5813a3fb253ed4908ac3f9df0"
+    },
+    {
+      "bytes": 33469,
+      "lines": 998,
+      "path": "coverage-receipt.json",
+      "sha256": "0077979ebdba556ce933b2c128c9db1ba5a881422bcfa39819bd6643fa510d64"
+    },
+    {
+      "bytes": 6464,
+      "lines": 77,
+      "path": "coverage-summary.md",
+      "sha256": "5068a3a0afacce37d0f6f8cce43506ed18e23191016752dfae5e81a525f16705"
+    },
+    {
+      "bytes": 1461,
+      "lines": 37,
+      "path": "sanitization-report.json",
+      "sha256": "d24619ca1ece1db03fe9e59efe41402dffca3a6171ce63c1bfcf7774a7e880e5"
+    },
+    {
+      "bytes": 12555,
+      "lines": 258,
+      "path": "validate-manifest.py",
+      "sha256": "02b11df3e4f1cfdad4b30912e10c8f73bf829151eb136dea2441964074502be0"
+    }
+  ],
+  "excludedSelfReferentialFiles": [
+    "manifest.json",
+    "manifest-validation-1.json",
+    "manifest-validation-2.json"
+  ],
+  "manifestScope": "Hash, byte, and LF-line inventory for the bounded sanitized clean-reproducible coverage v2 payload",
+  "schemaVersion": 1,
+  "source": {
+    "commit": "ee45f2070221430f08d70c4cfe543f76471fd455",
+    "featureSha256": "28639025bf5eef84899a52d69e8308496517d9a3deffae5b86772c715fc4a8ce",
+    "historicalCoverageV1ManifestSha256": "eea75cc932e6370097804e52d6970231d06d85aefd84bf2441c3162ec61b600e",
+    "productionCommit": "34469f462026482d50455bc308692820f1154885",
+    "productionTree": "7439246336096c149a0398113cd873fdc7d1e181",
+    "technicalBundleManifestSha256": "54ba072764b439599896ea919c4679b012d3056a0e4eb27fc6654e492a6376ae",
+    "tree": "7e21a5c5de4f8e0b2cc362e766c6ca8ea388f5b9"
+  }
+}
