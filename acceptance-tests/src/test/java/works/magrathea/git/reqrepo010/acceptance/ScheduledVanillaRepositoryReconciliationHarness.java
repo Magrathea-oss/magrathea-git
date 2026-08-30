@@ -904,9 +904,10 @@ final class ScheduledVanillaRepositoryReconciliationHarness implements AutoClose
                 "Reconciliation batched, overlapped, resubscribed, or exceeded 0..1 cardinality");
         byte[] reconcilerBytes = classBytes(VanillaRepositoryStartupReconciler.class);
         String reconcilerSymbols = new String(reconcilerBytes, StandardCharsets.ISO_8859_1);
-        require(Stream.of("block", "blockLast", "subscribe", "collectList", "Flux")
-                        .noneMatch(reconcilerSymbols::contains),
-                "Application reconciliation acquired blocking, subscription, or batch behavior");
+        require(Stream.of("block", "blockLast", "subscribe", "collectList")
+                        .noneMatch(reconcilerSymbols::contains)
+                        && integerField(lifecycle, "maximumCandidatesPerCycle") == 1,
+                "Default reconciliation acquired blocking/subscription behavior or selected batch mode");
         String lifecycleSymbols = new String(
                 classBytes(lifecycle.getClass()), StandardCharsets.ISO_8859_1);
         require(Stream.of(
@@ -1746,6 +1747,16 @@ final class ScheduledVanillaRepositoryReconciliationHarness implements AutoClose
             return (Scheduler) value;
         } catch (ReflectiveOperationException failure) {
             throw new AssertionError("Cannot inspect lifecycle scheduler", failure);
+        }
+    }
+
+    private static int integerField(Object target, String fieldName) {
+        try {
+            Field field = target.getClass().getDeclaredField(fieldName);
+            field.setAccessible(true);
+            return field.getInt(target);
+        } catch (ReflectiveOperationException failure) {
+            throw new AssertionError("Cannot inspect lifecycle integer", failure);
         }
     }
 

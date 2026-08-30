@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "requirementId": "REQ-REPO-011",
+  "result": "PASS",
+  "scope": [
+    "README.md",
+    "focused-green-run-1.log",
+    "focused-green-run-2.log",
+    "fully-bound-red-receipt.json",
+    "fully-bound-red.log",
+    "verification-receipt.json"
+  ],
+  "transformations": [
+    "Replaced the private project root with <PROJECT_ROOT> in retained logs.",
+    "Replaced the private Maven repository root with <MAVEN_REPOSITORY> in retained logs.",
+    "Removed carriage-return progress control bytes from retained GREEN logs."
+  ],
+  "rules": {
+    "privateHomePath": 0,
+    "temporaryRootPath": 0,
+    "jdbcUrl": 0,
+    "phcCredentialValue": 0,
+    "authorizationHeaderValue": 0,
+    "credentialAssignment": 0,
+    "privateKeyMaterial": 0,
+    "ansiEscape": 0,
+    "carriageReturn": 0
+  },
+  "notes": [
+    "Pinned requirement fixture identifiers and fingerprints remain because they are public deterministic test data, not credentials or runtime recovery authority.",
+    "The RED log retains the bounded test failure stack needed to prove chronology; production operational messages themselves contain only sanitized outcome classes."
+  ]
+}

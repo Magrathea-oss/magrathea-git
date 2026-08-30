@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "requirementId": "REQ-REPO-011",
+  "baselineId": "BL-REPOSITORY-BOUNDED-BATCH-RECONCILIATION-v1",
+  "classification": "MEANINGFUL_PRODUCTION_RED",
+  "result": "EXPECTED_RED_CONFIRMED",
+  "productionEditBoundary": "BEFORE_PRODUCTION_EDITS",
+  "baseCommit": "16061989e4821c9841d20a1e80bfa991fb5780f1",
+  "baseTree": "bec7e26945e20a65718d4e0a5a26510de291310b",
+  "command": "./mvnw -q -pl acceptance-tests -am -Dtest=ReqRepo011AcceptanceTest -Dsurefire.failIfNoSpecifiedTests=false test",
+  "exitCode": 1,
+  "cucumber": {
+    "scenarios": 1,
+    "failedScenarios": 1,
+    "concreteSteps": 40,
+    "passedStepsBeforeFailure": 14,
+    "failedSteps": 1,
+    "skippedSteps": 25,
+    "undefinedSteps": 0
+  },
+  "failure": {
+    "step": "cycle 1 begins immediately through one finite cold batch Flux that emits from zero through two post-commit READY results",
+    "message": "Configured maximum 2 cannot perform required cycle-1 A then B progression; observed lookups=1, candidates=[A], outcome=SINGLE_READY",
+    "meaning": "The supplied maximum 2 reaches the existing production lifecycle, but current production executes only the unchanged REQ-REPO-010 one-candidate Mono and therefore cannot attempt B in cycle 1."
+  },
+  "evidence": {
+    "sanitizedLog": "fully-bound-red.log",
+    "sanitizedLogSha256": "7e5730f95d64f55ae50c83de6a2feec51074cd669b9a4567be975eda99c2afb2",
+    "ephemeralProducerLogSha256": "1f4cc15e8734a03bfa24a6f0641d8049b3209d5bbcb10cb4aa79c0d5e11eacd",
+    "credentialsFound": false,
+    "privateAbsolutePathsFoundAfterSanitization": false
+  },
+  "sourceHashes": {
+    "baseline": "30f63e454c91eac033f66c4562e0c24e6ee7c7beb4fb056eb5116a54d098665e",
+    "feature": "c292333139f844f2f6fb7a4e8560a2a361ee8697948cc02427cbf254381e9987",
+    "runner": "190bb186843f09ec49cc1d2623dee8b7ad05fccaa21a7f5bced78516093df40c",
+    "harness": "2eddd6305023e9568a498703d34f06ccab2e20c17fd2e4ff6dd4988b48b3208a",
+    "steps": "f53cb45338ffcf7cd7b8c5e39763bb30c297de5e3c1ef7306616c576c3c7bd0d"
+  },
+  "productionPreEditHashes": {
+    "bootstrap-application/src/main/java/works/magrathea/git/bootstrap/LocalAuthenticationProperties.java": "e07907fe19a548d9ba6beeb0ad9386c02614b8d3aae5189c9645b96c04ca1488",
+    "bootstrap-application/src/main/java/works/magrathea/git/bootstrap/LocalAuthenticationConfiguration.java": "cc7fd7fc40991f862e85f3ada2325b1ee620f6e1dd7f9b9020b7042a5f7fb072",
+    "bootstrap-application/src/main/java/works/magrathea/git/bootstrap/VanillaRepositoryStartupReconciliationLifecycle.java": "3cfb982b6646738bd646fd8b4a4adff05fc7dee0851fca99eb8f2116d95812c3",
+    "namespace-catalog-reactive-application/src/main/java/works/magrathea/git/namespace/catalog/application/VanillaRepositoryStartupReconciler.java": "8a00c19ec015c3be7c5852034de9e647cd56d0b94fb4b4e9aea1681d05d8103c"
+  }
+}

@@ -460,12 +460,14 @@ final class SeparateJvmRepositoryRecoveryHarness implements AutoCloseable {
     }
 
     void requireRemainingScopeExcluded() {
-        List<String> methods = Stream.of(VanillaRepositoryStartupReconciler.class
+        Set<String> methods = Stream.of(VanillaRepositoryStartupReconciler.class
                         .getDeclaredMethods())
                 .filter(method -> !method.isSynthetic())
                 .map(java.lang.reflect.Method::getName)
-                .toList();
-        require(methods.equals(List.of("reconcileOnce"))
+                .collect(java.util.stream.Collectors.toUnmodifiableSet());
+        require(methods.equals(Set.of("reconcileOnce", "reconcileBatch"))
+                        && childB.receipt().discoverySubscriptions() == 1
+                        && childB.receipt().discoveryCandidates() == 1
                         && childA.oracleArgumentCount() == 4
                         && childB.oracleArgumentCount() == 4
                         && childA.environmentKeys().equals(Set.of("LANG", "LC_ALL", "TZ"))

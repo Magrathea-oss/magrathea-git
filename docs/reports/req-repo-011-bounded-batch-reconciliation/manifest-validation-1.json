@@ -1,0 +1,8 @@
+{
+  "findings": [],
+  "manifestSha256": "18553dcc758cdfb52a779769d1dfe6d5f70ca1d44ce8cc568b285e3c0cb6dd27",
+  "requirementId": "REQ-REPO-011",
+  "result": "PASS",
+  "schemaVersion": 1,
+  "validatedPayloadCount": 8
+}

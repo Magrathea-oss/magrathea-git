@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "requirementId": "REQ-REPO-011",
+  "result": "PASS_CANDIDATE",
+  "sourceBoundary": {
+    "baseCommit": "16061989e4821c9841d20a1e80bfa991fb5780f1",
+    "baseTree": "bec7e26945e20a65718d4e0a5a26510de291310b",
+    "baselineId": "BL-REPOSITORY-BOUNDED-BATCH-RECONCILIATION-v1",
+    "baselineSha256": "30f63e454c91eac033f66c4562e0c24e6ee7c7beb4fb056eb5116a54d098665e",
+    "featureSha256": "c292333139f844f2f6fb7a4e8560a2a361ee8697948cc02427cbf254381e9987",
+    "declaredStatus": "not-implemented"
+  },
+  "entries": [
+    {
+      "path": "README.md",
+      "sha256": "edd3898b4fcf970843409e165b20fe53cedbc0c4a43b200358ad03d3640f8e90",
+      "bytes": 3353,
+      "lines": 45
+    },
+    {
+      "path": "focused-green-run-1.log",
+      "sha256": "1f17dd13c4cd6554732dc64132ba006f0099906538bf959312804d15432fbfc7",
+      "bytes": 38962,
+      "lines": 157
+    },
+    {
+      "path": "focused-green-run-2.log",
+      "sha256": "987f9941853266a966deecd0b9d2c9382b7aaa1b721844428fd63f2250420fa5",
+      "bytes": 38962,
+      "lines": 157
+    },
+    {
+      "path": "fully-bound-red-receipt.json",
+      "sha256": "9aa4e7f882201bc1e635aeeb3cd03cce1871b5a9e17e7561513aadce0f102cb3",
+      "bytes": 2828,
+      "lines": 46
+    },
+    {
+      "path": "fully-bound-red.log",
+      "sha256": "7e5730f95d64f55ae50c83de6a2feec51074cd669b9a4567be975eda99c2afb2",
+      "bytes": 42985,
+      "lines": 194
+    },
+    {
+      "path": "sanitization-report.json",
+      "sha256": "dae25537647a65e213dda301e9330c176cb6645a687632fcdc0e0c5f8226158a",
+      "bytes": 1161,
+      "lines": 33
+    },
+    {
+      "path": "validate-manifest.py",
+      "sha256": "39cbbeffe2f902bb4dbd2a6c6b38c3bfceb065d537a5c2f08054dda035bd2358",
+      "bytes": 12597,
+      "lines": 291
+    },
+    {
+      "path": "verification-receipt.json",
+      "sha256": "06e40b93031a3d9b0f9e9f09cf70da1563159ed7b89175614eb5bf7b7946394e",
+      "bytes": 8374,
+      "lines": 178
+    }
+  ],
+  "excludedFromSelfHash": [
+    "manifest.json",
+    "manifest-validation-1.json",
+    "manifest-validation-2.json"
+  ],
+  "datasetRecordingRequested": false,
+  "datasetWriterStatus": "NOT_APPLICABLE_STORY_DRIVEN"
+}

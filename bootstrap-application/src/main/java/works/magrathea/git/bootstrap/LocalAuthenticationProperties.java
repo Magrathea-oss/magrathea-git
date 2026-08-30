@@ -6,6 +6,7 @@ import java.time.Duration;
 import java.util.Objects;
 import java.util.UUID;
 import org.springframework.boot.context.properties.ConfigurationProperties;
+import org.springframework.boot.context.properties.bind.DefaultValue;
 
 /** Runtime assembly values for the explicitly enabled LOCAL authentication mode. */
 @ConfigurationProperties("magrathea.local-authentication")
@@ -23,7 +24,10 @@ public record LocalAuthenticationProperties(
 
     private static final ReconciliationSchedule DEFAULT_RECONCILIATION_SCHEDULE =
             new ReconciliationSchedule(
-                    Duration.ofSeconds(30), Duration.ofMinutes(5), new Capacity(1, 1));
+                    Duration.ofSeconds(30),
+                    Duration.ofMinutes(5),
+                    new Capacity(1, 1),
+                    1);
 
     Capacity effectiveTokenValidation() {
         return tokenValidation == null ? signing : tokenValidation;
@@ -35,13 +39,21 @@ public record LocalAuthenticationProperties(
                 : vanillaRepositoryReconciliation;
     }
 
-    /** Immutable fixed-delay, cycle-deadline, and timing-capacity runtime configuration. */
+    /** Immutable cadence, whole-cycle deadline, batch limit, and timing-capacity configuration. */
     public record ReconciliationSchedule(
-            Duration fixedDelay, Duration maximumCycleDuration, Capacity timing) {
+            Duration fixedDelay,
+            Duration maximumCycleDuration,
+            Capacity timing,
+            @DefaultValue("1") int maximumCandidatesPerCycle) {
         public ReconciliationSchedule {
             requirePositiveFinite(fixedDelay, "fixed delay");
             requirePositiveFinite(maximumCycleDuration, "maximum cycle duration");
             Objects.requireNonNull(timing, "timing");
+            if (maximumCandidatesPerCycle < 1 || maximumCandidatesPerCycle > 32) {
+                throw new IllegalArgumentException(
+                        "Repository reconciliation maximum candidates per cycle "
+                                + "must be between 1 and 32");
+            }
         }
 
         private static void requirePositiveFinite(Duration duration, String subject) {

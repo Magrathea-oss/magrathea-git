@@ -39,6 +39,7 @@ import org.eclipse.jgit.storage.file.FileRepositoryBuilder;
 import org.springframework.boot.SpringApplication;
 import org.springframework.context.ConfigurableApplicationContext;
 import org.springframework.context.support.GenericApplicationContext;
+import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 import reactor.core.publisher.Signal;
 import works.magrathea.git.bootstrap.LocalGroupCatalogAuthorizationPort;
@@ -696,12 +697,16 @@ final class VanillaRepositoryStartupReconciliationHarness implements AutoCloseab
 
     void requireRemainingScopeExcluded() {
         Class<?> reconcilerType = requiredClass(RECONCILER_CLASS);
-        require(Stream.of(reconcilerType.getDeclaredMethods())
-                        .filter(method -> !method.isSynthetic())
-                        .map(Method::getName)
-                        .toList()
-                        .equals(List.of("reconcileOnce")),
-                "The bounded reconciler exposes scheduling, polling, or batching behavior");
+        Map<String, Class<?>> operations = Stream.of(reconcilerType.getDeclaredMethods())
+                .filter(method -> !method.isSynthetic())
+                .collect(java.util.stream.Collectors.toUnmodifiableMap(
+                        Method::getName, Method::getReturnType));
+        require(operations.equals(Map.of(
+                                "reconcileOnce", Mono.class,
+                                "reconcileBatch", Flux.class))
+                        && freshProbe.discoveryCandidates.size() == 1
+                        && freshProbe.applicationResultSignals.get() == 1,
+                "The startup scenario used batching or exposed a scheduling/polling operation");
         require(Stream.of(reconcilerType.getAnnotations())
                         .noneMatch(annotation -> annotation.annotationType().getName()
                                 .contains("web.bind.annotation")),

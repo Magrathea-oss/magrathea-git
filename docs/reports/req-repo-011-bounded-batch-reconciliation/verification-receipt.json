@@ -1,0 +1,178 @@
+{
+  "schemaVersion": 1,
+  "requirementId": "REQ-REPO-011",
+  "result": "PASS",
+  "status": "implemented-not-promoted",
+  "sourceBoundary": {
+    "baseCommit": "16061989e4821c9841d20a1e80bfa991fb5780f1",
+    "baseTree": "bec7e26945e20a65718d4e0a5a26510de291310b",
+    "baselineId": "BL-REPOSITORY-BOUNDED-BATCH-RECONCILIATION-v1",
+    "baselineSha256": "30f63e454c91eac033f66c4562e0c24e6ee7c7beb4fb056eb5116a54d098665e",
+    "featureSha256": "c292333139f844f2f6fb7a4e8560a2a361ee8697948cc02427cbf254381e9987",
+    "declaredStatus": "not-implemented",
+    "promotionPerformed": false
+  },
+  "redEvidence": {
+    "classification": "MEANINGFUL_PRODUCTION_RED",
+    "sanitizedLog": "fully-bound-red.log",
+    "sanitizedLogSha256": "7e5730f95d64f55ae50c83de6a2feec51074cd669b9a4567be975eda99c2afb2",
+    "receipt": "fully-bound-red-receipt.json",
+    "receiptSha256": "9aa4e7f882201bc1e635aeeb3cd03cce1871b5a9e17e7561513aadce0f102cb3",
+    "scenarioCount": 1,
+    "concreteStepCount": 40,
+    "undefinedStepCount": 0,
+    "passedBeforeFailure": 14,
+    "failure": "Configured maximum 2 cannot perform required cycle-1 A then B progression; observed lookups=1, candidates=[A], outcome=SINGLE_READY"
+  },
+  "focusedPasses": [
+    {
+      "sequence": 1,
+      "command": "./mvnw -q -pl acceptance-tests -am -Dtest=ReqRepo011AcceptanceTest -Dsurefire.failIfNoSpecifiedTests=false test",
+      "exitCode": 0,
+      "result": "PASS",
+      "scenarios": 1,
+      "steps": 40,
+      "sanitizedLog": "focused-green-run-1.log",
+      "sanitizedLogSha256": "1f17dd13c4cd6554732dc64132ba006f0099906538bf959312804d15432fbfc7",
+      "ephemeralProducerLogSha256": "d972cb589dce34de448f0840e5692cf2685a994eead207eb100170c39eb02bd6"
+    },
+    {
+      "sequence": 2,
+      "command": "./mvnw -q -pl acceptance-tests -am -Dtest=ReqRepo011AcceptanceTest -Dsurefire.failIfNoSpecifiedTests=false test",
+      "exitCode": 0,
+      "result": "PASS",
+      "scenarios": 1,
+      "steps": 40,
+      "sanitizedLog": "focused-green-run-2.log",
+      "sanitizedLogSha256": "987f9941853266a966deecd0b9d2c9382b7aaa1b721844428fd63f2250420fa5",
+      "ephemeralProducerLogSha256": "3d8b4c35d486ef6ec3054fff5a2c65168f80d6162d29787d88c46b514cd71fdd"
+    }
+  ],
+  "runtimeEvidence": {
+    "matchingReadyEvents": 1,
+    "outerRecurringSubscriptions": 1,
+    "cyclesStarted": 3,
+    "lookupSubscriptions": 5,
+    "completionAttempts": {"A": 1, "B": 2, "C": 1},
+    "currentStableParentAuthorizations": 8,
+    "realUuidOnlyJgitVerifications": 4,
+    "committedAndEmittedReadyResults": 3,
+    "maximumCandidateCompletionsInFlight": 1,
+    "maximumCyclesInFlight": 1,
+    "overlappingCycles": 0,
+    "deadlineOutcomes": 0,
+    "cycleOutcomes": ["FAILED_SAFELY", "COMPLETED", "EMPTY"],
+    "pendingCycle4ObservedAfterClose": false
+  },
+  "verification": [
+    {
+      "sequence": 1,
+      "id": "focused-req-repo-011-pass-1",
+      "exitCode": 0,
+      "result": "PASS",
+      "ephemeralLogSha256": "d972cb589dce34de448f0840e5692cf2685a994eead207eb100170c39eb02bd6",
+      "scenarios": 1,
+      "steps": 40
+    },
+    {
+      "sequence": 2,
+      "id": "focused-req-repo-010-default-one",
+      "command": "./mvnw -q -pl acceptance-tests -am -Dtest=ReqRepo010AcceptanceTest -Dsurefire.failIfNoSpecifiedTests=false test",
+      "exitCode": 0,
+      "result": "PASS",
+      "ephemeralLogSha256": "3567ae9e781afada3c0bf5273bac3449300fb8b5e7c175298dc150e438f49f0f",
+      "scenarios": 1,
+      "steps": 56
+    },
+    {
+      "sequence": 3,
+      "id": "combined-recovery-regression",
+      "command": "./mvnw -q -pl acceptance-tests -am -Dtest=ReqRepo005AcceptanceTest,ReqRepo008AcceptanceTest,ReqRepo009AcceptanceTest,ReqRepo010AcceptanceTest,ReqRepo011AcceptanceTest,ReqSqlite011AcceptanceTest,ReqSqlite012AcceptanceTest -Dsurefire.failIfNoSpecifiedTests=false test",
+      "exitCode": 0,
+      "result": "PASS",
+      "ephemeralLogSha256": "a46f5148acc1fea7ed86d728d2dfbbdeaeac02c94901f761c6441927335d8b3f",
+      "scenarios": 7,
+      "steps": 245
+    },
+    {
+      "sequence": 4,
+      "id": "full-26-project-test-compile",
+      "command": "./mvnw -q test-compile",
+      "exitCode": 0,
+      "result": "PASS",
+      "ephemeralLogSha256": "64abf27f79ebff13709f6f521756d2fb2eeb0c43ca8c60d9c74b87ffa4a932ea",
+      "reactorProjects": 26
+    },
+    {
+      "sequence": 5,
+      "id": "affected-reactor-verify",
+      "command": "./mvnw -q -pl namespace-catalog-reactive-application,bootstrap-application,acceptance-tests -am verify",
+      "exitCode": 0,
+      "result": "PASS",
+      "ephemeralLogSha256": "14595bf012eaf9f0e4f0a5a8dc059e52ee6767b94d1b049fd3726e8f20fa9201",
+      "cucumberScenarios": 173,
+      "cucumberSteps": 2254
+    },
+    {
+      "sequence": 6,
+      "id": "full-unfiltered-reactor-verify",
+      "command": "./mvnw -q verify",
+      "exitCode": 0,
+      "result": "PASS",
+      "ephemeralLogSha256": "26776efbad5874773d86ebc902aef18356284f4725f890450dfe8214285db7b2",
+      "cucumberScenarios": 173,
+      "cucumberSteps": 2254
+    },
+    {
+      "sequence": 7,
+      "id": "focused-req-repo-011-pass-2",
+      "exitCode": 0,
+      "result": "PASS",
+      "ephemeralLogSha256": "3d8b4c35d486ef6ec3054fff5a2c65168f80d6162d29787d88c46b514cd71fdd",
+      "scenarios": 1,
+      "steps": 40
+    }
+  ],
+  "architectureChecks": {
+    "findNextCandidateCardinality": "Mono 0..1 unchanged",
+    "reconcileOnceCardinality": "Mono 0..1 unchanged",
+    "batchCardinality": "finite Flux 0..N with N in 2..32",
+    "noPrefetchConcat": true,
+    "emptyStopsEarly": true,
+    "immediateErrorStopsBatch": true,
+    "resultCollection": false,
+    "internalApplicationSubscribe": false,
+    "productionSubscribeSites": 1,
+    "productionSubscribeOwner": "VanillaRepositoryStartupReconciliationLifecycle",
+    "blockingCallsAdded": false,
+    "persistenceMechanismAdded": false,
+    "schedulerOrTimerAdded": false,
+    "refactorKitDiagnostics": "TOOL_LIMITATION_UNRELATED_JAVASPEC_CLASSPATH_ERRORS",
+    "mavenCompilerAndVerify": "PASS"
+  },
+  "coverage": {
+    "cleanCommandRun": false,
+    "coverageRunPerformed": false,
+    "coverageClaimMade": false,
+    "status": "PENDING_JAVA_COVERAGE_TOOL"
+  },
+  "implementationProvenance": {
+    "implementationPromptVersion": "bdd-java-story-driven-v6",
+    "workflowName": "bdd-java",
+    "captureMode": "UNAVAILABLE",
+    "datasetRecordingRequested": false,
+    "datasetWriterStatus": "NOT_APPLICABLE_STORY_DRIVEN"
+  },
+  "postEditSourceHashes": {
+    "acceptance-tests/src/test/java/works/magrathea/git/acceptance/ReqRepo011AcceptanceTest.java": "190bb186843f09ec49cc1d2623dee8b7ad05fccaa21a7f5bced78516093df40c",
+    "acceptance-tests/src/test/java/works/magrathea/git/reqrepo008/acceptance/VanillaRepositoryStartupReconciliationHarness.java": "893b49a74b95821ff342e382ffc2a578f8e7607258fb16e6f274c4467085dc1a",
+    "acceptance-tests/src/test/java/works/magrathea/git/reqrepo009/acceptance/SeparateJvmRepositoryRecoveryHarness.java": "77955f3711d00c7271b78c82c086ef59f78f649ee46a5dc9805ee46a0d5ab41b",
+    "acceptance-tests/src/test/java/works/magrathea/git/reqrepo010/acceptance/ScheduledVanillaRepositoryReconciliationHarness.java": "201e47664741e9c538cb81996e6f397fe87be6ec0a58bda1795178b22f67de4c",
+    "acceptance-tests/src/test/java/works/magrathea/git/reqrepo011/acceptance/BoundedBatchRepositoryReconciliationHarness.java": "4c44e3dd6710161fa817d4ae0b9abf5b3e20af278675d1597a90807a6477f600",
+    "acceptance-tests/src/test/java/works/magrathea/git/reqrepo011/acceptance/BoundedBatchRepositoryReconciliationSteps.java": "f53cb45338ffcf7cd7b8c5e39763bb30c297de5e3c1ef7306616c576c3c7bd0d",
+    "bootstrap-application/src/main/java/works/magrathea/git/bootstrap/LocalAuthenticationConfiguration.java": "8cdde357b3bb3aa06c929ef38ef71236838c81eedffe921b961755f9693d0973",
+    "bootstrap-application/src/main/java/works/magrathea/git/bootstrap/LocalAuthenticationProperties.java": "06297bbd51a348783d0ab9401289a52c0e1afc814c3db82f691f747b6d274aba",
+    "bootstrap-application/src/main/java/works/magrathea/git/bootstrap/VanillaRepositoryStartupReconciliationLifecycle.java": "49e4498e61942d9c5676134ffc759ecb8ccc64313cb74280cf242a57ff3cdc41",
+    "namespace-catalog-reactive-application/src/main/java/works/magrathea/git/namespace/catalog/application/VanillaRepositoryStartupReconciler.java": "5ce42ac9d3ecd0d3004e428bc73069e824b340a67a2d5ba1fb00bea8094fcce5"
+  }
+}

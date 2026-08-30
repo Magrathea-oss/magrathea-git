@@ -397,6 +397,7 @@ public class LocalAuthenticationConfiguration {
                 reconciler,
                 schedule.fixedDelay(),
                 schedule.maximumCycleDuration(),
+                schedule.maximumCandidatesPerCycle(),
                 timing.threadCap(),
                 timing.queueCap());
     }
