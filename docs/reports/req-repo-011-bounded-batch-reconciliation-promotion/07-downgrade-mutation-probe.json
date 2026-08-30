@@ -1,0 +1,14 @@
+{
+  "canonicalFeatureSha256": "13b9566ad98dd8f043e4403f0a2c8ada0403fc48b92966529918ddb249b470bd",
+  "canonicalGateAccepted": true,
+  "canonicalScopedBlockSha256": "3c34bb6a1e2dcc36c553f32dc8c2dcddedbc26bc84c2c02ed35b808b8f81c826",
+  "mutatedGateAccepted": false,
+  "mutatedGateRejected": true,
+  "mutatedScopedBlockSha256": "a71c584c2bbf5de4643e5ed9b169b94e1a66ae2a5af5fdd368666ac5069c713e",
+  "mutatedStatus": "not-implemented",
+  "probe": "IN_MEMORY_STATUS_DOWNGRADE",
+  "requirementId": "REQ-REPO-011",
+  "result": "PASS",
+  "schemaVersion": 1,
+  "trackedFilesWritten": false
+}

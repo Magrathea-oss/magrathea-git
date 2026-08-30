@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 1,
+  "requirementId": "REQ-REPO-011",
+  "result": "PASS",
+  "rawCapturesRetainedInBundle": false,
+  "transformations": [
+    {
+      "rawCapture": "01-focused-req-repo-011.final.raw.log",
+      "rawSha256": "32c2b1b6815abd15e252bee860efacf33bf2fec74e2060d294a882785d92c2d3",
+      "rawBytes": 37046,
+      "rawLfLines": 156,
+      "sanitizedOutput": "01-focused-req-repo-011.log",
+      "sanitizedSha256": "a58d16b61b24c6e14e00a6bdfc76c476ae13e8f72e45de04c32648139a7b493e",
+      "sanitizedBytes": 36980,
+      "sanitizedLfLines": 157,
+      "replacementCounts": {
+        "projectRoot": 2,
+        "mavenRepository": 2,
+        "carriageReturn": 1,
+        "ansiSequence": 0
+      }
+    },
+    {
+      "rawCapture": "02-combined-seven-runners.final.raw.log",
+      "rawSha256": "5cdbbff0522c161bebf406414990db5223db302cfb0f9086a54bc0575ebd3079",
+      "rawBytes": 160585,
+      "rawLfLines": 552,
+      "sanitizedOutput": "02-combined-seven-runners.log",
+      "sanitizedSha256": "ade63317b2a111a18bac34991ccc5c55380d9f6491b685f2fc939bccf15f0886",
+      "sanitizedBytes": 160519,
+      "sanitizedLfLines": 553,
+      "replacementCounts": {
+        "projectRoot": 2,
+        "mavenRepository": 2,
+        "carriageReturn": 1,
+        "ansiSequence": 0
+      }
+    },
+    {
+      "rawCapture": "03-reactor-test-compile.final.raw.log",
+      "rawSha256": "447911a7cdcb54a7c4d06ca5732368f8ce5f3473db778df3ab252d01f89773b4",
+      "rawBytes": 1823,
+      "rawLfLines": 34,
+      "sanitizedOutput": "03-reactor-test-compile.log",
+      "sanitizedSha256": "9a45f407f8211fd21462f0a082f00660f374eca9bb91e4ad5fc3d72e56d7e1cc",
+      "sanitizedBytes": 1757,
+      "sanitizedLfLines": 35,
+      "replacementCounts": {
+        "projectRoot": 2,
+        "mavenRepository": 1,
+        "carriageReturn": 1,
+        "ansiSequence": 0
+      }
+    },
+    {
+      "rawCapture": "04-official-inventory.final.raw.json",
+      "rawSha256": "c1b1d4b54256579e53528ee0c132daf105785a5f3a3459f4d1866056c866d95b",
+      "rawBytes": 897,
+      "rawLfLines": 24,
+      "sanitizedOutput": "04-official-inventory.json",
+      "sanitizedSha256": "c1b1d4b54256579e53528ee0c132daf105785a5f3a3459f4d1866056c866d95b",
+      "sanitizedBytes": 897,
+      "sanitizedLfLines": 24,
+      "replacementCounts": {
+        "projectRoot": 0,
+        "mavenRepository": 0,
+        "carriageReturn": 0,
+        "ansiSequence": 0
+      }
+    },
+    {
+      "rawCapture": "05-historical-technical-validation.final.raw.json",
+      "rawSha256": "08b6f1a40c2219209b8a4d686bbed7a5d65dd862f9a8628f8efc3a1bf0eb2cbc",
+      "rawBytes": 216,
+      "rawLfLines": 8,
+      "sanitizedOutput": "05-historical-technical-validation.json",
+      "sanitizedSha256": "08b6f1a40c2219209b8a4d686bbed7a5d65dd862f9a8628f8efc3a1bf0eb2cbc",
+      "sanitizedBytes": 216,
+      "sanitizedLfLines": 8,
+      "replacementCounts": {
+        "projectRoot": 0,
+        "mavenRepository": 0,
+        "carriageReturn": 0,
+        "ansiSequence": 0
+      }
+    },
+    {
+      "rawCapture": "06-historical-coverage-validation.final.raw.json",
+      "rawSha256": "96638a82cd9f2bb9cd2b7e01c302276563aae3531c39fd2709460186897c02b6",
+      "rawBytes": 457,
+      "rawLfLines": 16,
+      "sanitizedOutput": "06-historical-coverage-validation.json",
+      "sanitizedSha256": "96638a82cd9f2bb9cd2b7e01c302276563aae3531c39fd2709460186897c02b6",
+      "sanitizedBytes": 457,
+      "sanitizedLfLines": 16,
+      "replacementCounts": {
+        "projectRoot": 0,
+        "mavenRepository": 0,
+        "carriageReturn": 0,
+        "ansiSequence": 0
+      }
+    },
+    {
+      "rawCapture": "07-downgrade-mutation-probe.final.raw.json",
+      "rawSha256": "039598677d734f61264447c9c64a45dcf903bd20618785482965b8062721a314",
+      "rawBytes": 581,
+      "rawLfLines": 14,
+      "sanitizedOutput": "07-downgrade-mutation-probe.json",
+      "sanitizedSha256": "039598677d734f61264447c9c64a45dcf903bd20618785482965b8062721a314",
+      "sanitizedBytes": 581,
+      "sanitizedLfLines": 14,
+      "replacementCounts": {
+        "projectRoot": 0,
+        "mavenRepository": 0,
+        "carriageReturn": 0,
+        "ansiSequence": 0
+      }
+    }
+  ],
+  "rules": {
+    "privateAbsolutePathFindings": 0,
+    "jdbcUrlFindings": 0,
+    "phcValueFindings": 0,
+    "authorizationHeaderValueFindings": 0,
+    "credentialAssignmentFindings": 0,
+    "privateKeyFindings": 0,
+    "ansiSequenceFindings": 0,
+    "carriageReturnFindings": 0,
+    "nulByteFindings": 0
+  }
+}

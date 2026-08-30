@@ -120,8 +120,11 @@ final class BoundedBatchRepositoryReconciliationHarness implements AutoCloseable
     private static final String REQUIREMENT_TAG = "@REQ-REPO-011";
     private static final String FEATURE_PATH =
             "src/test/resources/features/repository-creation-and-browsing.feature";
-    private static final String CURRENT_SCENARIO_BLOCK_SHA256 =
-            "696c66cc0eb22d4a1c1e7333a4b4afd3ff849558efef16ca2efae0255386913f";
+    private static final String PROMOTED_REQUIREMENT_TAG_LINE =
+            "@REQ-REPO-011 @functional-requirement @non-functional-requirement "
+                    + "@implemented-and-validated";
+    private static final String PROMOTED_SCENARIO_TITLE =
+            "Scenario: Reconcile at most two pending VANILLA creations serially in each scheduled cycle";
     private static final String PROMOTED_SCENARIO_BLOCK_SHA256 =
             "3c34bb6a1e2dcc36c553f32dc8c2dcddedbc26bc84c2c02ed35b808b8f81c826";
     private static final String BASELINE_PATH =
@@ -796,19 +799,21 @@ final class BoundedBatchRepositoryReconciliationHarness implements AutoCloseable
                 "Operational logs exposed private batch or repository detail");
     }
 
-    void requireStatusGate() throws Exception {
+    void requirePromotedStatusGate() throws Exception {
         Path root = projectRoot();
         Path featurePath = root.resolve(FEATURE_PATH);
         require(Files.isRegularFile(featurePath, LinkOption.NOFOLLOW_LINKS),
                 "The canonical Repository feature source is absent");
         String feature = Files.readString(featurePath, StandardCharsets.UTF_8);
         String scenarioBlock = extractRequirementScenarioBlock(feature);
+        String promotedHeader = "  " + PROMOTED_REQUIREMENT_TAG_LINE + "\n  "
+                + PROMOTED_SCENARIO_TITLE + "\n";
         String scenarioBlockSha256 =
                 sha256(scenarioBlock.getBytes(StandardCharsets.UTF_8));
-        require((CURRENT_SCENARIO_BLOCK_SHA256.equals(scenarioBlockSha256)
-                                || PROMOTED_SCENARIO_BLOCK_SHA256.equals(scenarioBlockSha256))
+        require(scenarioBlock.startsWith(promotedHeader)
+                        && PROMOTED_SCENARIO_BLOCK_SHA256.equals(scenarioBlockSha256)
                         && configurationMatrix.pass(),
-                "The bounded accepted REQ-REPO-011 source variant or real configuration matrix changed");
+                "The exact promoted REQ-REPO-011 tag, title, scoped block, or real configuration matrix changed");
         requirePinnedFile(root.resolve(BASELINE_PATH), BASELINE_SHA256,
                 "immutable REQ-REPO-011 baseline receipt");
         requirePinnedFile(root.resolve(TECHNICAL_MANIFEST_PATH), TECHNICAL_MANIFEST_SHA256,

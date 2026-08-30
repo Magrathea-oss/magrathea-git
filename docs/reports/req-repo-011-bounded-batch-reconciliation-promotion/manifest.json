@@ -1,0 +1,133 @@
+{
+  "schemaVersion": 1,
+  "requirementId": "REQ-REPO-011",
+  "result": "PASS",
+  "manifestScope": "SHA-256, exact-byte, and LF-line inventory for the bounded immutable REQ-REPO-011 promotion acceptance payload",
+  "algorithms": {
+    "digest": "SHA-256",
+    "bytes": "exact file length",
+    "lines": "count of LF bytes"
+  },
+  "admissionSource": {
+    "commit": "e8cee036035958b5ecb1023730efdd9bf16112a6",
+    "tree": "c04edabcbae44e57f06190ef64c9e20c37df34c5"
+  },
+  "prePromotionReview": {
+    "result": "PASS_DELEGATED_INPUT",
+    "commit": "314fb079b954fa18b91728b4f9ab5868fc049ec3",
+    "tree": "9fb53ac5b0c21dc218f44d50a90c7fb679c2d16e",
+    "authorizedCompletion": false
+  },
+  "requirementSource": {
+    "featureSha256": "13b9566ad98dd8f043e4403f0a2c8ada0403fc48b92966529918ddb249b470bd",
+    "promotedScopedBlockSha256": "3c34bb6a1e2dcc36c553f32dc8c2dcddedbc26bc84c2c02ed35b808b8f81c826",
+    "declaredStatus": "implemented-and-validated"
+  },
+  "externalAuthorities": {
+    "baselineSha256": "30f63e454c91eac033f66c4562e0c24e6ee7c7beb4fb056eb5116a54d098665e",
+    "technicalManifestSha256": "18553dcc758cdfb52a779769d1dfe6d5f70ca1d44ce8cc568b285e3c0cb6dd27",
+    "coverageManifestSha256": "8ae398849b63d6222ac42d5242567d3daeca9646ae990d1add6e770bbf8c19d5",
+    "fullyBoundRedReceiptSha256": "9aa4e7f882201bc1e635aeeb3cd03cce1871b5a9e17e7561513aadce0f102cb3",
+    "fullyBoundRedLogSha256": "7e5730f95d64f55ae50c83de6a2feec51074cd669b9a4567be975eda99c2afb2"
+  },
+  "inventory": {
+    "featureSetSha256": "a8dac6ec76b76e47fd12c66e66b4f11e731ade44192fe4d1d39c94de16222b3b",
+    "featureIndexSha256": "e1465b1a209b9d14d0a455b9f8f9b306d6a1a72b9fbfd6b3d182471d9a48445e",
+    "features": 21,
+    "uniqueRequirements": 145,
+    "concreteCases": 219,
+    "functionalTaggedRequirements": 132,
+    "nonFunctionalTaggedRequirements": 123,
+    "statuses": {
+      "implemented-and-validated": 115,
+      "implemented-not-e2e-validated": 5,
+      "partial": 8,
+      "config-only": 0,
+      "placeholder": 1,
+      "absent": 0,
+      "not-implemented": 16,
+      "needs-review": 0
+    },
+    "featureIndexSynchronized": false
+  },
+  "reviewBoundary": {
+    "finalSameRevisionReview": "PENDING",
+    "completionClaimed": false,
+    "releaseClaimed": false
+  },
+  "entries": [
+    {
+      "path": "01-focused-req-repo-011.log",
+      "sha256": "a58d16b61b24c6e14e00a6bdfc76c476ae13e8f72e45de04c32648139a7b493e",
+      "bytes": 36980,
+      "lines": 157
+    },
+    {
+      "path": "02-combined-seven-runners.log",
+      "sha256": "ade63317b2a111a18bac34991ccc5c55380d9f6491b685f2fc939bccf15f0886",
+      "bytes": 160519,
+      "lines": 553
+    },
+    {
+      "path": "03-reactor-test-compile.log",
+      "sha256": "9a45f407f8211fd21462f0a082f00660f374eca9bb91e4ad5fc3d72e56d7e1cc",
+      "bytes": 1757,
+      "lines": 35
+    },
+    {
+      "path": "04-official-inventory.json",
+      "sha256": "c1b1d4b54256579e53528ee0c132daf105785a5f3a3459f4d1866056c866d95b",
+      "bytes": 897,
+      "lines": 24
+    },
+    {
+      "path": "05-historical-technical-validation.json",
+      "sha256": "08b6f1a40c2219209b8a4d686bbed7a5d65dd862f9a8628f8efc3a1bf0eb2cbc",
+      "bytes": 216,
+      "lines": 8
+    },
+    {
+      "path": "06-historical-coverage-validation.json",
+      "sha256": "96638a82cd9f2bb9cd2b7e01c302276563aae3531c39fd2709460186897c02b6",
+      "bytes": 457,
+      "lines": 16
+    },
+    {
+      "path": "07-downgrade-mutation-probe.json",
+      "sha256": "039598677d734f61264447c9c64a45dcf903bd20618785482965b8062721a314",
+      "bytes": 581,
+      "lines": 14
+    },
+    {
+      "path": "README.md",
+      "sha256": "7417a324d4034f3424a263a0aa66086b6306b45ce60dc897a16de4d92860408e",
+      "bytes": 8270,
+      "lines": 99
+    },
+    {
+      "path": "promotion-receipt.json",
+      "sha256": "414253cfbbac4b8661172577463a6ddc87e6c55fb76e726249cb1ef73aa9739f",
+      "bytes": 15062,
+      "lines": 312
+    },
+    {
+      "path": "sanitization-report.json",
+      "sha256": "5d8f5fd32e3d870dc2ce57152540b6ba737f9274e6e220c18f53b0013cd37fda",
+      "bytes": 4476,
+      "lines": 131
+    },
+    {
+      "path": "validate-manifest.py",
+      "sha256": "d0b7c8956ac67193f114e509d746efc2deb9b54f057545117db650aaf978ef0d",
+      "bytes": 29398,
+      "lines": 615
+    }
+  ],
+  "excludedSelfReferentialFiles": [
+    "manifest.json",
+    "manifest-validation-1.json",
+    "manifest-validation-2.json"
+  ],
+  "datasetRecordingRequested": false,
+  "datasetWriterStatus": "NOT_APPLICABLE_STORY_DRIVEN"
+}

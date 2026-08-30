@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "result": "PASS",
+  "parser": {"artifact": "io.cucumber:gherkin:36.1.0", "sha256": "6dc395ac9d8b1a0b1b86c26a8664626b3a50fd7464729029f6324b87f382b2b2"},
+  "messages": {"artifact": "io.cucumber:messages:30.1.0", "sha256": "287910c8ee20e4ffe832d4d321479ac56bc9ef4e945b34d5f8f07ea52d01b733"},
+  "featureRoot": "src/test/resources/features",
+  "features": 21,
+  "uniqueRequirements": 145,
+  "concreteCases": 219,
+  "functionalTaggedRequirements": 132,
+  "nonFunctionalTaggedRequirements": 123,
+  "parseErrors": 0,
+  "statuses": {
+    "implemented-and-validated": 115,
+    "implemented-not-e2e-validated": 5,
+    "partial": 8,
+    "config-only": 0,
+    "placeholder": 1,
+    "absent": 0,
+    "not-implemented": 16,
+    "needs-review": 0
+  },
+  "reqRepo011": {"concreteCases": 1, "titles": ["Reconcile at most two pending VANILLA creations serially in each scheduled cycle"]}
+}
