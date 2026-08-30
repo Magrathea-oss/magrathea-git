@@ -1,0 +1,54 @@
+{
+  "algorithms": {
+    "bytes": "exact file length",
+    "digest": "SHA-256",
+    "lines": "count of LF bytes"
+  },
+  "entries": [
+    {
+      "bytes": 205310,
+      "lines": 1697,
+      "path": "00-clean-dual-bdd-aggregate-coverage.log",
+      "sha256": "2415d4d390d20fe85432bdad15d546461d95a20f276b9482017c068bf5c63ff5"
+    },
+    {
+      "bytes": 324418,
+      "lines": 10750,
+      "path": "coverage-receipt.json",
+      "sha256": "93cb61c871a7a7519917e77db4a402f3560c5bc340feb317d4be31faa65cc998"
+    },
+    {
+      "bytes": 19545,
+      "lines": 213,
+      "path": "coverage-summary.md",
+      "sha256": "835548ae8e4c546ff1802a8c42f7f6e3f68ff130f6854fadcc2fd72ef091359e"
+    },
+    {
+      "bytes": 2065,
+      "lines": 52,
+      "path": "sanitization-report.json",
+      "sha256": "c95462234ecc8e3a8c895f89b09714dfdaab9c33f4c5d43cdeb13938e69c9539"
+    },
+    {
+      "bytes": 42332,
+      "lines": 614,
+      "path": "validate-manifest.py",
+      "sha256": "d18c473e4237bfa25f5a3f561ee84cc230b907536fcc56fb15677261684a0e02"
+    }
+  ],
+  "excludedSelfReferentialFiles": [
+    "manifest.json",
+    "manifest-validation-1.json",
+    "manifest-validation-2.json"
+  ],
+  "manifestScope": "SHA-256, exact-byte, and LF-line inventory for bounded REQ-SQLITE-013 clean aggregate JaCoCo evidence",
+  "schemaVersion": 1,
+  "source": {
+    "baselineSha256": "d82d8de149189215c1888865aabb26d8f3d671a7972cf6f582efe5c9d049ce1b",
+    "commit": "2cb1a01f39ac1b42d7db7e2224901bbd9003fd71",
+    "featureSha256": "b3cb18a234356795b0b3d0a92e92597f3190bf531e3f503badbfbb7723e5b3df",
+    "requirementStatus": "not-implemented",
+    "technicalManifestSha256": "9c9574860aeca34a7a8539e3fc0f84ea380bebfd16cea1ccfe58f696695603c2",
+    "tree": "8c1a19b0df7a7a499ca158ed45a95a29481b51a1"
+  }
+}
