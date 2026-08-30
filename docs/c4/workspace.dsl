@@ -547,7 +547,8 @@ workspace "Magrathea Git" "Designed self-hosted Git collaboration across identit
     magrathea.identityAccess.oidcPreBindValidator -> magrathea.identityAccess.trustedOidcIssuerClient "Proactively fetches issuer metadata at startup" "Reactor Mono" {
       tags "Planned"
     }
-    magrathea.namespaceCatalog.namespaceCatalogService -> magrathea.identityAccess "Reauthorizes root and stable-GroupId operations at execution" "In-process application port" {
+    // REQ-SQLITE-013 planned ACL boundary; this is not implementation evidence.
+    magrathea.namespaceCatalog.namespaceCatalogService -> magrathea.identityAccess "Publishes stable GroupId, ancestry, and exact canonical-route resolution" "In-process ACL port" {
       tags "Planned"
     }
     magrathea.namespaceCatalog.namespaceCatalogService -> magrathea.namespaceCatalog.localFirstCreationStatePort "Uses the shared cross-kind sibling reservation for group creation" "Reactor Mono" {
@@ -1625,9 +1626,9 @@ workspace "Magrathea Git" "Designed self-hosted Git collaboration across identit
 
     dynamic magrathea "RepositoryCreation" {
       title "Runtime: Governed Repository Creation and Empty Storage Provisioning"
-      description "Without cross-store atomicity or compensation, selects a current positive ancestor grant, persists catalog and binding state, then provisions empty stable-ID storage before returning a typed SSH clone location."
+      description "Identity and Access evaluates current positive Group grants using published GroupId and ancestry. SQLite co-location does not transfer ownership; catalog and binding persistence precede UUID-only storage without cross-store atomicity."
       magrathea.gitRepository -> magrathea.namespaceCatalog "1. Delegate governed pending catalog and binding creation"
-      magrathea.namespaceCatalog -> magrathea.metadataStore "2. Select the deepest current positive REPOSITORY_CREATE grant"
+      magrathea.namespaceCatalog -> magrathea.identityAccess "2. Request current positive REPOSITORY_CREATE by stable GroupId and ancestry"
       magrathea.namespaceCatalog -> magrathea.metadataStore "3. Persist stable identity and pending governed metadata"
       magrathea.namespaceCatalog -> magrathea.repositoryGovernance "4. Create authoritative binding revision one"
       magrathea.repositoryGovernance -> magrathea.governanceGitStore "5. Commit the immutable repository binding"
@@ -1778,10 +1779,10 @@ workspace "Magrathea Git" "Designed self-hosted Git collaboration across identit
       title "Runtime: Authorized Immutable Repository Browsing Core"
       description "Core reads reauthorize before UUID-only JGit access. Tree/file stay on one captured commit; history is deterministic, finite, all-parent, and includes merged side reachability."
       apiClient -> magrathea.webExperience.repositoryBrowsingRestHandler "1. GET tree/file/commits with Authorization Bearer"
-      magrathea.webExperience.repositoryBrowsingRestHandler -> magrathea.namespaceCatalog "2. Resolve canonical repository route before authorization"
+      magrathea.webExperience.repositoryBrowsingRestHandler -> magrathea.namespaceCatalog "2. Resolve the exact canonical repository route before authorization"
       magrathea.webExperience.repositoryBrowsingRestHandler -> magrathea.gitRepository.repositoryBrowsingUseCases "3. Delegate principal, canonical route, and a core read request"
       magrathea.gitRepository.repositoryBrowsingUseCases -> magrathea.gitRepository.repositoryReadAuthorizationPort "4. Require a fresh decision; denial invokes no hosted storage"
-      magrathea.gitRepository.repositoryBrowsingUseCases -> magrathea.namespaceCatalog "5. Resolve stable UUID and current REPOSITORY_READ"
+      magrathea.namespaceCatalog -> magrathea.identityAccess "5. Publish stable GroupId and ancestry for current REPOSITORY_READ"
       magrathea.gitRepository.repositoryBrowsingUseCases -> magrathea.gitRepository.localBareHostedRepositoryReadAdapter "6. After allowance, pass UUID; reject unsafe Git-internal paths before storage"
       magrathea.gitRepository.localBareHostedRepositoryReadAdapter -> magrathea.bareRepositoryStore "7. Capture all refs and symbolic HEAD target or exact main tip"
       magrathea.gitRepository.localBareHostedRepositoryReadAdapter -> magrathea.bareRepositoryStore "8. Read captured tree/file despite main movement; reject non-tree/non-blob paths"
