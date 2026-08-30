@@ -1664,7 +1664,7 @@ workspace "Magrathea Git" "Designed self-hosted Git collaboration across identit
 
     dynamic magrathea.namespaceCatalog "ScheduledSingleCandidateVanillaReconciliation" {
       title "Runtime: Scheduled Single-Candidate VANILLA Reconciliation"
-      description "One readiness-owned outer subscription runs cold 0..1 cycles serially. Every terminal precedes the same positive fixed delay. Context close disposes the waiting loop and timer; cadence is not retry/backoff."
+      description "Cycles stay serial. Plain Reactor timeout is insufficient: cancellation/interruption does not prove blocking-source termination. The fence holds until quiescence, then the full fixed delay starts; scheduler state is not durable authority."
       magrathea.namespaceCatalog.bootstrapRecurringVanillaReconciliationLifecycleAdapter -> magrathea.namespaceCatalog.singleCandidateVanillaRepositoryReconciler "1. ApplicationReadyEvent starts one outer subscription and immediate cold cycle"
       magrathea.namespaceCatalog.singleCandidateVanillaRepositoryReconciler -> magrathea.namespaceCatalog.sqlitePendingVanillaReconciliationQueryAdapter "2. Subscribe to fresh cold key-only 0..1 discovery"
       magrathea.namespaceCatalog.sqlitePendingVanillaReconciliationQueryAdapter -> magrathea.metadataStore "3. Select one eligible WAL intent by index order and LIMIT 1"
@@ -1692,7 +1692,18 @@ workspace "Magrathea Git" "Designed self-hosted Git collaboration across identit
       magrathea.namespaceCatalog.bootstrapRecurringVanillaReconciliationLifecycleAdapter -> magrathea.namespaceCatalog.singleCandidateVanillaRepositoryReconciler "25. After success, wait the same fixed delay and start a fresh cold cycle"
       magrathea.namespaceCatalog.singleCandidateVanillaRepositoryReconciler -> magrathea.namespaceCatalog.sqlitePendingVanillaReconciliationQueryAdapter "26. Subscribe to fresh cold key-only 0..1 discovery"
       magrathea.namespaceCatalog.sqlitePendingVanillaReconciliationQueryAdapter -> magrathea.metadataStore "27. Observe no eligible candidate"
-      magrathea.namespaceCatalog.bootstrapRecurringVanillaReconciliationLifecycleAdapter -> magrathea.namespaceCatalog.singleCandidateVanillaRepositoryReconciler "28. Empty cycle ends; context close disposes the waiting subscription and timer"
+      magrathea.namespaceCatalog.bootstrapRecurringVanillaReconciliationLifecycleAdapter -> magrathea.namespaceCatalog.singleCandidateVanillaRepositoryReconciler "28. Empty cycle ends; after the ordinary fixed delay start a fresh cold cycle"
+      magrathea.namespaceCatalog.singleCandidateVanillaRepositoryReconciler -> magrathea.namespaceCatalog.sqlitePendingVanillaReconciliationQueryAdapter "29. Subscribe to a later real cold 0..1 source held past its finite deadline"
+      magrathea.namespaceCatalog.sqlitePendingVanillaReconciliationQueryAdapter -> magrathea.metadataStore "30. Start the held query; its blocking source remains active"
+      magrathea.namespaceCatalog.bootstrapRecurringVanillaReconciliationLifecycleAdapter -> magrathea.namespaceCatalog.singleCandidateVanillaRepositoryReconciler "31. Positive finite maximum cycle duration expires with the source active"
+      magrathea.namespaceCatalog.bootstrapRecurringVanillaReconciliationLifecycleAdapter -> magrathea.namespaceCatalog.singleCandidateVanillaRepositoryReconciler "32. Emit one sanitized DEADLINE_EXCEEDED/timed-out-draining outcome"
+      magrathea.namespaceCatalog.bootstrapRecurringVanillaReconciliationLifecycleAdapter -> magrathea.namespaceCatalog.singleCandidateVanillaRepositoryReconciler "33. Cancellation notification is not source quiescence; retain the fence"
+      magrathea.namespaceCatalog.bootstrapRecurringVanillaReconciliationLifecycleAdapter -> magrathea.namespaceCatalog.singleCandidateVanillaRepositoryReconciler "34. Observe actual source quiescence; only then release the in-flight fence"
+      magrathea.namespaceCatalog.bootstrapRecurringVanillaReconciliationLifecycleAdapter -> magrathea.namespaceCatalog.singleCandidateVanillaRepositoryReconciler "35. Wait the full ordinary completion-relative fixed delay after quiescence"
+      magrathea.namespaceCatalog.bootstrapRecurringVanillaReconciliationLifecycleAdapter -> magrathea.namespaceCatalog.singleCandidateVanillaRepositoryReconciler "36. Start the successor cycle only after fence release and the full delay"
+      magrathea.namespaceCatalog.singleCandidateVanillaRepositoryReconciler -> magrathea.namespaceCatalog.sqlitePendingVanillaReconciliationQueryAdapter "37. Subscribe to a fresh cold key-only 0..1 discovery"
+      magrathea.namespaceCatalog.sqlitePendingVanillaReconciliationQueryAdapter -> magrathea.metadataStore "38. Observe no eligible candidate"
+      magrathea.namespaceCatalog.bootstrapRecurringVanillaReconciliationLifecycleAdapter -> magrathea.namespaceCatalog.singleCandidateVanillaRepositoryReconciler "39. Empty cycle ends; close while waiting prevents another cycle"
       autoLayout lr
     }
 
