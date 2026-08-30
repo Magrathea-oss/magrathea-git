@@ -1,0 +1,52 @@
+{
+  "algorithm": {
+    "absoluteLocations": "project, Maven repository/distribution, and private-home paths replaced with stable placeholders",
+    "encoding": "strict UTF-8",
+    "lineEndings": "carriage returns removed; terminal LF state retained",
+    "lineOrder": "preserved; no line filtering, reordering, or truncation",
+    "sensitiveLiterals": "UUID-shaped values, SHA-256-prefixed fixture fingerprints, encoded hosted identities, JDBC URLs, authorization values, credential assignments, and PHC values replaced",
+    "whitespace": "tabs expanded to four spaces and trailing spaces removed"
+  },
+  "log": {
+    "id": "req-repo-011-clean-dual-bdd-aggregate-coverage",
+    "inputBytes": 265777,
+    "inputLfLines": 1734,
+    "inputSha256": "06c09397998fc90dfb418522347240aa4835aec62333843ed51592ebe821ff68",
+    "outputBytes": 254119,
+    "outputLfLines": 1734,
+    "outputPath": "00-clean-dual-bdd-aggregate-coverage.log",
+    "outputSha256": "16317c9e07cfc945564bb5ecd7051d60e0f9fed149c66625435ee965eaebf90a",
+    "sourceLabel": "req-repo-011-clean-dual-bdd-aggregate-coverage.raw.log",
+    "terminalLfRetained": true,
+    "transformations": {
+      "ansiSequencesRemoved": 0,
+      "authorizationValueReplacements": 0,
+      "carriageReturnsRemoved": 1,
+      "credentialAssignmentReplacements": 0,
+      "fingerprintReplacements": 8,
+      "hostedIdentityReplacements": 9,
+      "jdbcReplacements": 0,
+      "mavenDistributionReplacements": 1,
+      "mavenRepositoryReplacements": 55,
+      "phcReplacements": 0,
+      "privateHomeReplacements": 0,
+      "projectRootReplacements": 223,
+      "tabCharactersExpanded": 0,
+      "trailingWhitespaceCharactersRemoved": 292,
+      "uuidReplacements": 89
+    }
+  },
+  "result": "PASS",
+  "scan": {
+    "ansiFindings": 0,
+    "carriageReturnFindings": 0,
+    "credentialFindings": 0,
+    "encodedHostedIdentityFindings": 0,
+    "privatePathFindings": 0,
+    "pythonCacheFindings": 0,
+    "rawFingerprintFindings": 0,
+    "rawUuidFindings": 0,
+    "trailingWhitespaceFindings": 0
+  },
+  "schemaVersion": 1
+}

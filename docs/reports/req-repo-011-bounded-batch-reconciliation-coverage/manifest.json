@@ -1,0 +1,54 @@
+{
+  "algorithms": {
+    "bytes": "exact file length",
+    "digest": "SHA-256",
+    "lines": "count of LF bytes"
+  },
+  "entries": [
+    {
+      "bytes": 254119,
+      "lines": 1734,
+      "path": "00-clean-dual-bdd-aggregate-coverage.log",
+      "sha256": "16317c9e07cfc945564bb5ecd7051d60e0f9fed149c66625435ee965eaebf90a"
+    },
+    {
+      "bytes": 107552,
+      "lines": 3282,
+      "path": "coverage-receipt.json",
+      "sha256": "13a1af0ac31f6f99d48f3fe455c6f528d36d38ac83c43fd562a529df45a923d4"
+    },
+    {
+      "bytes": 11299,
+      "lines": 149,
+      "path": "coverage-summary.md",
+      "sha256": "f9ff2ad03d66c892e59f8f07f9c1b930d53306053a7804af302d8f5220e79753"
+    },
+    {
+      "bytes": 2061,
+      "lines": 52,
+      "path": "sanitization-report.json",
+      "sha256": "224b1b0ca3a5077db5880c5d9e0021898e0006fe4d737f41bc8c0e98779173ee"
+    },
+    {
+      "bytes": 30776,
+      "lines": 491,
+      "path": "validate-manifest.py",
+      "sha256": "1e8f203b8e1a068a0e37fceca0d10a5cdbbaab09a91f2aa92c3d5e5c8d2d0f1c"
+    }
+  ],
+  "excludedSelfReferentialFiles": [
+    "manifest.json",
+    "manifest-validation-1.json",
+    "manifest-validation-2.json"
+  ],
+  "manifestScope": "SHA-256, exact-byte, and LF-line inventory for bounded REQ-REPO-011 clean aggregate JaCoCo evidence",
+  "schemaVersion": 1,
+  "source": {
+    "baselineSha256": "30f63e454c91eac033f66c4562e0c24e6ee7c7beb4fb056eb5116a54d098665e",
+    "commit": "1f1856820992bf1d10213fc9a0e799d128c9bc98",
+    "featureSha256": "c292333139f844f2f6fb7a4e8560a2a361ee8697948cc02427cbf254381e9987",
+    "requirementStatus": "not-implemented",
+    "technicalManifestSha256": "18553dcc758cdfb52a779769d1dfe6d5f70ca1d44ce8cc568b285e3c0cb6dd27",
+    "tree": "40556e2392dfb6bdcad80ba0d3d91d4458f46aa4"
+  }
+}
