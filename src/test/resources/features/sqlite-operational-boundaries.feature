@@ -296,3 +296,125 @@ Feature: Operate SQLite safely behind reactive application boundaries
     And after each termination the database file is byte-for-byte identical to that fresh copy's pre-invocation snapshot
     And the original Repository aggregate, stable sibling reservation, two creator grants, and INTENT WAL row retain exactly their pre-invocation logical values and counts
     And no invocation follows a fallback path or generates, substitutes, or retries with a new idempotency key
+
+  @REQ-SQLITE-013 @functional-requirement @non-functional-requirement @not-implemented
+  Scenario: Migrate current Group grants from canonical routes to stable GroupId authority
+    Given Identity and Access owns each current positive Group permission grant as the tuple (principal_id, stable GroupId, permission)
+    And Namespace Catalog publishes stable GroupId, current parent ancestry, canonical-route projection, and exact route-to-ID resolution through the bounded-context ACL
+    And their co-location in one SQLite file transfers neither grant ownership nor the Group aggregate to the other bounded context
+    And a real file-backed pre-migration SQLite catalog has foreign-key enforcement enabled and contains current_group_permission_grant with exactly these ordered columns
+      | ordinal | column name      | declared type | nullability | primary-key ordinal |
+      | 0       | principal_id     | TEXT          | NOT NULL    | 1                   |
+      | 1       | permission_scope | TEXT          | NOT NULL    | 2                   |
+      | 2       | permission       | TEXT          | NOT NULL    | 3                   |
+    And its permission CHECK is closed to exactly "REPOSITORY_CREATE" and "REPOSITORY_READ" and its primary key is exactly (principal_id, permission_scope, permission)
+    And it has exactly one foreign key from permission_scope to namespace_group(path) with default NO ACTION update and delete behavior
+    And its sole grant lookup index is non-unique current_group_permission_scope_lookup ordered exactly (permission_scope, permission, principal_id)
+    And its Namespace Catalog and matching legacy Group paths contain exactly this stable hierarchy
+      | Group role  | stable GroupId                       | parent GroupId or SQL NULL             | exact slug  | exact canonical route                 | legacy namespace_group.path             | legacy parent_path or SQL NULL |
+      | engineering | e1b2c3d4-5f6a-7b8c-9d0e-f1a2b3c4d5e6 | SQL NULL                               | engineering | engineering                           | engineering                             | SQL NULL                       |
+      | platform    | a1b2c3d4-5e6f-7a8b-9c0d-1e2f3a4b5c6d | e1b2c3d4-5f6a-7b8c-9d0e-f1a2b3c4d5e6 | platform    | engineering/platform                  | engineering/platform                    | engineering                    |
+      | security    | 7d1e2f3a-4b5c-6d7e-8f9a-0b1c2d3e4f5a | a1b2c3d4-5e6f-7a8b-9c0d-1e2f3a4b5c6d | security    | engineering/platform/security         | engineering/platform/security           | engineering/platform           |
+    And the legacy grant table contains exactly these five tuples inserted in this deliberately different order
+      | insertion ordinal | principal_id | permission_scope                  | permission        | exact mapped GroupId                  |
+      | 1                 | bob          | engineering/platform/security     | REPOSITORY_READ   | 7d1e2f3a-4b5c-6d7e-8f9a-0b1c2d3e4f5a |
+      | 2                 | carol        | engineering/platform              | REPOSITORY_READ   | a1b2c3d4-5e6f-7a8b-9c0d-1e2f3a4b5c6d |
+      | 3                 | alice        | engineering                       | REPOSITORY_CREATE | e1b2c3d4-5f6a-7b8c-9d0e-f1a2b3c4d5e6 |
+      | 4                 | carol        | engineering                       | REPOSITORY_READ   | e1b2c3d4-5f6a-7b8c-9d0e-f1a2b3c4d5e6 |
+      | 5                 | erin         | engineering/platform/security     | REPOSITORY_READ   | 7d1e2f3a-4b5c-6d7e-8f9a-0b1c2d3e4f5a |
+    And these unrelated authorities are captured independently before migration
+      | authority                         | exact retained state                                                                                                                                                                                                 |
+      | Repository aggregate              | RepositoryId "22222222-3333-4444-5555-666666666666"; parent GroupId "7d1e2f3a-4b5c-6d7e-8f9a-0b1c2d3e4f5a"; exact name "key-service"; VANILLA; READY                                        |
+      | direct Repository grant            | (carol, 22222222-3333-4444-5555-666666666666, REPOSITORY_READ) exactly once                                                                                                               |
+      | catalog and creation authorities   | ordered catalog_repository, reservations, provisioning, governance, vanilla_repository_creation_wal, and current_repository_permission_grant schemas and rows                            |
+      | other Identity and Access state    | ordered principal, credential, SSH-key, and audit schemas and rows                                                                                                                       |
+      | hosted Git authority               | exact repository directories, objects, refs, symbolic HEAD values, and bytes                                                                                                             |
+    And byte-for-byte sqlite_master SQL, ordered grant tuples, table metadata, foreign keys, primary key, index metadata, Group rows, and every unrelated authority snapshot are retained as the rollback oracle
+    When the production current Group permission-grant migration is applied
+    Then exactly one SQLite transaction validates, maps, rebuilds, proves, swaps, checks, and commits the migration
+    And each distinct permission_scope is compared byte-for-byte without case folding, normalization, or prefix matching and resolves to exactly one existing namespace_group_catalog GroupId
+    And no GroupId is generated, parsed, hashed, or otherwise derived from route text
+    And before the legacy table is removed the migration proves source count 5 equals target count 5 and both source-minus-mapped-target and mapped-target-minus-source sets are empty
+    And current_group_permission_grant contains exactly these stable tuples once each and no other tuple
+      | principal_id | group_id                             | permission        |
+      | alice        | e1b2c3d4-5f6a-7b8c-9d0e-f1a2b3c4d5e6 | REPOSITORY_CREATE |
+      | bob          | 7d1e2f3a-4b5c-6d7e-8f9a-0b1c2d3e4f5a | REPOSITORY_READ   |
+      | carol        | a1b2c3d4-5e6f-7a8b-9c0d-1e2f3a4b5c6d | REPOSITORY_READ   |
+      | carol        | e1b2c3d4-5f6a-7b8c-9d0e-f1a2b3c4d5e6 | REPOSITORY_READ   |
+      | erin         | 7d1e2f3a-4b5c-6d7e-8f9a-0b1c2d3e4f5a | REPOSITORY_READ   |
+    And the rebuilt table contains exactly these ordered columns
+      | ordinal | column name  | declared type | nullability | primary-key ordinal |
+      | 0       | principal_id | TEXT          | NOT NULL    | 1                   |
+      | 1       | group_id     | TEXT          | NOT NULL    | 2                   |
+      | 2       | permission   | TEXT          | NOT NULL    | 3                   |
+    And its permission CHECK remains closed to exactly "REPOSITORY_CREATE" and "REPOSITORY_READ" and its primary key is exactly (principal_id, group_id, permission)
+    And it has zero foreign keys, including none to namespace_group, namespace_group_catalog, or any other table
+    And its sole grant lookup index is non-unique current_group_permission_group_lookup ordered exactly (group_id, permission, principal_id)
+    And current_group_permission_scope_lookup, every migration-only table or index, and every old or temporary grant schema object are absent
+    And PRAGMA foreign_keys returns 1, PRAGMA foreign_key_check returns no row, and PRAGMA integrity_check returns exactly "ok"
+    And the three namespace_group rows, three namespace_group_catalog rows, and every unrelated authority remain exactly equal to their pre-migration snapshots with zero migration DML or external mutation
+    And the migration emits no domain event, migration WAL, audit evidence, outbox item, queue message, authorization decision, or route-history fact
+    Given Namespace Catalog then adds this fourth current stable Group without adding a namespace_group row
+      | Group role | stable GroupId                       | parent GroupId                       | exact slug | exact canonical route | legacy namespace_group.path |
+      | runtime    | b2c3d4e5-6f70-4a8b-9c0d-2e3f4a5b6c7d | e1b2c3d4-5f6a-7b8c-9d0e-f1a2b3c4d5e6 | runtime    | engineering/runtime   | absent                      |
+    When the production current Group-permission command writes these grants using only the supplied stable GroupId
+      | principal_id | GroupId                              | permission        |
+      | dana         | b2c3d4e5-6f70-4a8b-9c0d-2e3f4a5b6c7d | REPOSITORY_READ   |
+      | dana         | b2c3d4e5-6f70-4a8b-9c0d-2e3f4a5b6c7d | REPOSITORY_CREATE |
+    Then the production exact current Group-permission query by that same GroupId returns exactly those two tuples
+    And independent Java command construction and direct database insertion of "REPOSITORY_PUSH" are both rejected and leave Dana's exact READ and CREATE tuples unchanged
+    And no namespace_group row, permission_scope tuple, canonical-route grant, or compatibility fallback is fabricated for the fourth Group
+    When the production nearest inherited READ query receives principal "carol" and target GroupId "7d1e2f3a-4b5c-6d7e-8f9a-0b1c2d3e4f5a"
+    Then it recursively follows only current parent_group_id values, joins grants only by group_id, and returns the nearer GroupId "a1b2c3d4-5e6f-7a8b-9c0d-1e2f3a4b5c6d" rather than the root GroupId
+    And the same query for principal "mallory" emits empty without route fallback or authorization provenance
+    When the compatibility repository-creation boundary receives exact canonical route "engineering/platform/security" for principal "alice"
+    Then Namespace Catalog resolves that route exactly once to target GroupId "7d1e2f3a-4b5c-6d7e-8f9a-0b1c2d3e4f5a" before the Identity and Access CREATE query
+    And that query receives only principal "alice", that target GroupId, and "REPOSITORY_CREATE" and returns nearest granted ancestor GroupId "e1b2c3d4-5f6a-7b8c-9d0e-f1a2b3c4d5e6"
+    When repository detail for RepositoryId "22222222-3333-4444-5555-666666666666" is authorized for "carol"
+    Then one coherent SQLite snapshot checks her direct Repository READ before her nearest inherited Group READ and selects the direct Repository grant
+    And stable GroupId provenance remains internal and no grant identity, route, permission scope, or authorization basis is exposed by the repository detail
+    When schema initialization is replayed against the stable database containing all seven current Group-grant tuples
+    Then it performs zero tuple-changing DML and leaves the exact stable table SQL, seven tuples, CHECK, primary key, no-foreign-key shape, and current_group_permission_group_lookup unchanged
+    When production schema initialization opens a fresh empty database
+    Then it creates current_group_permission_grant directly in the exact empty stable form and never creates permission_scope or current_group_permission_scope_lookup as intermediate authority
+    When a separate fresh database with the exact legacy table, CHECK, primary key, foreign key, and non-unique ordered legacy index contains zero grant tuples and is migrated
+    Then it commits the exact empty stable form, stable lookup index, passing foreign-key and integrity checks, and no migration residue
+    Given each rejection fixture below is prepared independently from a fresh copy of the pre-migration file and differs only by the stated source condition
+      | rejection fixture             | sole source condition                                                                                                                                                                                |
+      | unmapped route                | add valid legacy path and READ scope "engineering/research" with no stable row at that exact canonical route                                                                                         |
+      | case mismatch                 | add valid legacy path and READ scope "Engineering" while the stable canonical route remains "engineering"                                                                                           |
+      | normalization mismatch        | add valid legacy path and READ scope "engineering/platform/" while the stable canonical route remains "engineering/platform"                                                                        |
+      | ambiguous route               | add stable GroupId "f3e4d5c6-b7a8-49c0-8d1e-2f3a4b5c6d7e" as a second row claiming exact canonical route "engineering/platform"                                                                      |
+      | wrong column name             | replace permission_scope with group_path                                                                                                                                                              |
+      | wrong column type             | declare permission_scope as BLOB rather than TEXT                                                                                                                                                     |
+      | wrong column nullability      | allow principal_id to be SQL NULL                                                                                                                                                                     |
+      | wrong column order            | declare permission before permission_scope                                                                                                                                                            |
+      | missing column                | omit permission                                                                                                                                                                                       |
+      | extra column                  | add migrated_at TEXT NOT NULL                                                                                                                                                                         |
+      | wrong primary key             | use (permission_scope, principal_id, permission)                                                                                                                                                       |
+      | altered permission CHECK      | admit REPOSITORY_PUSH in addition to REPOSITORY_CREATE and REPOSITORY_READ                                                                                                                             |
+      | missing foreign key           | omit the permission_scope to namespace_group(path) foreign key                                                                                                                                        |
+      | unexpected foreign key        | add a second integrity-valid foreign key from principal_id to namespace_group(path)                                                                                                                    |
+      | missing lookup index          | drop current_group_permission_scope_lookup                                                                                                                                                             |
+      | unique lookup index           | recreate current_group_permission_scope_lookup as UNIQUE                                                                                                                                              |
+      | wrong-order lookup index      | recreate current_group_permission_scope_lookup as (permission, permission_scope, principal_id)                                                                                                        |
+      | residual migration table      | retain table current_group_permission_grant_migration before initialization                                                                                                                            |
+      | source foreign-key failure    | with enforcement temporarily off remove the legacy security path while retaining its grants and exact stable mapping, then restore foreign_keys so foreign_key_check reports the violation             |
+      | source integrity failure      | with CHECK enforcement temporarily ignored insert REPOSITORY_PUSH, then restore enforcement so integrity_check reports the violation                                                                  |
+    And each fresh rejection copy retains its complete pre-attempt sqlite_master SQL, ordered tuples, foreign-key and primary-key metadata, index definitions, legacy and stable Group rows, and unrelated-authority snapshot
+    When the production migration is attempted independently against every rejection fixture
+    Then every attempt terminates with typed category "GROUP_PERMISSION_GRANT_MIGRATION_FAILED" and exact safe message "Current Group permission-grant migration failed"
+    And every failure cause chain contains no principal, route, GroupId, permission tuple, SQL, schema text, JDBC URL, database path, authorization reasoning, or source-condition detail
+    And every attempt completely restores that copy's pre-attempt legacy table SQL, tuples, foreign key, primary key, lookup-index presence, uniqueness, order and definition, Group rows, and unrelated authorities
+    And no attempt retains a temporary table, old table, stable partial copy, stable lookup index, generated or derived GroupId, fallback mapping, retry, compensating write, or external effect
+    And every table shape other than absent, the exact legacy form, or the exact stable form is treated as an unexpected fourth shape and fails closed without guessed repair
+    And after replacement permission_scope remains only in the production migrator's exact legacy-source branch and pre-migration fixtures, never in a current grant fact, port, command, writer, point query, nearest-ancestor query, repository-creation authorization query, or repository-detail authorization SQL
+    And migration, stable writes, and stable queries use short JDBC work on the existing bounded SQLite scheduler while production reactive chains call no block, blockLast, internal subscribe, Future.get, or unbounded materialization
+    And this requirement introduces no deny or override semantics, role, permission cache, route history, legacy-table removal beyond replacement of the grant shape, event sourcing, event store, migration WAL, outbox, queue, public API or browser behavior, packaged or deployed migration claim, release claim, or ADR-0017 completion claim
+    And status advancement from @not-implemented requires this ordered evidence
+      | gate | required evidence                                                                                                                                                                                                                                                                                                                                                                        |
+      | 1    | before production edits, reactor test-compile and the narrow REQ-SQLITE-010, REQ-NS-002/003, REQ-WEB-027, repository-creation, browsing, and ref-discovery semantic baselines pass                                                                                                                                                |
+      | 2    | every step is bound and a preserved meaningful RED from real production behavior proves permission_scope, the namespace_group foreign key, and route-keyed current authorization remain; undefined glue, parser success, schema smoke, or an oracle defect is not RED                                                               |
+      | 3    | focused REQ-SQLITE-013, the complete independent migration and authorization regression matrix, test compilation, affected and full reactor verification, and aggregate Cucumber and javaspec coverage pass on pinned evidence                                                                                                         |
+      | 4    | inventory and ARC42/C4 are synchronized, an independent pre-promotion requirements-quality review passes, only then is REQ-SQLITE-013 promoted, and a fresh independent final review passes on that exact promoted revision                                                                                                            |
+    And this Gherkin authoring, official parser and inventory result, and bounded Cucumber dry-run are requirement evidence only, request no dataset recording, cannot substitute for the meaningful production RED, and cannot upgrade implementation status
