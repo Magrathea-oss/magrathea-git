@@ -71,10 +71,10 @@ workspace "Magrathea Git" "Designed self-hosted Git collaboration across identit
         onlineVanillaCreationStatePorts = component "Online VANILLA Creation State Ports" "Define begin or replay, exact-intent loading, and verified atomic completion over one durable VANILLA creation." "Java interfaces; Reactor Mono"
         sqliteOnlineVanillaCreationStateAdapter = component "SQLite Online VANILLA Creation State Adapter" "Persists versioned creation intent and exact results, verifies retained catalog facts, and atomically commits READY." "Xerial SQLite JDBC; bounded Reactor scheduler"
         hostedRepositoryReadinessAcl = component "Hosted Repository Readiness ACL" "Translates only RepositoryId to Git readiness verification and returns closed facts to Namespace Catalog." "Bootstrap adapter; Reactor Mono"
-        bootstrapStartupReconciliationLifecycleAdapter = component "Bootstrap Startup Reconciliation Lifecycle Adapter" "Handles one ApplicationReadyEvent and owns the sole runtime subscription after production context assembly." "Spring Boot ApplicationReadyEvent; Reactor Mono"
-        startupVanillaRepositoryCreationReconciler = component "Startup VANILLA Repository Creation Reconciler" "Requests zero or one eligible creation key and delegates only that key to online completion." "Java 21; Reactor Mono"
-        startupVanillaReconciliationQueryPort = component "Startup VANILLA Reconciliation Query Port" "Defines a cold key-only 0..1 pending-candidate Mono that exposes only the canonical idempotency key." "Java interface; Reactor Mono"
-        sqliteStartupVanillaReconciliationQueryAdapter = component "SQLite Startup VANILLA Reconciliation Query Adapter" "Uses deterministic order, the reconciliation index, and LIMIT 1 for one unblocked contract-v1 VANILLA WAL INTENT at RECOVERY_REQUIRED revision 1." "Xerial SQLite JDBC; bounded Reactor scheduler"
+        bootstrapRecurringVanillaReconciliationLifecycleAdapter = component "Bootstrap Recurring VANILLA Reconciliation Lifecycle Adapter" "Handles ApplicationReadyEvent, owns one outer subscription for serial fixed-delay cycles, and disposes the waiting loop and timer when the context closes." "Spring Boot lifecycle; Reactor Mono and Scheduler" "Component,Planned"
+        singleCandidateVanillaRepositoryReconciler = component "Single-Candidate VANILLA Repository Reconciler" "On each cold subscription, requests zero or one eligible creation key and delegates only that key to existing online completion." "Java 21; Reactor Mono"
+        pendingVanillaReconciliationQueryPort = component "Pending VANILLA Reconciliation Query Port" "Defines cold key-only 0..1 pending-candidate discovery that exposes only the canonical idempotency key." "Java interface; Reactor Mono"
+        sqlitePendingVanillaReconciliationQueryAdapter = component "SQLite Pending VANILLA Reconciliation Query Adapter" "Uses deterministic order, the reconciliation index, and LIMIT 1 for one unblocked contract-v1 VANILLA WAL INTENT at RECOVERY_REQUIRED revision 1." "Xerial SQLite JDBC; bounded Reactor scheduler"
         currentRepositoryPermissionCommandPort = component "Current Repository Permission Command Port" "Defines durable positive permissions scoped directly to one stable repository UUID." "Java interface; Reactor Mono"
         currentRepositoryPushAuthorityQueryPort = component "Current Repository Push Authority Query Port" "Defines fresh direct REPOSITORY_PUSH and writable-state resolution by principal and stable repository UUID." "Java interface; Reactor Mono"
       }
@@ -591,12 +591,14 @@ workspace "Magrathea Git" "Designed self-hosted Git collaboration across identit
     magrathea.namespaceCatalog.onlineVanillaRepositoryCompletionUseCase -> magrathea.namespaceCatalog.hostedRepositoryReadinessAcl "Requests RepositoryId-only hosted readiness verification" "Reactor Mono"
     magrathea.namespaceCatalog.hostedRepositoryReadinessAcl -> magrathea.gitRepository.hostedRepositoryProvisioningPort "Delegates only the retained RepositoryId" "Reactor Mono"
     magrathea.namespaceCatalog.hostedRepositoryReadinessAcl -> magrathea.gitRepository.localBareHostedRepositoryProvisioningAdapter "Verifies compatible storage on bounded Git capacity" "Reactive port"
-    magrathea.namespaceCatalog.bootstrapStartupReconciliationLifecycleAdapter -> magrathea.namespaceCatalog.startupVanillaRepositoryCreationReconciler "Owns one ApplicationReady subscription and triggers one cold reconciliation" "Spring Boot ApplicationReadyEvent"
-    magrathea.namespaceCatalog.startupVanillaRepositoryCreationReconciler -> magrathea.namespaceCatalog.startupVanillaReconciliationQueryPort "Requests a key-only 0..1 pending candidate" "Reactor Mono"
-    magrathea.namespaceCatalog.startupVanillaRepositoryCreationReconciler -> magrathea.namespaceCatalog.sqliteStartupVanillaReconciliationQueryAdapter "Executes deterministic one-candidate discovery on bounded SQLite capacity" "Reactive port"
-    magrathea.namespaceCatalog.sqliteStartupVanillaReconciliationQueryAdapter -> magrathea.namespaceCatalog.startupVanillaReconciliationQueryPort "Implements cold indexed one-candidate discovery"
-    magrathea.namespaceCatalog.sqliteStartupVanillaReconciliationQueryAdapter -> magrathea.metadataStore "Queries the reconciliation index deterministically with LIMIT 1" "SQLite/JDBC on bounded scheduler"
-    magrathea.namespaceCatalog.startupVanillaRepositoryCreationReconciler -> magrathea.namespaceCatalog.onlineVanillaRepositoryCompletionUseCase "Delegates only the discovered canonical idempotency key" "Reactor Mono"
+    magrathea.namespaceCatalog.bootstrapRecurringVanillaReconciliationLifecycleAdapter -> magrathea.namespaceCatalog.singleCandidateVanillaRepositoryReconciler "Owns one ready-triggered outer subscription and fixed-delay cycle cadence" "Spring Boot lifecycle; Reactor Mono" {
+      tags "Planned"
+    }
+    magrathea.namespaceCatalog.singleCandidateVanillaRepositoryReconciler -> magrathea.namespaceCatalog.pendingVanillaReconciliationQueryPort "Requests a key-only 0..1 pending candidate" "Reactor Mono"
+    magrathea.namespaceCatalog.singleCandidateVanillaRepositoryReconciler -> magrathea.namespaceCatalog.sqlitePendingVanillaReconciliationQueryAdapter "Executes deterministic one-candidate discovery on bounded SQLite capacity" "Reactive port"
+    magrathea.namespaceCatalog.sqlitePendingVanillaReconciliationQueryAdapter -> magrathea.namespaceCatalog.pendingVanillaReconciliationQueryPort "Implements cold indexed one-candidate discovery"
+    magrathea.namespaceCatalog.sqlitePendingVanillaReconciliationQueryAdapter -> magrathea.metadataStore "Queries the reconciliation index deterministically with LIMIT 1" "SQLite/JDBC on bounded scheduler"
+    magrathea.namespaceCatalog.singleCandidateVanillaRepositoryReconciler -> magrathea.namespaceCatalog.onlineVanillaRepositoryCompletionUseCase "Delegates only the discovered canonical idempotency key" "Reactor Mono"
     magrathea.gitRepository.createRepositoryCollaborationUseCase -> magrathea.namespaceCatalog.governedRepositoryCreation "Delegates governed catalog and binding creation before provisioning" "Reactor Mono"
     magrathea.gitRepository.createRepositoryCollaborationUseCase -> magrathea.gitRepository.hostedRepositoryProvisioningPort "Requests idempotent provisioning by stable repository UUID" "Reactor Mono"
     magrathea.gitRepository.createRepositoryCollaborationUseCase -> magrathea.gitRepository.localBareHostedRepositoryProvisioningAdapter "Provisions storage after governed creation returns pending state" "Reactive port"
@@ -1241,7 +1243,7 @@ workspace "Magrathea Git" "Designed self-hosted Git collaboration across identit
 
     component magrathea.namespaceCatalog "VanillaRepositoryCreationComponents" {
       title "C3 Namespace Catalog: Recoverable Online VANILLA Repository Creation"
-      description "Shows one ApplicationReady subscription, key-only 0..1 SQLite discovery, existing completion with execution-time reauthorization, RepositoryId-only Git verification, and atomic READY/WAL revision 2."
+      description "Shows one readiness-owned outer subscription, serial cold 0..1 cycles after positive fixed delays, and existing authorization, Git, and SQLite authority boundaries."
       include magrathea.webExperience.sameOriginApplicationHttpAdapter
       include magrathea.identityAccess
       include magrathea.namespaceCatalog.onlineVanillaRepositoryCreationUseCase
@@ -1250,10 +1252,10 @@ workspace "Magrathea Git" "Designed self-hosted Git collaboration across identit
       include magrathea.namespaceCatalog.onlineVanillaCreationStatePorts
       include magrathea.namespaceCatalog.sqliteOnlineVanillaCreationStateAdapter
       include magrathea.namespaceCatalog.hostedRepositoryReadinessAcl
-      include magrathea.namespaceCatalog.bootstrapStartupReconciliationLifecycleAdapter
-      include magrathea.namespaceCatalog.startupVanillaRepositoryCreationReconciler
-      include magrathea.namespaceCatalog.startupVanillaReconciliationQueryPort
-      include magrathea.namespaceCatalog.sqliteStartupVanillaReconciliationQueryAdapter
+      include magrathea.namespaceCatalog.bootstrapRecurringVanillaReconciliationLifecycleAdapter
+      include magrathea.namespaceCatalog.singleCandidateVanillaRepositoryReconciler
+      include magrathea.namespaceCatalog.pendingVanillaReconciliationQueryPort
+      include magrathea.namespaceCatalog.sqlitePendingVanillaReconciliationQueryAdapter
       include magrathea.gitRepository.hostedRepositoryProvisioningPort
       include magrathea.gitRepository.localBareHostedRepositoryProvisioningAdapter
       include magrathea.metadataStore
@@ -1660,22 +1662,37 @@ workspace "Magrathea Git" "Designed self-hosted Git collaboration across identit
       autoLayout lr
     }
 
-    dynamic magrathea.namespaceCatalog "StartupVanillaRepositoryReconciliation" {
-      title "Runtime: Startup Reconciliation of One VANILLA Repository Creation"
-      description "Within one JVM, a reconstructed production application context uses the same SQLite metadata and UUID-addressed hosted Git authorities, owns one cold subscription, and completes at most one pending VANILLA intent."
-      magrathea.namespaceCatalog.bootstrapStartupReconciliationLifecycleAdapter -> magrathea.namespaceCatalog.startupVanillaRepositoryCreationReconciler "1. Handle ApplicationReadyEvent and own the sole runtime subscription"
-      magrathea.namespaceCatalog.startupVanillaRepositoryCreationReconciler -> magrathea.namespaceCatalog.sqliteStartupVanillaReconciliationQueryAdapter "2. Request a key-only 0..1 pending candidate through the cold Mono port"
-      magrathea.namespaceCatalog.sqliteStartupVanillaReconciliationQueryAdapter -> magrathea.metadataStore "3. Use deterministic index order and LIMIT 1 for the eligible WAL intent"
-      magrathea.namespaceCatalog.startupVanillaRepositoryCreationReconciler -> magrathea.namespaceCatalog.onlineVanillaRepositoryCompletionUseCase "4. Delegate only the discovered canonical idempotency key"
+    dynamic magrathea.namespaceCatalog "ScheduledSingleCandidateVanillaReconciliation" {
+      title "Runtime: Scheduled Single-Candidate VANILLA Reconciliation"
+      description "One readiness-owned outer subscription runs cold 0..1 cycles serially. Every terminal precedes the same positive fixed delay. Context close disposes the waiting loop and timer; cadence is not retry/backoff."
+      magrathea.namespaceCatalog.bootstrapRecurringVanillaReconciliationLifecycleAdapter -> magrathea.namespaceCatalog.singleCandidateVanillaRepositoryReconciler "1. ApplicationReadyEvent starts one outer subscription and immediate cold cycle"
+      magrathea.namespaceCatalog.singleCandidateVanillaRepositoryReconciler -> magrathea.namespaceCatalog.sqlitePendingVanillaReconciliationQueryAdapter "2. Subscribe to fresh cold key-only 0..1 discovery"
+      magrathea.namespaceCatalog.sqlitePendingVanillaReconciliationQueryAdapter -> magrathea.metadataStore "3. Select one eligible WAL intent by index order and LIMIT 1"
+      magrathea.namespaceCatalog.singleCandidateVanillaRepositoryReconciler -> magrathea.namespaceCatalog.onlineVanillaRepositoryCompletionUseCase "4. Delegate only the discovered canonical key"
       magrathea.namespaceCatalog.onlineVanillaRepositoryCompletionUseCase -> magrathea.namespaceCatalog.sqliteOnlineVanillaCreationStateAdapter "5. Reload the exact retained intent"
-      magrathea.namespaceCatalog.sqliteOnlineVanillaCreationStateAdapter -> magrathea.metadataStore "6. Read retained aggregate, reservation, grants, and creation intent"
-      magrathea.namespaceCatalog.onlineVanillaRepositoryCompletionUseCase -> magrathea.identityAccess "7. Reauthorize immediately before Git verification"
-      magrathea.namespaceCatalog.onlineVanillaRepositoryCompletionUseCase -> magrathea.namespaceCatalog.hostedRepositoryReadinessAcl "8. Request RepositoryId-only hosted readiness verification"
-      magrathea.namespaceCatalog.hostedRepositoryReadinessAcl -> magrathea.gitRepository.localBareHostedRepositoryProvisioningAdapter "9. Delegate only the retained RepositoryId"
-      magrathea.gitRepository.localBareHostedRepositoryProvisioningAdapter -> magrathea.bareRepositoryStore "10. Verify the existing compatible UUID-addressed bare repository"
-      magrathea.namespaceCatalog.onlineVanillaRepositoryCompletionUseCase -> magrathea.identityAccess "11. Reauthorize immediately before SQLite completion"
-      magrathea.namespaceCatalog.onlineVanillaRepositoryCompletionUseCase -> magrathea.namespaceCatalog.sqliteOnlineVanillaCreationStateAdapter "12. Request verified atomic READY completion"
-      magrathea.namespaceCatalog.sqliteOnlineVanillaCreationStateAdapter -> magrathea.metadataStore "13. Commit aggregate READY and WAL COMPLETED/READY revision 2 atomically"
+      magrathea.namespaceCatalog.sqliteOnlineVanillaCreationStateAdapter -> magrathea.metadataStore "6. Read retained catalog, grant, reservation, and WAL state"
+      magrathea.namespaceCatalog.onlineVanillaRepositoryCompletionUseCase -> magrathea.identityAccess "7. Reauthorize before Git verification"
+      magrathea.namespaceCatalog.onlineVanillaRepositoryCompletionUseCase -> magrathea.namespaceCatalog.hostedRepositoryReadinessAcl "8. Request RepositoryId-only readiness verification"
+      magrathea.namespaceCatalog.hostedRepositoryReadinessAcl -> magrathea.gitRepository.localBareHostedRepositoryProvisioningAdapter "9. Verify compatible UUID-addressed hosted storage"
+      magrathea.gitRepository.localBareHostedRepositoryProvisioningAdapter -> magrathea.bareRepositoryStore "10. Read the existing bare repository"
+      magrathea.namespaceCatalog.onlineVanillaRepositoryCompletionUseCase -> magrathea.identityAccess "11. Reauthorize before completion; a non-fatal error ends the cycle"
+      magrathea.namespaceCatalog.bootstrapRecurringVanillaReconciliationLifecycleAdapter -> magrathea.namespaceCatalog.singleCandidateVanillaRepositoryReconciler "12. Contain at cycle boundary; after ordinary fixed delay start fresh cycle"
+      magrathea.namespaceCatalog.singleCandidateVanillaRepositoryReconciler -> magrathea.namespaceCatalog.sqlitePendingVanillaReconciliationQueryAdapter "13. Subscribe to fresh cold key-only 0..1 discovery"
+      magrathea.namespaceCatalog.sqlitePendingVanillaReconciliationQueryAdapter -> magrathea.metadataStore "14. Rediscover one eligible WAL intent with LIMIT 1"
+      magrathea.namespaceCatalog.singleCandidateVanillaRepositoryReconciler -> magrathea.namespaceCatalog.onlineVanillaRepositoryCompletionUseCase "15. Delegate only the rediscovered canonical key"
+      magrathea.namespaceCatalog.onlineVanillaRepositoryCompletionUseCase -> magrathea.namespaceCatalog.sqliteOnlineVanillaCreationStateAdapter "16. Reload the exact retained intent"
+      magrathea.namespaceCatalog.sqliteOnlineVanillaCreationStateAdapter -> magrathea.metadataStore "17. Read retained catalog, grant, reservation, and WAL state"
+      magrathea.namespaceCatalog.onlineVanillaRepositoryCompletionUseCase -> magrathea.identityAccess "18. Reauthorize before Git verification"
+      magrathea.namespaceCatalog.onlineVanillaRepositoryCompletionUseCase -> magrathea.namespaceCatalog.hostedRepositoryReadinessAcl "19. Request RepositoryId-only readiness verification"
+      magrathea.namespaceCatalog.hostedRepositoryReadinessAcl -> magrathea.gitRepository.localBareHostedRepositoryProvisioningAdapter "20. Verify compatible UUID-addressed hosted storage"
+      magrathea.gitRepository.localBareHostedRepositoryProvisioningAdapter -> magrathea.bareRepositoryStore "21. Read the same bare repository without mutation"
+      magrathea.namespaceCatalog.onlineVanillaRepositoryCompletionUseCase -> magrathea.identityAccess "22. Reauthorize before SQLite completion"
+      magrathea.namespaceCatalog.onlineVanillaRepositoryCompletionUseCase -> magrathea.namespaceCatalog.sqliteOnlineVanillaCreationStateAdapter "23. Request verified atomic completion"
+      magrathea.namespaceCatalog.sqliteOnlineVanillaCreationStateAdapter -> magrathea.metadataStore "24. Commit aggregate READY and exact WAL completion atomically"
+      magrathea.namespaceCatalog.bootstrapRecurringVanillaReconciliationLifecycleAdapter -> magrathea.namespaceCatalog.singleCandidateVanillaRepositoryReconciler "25. After success, wait the same fixed delay and start a fresh cold cycle"
+      magrathea.namespaceCatalog.singleCandidateVanillaRepositoryReconciler -> magrathea.namespaceCatalog.sqlitePendingVanillaReconciliationQueryAdapter "26. Subscribe to fresh cold key-only 0..1 discovery"
+      magrathea.namespaceCatalog.sqlitePendingVanillaReconciliationQueryAdapter -> magrathea.metadataStore "27. Observe no eligible candidate"
+      magrathea.namespaceCatalog.bootstrapRecurringVanillaReconciliationLifecycleAdapter -> magrathea.namespaceCatalog.singleCandidateVanillaRepositoryReconciler "28. Empty cycle ends; context close disposes the waiting subscription and timer"
       autoLayout lr
     }
 
