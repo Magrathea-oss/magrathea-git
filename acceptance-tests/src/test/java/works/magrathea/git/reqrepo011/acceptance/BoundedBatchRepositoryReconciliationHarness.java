@@ -117,12 +117,33 @@ final class BoundedBatchRepositoryReconciliationHarness implements AutoCloseable
     private static final String EMPTY_LOG =
             "VANILLA Repository reconciliation cycle completed empty";
     private static final String DEADLINE_FRAGMENT = "DEADLINE_EXCEEDED";
+    private static final String REQUIREMENT_TAG = "@REQ-REPO-011";
+    private static final String FEATURE_PATH =
+            "src/test/resources/features/repository-creation-and-browsing.feature";
+    private static final String CURRENT_SCENARIO_BLOCK_SHA256 =
+            "696c66cc0eb22d4a1c1e7333a4b4afd3ff849558efef16ca2efae0255386913f";
+    private static final String PROMOTED_SCENARIO_BLOCK_SHA256 =
+            "3c34bb6a1e2dcc36c553f32dc8c2dcddedbc26bc84c2c02ed35b808b8f81c826";
     private static final String BASELINE_PATH =
             "docs/baseline-repository-bounded-batch-reconciliation-receipt.md";
     private static final String BASELINE_SHA256 =
             "30f63e454c91eac033f66c4562e0c24e6ee7c7beb4fb056eb5116a54d098665e";
-    private static final String FEATURE_SHA256 =
-            "c292333139f844f2f6fb7a4e8560a2a361ee8697948cc02427cbf254381e9987";
+    private static final String TECHNICAL_MANIFEST_PATH =
+            "docs/reports/req-repo-011-bounded-batch-reconciliation/manifest.json";
+    private static final String TECHNICAL_MANIFEST_SHA256 =
+            "18553dcc758cdfb52a779769d1dfe6d5f70ca1d44ce8cc568b285e3c0cb6dd27";
+    private static final String COVERAGE_MANIFEST_PATH =
+            "docs/reports/req-repo-011-bounded-batch-reconciliation-coverage/manifest.json";
+    private static final String COVERAGE_MANIFEST_SHA256 =
+            "8ae398849b63d6222ac42d5242567d3daeca9646ae990d1add6e770bbf8c19d5";
+    private static final String RED_RECEIPT_PATH =
+            "docs/reports/req-repo-011-bounded-batch-reconciliation/fully-bound-red-receipt.json";
+    private static final String RED_RECEIPT_SHA256 =
+            "9aa4e7f882201bc1e635aeeb3cd03cce1871b5a9e17e7561513aadce0f102cb3";
+    private static final String RED_LOG_PATH =
+            "docs/reports/req-repo-011-bounded-batch-reconciliation/fully-bound-red.log";
+    private static final String RED_LOG_SHA256 =
+            "7e5730f95d64f55ae50c83de6a2feec51074cd669b9a4567be975eda99c2afb2";
     private static final Set<PosixFilePermission> OWNER_DIRECTORY_PERMISSIONS = Set.of(
             PosixFilePermission.OWNER_READ,
             PosixFilePermission.OWNER_WRITE,
@@ -776,24 +797,28 @@ final class BoundedBatchRepositoryReconciliationHarness implements AutoCloseable
     }
 
     void requireStatusGate() throws Exception {
-        byte[] feature;
-        try (InputStream input = getClass().getResourceAsStream(
-                "/features/repository-creation-and-browsing.feature")) {
-            require(input != null, "The canonical Repository feature resource is absent");
-            feature = input.readAllBytes();
-        }
-        String text = new String(feature, StandardCharsets.UTF_8);
-        require(FEATURE_SHA256.equals(sha256(feature))
-                        && text.contains("@REQ-REPO-011 @functional-requirement "
-                                + "@non-functional-requirement @not-implemented")
-                        && text.indexOf("@REQ-REPO-011")
-                                == text.lastIndexOf("@REQ-REPO-011")
+        Path root = projectRoot();
+        Path featurePath = root.resolve(FEATURE_PATH);
+        require(Files.isRegularFile(featurePath, LinkOption.NOFOLLOW_LINKS),
+                "The canonical Repository feature source is absent");
+        String feature = Files.readString(featurePath, StandardCharsets.UTF_8);
+        String scenarioBlock = extractRequirementScenarioBlock(feature);
+        String scenarioBlockSha256 =
+                sha256(scenarioBlock.getBytes(StandardCharsets.UTF_8));
+        require((CURRENT_SCENARIO_BLOCK_SHA256.equals(scenarioBlockSha256)
+                                || PROMOTED_SCENARIO_BLOCK_SHA256.equals(scenarioBlockSha256))
                         && configurationMatrix.pass(),
-                "The unpromoted requirement source or real configuration matrix changed");
-        Path baseline = projectRoot().resolve(BASELINE_PATH);
-        require(Files.isRegularFile(baseline, LinkOption.NOFOLLOW_LINKS)
-                        && BASELINE_SHA256.equals(sha256(Files.readAllBytes(baseline))),
-                "The immutable REQ-REPO-011 baseline receipt changed");
+                "The bounded accepted REQ-REPO-011 source variant or real configuration matrix changed");
+        requirePinnedFile(root.resolve(BASELINE_PATH), BASELINE_SHA256,
+                "immutable REQ-REPO-011 baseline receipt");
+        requirePinnedFile(root.resolve(TECHNICAL_MANIFEST_PATH), TECHNICAL_MANIFEST_SHA256,
+                "REQ-REPO-011 technical manifest");
+        requirePinnedFile(root.resolve(COVERAGE_MANIFEST_PATH), COVERAGE_MANIFEST_SHA256,
+                "REQ-REPO-011 aggregate coverage manifest");
+        requirePinnedFile(root.resolve(RED_RECEIPT_PATH), RED_RECEIPT_SHA256,
+                "REQ-REPO-011 fully bound RED receipt");
+        requirePinnedFile(root.resolve(RED_LOG_PATH), RED_LOG_SHA256,
+                "REQ-REPO-011 fully bound RED log");
     }
 
     void requireMeaningfulRuntimeEvidence() {
@@ -1616,6 +1641,49 @@ final class BoundedBatchRepositoryReconciliationHarness implements AutoCloseable
         return "acceptance-tests".equals(String.valueOf(current.getFileName()))
                 ? current.getParent()
                 : current;
+    }
+
+    private static String extractRequirementScenarioBlock(String feature) {
+        int start = -1;
+        int end = feature.length();
+        int targetTagLines = 0;
+        int cursor = 0;
+        while (cursor < feature.length()) {
+            int newline = feature.indexOf('\n', cursor);
+            int lineEnd = newline < 0 ? feature.length() : newline;
+            int nextLine = newline < 0 ? feature.length() : newline + 1;
+            String trimmed = feature.substring(cursor, lineEnd).trim();
+            List<String> tags = trimmed.isEmpty()
+                    ? List.of()
+                    : List.of(trimmed.split("\\s+"));
+            if (isRequirementTagLine(tags)) {
+                if (tags.contains(REQUIREMENT_TAG)) {
+                    targetTagLines++;
+                    if (start < 0) {
+                        start = cursor;
+                    }
+                } else if (start >= 0 && end == feature.length()) {
+                    end = cursor;
+                }
+            }
+            cursor = nextLine;
+        }
+        require(targetTagLines == 1,
+                "The canonical feature must contain exactly one REQ-REPO-011 tag line");
+        return feature.substring(start, end);
+    }
+
+    private static boolean isRequirementTagLine(List<String> tags) {
+        return !tags.isEmpty()
+                && tags.stream().allMatch(tag -> tag.startsWith("@"))
+                && tags.stream().anyMatch(tag -> tag.startsWith("@REQ-"));
+    }
+
+    private static void requirePinnedFile(
+            Path path, String expectedSha256, String subject) throws Exception {
+        require(Files.isRegularFile(path, LinkOption.NOFOLLOW_LINKS)
+                        && expectedSha256.equals(sha256(Files.readAllBytes(path))),
+                "The pinned " + subject + " changed");
     }
 
     private static String normalizeSql(String sql) {

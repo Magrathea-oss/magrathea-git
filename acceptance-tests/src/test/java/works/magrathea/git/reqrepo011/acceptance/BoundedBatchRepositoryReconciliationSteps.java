@@ -197,6 +197,11 @@ public final class BoundedBatchRepositoryReconciliationSteps {
         harness.requireStatusGate();
     }
 
+    @Then("REQ-REPO-011 is promoted only after the pinned fully bound RED, focused and combined recovery, affected and full reactor, aggregate coverage, and independent pre-promotion evidence pass, while completion remains withheld until inventory and ARC42\\/C4 are synchronized and a final same-revision review passes")
+    public void requirePromotedStatusGate() throws Exception {
+        harness.requireStatusGate();
+    }
+
     @Then("this source authoring, parser and inventory validation, and Cucumber dry-run are requirement evidence only, cannot count as the meaningful production RED, and cannot upgrade status")
     public void requireMeaningfulRuntimeEvidence() {
         harness.requireMeaningfulRuntimeEvidence();
