@@ -1,0 +1,56 @@
+{
+  "algorithms": {
+    "bytes": "exact file length",
+    "digest": "SHA-256",
+    "lines": "count of LF bytes"
+  },
+  "entries": [
+    {
+      "bytes": 223048,
+      "lines": 1580,
+      "path": "00-clean-dual-bdd-coverage.log",
+      "sha256": "7a827185b2a9b55c1d18756c18b9876d63021e8ead40cf380c66a83e66772236"
+    },
+    {
+      "bytes": 32250,
+      "lines": 988,
+      "path": "coverage-receipt.json",
+      "sha256": "051703efc8262d08079a00ac916c202e8926be23503d5302cf63fda9e179a570"
+    },
+    {
+      "bytes": 4580,
+      "lines": 62,
+      "path": "coverage-summary.md",
+      "sha256": "1eb8c4af347e00f643c235168e08c8b8125e710905c5a710615d73524d92ebad"
+    },
+    {
+      "bytes": 1495,
+      "lines": 37,
+      "path": "sanitization-report.json",
+      "sha256": "53214110b264a9990d592d10f38f2efec8a085f9f5cd145382bd7c457327b44b"
+    },
+    {
+      "bytes": 25711,
+      "lines": 456,
+      "path": "validate-manifest.py",
+      "sha256": "a03f03db76c3f1085a8be3809a008f3c2a96853836278cf8121601ddfeec5383"
+    }
+  ],
+  "excludedSelfReferentialFiles": [
+    "manifest.json",
+    "manifest-validation-1.json",
+    "manifest-validation-2.json"
+  ],
+  "manifestScope": "SHA-256, exact-byte, and LF-line inventory for bounded REQ-REPO-010 post-promotion clean coverage v3 evidence",
+  "schemaVersion": 1,
+  "source": {
+    "commit": "aeff6b4846829203c97a23521d5877d4a735ea68",
+    "featureSha256": "9f8dec2a1906695ebd8196e6b7198dde190f0be60f5e95b39ba0eecf2cde0b2a",
+    "productionCommit": "34469f462026482d50455bc308692820f1154885",
+    "promotionManifestSha256": "01f065df98c7f513ce56e0f51c6fa83c53097bb4caa4b6e4075ea6896613f657",
+    "technicalManifestSha256": "54ba072764b439599896ea919c4679b012d3056a0e4eb27fc6654e492a6376ae",
+    "tree": "b2ee1835cc5b30c85f5c3c20a9f7d773b3445c1a",
+    "v1HistoricalGapManifestSha256": "eea75cc932e6370097804e52d6970231d06d85aefd84bf2441c3162ec61b600e",
+    "v2PrePromotionCoverageManifestSha256": "ac93b561c414774e8c5db1d896e331b718679946f73f4540936011e945b16ff7"
+  }
+}
