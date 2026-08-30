@@ -199,6 +199,76 @@ Ability: Create and browse hosted repositories
     And abrupt crash, forced kill, power loss, corrupt shutdown, host reboot, and filesystem-failure behavior are not exercised or inferred
     And packaged application, container, deployment, live-socket, scheduled or batched reconciliation, polling, multi-intent, detailed negative matrices, security changes, legacy cutover, and release behavior are not exercised or inferred
 
+  @REQ-REPO-010 @functional-requirement @non-functional-requirement @not-implemented
+  Scenario: Recover one pending VANILLA creation through serial fixed-delay reconciliation
+    Given one production-wired application context opens a private real file-backed SQLite catalog and a private real hosted-storage root
+    And that catalog retains exactly this contract-version-1 pending VANILLA creation
+      | retained fact                 | exact value                                                                  |
+      | operation                     | CREATE_VANILLA_REPOSITORY                                                    |
+      | canonical idempotency key     | 7f3a2c91-0d64-4e87-b5a2-91c0d6e4f738                                       |
+      | contract version              | 1                                                                            |
+      | request fingerprint           | the established exact contract-version-1 fingerprint for this retained request |
+      | retained principal ID         | 4d3e2f10-9a87-4c65-b321-7e8d9c0a1f24                                       |
+      | stable parent GroupId         | b6c7d8e9-f012-4a34-8567-89abcdef0123                                       |
+      | allocated RepositoryId        | 9f8e7d6c-5b4a-4321-9876-0fedcba98765                                       |
+      | exact RepositoryName          | signal-garden                                                                |
+      | RepositoryKind                | VANILLA                                                                      |
+      | canonical route snapshot      | engineering/reliability/signal-garden                                        |
+      | Repository aggregate state    | RECOVERY_REQUIRED                                                            |
+      | creation WAL status and result | INTENT and RECOVERY_REQUIRED at revision 1                                  |
+      | blocked reason                | SQL NULL                                                                     |
+    And the same catalog contains exactly this matching current state
+      | durable record                     | exact current facts                                                                                                                                                                                                     |
+      | Repository aggregate                | 1; the same RepositoryId, parent GroupId, RepositoryName, RepositoryKind, and RECOVERY_REQUIRED state                                                                                                                    |
+      | stable sibling reservation          | 1; the same parent GroupId and exact name reserved for owner type REPOSITORY and the same RepositoryId                                                                                                                  |
+      | creator direct Repository grants    | 2; retained principal ID "4d3e2f10-9a87-4c65-b321-7e8d9c0a1f24" has exactly REPOSITORY_READ and REPOSITORY_PUSH for the same RepositoryId                                                                              |
+      | contract-version-1 creation WAL     | 1; the same key, fingerprint, immutable request and result facts, INTENT status, RECOVERY_REQUIRED result, revision 1, and SQL NULL blocked reason                                                                       |
+    And current Identity and Access state authorizes retained principal "4d3e2f10-9a87-4c65-b321-7e8d9c0a1f24" for "CREATE_REPOSITORY" against retained stable parent GroupId "b6c7d8e9-f012-4a34-8567-89abcdef0123"
+    And UUID-addressed hosted storage contains exactly one real compatible JGit repository for RepositoryId "9f8e7d6c-5b4a-4321-9876-0fedcba98765" at derived directory "OWY4ZTdkNmMtNWI0YS00MzIxLTk4NzYtMGZlZGNiYTk4NzY1.git" under that private root, satisfying the established REQ-REPO-005 storage contract
+    And production scheduling is configured through its normal path with one positive finite fixed delay and bounded context-owned timing resources
+    And a one-shot acceptance-only completion decorator observes and delegates the real collaborators, is armed to fail only after the exact intent load, both current stable-parent authorizations, and real compatible JGit verification but before real SQLite completion, and delegates unchanged thereafter
+    When that context publishes exactly one production ApplicationReadyEvent
+    Then Bootstrap starts exactly one outer recurring reconciliation subscription for that context
+    And Bootstrap is the sole production subscription boundary, while application reconciliation code neither subscribes nor blocks
+    And without manual reconciler or completion invocation cycle 1 begins immediately by lazily using the existing cold single-candidate reconciliation Mono with 0..1 cardinality
+    And the production SQLite discovery uses the existing reconciliation index, deterministic ordering, and LIMIT 1 to emit only canonical idempotency key "7f3a2c91-0d64-4e87-b5a2-91c0d6e4f738"
+    And the unchanged completion path reloads that exact intent, reauthorizes the retained principal against the current stable parent before Git, passes only RepositoryId "9f8e7d6c-5b4a-4321-9876-0fedcba98765" for real compatible JGit verification, and reauthorizes again immediately before SQLite completion
+    And the one-shot decorator raises its controlled failure before the real SQLite completion is invoked
+    And cycle 1 terminates with no completion result, no READY result, and no false successful outcome
+    And the real catalog still contains exactly the same aggregate, reservation, direct grant pair, and INTENT WAL row at RECOVERY_REQUIRED revision 1 with every immutable fact and count unchanged
+    When the complete configured fixed delay has elapsed from the terminal signal of cycle 1
+    Then cycle 2 starts no earlier than that terminal signal plus the configured delay, with no intervening or overlapping cycle
+    And its fresh cold 0..1 reconciliation independently rediscovers only the same canonical key through the existing indexed deterministic LIMIT 1 query and delegates it exactly once
+    And the unchanged completion path repeats both current stable-parent authorizations and verifies the same compatible real JGit repository using only the same RepositoryId, without provisioning or Git mutation
+    And one short SQLite writer transaction advances only the same aggregate to READY and the same WAL row to COMPLETED with result READY at revision 2
+    And only after that commit cycle 2 emits exactly one READY result for the same RepositoryId, parent GroupId, RepositoryName, RepositoryKind, and canonical route
+    When another complete configured fixed delay has elapsed from the terminal signal of cycle 2
+    Then cycle 3 starts no earlier than that terminal signal plus the configured delay and never overlaps cycle 2
+    And the same indexed deterministic LIMIT 1 discovery is empty, so cycle 3 completes with zero candidate, zero completion delegation, zero result, and zero mutation
+    And bounded sanitized acceptance evidence records exactly these per-cycle observations
+      | cycle | start relative to the ready event or prior terminal signal | candidates | completion delegations | current authorizations | real JGit verifications | READY results | terminal outcome      |
+      | 1     | immediate after the production ready event                 | 1          | 1                      | 2                      | 1                        | 0             | controlled failure    |
+      | 2     | after at least one complete configured fixed delay         | 1          | 1                      | 2                      | 1                        | 1             | successful completion |
+      | 3     | after at least one further complete configured fixed delay | 0          | 0                      | 0                      | 0                        | 0             | empty completion      |
+    And after cycle 3 the real authorities and observed recovery effects have exactly these totals
+      | retained authority or effect               | exact total and final state                                                   |
+      | Repository aggregate                       | 1; the same RepositoryId in READY with immutable facts unchanged             |
+      | stable sibling reservation                 | 1; the same parent, name, owner type, and RepositoryId                        |
+      | creator direct Repository grants           | 2; the same REPOSITORY_READ and REPOSITORY_PUSH pair                          |
+      | contract-version-1 creation WAL            | 1; the same key at COMPLETED and READY revision 2                             |
+      | UUID-addressed hosted repository           | 1; the same compatible repository with refs, objects, and bytes unchanged     |
+      | committed and emitted READY recovery result | 1                                                                                |
+    And scheduled reconciliation performs exactly zero RepositoryId allocation, online creation-begin operation, reservation insert, grant write, WAL insert, Git provisioning or mutation, governance query or write, legacy write, domain event, outbox, durable queue, or compensating effect
+    And every cycle observes at most one candidate and at most one result and uses no fixed-rate tick, overlap, recursion, immediate retry, retry-backoff, busy loop, candidate collection, or bounded or unbounded batch Flux
+    And the bounded timing resources execute no SQLite, JGit, or filesystem blocking work, and timing, counters, logs, and receipts are never persisted or consumed as recovery authority
+    And operational logs identify only the stable reconciliation capability and cycle outcome class and expose no idempotency key, principal, parent, repository identity, name, route, grant provenance, raw path, JDBC URL, SQL, credential, bearer, key material, exception stack, or scheduler internals
+    When the production application context closes while the recurring lifecycle is waiting after cycle 3
+    Then the pending future cycle is cancelled and the outer subscription and bounded timing resources are disposed
+    And a bounded observation lasting longer than the configured delay sees no cycle 4 or later cycle, and cleanup-induced termination cannot count as successful scheduled evidence
+    And context shutdown leaves no scheduler thread, SQLite or JGit handle, lock, or descendant process
+    And the `@not-implemented` status cannot advance until current pinned test compilation and the focused REQ-REPO-005/008/009 plus REQ-SQLITE-011/012 baseline pass, a fully bound meaningful scheduled-retry RED is preserved, focused and reactor semantic and coverage evidence is current, Gherkin and ARC42/C4 are synchronized, and independent pre-promotion and final same-revision reviews pass
+    And batching or multi-intent processing, active-cycle cancellation races, detailed authorization, mismatch, corruption, storage, scheduler, and repeated-failure negatives, abrupt crash or kill, power loss, corrupt shutdown, host reboot, filesystem failure, packaged application, container or orchestrator, supported deployment, security changes, legacy cutover, recovery SLO, and release behavior are not exercised or inferred
+
   @REQ-REPO-007 @functional-requirement @non-functional-requirement @implemented-and-validated
   Scenario: Replay the exact completed online VANILLA creation result without another effect
     Given a real file-backed SQLite catalog retains stable parent GroupId "a1b2c3d4-5e6f-4a8b-9c0d-1e2f3a4b5c6d" at canonical route "engineering/platform"
