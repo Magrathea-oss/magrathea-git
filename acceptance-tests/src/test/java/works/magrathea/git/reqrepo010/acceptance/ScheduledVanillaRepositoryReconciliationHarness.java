@@ -60,6 +60,9 @@ import reactor.core.publisher.Mono;
 import reactor.core.publisher.Signal;
 import reactor.core.publisher.Sinks;
 import reactor.core.scheduler.Scheduler;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.json.JsonMapper;
 import works.magrathea.git.bootstrap.LocalGroupCatalogAuthorizationPort;
 import works.magrathea.git.bootstrap.LocalHostedRepositoryReadinessAcl;
 import works.magrathea.git.bootstrap.MagratheaGitApplication;
@@ -87,6 +90,7 @@ import works.magrathea.git.namespace.catalog.repository.application.OnlineVanill
 /** Real production lifecycle, file SQLite, and UUID-addressed JGit harness for REQ-REPO-010. */
 final class ScheduledVanillaRepositoryReconciliationHarness implements AutoCloseable {
 
+    private static final ObjectMapper JSON = JsonMapper.builder().build();
     private static final UUID INSTALLATION_ID =
             UUID.fromString("7a6b5c4d-3e2f-4019-8a7b-6c5d4e3f2010");
     private static final UUID PRINCIPAL_ID =
@@ -112,8 +116,18 @@ final class ScheduledVanillaRepositoryReconciliationHarness implements AutoClose
     private static final Duration ABSENT_RETRY_OBSERVATION = Duration.ofSeconds(5);
     private static final String FEATURE_SHA256 =
             "28639025bf5eef84899a52d69e8308496517d9a3deffae5b86772c715fc4a8ce";
-    private static final String PRIOR_RED_SHA256 =
+    private static final String TECHNICAL_EVIDENCE_DIRECTORY =
+            "docs/reports/req-repo-010-scheduled-reconciliation";
+    private static final String TECHNICAL_MANIFEST_SHA256 =
+            "54ba072764b439599896ea919c4679b012d3056a0e4eb27fc6654e492a6376ae";
+    private static final String SCHEDULED_RETRY_RED_RECEIPT_SHA256 =
+            "9287db9d9eade87ad60267894eacb3959f1ab9e0c39e7f113b01bf3b4fd26d17";
+    private static final String SCHEDULED_RETRY_RAW_SHA256 =
             "5fddb8ee7b6a0cbeb046fe560627809628b0a7e1d065f25db327589386e365ed";
+    private static final String DEADLINE_DRAINING_RED_RECEIPT_SHA256 =
+            "516eba9021364f1d13e5f3174e630d1d91d74815477c87e0c4053e909ec49d6d";
+    private static final String DEADLINE_DRAINING_RAW_SHA256 =
+            "6e1220c629e48336a54c76ab38a733578493c5cbaf98394a4dacfed9dcb7684c";
     private static final String RECONCILIATION_PREFIX =
             "magrathea.local-authentication.vanilla-repository-reconciliation";
     private static final Set<PosixFilePermission> OWNER_DIRECTORY_PERMISSIONS = Set.of(
@@ -1053,19 +1067,40 @@ final class ScheduledVanillaRepositoryReconciliationHarness implements AutoClose
             feature = input.readAllBytes();
         }
         String text = new String(feature, StandardCharsets.UTF_8);
-        Path evidenceRoot = projectRoot()
-                .resolve("target/req-repo-010-scheduled-reconciliation");
-        Path priorRed = evidenceRoot.resolve("red-attempt-4.raw.log");
-        Path deadlineRedReceipt = evidenceRoot.resolve("deadline-meaningful-red-receipt.json");
         require(FEATURE_SHA256.equals(sha256(feature))
                         && text.contains("@REQ-REPO-010 @functional-requirement "
                                 + "@non-functional-requirement @not-implemented\n"
                                 + "  Scenario: Recover one pending VANILLA creation through "
-                                + "serial fixed-delay reconciliation")
-                        && Files.isRegularFile(priorRed)
-                        && PRIOR_RED_SHA256.equals(sha256(Files.readAllBytes(priorRed)))
-                        && Files.isRegularFile(deadlineRedReceipt),
-                "The canonical status or one of the two required immutable RED histories changed");
+                                + "serial fixed-delay reconciliation"),
+                "The canonical REQ-REPO-010 feature or status changed");
+
+        Path evidenceRoot = projectRoot().resolve(TECHNICAL_EVIDENCE_DIRECTORY);
+        JsonNode manifest = readPinnedJson(
+                evidenceRoot.resolve("manifest.json"),
+                TECHNICAL_MANIFEST_SHA256,
+                "REQ-REPO-010 technical evidence manifest");
+        JsonNode historicalRedAuthority = manifest.path("historicalRedAuthority");
+        require("REQ-REPO-010".equals(
+                                manifest.path("requirementSource").path("requirementId").asText())
+                        && "not-implemented".equals(manifest.path("requirementSource")
+                                .path("declaredStatus")
+                                .asText())
+                        && SCHEDULED_RETRY_RAW_SHA256.equals(
+                                historicalRedAuthority.path("scheduledRetryRawSha256").asText())
+                        && DEADLINE_DRAINING_RAW_SHA256.equals(historicalRedAuthority
+                                .path("deadlineDrainingRawSha256")
+                                .asText()),
+                "The pinned technical manifest no longer binds both required RED histories");
+        requireRedReceipt(
+                evidenceRoot.resolve("scheduled-retry-red-receipt.json"),
+                SCHEDULED_RETRY_RED_RECEIPT_SHA256,
+                "MEANINGFUL_PRODUCTION_RED",
+                SCHEDULED_RETRY_RAW_SHA256);
+        requireRedReceipt(
+                evidenceRoot.resolve("deadline-draining-red-receipt.json"),
+                DEADLINE_DRAINING_RED_RECEIPT_SHA256,
+                "MEANINGFUL_PRODUCTION_DEADLINE_RED",
+                DEADLINE_DRAINING_RAW_SHA256);
     }
 
     void requireRefinementEvidenceIsNotDeadlineEvidence() {
@@ -1711,6 +1746,31 @@ final class ScheduledVanillaRepositoryReconciliationHarness implements AutoClose
         } catch (IllegalArgumentException | NullPointerException failure) {
             throw new AssertionError(subject + " is not a UUID", failure);
         }
+    }
+
+    private static JsonNode readPinnedJson(
+            Path path, String expectedSha256, String subject) throws Exception {
+        require(Files.isRegularFile(path, LinkOption.NOFOLLOW_LINKS), subject + " is absent");
+        byte[] bytes = Files.readAllBytes(path);
+        require(expectedSha256.equals(sha256(bytes)), subject + " bytes changed");
+        JsonNode document = JSON.readTree(bytes);
+        require(document != null && document.isObject(), subject + " is not a JSON object");
+        return document;
+    }
+
+    private static void requireRedReceipt(
+            Path path,
+            String expectedReceiptSha256,
+            String expectedClassification,
+            String expectedRawSha256) throws Exception {
+        JsonNode receipt = readPinnedJson(path, expectedReceiptSha256, "REQ-REPO-010 RED receipt");
+        require("REQ-REPO-010".equals(receipt.path("requirementId").asText())
+                        && expectedClassification.equals(receipt.path("classification").asText())
+                        && "EXPECTED_RED_CONFIRMED".equals(receipt.path("result").asText())
+                        && expectedRawSha256.equals(receipt.path("producerEvidence")
+                                .path("rawSha256")
+                                .asText()),
+                "The pinned RED receipt classification or producer hash changed");
     }
 
     private static String sha256(byte[] bytes) {
