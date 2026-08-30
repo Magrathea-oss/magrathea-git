@@ -1,0 +1,66 @@
+{
+  "algorithms": {
+    "bytes": "exact file length",
+    "digest": "SHA-256",
+    "lines": "count of LF bytes"
+  },
+  "entries": [
+    {
+      "bytes": 223327,
+      "lines": 1569,
+      "path": "00-initial-clean-verify-failure.log",
+      "sha256": "05143bd10ea2122c2605fd68c7fda015d1a2531141c7c8c014927084c34368d3"
+    },
+    {
+      "bytes": 17889,
+      "lines": 279,
+      "path": "01-final-clean.log",
+      "sha256": "38c1fc73c75c29036b7dec7415291143dd3f2a37f9cc0f353264313f85bb22a2"
+    },
+    {
+      "bytes": 218599,
+      "lines": 1497,
+      "path": "02-final-dual-bdd-coverage.log",
+      "sha256": "81b486ae62b9a7c37051ed86f180d8e4ebdd3f72b20ad4ea2db668a31939bee7"
+    },
+    {
+      "bytes": 24925,
+      "lines": 794,
+      "path": "coverage-receipt.json",
+      "sha256": "3d0a6705cb461bde16461944d83016b8d1572ca76a8336c5c178be0ef43a48a4"
+    },
+    {
+      "bytes": 11977,
+      "lines": 155,
+      "path": "coverage-summary.md",
+      "sha256": "357db101e10e97c4db98af47c9d409c677e07db02270e6e5c7c24d3ed069746e"
+    },
+    {
+      "bytes": 3780,
+      "lines": 98,
+      "path": "sanitization-report.json",
+      "sha256": "bb57cb2042dd2ed91acdfab71868bda619ef0f63fcd6ef4075024af5c8f0f35e"
+    },
+    {
+      "bytes": 7173,
+      "lines": 175,
+      "path": "validate-manifest.py",
+      "sha256": "7389c290ad61e0fad32ab57be7feedc3f3ed09b49c00b6151c75a66bed59782a"
+    }
+  ],
+  "excludedSelfReferentialFiles": [
+    "manifest.json",
+    "manifest-validation-1.json",
+    "manifest-validation-2.json"
+  ],
+  "manifestScope": "Hash, byte, and LF-line inventory for the bounded sanitized coverage payload",
+  "schemaVersion": 1,
+  "source": {
+    "commit": "0846822d3f250eb5bcdd363fe3d7e3d64ee6957f",
+    "featureSha256": "28639025bf5eef84899a52d69e8308496517d9a3deffae5b86772c715fc4a8ce",
+    "productionCommit": "34469f462026482d50455bc308692820f1154885",
+    "productionTree": "7439246336096c149a0398113cd873fdc7d1e181",
+    "technicalBundleManifestSha256": "54ba072764b439599896ea919c4679b012d3056a0e4eb27fc6654e492a6376ae",
+    "tree": "3936d9293156e48b18ae1366edc8ca6dfdb9dcac"
+  }
+}

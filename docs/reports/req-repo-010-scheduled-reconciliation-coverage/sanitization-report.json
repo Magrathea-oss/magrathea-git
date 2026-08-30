@@ -1,0 +1,98 @@
+{
+  "algorithm": {
+    "absoluteLocations": "project, private-home, Maven-home, and temporary paths replaced with stable placeholders",
+    "encoding": "strict UTF-8",
+    "lineEndings": "carriage returns removed; terminal LF state retained",
+    "lineOrder": "preserved; no line filtering, reordering, or truncation",
+    "sensitiveLiterals": "UUID-shaped values, encoded hosted identities, fingerprints, PHC values, and JDBC URLs replaced",
+    "stackDetails": "stack frames replaced while the causal failure message and test outcome remain",
+    "whitespace": "tabs expanded to four spaces and trailing spaces removed"
+  },
+  "logs": [
+    {
+      "id": "initial-clean-verify-failure",
+      "inputBytes": 235678,
+      "inputLfLines": 1569,
+      "inputSha256": "903e28c34e42554c6b50857629eb4e5dca678cc61b333f65aa94773f52e29193",
+      "outputBytes": 223327,
+      "outputLfLines": 1569,
+      "outputPath": "00-initial-clean-verify-failure.log",
+      "outputSha256": "05143bd10ea2122c2605fd68c7fda015d1a2531141c7c8c014927084c34368d3",
+      "sourceLabel": "req-repo-010-coverage-0846822.raw.log",
+      "terminalLfRetained": true,
+      "transformations": {
+        "ansiSequencesRemoved": 0,
+        "carriageReturnsRemoved": 1,
+        "fingerprintReplacements": 7,
+        "hostedIdentityReplacements": 7,
+        "jdbcReplacements": 0,
+        "mavenHomeReplacements": 53,
+        "phcReplacements": 0,
+        "privateHomeReplacements": 0,
+        "projectRootReplacements": 214,
+        "stackFrameReplacements": 9,
+        "tabCharactersExpanded": 12,
+        "temporaryPathReplacements": 0,
+        "trailingSpacesRemoved": 279,
+        "uuidReplacements": 93
+      }
+    },
+    {
+      "id": "final-clean",
+      "inputBytes": 18873,
+      "inputLfLines": 279,
+      "inputSha256": "746dfa9986f5ff15263d47d72d93e353050d6581d1aea6b6dd772470a3a91194",
+      "outputBytes": 17889,
+      "outputLfLines": 279,
+      "outputPath": "01-final-clean.log",
+      "outputSha256": "38c1fc73c75c29036b7dec7415291143dd3f2a37f9cc0f353264313f85bb22a2",
+      "sourceLabel": "req-repo-010-coverage-0846822-clean-final.raw.log",
+      "terminalLfRetained": true,
+      "transformations": {
+        "ansiSequencesRemoved": 0,
+        "carriageReturnsRemoved": 0,
+        "fingerprintReplacements": 0,
+        "hostedIdentityReplacements": 0,
+        "jdbcReplacements": 0,
+        "mavenHomeReplacements": 1,
+        "phcReplacements": 0,
+        "privateHomeReplacements": 0,
+        "projectRootReplacements": 28,
+        "stackFrameReplacements": 0,
+        "tabCharactersExpanded": 0,
+        "temporaryPathReplacements": 0,
+        "trailingSpacesRemoved": 54,
+        "uuidReplacements": 0
+      }
+    },
+    {
+      "id": "final-dual-bdd-coverage",
+      "inputBytes": 228863,
+      "inputLfLines": 1497,
+      "inputSha256": "a83936477c845cadf1d25540412a03160d3df006a6a1425a4880a6fffbc05043",
+      "outputBytes": 218599,
+      "outputLfLines": 1497,
+      "outputPath": "02-final-dual-bdd-coverage.log",
+      "outputSha256": "81b486ae62b9a7c37051ed86f180d8e4ebdd3f72b20ad4ea2db668a31939bee7",
+      "sourceLabel": "req-repo-010-coverage-0846822-final.raw.log",
+      "terminalLfRetained": true,
+      "transformations": {
+        "ansiSequencesRemoved": 0,
+        "carriageReturnsRemoved": 1,
+        "fingerprintReplacements": 7,
+        "hostedIdentityReplacements": 7,
+        "jdbcReplacements": 0,
+        "mavenHomeReplacements": 56,
+        "phcReplacements": 0,
+        "privateHomeReplacements": 0,
+        "projectRootReplacements": 191,
+        "stackFrameReplacements": 0,
+        "tabCharactersExpanded": 0,
+        "temporaryPathReplacements": 0,
+        "trailingSpacesRemoved": 253,
+        "uuidReplacements": 93
+      }
+    }
+  ],
+  "schemaVersion": 1
+}

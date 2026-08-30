@@ -1,0 +1,794 @@
+{
+  "aggregateReport": {
+    "counters": {
+      "branch": {
+        "covered": 445,
+        "missed": 8690,
+        "percent": 4.87,
+        "total": 9135
+      },
+      "class": {
+        "covered": 119,
+        "missed": 774,
+        "percent": 13.33,
+        "total": 893
+      },
+      "complexity": {
+        "covered": 516,
+        "missed": 8609,
+        "percent": 5.65,
+        "total": 9125
+      },
+      "instruction": {
+        "covered": 8999,
+        "missed": 110904,
+        "percent": 7.51,
+        "total": 119903
+      },
+      "line": {
+        "covered": 2133,
+        "missed": 22978,
+        "percent": 8.49,
+        "total": 25111
+      },
+      "method": {
+        "covered": 452,
+        "missed": 4081,
+        "percent": 9.97,
+        "total": 4533
+      }
+    },
+    "focusedSelectionWarning": "Aggregate-wide percentages are intentionally low and are not a project-wide quality claim.",
+    "loadedExecutionData": [
+      "namespace-catalog-domain/target/jacoco.exec",
+      "acceptance-tests/target/jacoco.exec"
+    ],
+    "reports": [
+      {
+        "bytes": 19649,
+        "path": "coverage-report/target/site/jacoco-aggregate/index.html",
+        "sha256": "ec3e767bf3428d820a4709cb313ad3880985a8f9db59bd1616db045a628c3335"
+      },
+      {
+        "bytes": 3444017,
+        "path": "coverage-report/target/site/jacoco-aggregate/jacoco.xml",
+        "sha256": "89c82690c34ce0e5e87bd4fadd20370a554e22b9bbcbab0f3d451023cc02394e"
+      },
+      {
+        "bytes": 167087,
+        "path": "coverage-report/target/site/jacoco-aggregate/jacoco.csv",
+        "sha256": "3dc06cb537299d75d59b12973707a4878b8b338f62448e3b712ebb2dfd37283c"
+      }
+    ],
+    "result": "PASS"
+  },
+  "changedMethodCoverage": [
+    {
+      "class": "works/magrathea/git/bootstrap/LocalAuthenticationProperties",
+      "counters": {
+        "branch": {
+          "covered": 2,
+          "missed": 0,
+          "percent": 100.0,
+          "total": 2
+        },
+        "complexity": {
+          "covered": 2,
+          "missed": 0,
+          "percent": 100.0,
+          "total": 2
+        },
+        "instruction": {
+          "covered": 8,
+          "missed": 0,
+          "percent": 100.0,
+          "total": 8
+        },
+        "line": {
+          "covered": 3,
+          "missed": 0,
+          "percent": 100.0,
+          "total": 3
+        },
+        "method": {
+          "covered": 1,
+          "missed": 0,
+          "percent": 100.0,
+          "total": 1
+        }
+      },
+      "descriptor": "()Lworks/magrathea/git/bootstrap/LocalAuthenticationProperties$ReconciliationSchedule;",
+      "method": "effectiveVanillaRepositoryReconciliation"
+    },
+    {
+      "class": "works/magrathea/git/bootstrap/LocalAuthenticationProperties",
+      "counters": {
+        "complexity": {
+          "covered": 1,
+          "missed": 0,
+          "percent": 100.0,
+          "total": 1
+        },
+        "instruction": {
+          "covered": 14,
+          "missed": 0,
+          "percent": 100.0,
+          "total": 14
+        },
+        "line": {
+          "covered": 2,
+          "missed": 0,
+          "percent": 100.0,
+          "total": 2
+        },
+        "method": {
+          "covered": 1,
+          "missed": 0,
+          "percent": 100.0,
+          "total": 1
+        }
+      },
+      "descriptor": "()V",
+      "method": "<clinit>"
+    },
+    {
+      "class": "works/magrathea/git/bootstrap/LocalAuthenticationProperties$ReconciliationSchedule",
+      "counters": {
+        "complexity": {
+          "covered": 1,
+          "missed": 0,
+          "percent": 100.0,
+          "total": 1
+        },
+        "instruction": {
+          "covered": 22,
+          "missed": 0,
+          "percent": 100.0,
+          "total": 22
+        },
+        "line": {
+          "covered": 5,
+          "missed": 0,
+          "percent": 100.0,
+          "total": 5
+        },
+        "method": {
+          "covered": 1,
+          "missed": 0,
+          "percent": 100.0,
+          "total": 1
+        }
+      },
+      "descriptor": "(Ljava/time/Duration;Ljava/time/Duration;Lworks/magrathea/git/bootstrap/LocalAuthenticationProperties$Capacity;)V",
+      "method": "<init>"
+    },
+    {
+      "class": "works/magrathea/git/bootstrap/LocalAuthenticationProperties$ReconciliationSchedule",
+      "counters": {
+        "branch": {
+          "covered": 1,
+          "missed": 1,
+          "percent": 50.0,
+          "total": 2
+        },
+        "complexity": {
+          "covered": 1,
+          "missed": 1,
+          "percent": 50.0,
+          "total": 2
+        },
+        "instruction": {
+          "covered": 11,
+          "missed": 14,
+          "percent": 44.0,
+          "total": 25
+        },
+        "line": {
+          "covered": 4,
+          "missed": 3,
+          "percent": 57.14,
+          "total": 7
+        },
+        "method": {
+          "covered": 1,
+          "missed": 0,
+          "percent": 100.0,
+          "total": 1
+        }
+      },
+      "descriptor": "(Ljava/time/Duration;Ljava/lang/String;)V",
+      "method": "requirePositiveFinite"
+    },
+    {
+      "class": "works/magrathea/git/bootstrap/LocalAuthenticationConfiguration",
+      "counters": {
+        "complexity": {
+          "covered": 1,
+          "missed": 0,
+          "percent": 100.0,
+          "total": 1
+        },
+        "instruction": {
+          "covered": 19,
+          "missed": 0,
+          "percent": 100.0,
+          "total": 19
+        },
+        "line": {
+          "covered": 8,
+          "missed": 0,
+          "percent": 100.0,
+          "total": 8
+        },
+        "method": {
+          "covered": 1,
+          "missed": 0,
+          "percent": 100.0,
+          "total": 1
+        }
+      },
+      "descriptor": "(Lworks/magrathea/git/namespace/catalog/application/VanillaRepositoryStartupReconciler;Lworks/magrathea/git/bootstrap/LocalAuthenticationProperties;)Lworks/magrathea/git/bootstrap/VanillaRepositoryStartupReconciliationLifecycle;",
+      "method": "vanillaRepositoryStartupReconciliationLifecycle"
+    }
+  ],
+  "classification": "FOCUSED_DUAL_BDD_AGGREGATE_JACOCO_COVERAGE",
+  "commentOnlyProductionImpact": [
+    "namespace-catalog-reactive-application/src/main/java/works/magrathea/git/namespace/catalog/application/VanillaRepositoryStartupReconciler.java",
+    "namespace-catalog-reactive-infrastructure/src/main/java/works/magrathea/git/namespace/catalog/infrastructure/SqlitePendingOnlineVanillaRepositoryReconciliationAdapter.java",
+    "namespace-catalog-reactive-repository-application/src/main/java/works/magrathea/git/namespace/catalog/repository/application/PendingOnlineVanillaRepositoryReconciliationPort.java"
+  ],
+  "coverageConfiguration": {
+    "files": [
+      {
+        "bytes": 9257,
+        "path": "pom.xml",
+        "sha256": "6bd16f797bb767aea0a1679b337b91dcada2ff355e97e398ece53bc7ea7a3206"
+      },
+      {
+        "bytes": 6405,
+        "path": "coverage-report/pom.xml",
+        "sha256": "a2380d2ecbf15e1d84fad05151b1b8d1a55a29c2e4b8e73148ba9b9769f9c54a"
+      },
+      {
+        "bytes": 2470,
+        "path": "acceptance-tests/pom.xml",
+        "sha256": "19eefb2ea16d16c51712d4c67402910909d979e653403ebcb126f4b2af3259c0"
+      }
+    ],
+    "profile": "coverage",
+    "projectFileChangesRequired": false,
+    "result": "EXISTING_CONFIGURATION_VIABLE",
+    "tool": "JaCoCo",
+    "version": "0.8.13"
+  },
+  "crossModuleCorrelation": {
+    "bootstrapModuleExecPresent": false,
+    "proof": "The aggregate loaded only namespace-catalog-domain and acceptance-tests execution data, yet reports covered bootstrap-application classes. Bootstrap had no module-local jacoco.exec.",
+    "result": "PASS_WITH_CHILD_JVM_GAP",
+    "separateJvmGap": "REQ-REPO-009 child JVM command has no -javaagent and clears inherited environment; child production execution is not present in acceptance-tests/target/jacoco.exec. Same-process REQ-REPO-008/010 exercise the focused bootstrap classes."
+  },
+  "executions": [
+    {
+      "command": "./mvnw clean verify -Pcoverage -Dtest=RepositoryIdSpec,RepositoryKindSpec,RepositoryNameSpec,RepositoryReadinessMismatchSpec,RepositoryReadinessVerificationSpec,RepositorySpec,RepositoryStateSpec,ReqRepo005AcceptanceTest,ReqRepo007AcceptanceTest,ReqRepo008AcceptanceTest,ReqRepo009AcceptanceTest,ReqRepo010AcceptanceTest,ReqSqlite011AcceptanceTest,ReqSqlite012AcceptanceTest -Dsurefire.failIfNoSpecifiedTests=false -Dstyle.color=never",
+      "detail": "clean removed ignored target-only RED preconditions; REQ-REPO-010 failed only at its final status-gate step and report-aggregate was skipped",
+      "exit": 1,
+      "rawLogSha256": "903e28c34e42554c6b50857629eb4e5dca678cc61b333f65aa94773f52e29193",
+      "result": "EXPECTED_INFRASTRUCTURE_PRECONDITION_FAILURE_DISCOVERED",
+      "sanitizedLog": "00-initial-clean-verify-failure.log",
+      "sequence": 0
+    },
+    {
+      "command": "./mvnw clean -Dstyle.color=never",
+      "exit": 0,
+      "rawLogSha256": "746dfa9986f5ff15263d47d72d93e353050d6581d1aea6b6dd772470a3a91194",
+      "result": "PASS",
+      "sanitizedLog": "01-final-clean.log",
+      "sequence": 1
+    },
+    {
+      "operation": "Restore ignored target-only historical RED preconditions after clean without changing source or committed evidence",
+      "restoredFiles": [
+        {
+          "path": "target/req-repo-010-scheduled-reconciliation/red-attempt-4.raw.log",
+          "sha256": "5fddb8ee7b6a0cbeb046fe560627809628b0a7e1d065f25db327589386e365ed"
+        },
+        {
+          "path": "target/req-repo-010-scheduled-reconciliation/deadline-meaningful-red-receipt.json",
+          "sha256": "516eba9021364f1d13e5f3174e630d1d91d74815477c87e0c4053e909ec49d6d",
+          "source": "committed deadline-draining-red-receipt.json"
+        }
+      ],
+      "result": "PASS",
+      "sequence": 2
+    },
+    {
+      "command": "./mvnw verify -Pcoverage -Dtest=RepositoryIdSpec,RepositoryKindSpec,RepositoryNameSpec,RepositoryReadinessMismatchSpec,RepositoryReadinessVerificationSpec,RepositorySpec,RepositoryStateSpec,ReqRepo005AcceptanceTest,ReqRepo007AcceptanceTest,ReqRepo008AcceptanceTest,ReqRepo009AcceptanceTest,ReqRepo010AcceptanceTest,ReqSqlite011AcceptanceTest,ReqSqlite012AcceptanceTest -Dsurefire.failIfNoSpecifiedTests=false -Dstyle.color=never",
+      "exit": 0,
+      "rawLogSha256": "a83936477c845cadf1d25540412a03160d3df006a6a1425a4880a6fffbc05043",
+      "reactorProjects": 27,
+      "result": "PASS",
+      "sanitizedLog": "02-final-dual-bdd-coverage.log",
+      "sequence": 3,
+      "totalTime": "01:04"
+    }
+  ],
+  "finalCompletionClaim": false,
+  "focusCoverage": [
+    {
+      "class": "works/magrathea/git/bootstrap/VanillaRepositoryStartupReconciliationLifecycle",
+      "counters": {
+        "branch": {
+          "covered": 19,
+          "missed": 12,
+          "percent": 61.29,
+          "total": 31
+        },
+        "class": {
+          "covered": 1,
+          "missed": 0,
+          "percent": 100.0,
+          "total": 1
+        },
+        "complexity": {
+          "covered": 19,
+          "missed": 13,
+          "percent": 59.38,
+          "total": 32
+        },
+        "instruction": {
+          "covered": 247,
+          "missed": 39,
+          "percent": 86.36,
+          "total": 286
+        },
+        "line": {
+          "covered": 68,
+          "missed": 9,
+          "percent": 88.31,
+          "total": 77
+        },
+        "method": {
+          "covered": 13,
+          "missed": 2,
+          "percent": 86.67,
+          "total": 15
+        }
+      }
+    },
+    {
+      "class": "works/magrathea/git/bootstrap/LocalAuthenticationProperties",
+      "counters": {
+        "branch": {
+          "covered": 3,
+          "missed": 1,
+          "percent": 75.0,
+          "total": 4
+        },
+        "class": {
+          "covered": 1,
+          "missed": 0,
+          "percent": 100.0,
+          "total": 1
+        },
+        "complexity": {
+          "covered": 5,
+          "missed": 1,
+          "percent": 83.33,
+          "total": 6
+        },
+        "instruction": {
+          "covered": 61,
+          "missed": 3,
+          "percent": 95.31,
+          "total": 64
+        },
+        "line": {
+          "covered": 7,
+          "missed": 0,
+          "percent": 100.0,
+          "total": 7
+        },
+        "method": {
+          "covered": 4,
+          "missed": 0,
+          "percent": 100.0,
+          "total": 4
+        }
+      }
+    },
+    {
+      "class": "works/magrathea/git/bootstrap/LocalAuthenticationProperties$ReconciliationSchedule",
+      "counters": {
+        "branch": {
+          "covered": 1,
+          "missed": 1,
+          "percent": 50.0,
+          "total": 2
+        },
+        "class": {
+          "covered": 1,
+          "missed": 0,
+          "percent": 100.0,
+          "total": 1
+        },
+        "complexity": {
+          "covered": 2,
+          "missed": 1,
+          "percent": 66.67,
+          "total": 3
+        },
+        "instruction": {
+          "covered": 33,
+          "missed": 14,
+          "percent": 70.21,
+          "total": 47
+        },
+        "line": {
+          "covered": 9,
+          "missed": 3,
+          "percent": 75.0,
+          "total": 12
+        },
+        "method": {
+          "covered": 2,
+          "missed": 0,
+          "percent": 100.0,
+          "total": 2
+        }
+      }
+    },
+    {
+      "class": "works/magrathea/git/bootstrap/LocalAuthenticationConfiguration",
+      "counters": {
+        "branch": {
+          "covered": 1,
+          "missed": 9,
+          "percent": 10.0,
+          "total": 10
+        },
+        "class": {
+          "covered": 1,
+          "missed": 0,
+          "percent": 100.0,
+          "total": 1
+        },
+        "complexity": {
+          "covered": 57,
+          "missed": 14,
+          "percent": 80.28,
+          "total": 71
+        },
+        "instruction": {
+          "covered": 618,
+          "missed": 159,
+          "percent": 79.54,
+          "total": 777
+        },
+        "line": {
+          "covered": 153,
+          "missed": 42,
+          "percent": 78.46,
+          "total": 195
+        },
+        "method": {
+          "covered": 57,
+          "missed": 9,
+          "percent": 86.36,
+          "total": 66
+        }
+      }
+    },
+    {
+      "class": "works/magrathea/git/namespace/catalog/application/VanillaRepositoryStartupReconciler",
+      "counters": {
+        "class": {
+          "covered": 1,
+          "missed": 0,
+          "percent": 100.0,
+          "total": 1
+        },
+        "complexity": {
+          "covered": 3,
+          "missed": 0,
+          "percent": 100.0,
+          "total": 3
+        },
+        "instruction": {
+          "covered": 35,
+          "missed": 0,
+          "percent": 100.0,
+          "total": 35
+        },
+        "line": {
+          "covered": 7,
+          "missed": 0,
+          "percent": 100.0,
+          "total": 7
+        },
+        "method": {
+          "covered": 3,
+          "missed": 0,
+          "percent": 100.0,
+          "total": 3
+        }
+      }
+    },
+    {
+      "class": "works/magrathea/git/namespace/catalog/infrastructure/SqlitePendingOnlineVanillaRepositoryReconciliationAdapter",
+      "counters": {
+        "branch": {
+          "covered": 9,
+          "missed": 7,
+          "percent": 56.25,
+          "total": 16
+        },
+        "class": {
+          "covered": 1,
+          "missed": 0,
+          "percent": 100.0,
+          "total": 1
+        },
+        "complexity": {
+          "covered": 7,
+          "missed": 7,
+          "percent": 50.0,
+          "total": 14
+        },
+        "instruction": {
+          "covered": 103,
+          "missed": 25,
+          "percent": 80.47,
+          "total": 128
+        },
+        "line": {
+          "covered": 26,
+          "missed": 9,
+          "percent": 74.29,
+          "total": 35
+        },
+        "method": {
+          "covered": 6,
+          "missed": 0,
+          "percent": 100.0,
+          "total": 6
+        }
+      }
+    },
+    {
+      "class": "works/magrathea/git/namespace/catalog/repository/application/PendingOnlineVanillaRepositoryReconciliationPort$Candidate",
+      "counters": {
+        "class": {
+          "covered": 1,
+          "missed": 0,
+          "percent": 100.0,
+          "total": 1
+        },
+        "complexity": {
+          "covered": 1,
+          "missed": 0,
+          "percent": 100.0,
+          "total": 1
+        },
+        "instruction": {
+          "covered": 10,
+          "missed": 0,
+          "percent": 100.0,
+          "total": 10
+        },
+        "line": {
+          "covered": 3,
+          "missed": 0,
+          "percent": 100.0,
+          "total": 3
+        },
+        "method": {
+          "covered": 1,
+          "missed": 0,
+          "percent": 100.0,
+          "total": 1
+        }
+      }
+    }
+  ],
+  "limitations": [
+    "No tests were manufactured and no exclusions were weakened.",
+    "Detailed timeout, fatal, configuration-invalidity, cancellation, active-close, scheduler-saturation, and repeated-timeout matrices remain excluded by the requirement.",
+    "The first clean verify exposed that the REQ-REPO-010 status gate is not clean-reproducible from committed files alone because it reads ignored target evidence.",
+    "The deadline status-gate precondition checks only target-file existence, not the committed receipt hash.",
+    "REQ-REPO-009 child JVM coverage is absent."
+  ],
+  "receiptId": "REQ-REPO-010-SCHEDULED-RECONCILIATION-COVERAGE-0846822",
+  "schemaVersion": 1,
+  "sourceBoundary": {
+    "canonicalFeature": {
+      "path": "src/test/resources/features/repository-creation-and-browsing.feature",
+      "sha256": "28639025bf5eef84899a52d69e8308496517d9a3deffae5b86772c715fc4a8ce"
+    },
+    "headCommit": "0846822d3f250eb5bcdd363fe3d7e3d64ee6957f",
+    "headTree": "3936d9293156e48b18ae1366edc8ca6dfdb9dcac",
+    "productionCommit": "34469f462026482d50455bc308692820f1154885",
+    "productionTree": "7439246336096c149a0398113cd873fdc7d1e181",
+    "technicalBundleManifest": {
+      "path": "docs/reports/req-repo-010-scheduled-reconciliation/manifest.json",
+      "sha256": "54ba072764b439599896ea919c4679b012d3056a0e4eb27fc6654e492a6376ae",
+      "validationReceiptSha256": "a77da81af2e49dfe57a4ed48b6f53ce64dab37aeb4897f0707cfd9c6e4cc4c90"
+    }
+  },
+  "status": "COVERAGE_GENERATED_WITH_GAPS",
+  "testEvidence": {
+    "cucumber": {
+      "errors": 0,
+      "executionData": {
+        "bytes": 337397,
+        "path": "acceptance-tests/target/jacoco.exec",
+        "sha256": "b94e1db135aeff24f0c3120a8c94d4f8cb2c4952ae402a4ca0343d454a56e7b0"
+      },
+      "failures": 0,
+      "mavenExecutions": 952,
+      "mavenSkipped": 945,
+      "reports": [
+        {
+          "bytes": 111802,
+          "errors": 0,
+          "failures": 0,
+          "path": "acceptance-tests/target/surefire-reports/TEST-works.magrathea.git.acceptance.ReqRepo005AcceptanceTest.xml",
+          "reportedTests": 218,
+          "sha256": "02cf6af3c399600a31073b030dc9e287a958a7fbd3af8e29369cdd8f09e3b1e0",
+          "skipped": 217
+        },
+        {
+          "bytes": 108536,
+          "errors": 0,
+          "failures": 0,
+          "path": "acceptance-tests/target/surefire-reports/TEST-works.magrathea.git.acceptance.ReqRepo007AcceptanceTest.xml",
+          "reportedTests": 218,
+          "sha256": "fbd55cdc8281d5a78b61d651b48154a16d6a85442a31ff0ccf97fdb3d58fae22",
+          "skipped": 217
+        },
+        {
+          "bytes": 113430,
+          "errors": 0,
+          "failures": 0,
+          "path": "acceptance-tests/target/surefire-reports/TEST-works.magrathea.git.acceptance.ReqRepo008AcceptanceTest.xml",
+          "reportedTests": 218,
+          "sha256": "9f675745d2547715c6c0404006d68cde60a46f303915792c9d5c72ef81360bd4",
+          "skipped": 217
+        },
+        {
+          "bytes": 115654,
+          "errors": 0,
+          "failures": 0,
+          "path": "acceptance-tests/target/surefire-reports/TEST-works.magrathea.git.acceptance.ReqRepo009AcceptanceTest.xml",
+          "reportedTests": 218,
+          "sha256": "c21f12f695034d2e0213e24788e972d94915cd1f8a996d43ca344e5c67e3a98f",
+          "skipped": 217
+        },
+        {
+          "bytes": 141238,
+          "errors": 0,
+          "failures": 0,
+          "path": "acceptance-tests/target/surefire-reports/TEST-works.magrathea.git.acceptance.ReqRepo010AcceptanceTest.xml",
+          "reportedTests": 218,
+          "sha256": "01c8878470151c44d892c754acc259918353ae75162ed6f05b23ddcc3c0ef091",
+          "skipped": 217
+        },
+        {
+          "bytes": 109004,
+          "errors": 0,
+          "failures": 0,
+          "path": "acceptance-tests/target/surefire-reports/TEST-works.magrathea.git.acceptance.ReqSqlite011AcceptanceTest.xml",
+          "reportedTests": 218,
+          "sha256": "1f9c9df9079907251c4cb567a67bf6b04e19584ab83efa5a57d6cf19e0340c1d",
+          "skipped": 217
+        },
+        {
+          "bytes": 105549,
+          "errors": 0,
+          "failures": 0,
+          "path": "acceptance-tests/target/surefire-reports/TEST-works.magrathea.git.acceptance.ReqSqlite012AcceptanceTest.xml",
+          "reportedTests": 218,
+          "sha256": "3039697707e7637be24584c3629598eebe09e9fc58ce082d32554b7ddc1e3804",
+          "skipped": 217
+        }
+      ],
+      "result": "PASS",
+      "runnerClasses": [
+        "ReqRepo005AcceptanceTest",
+        "ReqRepo007AcceptanceTest",
+        "ReqRepo008AcceptanceTest",
+        "ReqRepo009AcceptanceTest",
+        "ReqRepo010AcceptanceTest",
+        "ReqSqlite011AcceptanceTest",
+        "ReqSqlite012AcceptanceTest"
+      ],
+      "scenarios": 7,
+      "steps": 224
+    },
+    "javaspec": {
+      "errors": 0,
+      "examples": 20,
+      "executionData": {
+        "bytes": 59230,
+        "path": "namespace-catalog-domain/target/jacoco.exec",
+        "sha256": "4eae5f5df3a1215f90daa9b3ea324eec6f9bd0d46ae0631f828160a716ba61b0"
+      },
+      "failures": 0,
+      "reports": [
+        {
+          "bytes": 6893,
+          "errors": 0,
+          "failures": 0,
+          "path": "namespace-catalog-domain/target/surefire-reports/TEST-spec.works.magrathea.git.namespace.catalog.domain.RepositoryIdSpec.xml",
+          "reportedTests": 2,
+          "sha256": "71c3693cf3d1ae368d5c3b030915a74a7a4d29ccb8ddeedad39de6afe187d53b",
+          "skipped": 0
+        },
+        {
+          "bytes": 6784,
+          "errors": 0,
+          "failures": 0,
+          "path": "namespace-catalog-domain/target/surefire-reports/TEST-spec.works.magrathea.git.namespace.catalog.domain.RepositoryKindSpec.xml",
+          "reportedTests": 1,
+          "sha256": "116dfb5079826cf8bb9f165a1ee6cfb582a21a063150b8ce88f545db07b57a4f",
+          "skipped": 0
+        },
+        {
+          "bytes": 6943,
+          "errors": 0,
+          "failures": 0,
+          "path": "namespace-catalog-domain/target/surefire-reports/TEST-spec.works.magrathea.git.namespace.catalog.domain.RepositoryNameSpec.xml",
+          "reportedTests": 2,
+          "sha256": "baa7361bd9fdf91c1edd2cfa7f7a110703673f3fc8269f94e039adc315968f29",
+          "skipped": 0
+        },
+        {
+          "bytes": 6810,
+          "errors": 0,
+          "failures": 0,
+          "path": "namespace-catalog-domain/target/surefire-reports/TEST-spec.works.magrathea.git.namespace.catalog.domain.RepositoryReadinessMismatchSpec.xml",
+          "reportedTests": 1,
+          "sha256": "55a6f8f7cd80997ad293ec681bc942962b8679abda6d356fe226431e11ee1434",
+          "skipped": 0
+        },
+        {
+          "bytes": 6993,
+          "errors": 0,
+          "failures": 0,
+          "path": "namespace-catalog-domain/target/surefire-reports/TEST-spec.works.magrathea.git.namespace.catalog.domain.RepositoryReadinessVerificationSpec.xml",
+          "reportedTests": 2,
+          "sha256": "dbddbf5376d5a5b76bc4833813b7b7cc80ba0b4d1932b0a1fbf55baffe688964",
+          "skipped": 0
+        },
+        {
+          "bytes": 8455,
+          "errors": 0,
+          "failures": 0,
+          "path": "namespace-catalog-domain/target/surefire-reports/TEST-spec.works.magrathea.git.namespace.catalog.domain.RepositorySpec.xml",
+          "reportedTests": 11,
+          "sha256": "1e9cf003c3c9df132864c0f099042a0613675b33a05dfd764d5a38e3f5b46fe4",
+          "skipped": 0
+        },
+        {
+          "bytes": 6770,
+          "errors": 0,
+          "failures": 0,
+          "path": "namespace-catalog-domain/target/surefire-reports/TEST-spec.works.magrathea.git.namespace.catalog.domain.RepositoryStateSpec.xml",
+          "reportedTests": 1,
+          "sha256": "4a3cbe8c22a3e2044489f413c13b1439bbbe9ec02a5ac123b9e1736bb3940b19",
+          "skipped": 0
+        }
+      ],
+      "result": "PASS",
+      "skipped": 0,
+      "specClasses": [
+        "RepositoryIdSpec",
+        "RepositoryKindSpec",
+        "RepositoryNameSpec",
+        "RepositoryReadinessMismatchSpec",
+        "RepositoryReadinessVerificationSpec",
+        "RepositorySpec",
+        "RepositoryStateSpec"
+      ]
+    }
+  }
+}
