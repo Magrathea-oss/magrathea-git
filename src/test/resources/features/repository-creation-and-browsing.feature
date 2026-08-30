@@ -226,7 +226,9 @@ Ability: Create and browse hosted repositories
     And current Identity and Access state authorizes retained principal "4d3e2f10-9a87-4c65-b321-7e8d9c0a1f24" for "CREATE_REPOSITORY" against retained stable parent GroupId "b6c7d8e9-f012-4a34-8567-89abcdef0123"
     And UUID-addressed hosted storage contains exactly one real compatible JGit repository for RepositoryId "9f8e7d6c-5b4a-4321-9876-0fedcba98765" at derived directory "OWY4ZTdkNmMtNWI0YS00MzIxLTk4NzYtMGZlZGNiYTk4NzY1.git" under that private root, satisfying the established REQ-REPO-005 storage contract
     And production scheduling is configured through its normal path with one positive finite fixed delay and bounded context-owned timing resources
+    And that same normal production configuration supplies one positive finite maximum cycle duration
     And a one-shot acceptance-only completion decorator observes and delegates the real collaborators, is armed to fail only after the exact intent load, both current stable-parent authorizations, and real compatible JGit verification but before real SQLite completion, and delegates unchanged thereafter
+    And an acceptance-only cycle-source observer/decorator delegates the real cold source unchanged, never supplies or advances production timing, is armed only to hold cycle 4's later empty discovery source beyond that maximum duration, and distinguishes cancellation notification from actual source quiescence
     When that context publishes exactly one production ApplicationReadyEvent
     Then Bootstrap starts exactly one outer recurring reconciliation subscription for that context
     And Bootstrap is the sole production subscription boundary, while application reconciliation code neither subscribes nor blocks
@@ -245,29 +247,50 @@ Ability: Create and browse hosted repositories
     When another complete configured fixed delay has elapsed from the terminal signal of cycle 2
     Then cycle 3 starts no earlier than that terminal signal plus the configured delay and never overlaps cycle 2
     And the same indexed deterministic LIMIT 1 discovery is empty, so cycle 3 completes with zero candidate, zero completion delegation, zero result, and zero mutation
+    When another complete configured fixed delay has elapsed from the terminal signal of cycle 3
+    Then cycle 4 starts no earlier than that terminal signal plus the configured delay, is the only cycle in flight, and lazily subscribes to a fresh real cold reconciliation source
+    And the same indexed deterministic LIMIT 1 discovery is empty, while the acceptance-only observer keeps cycle 4's real cold source held and in flight before its terminal signal beyond the configured maximum cycle duration without replacing production timing or collaborators
+    When cycle 4 reaches the configured production maximum cycle duration while that real cold source remains held
+    Then exactly one sanitized operational outcome reports code "DEADLINE_EXCEEDED" and class "timed-out-draining" for cycle 4, with no completion result, READY result, or false successful outcome
+    And cancellation notification is evidence only, is not treated as source quiescence, does not end cycle 4's in-flight exclusion, and does not start the fixed-delay clock
+    When bounded acceptance observation continues for longer than one complete configured fixed delay while cycle 4's source remains held and in flight
+    Then cycle 5 does not start, no cycle overlaps cycle 4, and no second deadline outcome is emitted
+    When the acceptance-only observer releases cycle 4's real cold source
+    Then that real cold source actually quiesces independently of its earlier cancellation notification, with zero candidate, completion delegation, result, READY outcome, or durable mutation, and only that quiescence boundary ends cycle 4 for recurrence timing
+    When one complete configured fixed delay has elapsed from cycle 4's actual source-quiescence boundary
+    Then cycle 5 starts no earlier than that boundary plus the configured delay, is the only cycle in flight, and lazily subscribes to a fresh cold 0..1 reconciliation
+    And the same indexed deterministic LIMIT 1 discovery is empty, so cycle 5 completes with zero candidate, zero completion delegation, zero result, zero mutation, and zero deadline outcome
     And bounded sanitized acceptance evidence records exactly these per-cycle observations
-      | cycle | start relative to the ready event or prior terminal signal | candidates | completion delegations | current authorizations | real JGit verifications | READY results | terminal outcome      |
-      | 1     | immediate after the production ready event                 | 1          | 1                      | 2                      | 1                        | 0             | controlled failure    |
-      | 2     | after at least one complete configured fixed delay         | 1          | 1                      | 2                      | 1                        | 1             | successful completion |
-      | 3     | after at least one further complete configured fixed delay | 0          | 0                      | 0                      | 0                        | 0             | empty completion      |
-    And after cycle 3 the real authorities and observed recovery effects have exactly these totals
-      | retained authority or effect               | exact total and final state                                                   |
-      | Repository aggregate                       | 1; the same RepositoryId in READY with immutable facts unchanged             |
-      | stable sibling reservation                 | 1; the same parent, name, owner type, and RepositoryId                        |
-      | creator direct Repository grants           | 2; the same REPOSITORY_READ and REPOSITORY_PUSH pair                          |
-      | contract-version-1 creation WAL            | 1; the same key at COMPLETED and READY revision 2                             |
-      | UUID-addressed hosted repository           | 1; the same compatible repository with refs, objects, and bytes unchanged     |
-      | committed and emitted READY recovery result | 1                                                                                |
+      | cycle | start relative to the ready event or preceding safe recurrence boundary | candidates | completion delegations | current authorizations | real JGit verifications | READY results | deadline outcomes | observed outcome and source boundary                  |
+      | 1     | immediate after the production ready event                            | 1          | 1                      | 2                      | 1                        | 0             | 0                 | controlled failure; quiescent at terminal signal     |
+      | 2     | after a complete fixed delay from cycle 1 terminal signal             | 1          | 1                      | 2                      | 1                        | 1             | 0                 | successful completion; quiescent at terminal signal  |
+      | 3     | after a complete fixed delay from cycle 2 terminal signal             | 0          | 0                      | 0                      | 0                        | 0             | 0                 | empty completion; quiescent at terminal signal       |
+      | 4     | after a complete fixed delay from cycle 3 terminal signal             | 0          | 0                      | 0                      | 0                        | 0             | 1                 | timed-out-draining; quiescent only after release     |
+      | 5     | after a complete fixed delay from cycle 4 actual source quiescence    | 0          | 0                      | 0                      | 0                        | 0             | 0                 | empty completion; quiescent at terminal signal       |
+    And after cycle 5 the real authorities and observed recovery effects have exactly these totals
+      | retained authority or effect                | exact total and final state                                                                           |
+      | Repository aggregate                        | 1; the same RepositoryId in READY with immutable facts unchanged                                     |
+      | stable sibling reservation                  | 1; the same parent, name, owner type, and RepositoryId                                                |
+      | creator direct Repository grants            | 2; the same REPOSITORY_READ and REPOSITORY_PUSH pair                                                 |
+      | contract-version-1 creation WAL             | 1; the same key at COMPLETED and READY revision 2                                                    |
+      | UUID-addressed hosted repository            | 1; the same compatible repository with refs, objects, and bytes unchanged                            |
+      | committed and emitted READY recovery result | 1                                                                                                     |
+      | recurring cycles started                    | 5; exactly cycles 1 through 5                                                                         |
+      | sanitized deadline operational outcome      | 1; cycle 4 only, with code DEADLINE_EXCEEDED and class timed-out-draining, never recovery authority |
+      | overlapping cycles                          | 0                                                                                                     |
     And scheduled reconciliation performs exactly zero RepositoryId allocation, online creation-begin operation, reservation insert, grant write, WAL insert, Git provisioning or mutation, governance query or write, legacy write, domain event, outbox, durable queue, or compensating effect
     And every cycle observes at most one candidate and at most one result and uses no fixed-rate tick, overlap, recursion, immediate retry, retry-backoff, busy loop, candidate collection, or bounded or unbounded batch Flux
+    And deadline expiration neither starts a successor nor becomes retry or retry-backoff; recurrence resumes only after actual source quiescence and the ordinary complete fixed delay
     And the bounded timing resources execute no SQLite, JGit, or filesystem blocking work, and timing, counters, logs, and receipts are never persisted or consumed as recovery authority
-    And operational logs identify only the stable reconciliation capability and cycle outcome class and expose no idempotency key, principal, parent, repository identity, name, route, grant provenance, raw path, JDBC URL, SQL, credential, bearer, key material, exception stack, or scheduler internals
-    When the production application context closes while the recurring lifecycle is waiting after cycle 3
-    Then the pending future cycle is cancelled and the outer subscription and bounded timing resources are disposed
-    And a bounded observation lasting longer than the configured delay sees no cycle 4 or later cycle, and cleanup-induced termination cannot count as successful scheduled evidence
+    And operational logs identify only the stable reconciliation capability and cycle outcome class, emit the cycle 4 DEADLINE_EXCEEDED timed-out-draining outcome exactly once, and expose no idempotency key, principal, parent, repository identity, name, route, grant provenance, raw path, JDBC URL, SQL, credential, bearer, key material, exception stack, source internals, or scheduler internals
+    When the production application context closes while the recurring lifecycle is waiting after cycle 5
+    Then the pending future cycle 6 is cancelled and the outer subscription and bounded timing resources are disposed
+    And a bounded observation lasting longer than the configured delay sees no cycle 6 or later cycle, and cleanup-induced termination cannot count as successful scheduled evidence
     And context shutdown leaves no scheduler thread, SQLite or JGit handle, lock, or descendant process
-    And the `@not-implemented` status cannot advance until current pinned test compilation and the focused REQ-REPO-005/008/009 plus REQ-SQLITE-011/012 baseline pass, a fully bound meaningful scheduled-retry RED is preserved, focused and reactor semantic and coverage evidence is current, Gherkin and ARC42/C4 are synchronized, and independent pre-promotion and final same-revision reviews pass
-    And batching or multi-intent processing, active-cycle cancellation races, detailed authorization, mismatch, corruption, storage, scheduler, and repeated-failure negatives, abrupt crash or kill, power loss, corrupt shutdown, host reboot, filesystem failure, packaged application, container or orchestrator, supported deployment, security changes, legacy cutover, recovery SLO, and release behavior are not exercised or inferred
+    And the `@not-implemented` status cannot advance until current pinned test compilation and the focused REQ-REPO-005/008/009 plus REQ-SQLITE-011/012 baseline pass, the fully bound meaningful scheduled-retry RED remains preserved, a separate fully bound meaningful deadline/draining no-overlap RED is demonstrated before deadline production correction, focused and reactor semantic and coverage evidence is current, Gherkin and ARC42/C4 are synchronized, and independent pre-promotion and final same-revision reviews pass
+    And this source refinement, parser and inventory validation, and Cucumber dry-run are requirement evidence only and cannot count as that deadline RED or upgrade status
+    And the finite deadline is failure containment only, not retry, retry-backoff, hard termination, or a recovery SLO, and does not prove physical termination of non-cooperative JDBC, JGit, filesystem, or driver work
+    And batching or multi-intent processing, physical termination of non-cooperative work, active-close races, detailed timeout, driver, scheduler-saturation, or repeated-timeout matrices, detailed authorization, mismatch, corruption, storage, or repeated-failure negatives, abrupt crash or kill, power loss, corrupt shutdown, host reboot, filesystem failure, packaged application, container or orchestrator, supported deployment, security changes, legacy cutover, and release behavior are not exercised or inferred
 
   @REQ-REPO-007 @functional-requirement @non-functional-requirement @implemented-and-validated
   Scenario: Replay the exact completed online VANILLA creation result without another effect
