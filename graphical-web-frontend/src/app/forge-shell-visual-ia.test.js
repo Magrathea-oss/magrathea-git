@@ -293,6 +293,9 @@ describe('V8 repository visual/IA chrome (REQ-WEB-003)', () => {
     const focusOnDark = cssHexToken(css, 'focus-on-dark');
     const lightSurface = cssHexToken(css, 'surface-accent');
     const darkSurface = cssHexToken(css, 'night');
+    const darkRaised = cssHexToken(css, 'night-raised');
+    const darkInk = cssHexToken(css, 'night-ink');
+    const darkMuted = cssHexToken(css, 'night-muted');
 
     expect(css).toMatch(/--canvas:\s*#eef3ef;/i);
     expect(css).toMatch(/--accent:\s*#0c776e;/i);
@@ -301,6 +304,13 @@ describe('V8 repository visual/IA chrome (REQ-WEB-003)', () => {
     expect(css).toMatch(/--surface-accent:\s*#e2f1ec;/i);
     expect(focusOnLight).toBe('#075f59');
     expect(focusOnDark).toBe('#ffbd4a');
+    expect(darkInk).toBe('#f2faf7');
+    expect(darkMuted).toBe('#d5e7e3');
+    expect(css).toMatch(/\.global-navigation-link\s*\{[^}]*color:\s*var\(--night-ink\);/s);
+    expect(css).not.toContain('color: #e6f2ef');
+    expect(contrastRatio(darkInk, darkSurface)).toBeGreaterThanOrEqual(7);
+    expect(contrastRatio(darkMuted, darkSurface)).toBeGreaterThanOrEqual(7);
+    expect(contrastRatio(darkMuted, darkRaised)).toBeGreaterThanOrEqual(7);
     expect(contrastRatio('#075f59', '#e2f1ec')).toBeGreaterThanOrEqual(6.46);
     expect(contrastRatio('#10282b', '#eef3ef')).toBeGreaterThanOrEqual(4.5);
     expect(contrastRatio('#334e50', '#ffffff')).toBeGreaterThanOrEqual(4.5);

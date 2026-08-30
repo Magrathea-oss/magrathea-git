@@ -40,6 +40,16 @@ advertises the corresponding relation (authorization-filtered). The former
 real backend repository representations expose no `kind` field, so no VANILLA-driven
 UI behavior remains.
 
+## Night-surface token contract
+
+`style.css` is the authoritative Magrathea dark-surface palette for derived product shells.
+Dark presentation uses chromatic teal surfaces (`--night-deep`, `--night`,
+`--night-raised`, and `--night-subtle`) with pale teal copy (`--night-ink` and
+`--night-muted`) and matching borders. Interactive global-bar text and icons use
+`--night-ink`; they must not fall back to generic neutral-gray inverse tokens on a
+near-black navy surface. Normal copy and focus colors retain WCAG AA contrast, while
+visual acceptance remains a human review gate.
+
 ## Commands
 
 Run these commands from the repository root:

@@ -14,10 +14,16 @@
   --accent: #0c776e;
   --accent-strong: #075f59;
   --accent-soft: #d9f0eb;
+  /* Shared dark-surface palette: chromatic night surfaces with pale teal copy,
+     never neutral gray text on a near-black navy background. */
   --night: #08282d;
   --night-deep: #041a1f;
   --night-raised: #123a3e;
+  --night-subtle: #173f43;
   --night-ink: #f2faf7;
+  --night-muted: #d5e7e3;
+  --night-line: #3d6163;
+  --night-line-strong: #68898a;
   --focus-on-light: #075f59;
   --focus-on-dark: #ffbd4a;
   --signal: #b66c15;
@@ -212,7 +218,7 @@ pre {
   display: inline-flex;
   align-items: center;
   gap: 0.42rem;
-  color: #e6f2ef;
+  color: var(--night-ink);
   border-bottom: 2px solid #73d2c2;
   font-size: 0.76rem;
   font-weight: 760;
