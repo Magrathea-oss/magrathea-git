@@ -14,11 +14,11 @@ import reactor.core.scheduler.Schedulers;
 import works.magrathea.git.namespace.catalog.repository.application.PendingOnlineVanillaRepositoryReconciliationPort;
 
 /**
- * Bounded SQLite query adapter for one {@code REQ-REPO-008} startup candidate.
+ * Bounded SQLite query adapter for one {@code REQ-REPO-008/010} cycle candidate.
  *
- * <p>The source is the existing VANILLA creation WAL/idempotency/exact-result store. Discovery is
- * read-only, key-only, cold, and deterministic; this adapter is not an event store, outbox,
- * projection worker, audit store, or in-memory recovery queue.</p>
+ * <p>The source is the existing VANILLA creation WAL/idempotency/exact-result store. Every query is
+ * read-only, key-only, cold, and deterministic; this adapter is not a scheduler, event store,
+ * outbox, projection worker, audit store, or in-memory recovery queue.</p>
  */
 public final class SqlitePendingOnlineVanillaRepositoryReconciliationAdapter
         implements PendingOnlineVanillaRepositoryReconciliationPort, AutoCloseable {

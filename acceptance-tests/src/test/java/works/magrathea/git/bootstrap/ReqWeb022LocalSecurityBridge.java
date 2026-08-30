@@ -75,7 +75,8 @@ public final class ReqWeb022LocalSecurityBridge {
                 new LocalAuthenticationProperties.Capacity(1, 16),
                 new LocalAuthenticationProperties.Capacity(1, 8),
                 new LocalAuthenticationProperties.Capacity(1, 8),
-                new LocalAuthenticationProperties.Capacity(1, 8));
+                new LocalAuthenticationProperties.Capacity(1, 8),
+                null);
         SqliteLocalCredentialExchangeRepository principalRepository =
                 new SqliteLocalCredentialExchangeRepository(dataDirectory, 1, 16);
         LocalBearerPrincipalResolutionService principalResolution =

@@ -390,9 +390,15 @@ public class LocalAuthenticationConfiguration {
             vanillaRepositoryStartupReconciliationLifecycle(
                     VanillaRepositoryStartupReconciler reconciler,
                     LocalAuthenticationProperties properties) {
-        LocalAuthenticationProperties.Capacity capacity = properties.sqlite();
+        LocalAuthenticationProperties.ReconciliationSchedule schedule =
+                properties.effectiveVanillaRepositoryReconciliation();
+        LocalAuthenticationProperties.Capacity timing = schedule.timing();
         return new VanillaRepositoryStartupReconciliationLifecycle(
-                reconciler, capacity.threadCap(), capacity.queueCap());
+                reconciler,
+                schedule.fixedDelay(),
+                schedule.maximumCycleDuration(),
+                timing.threadCap(),
+                timing.queueCap());
     }
 
     @Bean

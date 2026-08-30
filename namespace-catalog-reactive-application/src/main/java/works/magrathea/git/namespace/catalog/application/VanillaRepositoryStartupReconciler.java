@@ -5,10 +5,11 @@ import reactor.core.publisher.Mono;
 import works.magrathea.git.namespace.catalog.repository.application.PendingOnlineVanillaRepositoryReconciliationPort;
 
 /**
- * Cold, single-candidate startup reconciliation process for {@code REQ-REPO-008}.
+ * Cold, single-candidate reconciliation cycle for {@code REQ-REPO-008/010}.
  *
  * <p>The process delegates only the discovered operation key to the existing online completion
- * use case. It owns no subscription, schedule, begin policy, durable state, or recovery queue.</p>
+ * use case. Bootstrap may subscribe once per serial cycle; this application service owns no
+ * subscription, cadence, begin policy, durable state, or recovery queue.</p>
  */
 public final class VanillaRepositoryStartupReconciler {
 

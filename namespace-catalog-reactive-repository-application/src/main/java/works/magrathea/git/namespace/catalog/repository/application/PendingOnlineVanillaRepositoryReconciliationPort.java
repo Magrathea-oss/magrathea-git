@@ -4,7 +4,7 @@ import java.util.Objects;
 import java.util.UUID;
 import reactor.core.publisher.Mono;
 
-/** Key-only 0..1 query port for one pending online VANILLA startup reconciliation. */
+/** Key-only 0..1 query port for one pending online VANILLA reconciliation cycle. */
 @FunctionalInterface
 public interface PendingOnlineVanillaRepositoryReconciliationPort {
 
