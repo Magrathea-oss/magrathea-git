@@ -1,0 +1,25 @@
+{
+  "entriesDigest": "8ba49711405d18af1836287058071e516bcf4eef8badb93dfbaa00e4bc522656",
+  "entryCount": 18,
+  "exactPayloadSetMatched": true,
+  "manifestPath": "manifest.json",
+  "manifestSha256": "54ba072764b439599896ea919c4679b012d3056a0e4eb27fc6654e492a6376ae",
+  "result": "PASS",
+  "sanitizationScan": {
+    "filesScanned": 19,
+    "findingCount": 0,
+    "result": "PASS"
+  },
+  "schemaVersion": 1,
+  "semanticReceiptChecks": {
+    "acceptanceReceipt": "PASS",
+    "chronology": "PASS",
+    "deadlineDrainingRedReceipt": "PASS",
+    "freshLogs": "PASS",
+    "sanitizationReport": "PASS",
+    "scheduledRetryRedReceipt": "PASS",
+    "technicalRuntimeReceipt": "PASS"
+  },
+  "sourceBoundaryMatched": true,
+  "violations": []
+}

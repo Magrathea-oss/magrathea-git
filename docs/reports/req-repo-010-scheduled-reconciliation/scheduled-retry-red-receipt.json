@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "REQ-REPO-010-SCHEDULED-RETRY-RED-D8D4BE4B",
+  "requirementId": "REQ-REPO-010",
+  "baselineId": "BL-REPOSITORY-SCHEDULED-SINGLE-CANDIDATE-RECONCILIATION-v1",
+  "classification": "MEANINGFUL_PRODUCTION_RED",
+  "result": "EXPECTED_RED_CONFIRMED",
+  "sourceBoundary": {
+    "commit": "d8d4be4bd90f66613293f872d071d0b1df697b92",
+    "tree": "8f71724f8bb3d3f88f69c16cde016845c1c99eda",
+    "canonicalFeatureSha256": "e3d420412a6bcbfb11b2fb756900ca4b65aac1ad48580d86ef4830b0d8f197f0",
+    "baselineSha256": "470edfb9525dac26b7e65d977bcb893a3c06d8ccf28adb5d900b37f09555da1d",
+    "productionChangedBeforeRed": false,
+    "productionShape": "The committed Bootstrap lifecycle performed one ready-triggered reconciliation cycle and had no delayed recurrence."
+  },
+  "oneShotProductionHashes": [
+    {
+      "path": "bootstrap-application/src/main/java/works/magrathea/git/bootstrap/LocalAuthenticationConfiguration.java",
+      "sha256": "5c7b5fbb933e851b572d1b759d77e53ca64c686f99a0f4434f68a02974379d3a"
+    },
+    {
+      "path": "bootstrap-application/src/main/java/works/magrathea/git/bootstrap/LocalAuthenticationProperties.java",
+      "sha256": "4aaf901a1e424b0a4e2b3a442d92eabb2c9aa570f2e911704b4b50f6c77623c5"
+    },
+    {
+      "path": "bootstrap-application/src/main/java/works/magrathea/git/bootstrap/VanillaRepositoryStartupReconciliationLifecycle.java",
+      "gitBlob": "cf662a17ffad736edc0714f6085145d48188e3a8",
+      "sha256": "d2317272febd1840a2ba912b26f6801fab958ddeb477bf5fac1eaaa95ec01822"
+    },
+    {
+      "path": "namespace-catalog-reactive-application/src/main/java/works/magrathea/git/namespace/catalog/application/VanillaRepositoryStartupReconciler.java",
+      "sha256": "4e87418964768a83f7cc8c7ab7f002c62658d414971480a9aae0515eab52a567"
+    },
+    {
+      "path": "namespace-catalog-reactive-infrastructure/src/main/java/works/magrathea/git/namespace/catalog/infrastructure/SqlitePendingOnlineVanillaRepositoryReconciliationAdapter.java",
+      "sha256": "75a6e2a6614c3c6a927f3a2b91067e6c593cbf1f4c7b3139e86f63e93b2cbf78"
+    },
+    {
+      "path": "namespace-catalog-reactive-repository-application/src/main/java/works/magrathea/git/namespace/catalog/repository/application/PendingOnlineVanillaRepositoryReconciliationPort.java",
+      "sha256": "372634da87f8040916547b1ba6abcb5b239a1925a4d505d347ebd1e0da2c3f10"
+    }
+  ],
+  "semanticBinding": {
+    "boundGherkinExpressions": 37,
+    "undefinedSteps": 0,
+    "cucumber": {
+      "scenarios": {
+        "total": 1,
+        "passed": 0,
+        "failed": 1,
+        "skipped": 0,
+        "undefined": 0
+      },
+      "reportedStepsIncludingAfterHook": {
+        "total": 38,
+        "passed": 18,
+        "failed": 1,
+        "skipped": 19,
+        "undefined": 0
+      }
+    },
+    "mavenTests": {
+      "total": 136,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 135
+    },
+    "failureStep": "Cycle 2 starts no earlier than the cycle-1 terminal signal plus the configured delay, with no intervening or overlapping cycle.",
+    "failureMessage": "The one-shot lifecycle stopped after cycle 1 and never started delayed cycle 2.",
+    "observedBeforeFailure": "One real ready-triggered cold cycle discovered the retained durable key, reloaded the exact intent, completed both current stable-parent authorizations, verified the real compatible hosted repository, raised the controlled pre-completion fault, emitted no READY result, and retained the exact revision-1 recovery state."
+  },
+  "command": "./mvnw -pl acceptance-tests -am test -Dtest=ReqRepo010AcceptanceTest -Dsurefire.failIfNoSpecifiedTests=false -Dstyle.color=never",
+  "producerEvidence": {
+    "rawStableBasename": "red-attempt-4.raw.log",
+    "rawSha256": "5fddb8ee7b6a0cbeb046fe560627809628b0a7e1d065f25db327589386e365ed",
+    "rawBytes": 72355,
+    "rawLfLines": 760,
+    "producerReceiptStableBasename": "meaningful-red-receipt.json",
+    "producerReceiptSha256": "b5c9d10bdb38c54a38685916ac0984cdc2774c574926ad68f19c22c052506dad"
+  },
+  "sanitizedEvidence": {
+    "path": "01-scheduled-retry-red.log",
+    "sha256": "7dee74e7317c4fc6db8afa7f79365a897c25964630d63699cbb78c55301dc856",
+    "bytes": 67876,
+    "lfLines": 760,
+    "lineOrderPreserved": true,
+    "lineFilteringOrTruncation": false
+  },
+  "nonRedIntermediateClassification": {
+    "bindingFailureIsProductionRed": false,
+    "latchFailureIsProductionRed": false,
+    "configurationFailureIsProductionRed": false,
+    "testOracleFailureIsProductionRed": false,
+    "reason": "Only the fully bound attempt that reached real production collaborators and failed at absent delayed recurrence is admitted as this RED."
+  },
+  "datasetRecordingRequested": false,
+  "datasetWriterStatus": "NOT_APPLICABLE_STORY_DRIVEN"
+}

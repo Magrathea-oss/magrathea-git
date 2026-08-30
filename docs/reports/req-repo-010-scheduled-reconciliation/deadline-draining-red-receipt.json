@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "REQ-REPO-010-DEADLINE-DRAINING-RED-E5412563",
+  "requirementId": "REQ-REPO-010",
+  "baselineId": "BL-REPOSITORY-SCHEDULED-SINGLE-CANDIDATE-RECONCILIATION-v1",
+  "classification": "MEANINGFUL_PRODUCTION_DEADLINE_RED",
+  "result": "EXPECTED_RED_CONFIRMED",
+  "sourceBoundary": {
+    "headCommit": "e5412563f4959aeac60cc37ef968c52f736b87ea",
+    "headTree": "26a24791cd13db4ee1a0888f7113c7f969d80c19",
+    "canonicalFeatureSha256": "28639025bf5eef84899a52d69e8308496517d9a3deffae5b86772c715fc4a8ce",
+    "baselineSha256": "470edfb9525dac26b7e65d977bcb893a3c06d8ccf28adb5d900b37f09555da1d",
+    "productionChangedAfterDeadlineGlueAndBeforeRed": false,
+    "workingProductionShape": "The earlier controlled-error GREEN supplied serial fixed-delay recurrence but no positive finite cycle deadline or actual-source-quiescence fence."
+  },
+  "preRedProductionHashes": [
+    {
+      "path": "bootstrap-application/src/main/java/works/magrathea/git/bootstrap/LocalAuthenticationConfiguration.java",
+      "sha256": "be298f8e3691be786dc4f7b7d1a1bf656753c0708a3ba4c76397d875af8ea6e6"
+    },
+    {
+      "path": "bootstrap-application/src/main/java/works/magrathea/git/bootstrap/LocalAuthenticationProperties.java",
+      "sha256": "a67c50f0f5f2c63af81c7fe831faf68280e2c28871e38c1e2461b9ec4397f149"
+    },
+    {
+      "path": "bootstrap-application/src/main/java/works/magrathea/git/bootstrap/VanillaRepositoryStartupReconciliationLifecycle.java",
+      "sha256": "f496611ce996ba110432cacf119616ef52ba68ae5968f1fd8a38969f231d0606"
+    },
+    {
+      "path": "namespace-catalog-reactive-application/src/main/java/works/magrathea/git/namespace/catalog/application/VanillaRepositoryStartupReconciler.java",
+      "sha256": "8a00c19ec015c3be7c5852034de9e647cd56d0b94fb4b4e9aea1681d05d8103c"
+    },
+    {
+      "path": "namespace-catalog-reactive-infrastructure/src/main/java/works/magrathea/git/namespace/catalog/infrastructure/SqlitePendingOnlineVanillaRepositoryReconciliationAdapter.java",
+      "sha256": "2f5baa1818bb43ba308ce1e5710bace8c8fbe196644ef0379f688ee6b26b6f36"
+    },
+    {
+      "path": "namespace-catalog-reactive-repository-application/src/main/java/works/magrathea/git/namespace/catalog/repository/application/PendingOnlineVanillaRepositoryReconciliationPort.java",
+      "sha256": "2a4417976167e315d6f65bee9bb6d0e2b009a67887b60202fccc3002ad134382"
+    }
+  ],
+  "requirementsBeforeProductionCorrection": {
+    "deadlineGherkinCommit": "3571ed51a21657e6f2697225f604e1032a62c54d",
+    "deadlineGherkinTree": "eb9166cb87087136fc1d04f6ef608ca20ac0a14c",
+    "deadlineArchitectureCommit": "e5412563f4959aeac60cc37ef968c52f736b87ea",
+    "deadlineArchitectureTree": "26a24791cd13db4ee1a0888f7113c7f969d80c19",
+    "gherkinAndArchitecturePrecededDeadlineProductionEdit": true
+  },
+  "semanticBinding": {
+    "boundGherkinExpressions": 55,
+    "undefinedSteps": 0,
+    "cucumber": {
+      "scenarios": {
+        "total": 1,
+        "passed": 0,
+        "failed": 1,
+        "skipped": 0,
+        "undefined": 0
+      },
+      "reportedStepsIncludingAfterHook": {
+        "total": 56,
+        "passed": 32,
+        "failed": 1,
+        "skipped": 23,
+        "undefined": 0
+      }
+    },
+    "mavenTests": {
+      "total": 136,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 135
+    },
+    "preFailureCycles": {
+      "cycle1": "Controlled failure remained GREEN with no READY result and unchanged recovery state.",
+      "cycle2": "Serial fixed-delay recovery remained GREEN with one committed READY result.",
+      "cycle3": "Serial fixed-delay empty completion remained GREEN.",
+      "cycle4": "Started only after the full cycle-3 delay, subscribed once to the delegated real cold empty source, and remained acceptance-held as the sole in-flight cycle beyond the configured maximum."
+    },
+    "failureStep": "Exactly one sanitized DEADLINE_EXCEEDED timed-out-draining outcome is reported for held cycle 4.",
+    "failureMessage": "The current lifecycle emitted no required DEADLINE_EXCEEDED timed-out-draining outcome for held cycle 4.",
+    "safeProgressWasImpossible": true
+  },
+  "command": "./mvnw -pl acceptance-tests -am test -Dtest=ReqRepo010AcceptanceTest -Dsurefire.failIfNoSpecifiedTests=false -Dstyle.color=never",
+  "producerEvidence": {
+    "priorScheduledRetryRawSha256": "5fddb8ee7b6a0cbeb046fe560627809628b0a7e1d065f25db327589386e365ed",
+    "rawStableBasename": "deadline-red-current-production.raw.log",
+    "rawSha256": "6e1220c629e48336a54c76ab38a733578493c5cbaf98394a4dacfed9dcb7684c",
+    "rawBytes": 88675,
+    "rawLfLines": 780,
+    "producerReceiptStableBasename": "deadline-meaningful-red-receipt.json",
+    "producerReceiptSha256": "825e82a942315862e17ac19f4457d9adfb468acf3e5a3cbf3a8114971ad595db"
+  },
+  "sanitizedEvidence": {
+    "path": "02-deadline-draining-red.log",
+    "sha256": "00eb99c4ba0082d00ea81975c406998972d61ba043c7aa9f8300f37a3469c437",
+    "bytes": 84226,
+    "lfLines": 780,
+    "lineOrderPreserved": true,
+    "lineFilteringOrTruncation": false
+  },
+  "nonRedIntermediateClassification": {
+    "requirementRefinementIsProductionRed": false,
+    "dryRunBindingIsProductionRed": false,
+    "bindingFailureIsProductionRed": false,
+    "latchFailureIsProductionRed": false,
+    "configurationFailureIsProductionRed": false,
+    "testOracleFailureIsProductionRed": false,
+    "reason": "Only the fully bound attempt that retained cycles 1 through 3 and failed on the absent deadline outcome for held real cycle 4 is admitted as this RED."
+  },
+  "datasetRecordingRequested": false,
+  "datasetWriterStatus": "NOT_APPLICABLE_STORY_DRIVEN"
+}

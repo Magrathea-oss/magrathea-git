@@ -1,0 +1,418 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "REQ-REPO-010-SCHEDULED-RECONCILIATION-34469F46",
+  "requirementId": "REQ-REPO-010",
+  "baselineId": "BL-REPOSITORY-SCHEDULED-SINGLE-CANDIDATE-RECONCILIATION-v1",
+  "acceptanceEvidenceStatus": "PASS_WITH_RETAINED_NON_PRODUCT_FULL_SUITE_ATTEMPTS",
+  "trajectory": "TWO_MEANINGFUL_PRODUCTION_REDS_THEN_PINNED_COMMITTED_SOURCE_VALIDATION",
+  "source": {
+    "commit": "34469f462026482d50455bc308692820f1154885",
+    "tree": "7439246336096c149a0398113cd873fdc7d1e181",
+    "cleanAtAdmission": true,
+    "featurePath": "src/test/resources/features/repository-creation-and-browsing.feature",
+    "featureSha256": "28639025bf5eef84899a52d69e8308496517d9a3deffae5b86772c715fc4a8ce",
+    "baselinePath": "docs/baseline-repository-scheduled-single-candidate-reconciliation-receipt.md",
+    "baselineSha256": "470edfb9525dac26b7e65d977bcb893a3c06d8ccf28adb5d900b37f09555da1d",
+    "declaredStatus": "not-implemented",
+    "declaredStatusUnchanged": true,
+    "productionOrPomFilesChangedByThisTask": 0,
+    "acceptanceGherkinOrStatusFilesChangedByThisTask": 0,
+    "baselineFilesChangedByThisTask": 0,
+    "arc42C4OrAdrFilesChangedByThisTask": 0,
+    "frontendFilesChangedByThisTask": 0
+  },
+  "authorityBoundary": {
+    "evidenceAuthority": "Observed commands and hash-bound files in this report directory only",
+    "doesNotOverrideBaselineGherkinArc42C4OrAdr": true,
+    "requirementTextClassificationAndStatusAuthority": "src/test/resources/features/repository-creation-and-browsing.feature",
+    "integratedArchitectureAuthority": "ARC42 and Structurizr/C4 artifacts at the source revision",
+    "durableRecoveryAuthorities": [
+      "Real file-backed catalog state",
+      "UUID-addressed hosted Git objects and refs"
+    ],
+    "productRecoveryAuthority": false,
+    "releaseAuthority": false,
+    "coverageAuthority": false
+  },
+  "architectureAdmission": {
+    "owningBoundedContext": "Namespace Catalog",
+    "runtimeOwner": "Bootstrap",
+    "aggregate": "Existing final Repository aggregate identified by stable RepositoryId",
+    "applicationService": "Existing cold 0..1 VanillaRepositoryStartupReconciler",
+    "runtimeLifecycle": "One context-local ready-triggered serial fixed-delay lifecycle",
+    "durableBoundaries": {
+      "repositoryReservationAndGrants": "current-state repository",
+      "creationWal": "WAL/idempotency/exact-result store",
+      "hostedGit": "Git object and ref authority",
+      "timersCountersLogsAndReceipts": "context-local operational evidence only"
+    },
+    "newPureDomainBehaviorRequired": false,
+    "eventStoreIntroduced": false,
+    "transactionalOutboxIntroduced": false,
+    "durableQueueIntroduced": false
+  },
+  "redEvidence": [
+    {
+      "id": "scheduled-retry-red",
+      "classification": "MEANINGFUL_PRODUCTION_RED",
+      "rawSha256": "5fddb8ee7b6a0cbeb046fe560627809628b0a7e1d065f25db327589386e365ed",
+      "sanitizedLog": "01-scheduled-retry-red.log",
+      "sanitizedLogSha256": "7dee74e7317c4fc6db8afa7f79365a897c25964630d63699cbb78c55301dc856",
+      "receipt": "scheduled-retry-red-receipt.json",
+      "fullyBound": true,
+      "undefinedSteps": 0,
+      "failure": "The one-shot production lifecycle stopped after controlled cycle 1 and never started delayed cycle 2."
+    },
+    {
+      "id": "deadline-draining-red",
+      "classification": "MEANINGFUL_PRODUCTION_DEADLINE_RED",
+      "rawSha256": "6e1220c629e48336a54c76ab38a733578493c5cbaf98394a4dacfed9dcb7684c",
+      "producerReceiptSha256": "825e82a942315862e17ac19f4457d9adfb468acf3e5a3cbf3a8114971ad595db",
+      "sanitizedLog": "02-deadline-draining-red.log",
+      "sanitizedLogSha256": "00eb99c4ba0082d00ea81975c406998972d61ba043c7aa9f8300f37a3469c437",
+      "receipt": "deadline-draining-red-receipt.json",
+      "fullyBound": true,
+      "undefinedSteps": 0,
+      "cyclesOneThroughThreeRetainedGreen": true,
+      "failure": "Held cycle 4 reached the required maximum duration but production emitted no deadline outcome and could not progress safely."
+    }
+  ],
+  "historicalIntermediateFailureClassification": {
+    "bindingFailuresAreProductionRed": false,
+    "latchFailuresAreProductionRed": false,
+    "configurationFailuresAreProductionRed": false,
+    "testOracleFailuresAreProductionRed": false,
+    "requirementRefinementOrDryRunIsProductionRed": false,
+    "chronologyPath": "chronology.md"
+  },
+  "currentVerification": [
+    {
+      "executionSequence": 1,
+      "id": "focused-req-repo-010",
+      "command": "./mvnw -pl acceptance-tests -am test -Dtest=ReqRepo010AcceptanceTest -Dsurefire.failIfNoSpecifiedTests=false -Dstyle.color=never",
+      "exitCode": 0,
+      "result": "PASS",
+      "cucumberRunnerSummaries": 1,
+      "cucumber": {
+        "scenarios": {"total": 1, "passed": 1, "failed": 0, "skipped": 0, "undefined": 0},
+        "steps": {"total": 56, "passed": 56, "failed": 0, "skipped": 0, "undefined": 0}
+      },
+      "mavenTests": {"total": 136, "failures": 0, "errors": 0, "skipped": 135, "nonSkipped": 1},
+      "log": {
+        "path": "03-focused-req-repo-010.log",
+        "sha256": "e946010c8fe07dfdd0678796343ba38cda7ba136b57151e7eda9dea0abc034af",
+        "bytes": 82476,
+        "lines": 744,
+        "rawCaptureSha256": "a1b95e84b2c72315e1ce0030490fa8f28f7a65f53671f80919e84f963a21410f"
+      }
+    },
+    {
+      "executionSequence": 2,
+      "id": "combined-repository-and-catalog-regression",
+      "scope": "REQ-REPO-005/007/008/009/010 plus REQ-SQLITE-011/012",
+      "command": "./mvnw -pl acceptance-tests -am test -Dtest=ReqRepo005AcceptanceTest,ReqRepo007AcceptanceTest,ReqRepo008AcceptanceTest,ReqRepo009AcceptanceTest,ReqRepo010AcceptanceTest,ReqSqlite011AcceptanceTest,ReqSqlite012AcceptanceTest -Dsurefire.failIfNoSpecifiedTests=false -Dstyle.color=never",
+      "exitCode": 0,
+      "result": "PASS",
+      "cucumberRunnerSummaries": 7,
+      "cucumber": {
+        "scenarios": {"total": 7, "passed": 7, "failed": 0, "skipped": 0, "undefined": 0},
+        "steps": {"total": 224, "passed": 224, "failed": 0, "skipped": 0, "undefined": 0}
+      },
+      "mavenTests": {"total": 952, "failures": 0, "errors": 0, "skipped": 945, "nonSkipped": 7},
+      "log": {
+        "path": "04-combined-regression.log",
+        "sha256": "97064d4c45fce86bb90818c59e700eb86fd14a9ece18b25d3383f25d68990a06",
+        "bytes": 176674,
+        "lines": 1110,
+        "rawCaptureSha256": "d159e69bf72f64364a10bec2fb366a3397af8ffc56677970908e9d2d9d7100c1"
+      }
+    },
+    {
+      "executionSequence": 3,
+      "id": "reactor-test-compile",
+      "command": "./mvnw test-compile -Dstyle.color=never",
+      "exitCode": 0,
+      "result": "PASS",
+      "reactorModules": 26,
+      "testsExecuted": false,
+      "cucumber": {
+        "scenarios": {"total": 0, "passed": 0, "failed": 0, "skipped": 0, "undefined": 0},
+        "steps": {"total": 0, "passed": 0, "failed": 0, "skipped": 0, "undefined": 0}
+      },
+      "mavenTests": {"total": 0, "failures": 0, "errors": 0, "skipped": 0, "nonSkipped": 0},
+      "log": {
+        "path": "05-reactor-test-compile.log",
+        "sha256": "ce45b820e4ebd9fd1025abfd8801cd2002ac39938d75b25469ba9aabc53ad095",
+        "bytes": 35383,
+        "lines": 557,
+        "rawCaptureSha256": "8db09f892f78030acc9d9b3f043fa503d06f4b92b4e305c9a7de3a8bcb47b81f"
+      }
+    },
+    {
+      "executionSequence": 4,
+      "id": "affected-reactor-verify",
+      "scope": "bootstrap-application and upstream reactor",
+      "command": "./mvnw -pl bootstrap-application -am verify -Dstyle.color=never",
+      "exitCode": 0,
+      "result": "PASS",
+      "mavenModuleResultSummaries": [
+        {"total": 6, "failures": 0, "errors": 0, "skipped": 0},
+        {"total": 23, "failures": 0, "errors": 0, "skipped": 0},
+        {"total": 113, "failures": 0, "errors": 0, "skipped": 0},
+        {"total": 7, "failures": 0, "errors": 0, "skipped": 0},
+        {"total": 3, "failures": 0, "errors": 0, "skipped": 0},
+        {"total": 27, "failures": 0, "errors": 0, "skipped": 0}
+      ],
+      "mavenTests": {"total": 179, "failures": 0, "errors": 0, "skipped": 0, "nonSkipped": 179},
+      "log": {
+        "path": "06-affected-reactor-verify.log",
+        "sha256": "1d6b7484fe86086a21d43b3052ae17eae121fe498fc4b13e59d042329198f039",
+        "bytes": 52244,
+        "lines": 802,
+        "rawCaptureSha256": "02a2cdd3b8823cdc21834087f4c516bb3a1fac0839cabba5338822431a82ccfc"
+      }
+    },
+    {
+      "executionSequence": 5,
+      "id": "full-unfiltered-reactor-verify-attempt-1",
+      "command": "./mvnw verify -Dstyle.color=never",
+      "exitCode": 1,
+      "result": "BUILD_ENVIRONMENT_FAILURE",
+      "reqRepo010Result": {"scenarios": 1, "steps": 56, "allPassed": true},
+      "unrelatedFailure": "REQ-SSH-SVC-006 fixed listener address was already in use during its setup boundary.",
+      "cucumberRunnerSummaries": 112,
+      "cucumber": {
+        "scenarios": {"total": 172, "passed": 171, "failed": 1, "skipped": 0, "undefined": 0},
+        "steps": {"total": 2214, "passed": 2195, "failed": 1, "skipped": 18, "undefined": 0}
+      },
+      "mavenTests": {"total": 15416, "failures": 0, "errors": 1, "skipped": 15065, "nonSkipped": 351},
+      "productionRed": false,
+      "sourceEditOrCleanBeforeNextAttempt": false,
+      "log": {
+        "path": "07-full-unfiltered-verify-attempt-1.log",
+        "sha256": "f9a520da4a60e486328755691a7eae75e2813aa91bbddef2e646d87c28791a16",
+        "bytes": 849024,
+        "lines": 4589,
+        "rawCaptureSha256": "538700758fa82f7cf8fc362965b490b9bd266728d39cda0f897966ae8bc0fcb8"
+      }
+    },
+    {
+      "executionSequence": 6,
+      "id": "full-unfiltered-reactor-verify-attempt-2",
+      "command": "./mvnw verify -Dstyle.color=never",
+      "exitCode": 1,
+      "result": "BROWSER_HARNESS_FAILURE",
+      "reqRepo010Result": {"scenarios": 1, "steps": 56, "allPassed": true},
+      "unrelatedFailure": "REQ-WEB-020 browser protocol evaluation timed out.",
+      "cucumberRunnerSummaries": 112,
+      "cucumber": {
+        "scenarios": {"total": 172, "passed": 171, "failed": 1, "skipped": 0, "undefined": 0},
+        "steps": {"total": 2214, "passed": 2204, "failed": 1, "skipped": 9, "undefined": 0}
+      },
+      "mavenTests": {"total": 15416, "failures": 0, "errors": 1, "skipped": 15065, "nonSkipped": 351},
+      "productionRed": false,
+      "sourceEditOrCleanBeforeNextAttempt": false,
+      "log": {
+        "path": "08-full-unfiltered-verify-attempt-2.log",
+        "sha256": "bddd3eedd4d22dae708a892fee4f2dd46add7231e833248bed93a8d2909910f5",
+        "bytes": 850364,
+        "lines": 4605,
+        "rawCaptureSha256": "92f006f30cb81e4a78cfde3b5434dfaad675f8ecf81e00ea4a97c20252520fd8"
+      }
+    },
+    {
+      "executionSequence": 7,
+      "id": "full-unfiltered-reactor-verify-attempt-3",
+      "command": "./mvnw verify -Dstyle.color=never",
+      "exitCode": 1,
+      "result": "BROWSER_HARNESS_FAILURE",
+      "reqRepo010Result": {"scenarios": 1, "steps": 56, "allPassed": true},
+      "unrelatedFailure": "REQ-WEB-003 observed a missing ephemeral browser cache entry during cleanup.",
+      "cucumberRunnerSummaries": 112,
+      "cucumber": {
+        "scenarios": {"total": 172, "passed": 171, "failed": 1, "skipped": 0, "undefined": 0},
+        "steps": {"total": 2214, "passed": 2213, "failed": 1, "skipped": 0, "undefined": 0}
+      },
+      "mavenTests": {"total": 15416, "failures": 0, "errors": 1, "skipped": 15065, "nonSkipped": 351},
+      "productionRed": false,
+      "sourceEditOrCleanBeforeNextAttempt": false,
+      "log": {
+        "path": "09-full-unfiltered-verify-attempt-3.log",
+        "sha256": "15f48285a6c65adb08ee49e952e90d08102ec83015e87117aa171f6072b20ca7",
+        "bytes": 851169,
+        "lines": 4644,
+        "rawCaptureSha256": "5d9134befb24dd0e9bb23bf27aa24607a852ec4ff2e3493556cc8f6fa1bfea46"
+      }
+    },
+    {
+      "executionSequence": 8,
+      "id": "full-unfiltered-reactor-verify-pass",
+      "command": "./mvnw verify -Dstyle.color=never",
+      "exitCode": 0,
+      "result": "PASS",
+      "unfiltered": true,
+      "cucumberRunnerSummaries": 112,
+      "cucumber": {
+        "scenarios": {"total": 172, "passed": 172, "failed": 0, "skipped": 0, "undefined": 0},
+        "steps": {"total": 2214, "passed": 2214, "failed": 0, "skipped": 0, "undefined": 0}
+      },
+      "mavenModuleResultSummaries": [
+        {"total": 6, "failures": 0, "errors": 0, "skipped": 0},
+        {"total": 23, "failures": 0, "errors": 0, "skipped": 0},
+        {"total": 113, "failures": 0, "errors": 0, "skipped": 0},
+        {"total": 7, "failures": 0, "errors": 0, "skipped": 0},
+        {"total": 3, "failures": 0, "errors": 0, "skipped": 0},
+        {"total": 27, "failures": 0, "errors": 0, "skipped": 0},
+        {"total": 15237, "failures": 0, "errors": 0, "skipped": 15065}
+      ],
+      "mavenTests": {"total": 15416, "failures": 0, "errors": 0, "skipped": 15065, "nonSkipped": 351},
+      "nonSkippedComposition": {"javaspecExamples": 179, "cucumberScenarioExecutions": 172},
+      "log": {
+        "path": "10-full-unfiltered-verify-pass.log",
+        "sha256": "e03644a78bb3860ac47fb82fb6b2e858067c4351e1ff4e00e1071f95f559d57b",
+        "bytes": 847990,
+        "lines": 4540,
+        "rawCaptureSha256": "e215c861ae849dcd6c71eac1745e5126617f74052468f3f5739af0d4d04e1e5d"
+      }
+    }
+  ],
+  "technicalRuntimeEvidence": {
+    "receipt": "technical-runtime-receipt.json",
+    "result": "PASS",
+    "cycles": 5,
+    "sourceSubscriptions": 5,
+    "maximumInFlight": 1,
+    "readyResults": 1,
+    "deadlineOutcomes": 1,
+    "cycle6AfterClose": 0,
+    "hostedRefsObjectsAndBytesUnchanged": true
+  },
+  "coverageEvidence": {
+    "cleanCommandRun": false,
+    "coverageRunPerformed": false,
+    "coverageClaimMade": false,
+    "status": "PENDING_JAVA_COVERAGE_TOOL",
+    "owner": "java-coverage-tool through bdd-java-planner"
+  },
+  "documentationStatus": {
+    "gherkinAndDeadlineArchitectureRefinement": "COMMITTED_BEFORE_DEADLINE_PRODUCTION_CORRECTION",
+    "gherkinDeclaredStatus": "NOT_IMPLEMENTED_AND_UNCHANGED_BY_INSTRUCTION",
+    "lateImplementationEvidenceSynchronization": "PENDING_SEPARATE_OWNER_TASK",
+    "filesChangedByThisTask": 0
+  },
+  "concurrentOutOfScopeAncestry": {
+    "commit": "2da9a07a88a9766bb0b29fd8f26d7d49505f7c99",
+    "tree": "3ad4715764d4045b2065f3947243d1ee0570b9f1",
+    "subject": "fix(template): replace gray-on-black dark chrome",
+    "paths": [
+      "graphical-web-frontend/README.md",
+      "graphical-web-frontend/src/app/forge-shell-visual-ia.test.js",
+      "graphical-web-frontend/style.css"
+    ],
+    "classification": "UNRELATED_FRONTEND_ANCESTRY_NOT_REQ_REPO_010_EVIDENCE",
+    "usedAsEvidence": false
+  },
+  "implementationProvenance": {
+    "implementationPromptVersion": "bdd-java-story-driven-v6",
+    "workflowName": "bdd-java",
+    "toolRegistryStatus": "TOOL_REGISTRY_UNAVAILABLE",
+    "toolRegistryUnavailableReason": "The harness supplied no tool-registry fingerprint variable or fingerprint interface.",
+    "captureMode": "UNAVAILABLE",
+    "implementationTraceId": "UNAVAILABLE_STORY_DRIVEN_NO_PERSISTENT_EVENT_STREAM",
+    "rawEventStreamLocation": "UNAVAILABLE_STORY_DRIVEN_NO_PERSISTENT_EVENT_STREAM",
+    "baseCommit": "34469f462026482d50455bc308692820f1154885",
+    "baseTree": "7439246336096c149a0398113cd873fdc7d1e181",
+    "finalCommit": "34469f462026482d50455bc308692820f1154885",
+    "finalTree": "7439246336096c149a0398113cd873fdc7d1e181",
+    "finalGitTreeExcludesUncommittedEvidenceBundle": true
+  },
+  "commitCreated": false,
+  "productionBytecodeChangedByThisTask": false,
+  "preEditHashes": {
+    "scope": "Every path in filesChanged",
+    "status": "ABSENT_NEW_FILES"
+  },
+  "postEditHashes": {
+    "payloadAuthority": "manifest.json",
+    "selfReferentialExclusions": [
+      "manifest.json",
+      "manifest-validation-1.json",
+      "manifest-validation-2.json"
+    ]
+  },
+  "filesChanged": [
+    "docs/reports/req-repo-010-scheduled-reconciliation/01-scheduled-retry-red.log",
+    "docs/reports/req-repo-010-scheduled-reconciliation/02-deadline-draining-red.log",
+    "docs/reports/req-repo-010-scheduled-reconciliation/03-focused-req-repo-010.log",
+    "docs/reports/req-repo-010-scheduled-reconciliation/04-combined-regression.log",
+    "docs/reports/req-repo-010-scheduled-reconciliation/05-reactor-test-compile.log",
+    "docs/reports/req-repo-010-scheduled-reconciliation/06-affected-reactor-verify.log",
+    "docs/reports/req-repo-010-scheduled-reconciliation/07-full-unfiltered-verify-attempt-1.log",
+    "docs/reports/req-repo-010-scheduled-reconciliation/08-full-unfiltered-verify-attempt-2.log",
+    "docs/reports/req-repo-010-scheduled-reconciliation/09-full-unfiltered-verify-attempt-3.log",
+    "docs/reports/req-repo-010-scheduled-reconciliation/10-full-unfiltered-verify-pass.log",
+    "docs/reports/req-repo-010-scheduled-reconciliation/README.md",
+    "docs/reports/req-repo-010-scheduled-reconciliation/acceptance-receipt.json",
+    "docs/reports/req-repo-010-scheduled-reconciliation/chronology.md",
+    "docs/reports/req-repo-010-scheduled-reconciliation/deadline-draining-red-receipt.json",
+    "docs/reports/req-repo-010-scheduled-reconciliation/manifest.json",
+    "docs/reports/req-repo-010-scheduled-reconciliation/manifest-validation-1.json",
+    "docs/reports/req-repo-010-scheduled-reconciliation/manifest-validation-2.json",
+    "docs/reports/req-repo-010-scheduled-reconciliation/sanitization-report.json",
+    "docs/reports/req-repo-010-scheduled-reconciliation/scheduled-retry-red-receipt.json",
+    "docs/reports/req-repo-010-scheduled-reconciliation/technical-runtime-receipt.json",
+    "docs/reports/req-repo-010-scheduled-reconciliation/validate-manifest.py"
+  ],
+  "gitDiffCheck": {
+    "result": "PASS",
+    "ignoredLogsForceStaged": true,
+    "allBundleFilesUnstagedAfterCheck": true,
+    "unexpectedPathCount": 0
+  },
+  "requirementsQualityReview": "PENDING_SEPARATE_INDEPENDENT_REVIEW",
+  "unresolvedGaps": [
+    {
+      "gap": "Fresh aggregate coverage and impact interpretation for the committed source",
+      "owner": "java-coverage-tool through bdd-java-planner",
+      "status": "actionable"
+    },
+    {
+      "gap": "LATE ARC42/C4 implementation-evidence synchronization and any honest Gherkin status decision",
+      "owner": "arc42/c4model and gherkin-writer through bdd-java-planner",
+      "status": "actionable"
+    },
+    {
+      "gap": "Independent pre-promotion and final same-revision requirements-quality review",
+      "owner": "requirements-quality-reviewer through bdd-java-planner",
+      "status": "actionable"
+    },
+    {
+      "gap": "Crash, forced termination, repeated deadlines, active-close races, scheduler saturation, multi-instance ownership, packaging, deployment, and release evidence",
+      "owner": "future requirements",
+      "status": "out-of-scope"
+    }
+  ],
+  "claimExclusions": [
+    "Multiple-candidate or batch processing within one cycle",
+    "More than one application instance or scheduler owner",
+    "Abrupt crash, forced kill, power loss, corrupt shutdown, host reboot, or filesystem failure",
+    "Active-context-close termination of non-cooperative work",
+    "Detailed timeout, repeated-failure, backoff, dead-letter, scheduler-rejection, or irreversible-commit race matrices",
+    "Packaged application, container or orchestrator restart, live socket, public endpoint, browser, deployment, release, or recovery-SLO behavior",
+    "New security semantics, legacy cutover, event sourcing, outbox, durable recovery queue, or distributed transaction",
+    "A current coverage result or status promotion"
+  ],
+  "verificationCommands": [
+    "./mvnw -pl acceptance-tests -am test -Dtest=ReqRepo010AcceptanceTest -Dsurefire.failIfNoSpecifiedTests=false -Dstyle.color=never",
+    "./mvnw -pl acceptance-tests -am test -Dtest=ReqRepo005AcceptanceTest,ReqRepo007AcceptanceTest,ReqRepo008AcceptanceTest,ReqRepo009AcceptanceTest,ReqRepo010AcceptanceTest,ReqSqlite011AcceptanceTest,ReqSqlite012AcceptanceTest -Dsurefire.failIfNoSpecifiedTests=false -Dstyle.color=never",
+    "./mvnw test-compile -Dstyle.color=never",
+    "./mvnw -pl bootstrap-application -am verify -Dstyle.color=never",
+    "./mvnw verify -Dstyle.color=never",
+    "python3 validate-manifest.py",
+    "cmp manifest-validation-1.json manifest-validation-2.json",
+    "bundle-wide deterministic sensitive-content and whitespace scan",
+    "git diff --cached --check with every bundle file staged, including force-staged ignored logs"
+  ],
+  "datasetRecordingRequested": false,
+  "datasetWriterStatus": "NOT_APPLICABLE_STORY_DRIVEN"
+}

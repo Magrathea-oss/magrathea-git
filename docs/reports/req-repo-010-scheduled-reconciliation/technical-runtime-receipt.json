@@ -1,0 +1,377 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "REQ-REPO-010-TECHNICAL-RUNTIME-34469F46",
+  "requirementId": "REQ-REPO-010",
+  "result": "PASS",
+  "source": {
+    "commit": "34469f462026482d50455bc308692820f1154885",
+    "tree": "7439246336096c149a0398113cd873fdc7d1e181",
+    "cleanAtAdmission": true,
+    "featureSha256": "28639025bf5eef84899a52d69e8308496517d9a3deffae5b86772c715fc4a8ce",
+    "baselineSha256": "470edfb9525dac26b7e65d977bcb893a3c06d8ccf28adb5d900b37f09555da1d"
+  },
+  "runtimeBoundary": {
+    "kind": "ONE_PRODUCTION_WIRED_IN_PROCESS_APPLICATION_CONTEXT",
+    "bootstrapOwnsSoleOuterSubscription": true,
+    "readyEventsPublished": 1,
+    "outerSubscriptionsStarted": 1,
+    "cycleCardinality": "Mono 0..1",
+    "cyclesStarted": 5,
+    "cycleNumbers": [1, 2, 3, 4, 5],
+    "cycle6AfterClose": 0,
+    "maximumInFlightCycles": 1,
+    "overlappingCycles": 0
+  },
+  "configuredTiming": {
+    "acceptanceFixedDelayMilliseconds": 3000,
+    "acceptanceMaximumCycleDurationMilliseconds": 1000,
+    "productionDefaultFixedDelay": "PT30S",
+    "productionDefaultMaximumCycleDuration": "PT5M",
+    "timingThreadCap": 1,
+    "timingQueueCap": 1,
+    "positiveFiniteValidation": true,
+    "timingWorkerRanObservedCatalogOrJGitBlockingWork": false
+  },
+  "monotonicRuntimeAssertions": {
+    "clock": "System.nanoTime",
+    "exactMeasuredNanosecondsExported": false,
+    "reasonExactValuesAreNotExported": "The committed acceptance harness asserts lower bounds in process but intentionally does not expose private runtime internals or unstable raw timestamps as authority.",
+    "bounds": [
+      {
+        "from": "cycle 1 terminal outcome",
+        "to": "cycle 2 source start",
+        "minimumMilliseconds": 3000,
+        "result": "PASS"
+      },
+      {
+        "from": "cycle 2 terminal outcome",
+        "to": "cycle 3 source start",
+        "minimumMilliseconds": 3000,
+        "result": "PASS"
+      },
+      {
+        "from": "cycle 3 terminal outcome",
+        "to": "cycle 4 source start",
+        "minimumMilliseconds": 3000,
+        "result": "PASS"
+      },
+      {
+        "from": "cycle 4 source start",
+        "to": "cycle 4 deadline outcome",
+        "minimumMilliseconds": 1000,
+        "result": "PASS"
+      },
+      {
+        "from": "cycle 4 actual source quiescence",
+        "to": "cycle 5 source start",
+        "minimumMilliseconds": 3000,
+        "result": "PASS"
+      },
+      {
+        "from": "held cycle 4 observation start",
+        "to": "bounded observation completion while unreleased",
+        "strictlyLongerThanMilliseconds": 3000,
+        "cycle5StartedDuringBound": false,
+        "result": "PASS"
+      }
+    ],
+    "supplementarySanitizedOperationalLogIntervalsMilliseconds": {
+      "cycle1FailureToCycle2Ready": 3011,
+      "cycle2ReadyToCycle3Empty": 3002,
+      "cycle3EmptyToCycle4Deadline": 4003,
+      "cycle4DeadlineToCycle5Empty": 6308,
+      "authority": "SUPPLEMENTARY_ONLY; committed monotonic assertions above are authoritative for recurrence boundaries"
+    }
+  },
+  "sharedTerminalAndQuiescenceSemantics": {
+    "freshCycleScope": "Each repeat enters a new Mono.defer scope and constructs a new cold reconcileOnce source.",
+    "materializedTerminal": true,
+    "perCycleMonoCache": true,
+    "cacheConstructedInsideRepeatedDefer": true,
+    "deadlineOutcomeBranch": "A timeout observes one subscriber to the per-cycle cached terminal and classifies deadline once.",
+    "deadlineCancellationNotificationCountForCycle4": 1,
+    "sourceCancellationNotificationCountForCycle4": 0,
+    "timeoutCancellationTreatedAsSourceQuiescence": false,
+    "cacheRetainedSoleUpstreamSubscriptionAfterOutcomeCancellation": true,
+    "independentQuiescenceSubscriberRemainedAttached": true,
+    "monoWhenWaitedForOutcomeAndActualSourceQuiescence": true,
+    "fixedDelayStartedBeforeActualSourceQuiescence": false,
+    "successorStartedBeforeQuiescencePlusFullDelay": false,
+    "lateTerminalCouldEmitReadyAfterDeadline": false,
+    "actualSourceSubscriptionsPerCycle": [1, 1, 1, 1, 1],
+    "totalActualSourceSubscriptions": 5,
+    "duplicateSourceSubscriptions": 0
+  },
+  "cycles": [
+    {
+      "cycle": 1,
+      "sourceSubscriptions": 1,
+      "candidates": 1,
+      "completionDelegations": 1,
+      "currentStableParentAuthorizations": 2,
+      "realJGitVerifications": 1,
+      "realCompletionDelegations": 0,
+      "readyResults": 0,
+      "deadlineOutcomes": 0,
+      "outcome": "CONTROLLED_FAILURE",
+      "sourceBoundary": "QUIESCENT_AT_TERMINAL_SIGNAL"
+    },
+    {
+      "cycle": 2,
+      "sourceSubscriptions": 1,
+      "candidates": 1,
+      "completionDelegations": 1,
+      "currentStableParentAuthorizations": 2,
+      "realJGitVerifications": 1,
+      "realCompletionDelegations": 1,
+      "readyResults": 1,
+      "deadlineOutcomes": 0,
+      "outcome": "SUCCESS",
+      "sourceBoundary": "QUIESCENT_AT_TERMINAL_SIGNAL"
+    },
+    {
+      "cycle": 3,
+      "sourceSubscriptions": 1,
+      "candidates": 0,
+      "completionDelegations": 0,
+      "currentStableParentAuthorizations": 0,
+      "realJGitVerifications": 0,
+      "realCompletionDelegations": 0,
+      "readyResults": 0,
+      "deadlineOutcomes": 0,
+      "outcome": "EMPTY",
+      "sourceBoundary": "QUIESCENT_AT_TERMINAL_SIGNAL"
+    },
+    {
+      "cycle": 4,
+      "sourceSubscriptions": 1,
+      "candidates": 0,
+      "completionDelegations": 0,
+      "currentStableParentAuthorizations": 0,
+      "realJGitVerifications": 0,
+      "realCompletionDelegations": 0,
+      "readyResults": 0,
+      "deadlineOutcomes": 1,
+      "outcome": "TIMED_OUT_DRAINING",
+      "sourceHeldLongerThanFixedDelayAfterDeadline": true,
+      "cycle5StartedWhileHeld": false,
+      "sourceBoundary": "QUIESCENT_ONLY_AFTER_ACCEPTANCE_RELEASE"
+    },
+    {
+      "cycle": 5,
+      "sourceSubscriptions": 1,
+      "candidates": 0,
+      "completionDelegations": 0,
+      "currentStableParentAuthorizations": 0,
+      "realJGitVerifications": 0,
+      "realCompletionDelegations": 0,
+      "readyResults": 0,
+      "deadlineOutcomes": 0,
+      "outcome": "EMPTY",
+      "startedAfterCycle4ActualQuiescencePlusFullDelay": true,
+      "sourceBoundary": "QUIESCENT_AT_TERMINAL_SIGNAL"
+    }
+  ],
+  "exactObservedTotals": {
+    "candidates": 2,
+    "completionDelegations": 2,
+    "currentStableParentAuthorizations": 4,
+    "realJGitVerifications": 2,
+    "realCompletionDelegations": 1,
+    "readyResults": 1,
+    "deadlineOutcomes": 1,
+    "deadlineOutcomeCycle": 4,
+    "deadlineCode": "DEADLINE_EXCEEDED",
+    "deadlineClass": "timed-out-draining",
+    "sourceSubscriptions": 5,
+    "cycles": 5,
+    "overlaps": 0
+  },
+  "durableFinalTotals": {
+    "repositoryAggregates": 1,
+    "stableSiblingReservations": 1,
+    "creatorDirectRepositoryGrants": 2,
+    "completedRevision2CreationWalRows": 1,
+    "uuidAddressedHostedRepositories": 1,
+    "committedAndEmittedReadyResults": 1,
+    "hostedRefsObjectsAndBytesUnchanged": true,
+    "immutableRepositoryFactsUnchanged": true,
+    "immutableWalRequestAndResultFactsUnchanged": true
+  },
+  "operationalLogs": {
+    "boundedCount": 5,
+    "overflow": false,
+    "throwablesAttached": 0,
+    "orderedOutcomeClasses": [
+      "FAILED_SAFELY",
+      "READY",
+      "EMPTY",
+      "DEADLINE_EXCEEDED_TIMED_OUT_DRAINING",
+      "EMPTY"
+    ],
+    "deadlineOutcomeOccurrences": 1,
+    "privateIdentityOrCredentialDetailOccurrences": 0,
+    "rawPathOrPersistenceDetailOccurrences": 0,
+    "sourceOrSchedulerInternalDetailOccurrences": 0
+  },
+  "excludedEffects": {
+    "repositoryIdAllocations": 0,
+    "onlineCreationBeginOperations": 0,
+    "reservationInserts": 0,
+    "grantWrites": 0,
+    "creationWalInserts": 0,
+    "gitProvisioningOrMutations": 0,
+    "governanceQueriesOrWrites": 0,
+    "legacyWrites": 0,
+    "domainEvents": 0,
+    "outboxEffects": 0,
+    "durableQueueEffects": 0,
+    "compensatingEffects": 0,
+    "fixedRateTicks": 0,
+    "retryBackoffOperations": 0,
+    "candidateCollections": 0,
+    "batchFluxes": 0,
+    "durableSchedulingTables": 0
+  },
+  "shutdown": {
+    "contextClosedWhileWaitingAfterCycle5": true,
+    "pendingCycle6Cancelled": true,
+    "outerSubscriptionDisposed": true,
+    "timingSchedulerDisposed": true,
+    "allContextSchedulersDisposed": true,
+    "cycle6OrLaterObserved": false,
+    "successfulOutcomeAfterClose": false,
+    "schedulerThreadLeakObserved": false,
+    "catalogOrJGitHandleLeakObserved": false,
+    "installationLockLeakObserved": false,
+    "descendantProcessLeakObserved": false
+  },
+  "focusedAcceptanceEvidence": {
+    "path": "03-focused-req-repo-010.log",
+    "sha256": "e946010c8fe07dfdd0678796343ba38cda7ba136b57151e7eda9dea0abc034af",
+    "rawCaptureSha256": "a1b95e84b2c72315e1ce0030490fa8f28f7a65f53671f80919e84f963a21410f",
+    "cucumberScenarios": 1,
+    "cucumberReportedStepsIncludingAfterHook": 56,
+    "allPassed": true,
+    "mavenTests": 136,
+    "mavenFailures": 0,
+    "mavenErrors": 0,
+    "mavenSkipped": 135
+  },
+  "sourceSemantics": {
+    "lifecyclePath": "bootstrap-application/src/main/java/works/magrathea/git/bootstrap/VanillaRepositoryStartupReconciliationLifecycle.java",
+    "lifecycleSha256": "3cfb982b6646738bd646fd8b4a4adff05fc7dee0851fca99eb8f2116d95812c3",
+    "lifecycleGitBlob": "a3a65a0569304eea81c43cd7f4f7cb7ebc2e4896",
+    "cycleCompositionLineRange": "85-104",
+    "constructs": [
+      "Mono.defer",
+      "materialize",
+      "Mono.cache",
+      "timeout",
+      "Mono.when",
+      "Mono.delay",
+      "repeat"
+    ],
+    "acceptanceHarnessPath": "acceptance-tests/src/test/java/works/magrathea/git/reqrepo010/acceptance/ScheduledVanillaRepositoryReconciliationHarness.java",
+    "acceptanceHarnessSha256": "8ab859a32df8b1cd5f07c9c5e6c21b679654dacdceb08d2177acb3cb29a0d21b",
+    "acceptanceRuntimeAssertionLineRanges": [
+      "400-504",
+      "500-629",
+      "620-1079"
+    ]
+  },
+  "sourceInventory": [
+    {
+      "path": "docs/baseline-repository-scheduled-single-candidate-reconciliation-receipt.md",
+      "sha256": "470edfb9525dac26b7e65d977bcb893a3c06d8ccf28adb5d900b37f09555da1d",
+      "gitBlob": "2ea5a014fa567078c9cebf215061092db17c3a3d"
+    },
+    {
+      "path": "src/test/resources/features/repository-creation-and-browsing.feature",
+      "sha256": "28639025bf5eef84899a52d69e8308496517d9a3deffae5b86772c715fc4a8ce",
+      "gitBlob": "882d883198558e325c900f83a87eea74dc17dbd4"
+    },
+    {
+      "path": "src/test/resources/features/README.md",
+      "sha256": "ee19f3fc274ac4825a5b0cbf25b2678cfdebb55fcaefdf90dc499feba02d6578",
+      "gitBlob": "c79f48c02aae224189c239d2049f2fc72c7d2ee8"
+    },
+    {
+      "path": "acceptance-tests/src/test/java/works/magrathea/git/acceptance/ReqRepo010AcceptanceTest.java",
+      "sha256": "dd821fb6a7c20140ce0ded021a97ef55c2298535399bd8c42a2d053fc6cb5700",
+      "gitBlob": "061b565e39f2f58c88cb583f0c77ae92ba74c6cc"
+    },
+    {
+      "path": "acceptance-tests/src/test/java/works/magrathea/git/bootstrap/ReqWeb022LocalSecurityBridge.java",
+      "sha256": "4d8f164ee95a227b9d0c5486e97ab561bbd3fc9d494e56694457dff83f09a152",
+      "gitBlob": "7efc4c85a1f2b47a57fcf7209cafedd5908d5c88"
+    },
+    {
+      "path": "acceptance-tests/src/test/java/works/magrathea/git/reqrepo010/acceptance/ScheduledVanillaRepositoryReconciliationHarness.java",
+      "sha256": "8ab859a32df8b1cd5f07c9c5e6c21b679654dacdceb08d2177acb3cb29a0d21b",
+      "gitBlob": "606e9d218de4ba920f22920dd9ab6da5b8eb9054"
+    },
+    {
+      "path": "acceptance-tests/src/test/java/works/magrathea/git/reqrepo010/acceptance/ScheduledVanillaRepositoryReconciliationSteps.java",
+      "sha256": "1c8504589eb82d8e9019e4df18d6c68ecbf5fe87ded6604bab0721b9f4cdac32",
+      "gitBlob": "b9a3d9fab4d1a30863d6d96f6587c79a056b9874"
+    },
+    {
+      "path": "bootstrap-application/src/main/java/works/magrathea/git/bootstrap/LocalAuthenticationConfiguration.java",
+      "sha256": "cc7fd7fc40991f862e85f3ada2325b1ee620f6e1dd7f9b9020b7042a5f7fb072",
+      "gitBlob": "a6e2097228d836b44d824aa7d79387f00a387b68"
+    },
+    {
+      "path": "bootstrap-application/src/main/java/works/magrathea/git/bootstrap/LocalAuthenticationProperties.java",
+      "sha256": "e07907fe19a548d9ba6beeb0ad9386c02614b8d3aae5189c9645b96c04ca1488",
+      "gitBlob": "4d6ab79a6209464c3d88ea85017ef7ab66e9d89c"
+    },
+    {
+      "path": "bootstrap-application/src/main/java/works/magrathea/git/bootstrap/VanillaRepositoryStartupReconciliationLifecycle.java",
+      "sha256": "3cfb982b6646738bd646fd8b4a4adff05fc7dee0851fca99eb8f2116d95812c3",
+      "gitBlob": "a3a65a0569304eea81c43cd7f4f7cb7ebc2e4896"
+    },
+    {
+      "path": "namespace-catalog-reactive-application/src/main/java/works/magrathea/git/namespace/catalog/application/VanillaRepositoryStartupReconciler.java",
+      "sha256": "8a00c19ec015c3be7c5852034de9e647cd56d0b94fb4b4e9aea1681d05d8103c",
+      "gitBlob": "873a00e7a94bd9a450073b282d7a2b72c49c1c11"
+    },
+    {
+      "path": "namespace-catalog-reactive-infrastructure/src/main/java/works/magrathea/git/namespace/catalog/infrastructure/SqlitePendingOnlineVanillaRepositoryReconciliationAdapter.java",
+      "sha256": "2f5baa1818bb43ba308ce1e5710bace8c8fbe196644ef0379f688ee6b26b6f36",
+      "gitBlob": "b700d594448a26edffdc69b09fb9a48d81e5ec4e"
+    },
+    {
+      "path": "namespace-catalog-reactive-repository-application/src/main/java/works/magrathea/git/namespace/catalog/repository/application/PendingOnlineVanillaRepositoryReconciliationPort.java",
+      "sha256": "2a4417976167e315d6f65bee9bb6d0e2b009a67887b60202fccc3002ad134382",
+      "gitBlob": "9f0e65fefe862116274e74b7e1e4dfa2aa663af2"
+    }
+  ],
+  "authorityBoundary": {
+    "durableRecoveryAuthorities": [
+      "Real file-backed catalog state",
+      "UUID-addressed hosted Git objects and refs"
+    ],
+    "timersCountersLogsReceiptsAreRecoveryAuthority": false,
+    "eventStoreIntroduced": false,
+    "transactionalOutboxIntroduced": false,
+    "durableQueueIntroduced": false,
+    "projectionIntroduced": false
+  },
+  "refactorKitDiagnosticLimitation": {
+    "freshDiagnosticRunInThisEvidenceTask": false,
+    "producerDiagnosticExitCode": 1,
+    "producerDiagnosticRawSha256": "ab89adbc917d21b42d37b6e1c4367f9042fb81077ddd0a4abb3cd7be0a11694e",
+    "producerScanScope": "1,093 Java files across 30 modules",
+    "limitation": "RefactorKit reported pre-existing JDT classpath and type-resolution failures in unrelated catalog and javaspec sources. No diagnostic line named a REQ-REPO-010 changed class. RefactorKit therefore was not accepted as a clean semantic gate; Maven test compilation and verification are authoritative.",
+    "claim": "LIMITATION_RECORDED_NOT_CONCEALED"
+  },
+  "coverage": {
+    "cleanCommandRun": false,
+    "freshCoverageRunPerformed": false,
+    "coverageClaimMade": false,
+    "status": "PENDING_JAVA_COVERAGE_TOOL"
+  },
+  "datasetRecordingRequested": false,
+  "datasetWriterStatus": "NOT_APPLICABLE_STORY_DRIVEN"
+}
