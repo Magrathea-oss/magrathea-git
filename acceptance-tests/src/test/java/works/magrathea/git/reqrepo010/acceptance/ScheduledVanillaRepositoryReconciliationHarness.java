@@ -114,8 +114,17 @@ final class ScheduledVanillaRepositoryReconciliationHarness implements AutoClose
     private static final Duration MAXIMUM_CYCLE_DURATION = Duration.ofSeconds(1);
     private static final Duration TIMEOUT = Duration.ofSeconds(15);
     private static final Duration ABSENT_RETRY_OBSERVATION = Duration.ofSeconds(5);
-    private static final String FEATURE_SHA256 =
-            "9f8dec2a1906695ebd8196e6b7198dde190f0be60f5e95b39ba0eecf2cde0b2a";
+    private static final String REQUIREMENT_TAG = "@REQ-REPO-010";
+    private static final String REQUIRED_TAG_LINE =
+            "  @REQ-REPO-010 @functional-requirement @non-functional-requirement "
+                    + "@implemented-and-validated\n";
+    private static final String REQUIRED_SCENARIO_TITLE_LINE =
+            "  Scenario: Recover one pending VANILLA creation through "
+                    + "serial fixed-delay reconciliation\n";
+    private static final String PROMOTION_EVIDENCE_DIRECTORY =
+            "docs/reports/req-repo-010-scheduled-reconciliation-promotion";
+    private static final String PROMOTION_MANIFEST_SHA256 =
+            "01f065df98c7f513ce56e0f51c6fa83c53097bb4caa4b6e4075ea6896613f657";
     private static final String TECHNICAL_EVIDENCE_DIRECTORY =
             "docs/reports/req-repo-010-scheduled-reconciliation";
     private static final String TECHNICAL_MANIFEST_SHA256 =
@@ -1067,12 +1076,80 @@ final class ScheduledVanillaRepositoryReconciliationHarness implements AutoClose
             feature = input.readAllBytes();
         }
         String text = new String(feature, StandardCharsets.UTF_8);
-        require(FEATURE_SHA256.equals(sha256(feature))
-                        && text.contains("@REQ-REPO-010 @functional-requirement "
-                                + "@non-functional-requirement @implemented-and-validated\n"
-                                + "  Scenario: Recover one pending VANILLA creation through "
-                                + "serial fixed-delay reconciliation"),
-                "The canonical REQ-REPO-010 feature or status changed");
+        int requirementStart = text.indexOf(REQUIREMENT_TAG);
+        int tagLineStart = text.indexOf(REQUIRED_TAG_LINE);
+        require(tagLineStart >= 0
+                        && requirementStart == tagLineStart + 2
+                        && text.indexOf(
+                                        REQUIREMENT_TAG,
+                                        requirementStart + REQUIREMENT_TAG.length())
+                                < 0,
+                "The canonical REQ-REPO-010 tag or status changed");
+        int scenarioStart = tagLineStart + REQUIRED_TAG_LINE.length();
+        require(text.startsWith(REQUIRED_SCENARIO_TITLE_LINE, scenarioStart),
+                "The canonical REQ-REPO-010 scenario title changed");
+        byte[] scenarioBody = exactScenarioBody(text, scenarioStart);
+
+        Path promotionRoot = projectRoot().resolve(PROMOTION_EVIDENCE_DIRECTORY);
+        JsonNode promotionManifest = readPinnedJson(
+                promotionRoot.resolve("manifest.json"),
+                PROMOTION_MANIFEST_SHA256,
+                "REQ-REPO-010 promotion evidence manifest");
+        JsonNode promotedRequirement = promotionManifest.path("requirementSource");
+        JsonNode historicalEvidence = promotionManifest.path("historicalEvidenceBoundary");
+        require("REQ-REPO-010".equals(promotedRequirement.path("requirementId").asText())
+                        && "implemented-and-validated".equals(
+                                promotedRequirement.path("declaredStatus").asText())
+                        && TECHNICAL_MANIFEST_SHA256.equals(
+                                historicalEvidence.path("technicalManifestSha256").asText())
+                        && SCHEDULED_RETRY_RED_RECEIPT_SHA256.equals(historicalEvidence
+                                .path("scheduledRetryRedReceiptSha256")
+                                .asText())
+                        && SCHEDULED_RETRY_RAW_SHA256.equals(
+                                historicalEvidence.path("scheduledRetryRawSha256").asText())
+                        && DEADLINE_DRAINING_RED_RECEIPT_SHA256.equals(historicalEvidence
+                                .path("deadlineDrainingRedReceiptSha256")
+                                .asText())
+                        && DEADLINE_DRAINING_RAW_SHA256.equals(historicalEvidence
+                                .path("deadlineDrainingRawSha256")
+                                .asText()),
+                "The pinned promotion manifest no longer binds the promoted requirement "
+                        + "and technical evidence");
+        JsonNode promotionReceipt = readPinnedManifestEntryJson(
+                promotionRoot,
+                promotionManifest,
+                "promotion-receipt.json",
+                "REQ-REPO-010 promotion receipt");
+        JsonNode promotionBoundary = promotionReceipt.path("promotionBoundary");
+        JsonNode currentRequirement = promotionReceipt.path("currentRequirementSource");
+        JsonNode promotedSource = promotionManifest.path("source");
+        require("REQ-REPO-010".equals(promotionReceipt.path("requirementId").asText())
+                        && "PASS".equals(promotionReceipt.path("result").asText())
+                        && promotionBoundary.path("scenarioTitleBodyAndTablesUnchanged")
+                                .asBoolean()
+                        && "not-implemented".equals(
+                                promotionBoundary.path("declaredStatusBefore").asText())
+                        && "implemented-and-validated".equals(
+                                promotionBoundary.path("declaredStatusAfter").asText())
+                        && promotedSource.path("commit").asText().equals(
+                                promotionBoundary.path("promotionCommit").asText())
+                        && promotedSource.path("tree").asText().equals(
+                                promotionBoundary.path("promotionTree").asText())
+                        && promotedRequirement.path("featureSha256").asText().equals(
+                                currentRequirement.path("featureSha256").asText())
+                        && "implemented-and-validated".equals(
+                                currentRequirement.path("effectiveTag").asText())
+                        && currentRequirement.path("scenarioCountForRequirement").asInt() == 1
+                        && currentRequirement.path("concreteCaseCountForRequirement").asInt() == 1
+                        && promotionBoundary.path("scenarioBodySha256BeforeAndAfter")
+                                .asText()
+                                .equals(sha256(scenarioBody))
+                        && promotionBoundary.path("scenarioBodyBytesBeforeAndAfter").asInt()
+                                == scenarioBody.length
+                        && promotionBoundary.path("scenarioBodyLfLinesBeforeAndAfter").asLong()
+                                == countLf(scenarioBody),
+                "The canonical REQ-REPO-010 scenario block no longer matches immutable "
+                        + "promotion evidence");
 
         Path evidenceRoot = projectRoot().resolve(TECHNICAL_EVIDENCE_DIRECTORY);
         JsonNode manifest = readPinnedJson(
@@ -1748,6 +1825,19 @@ final class ScheduledVanillaRepositoryReconciliationHarness implements AutoClose
         }
     }
 
+    private static byte[] exactScenarioBody(String feature, int scenarioStart) {
+        int nextRequirementBoundary = feature.indexOf("\n  @REQ-", scenarioStart);
+        int scenarioEnd = nextRequirementBoundary < 0
+                ? feature.length()
+                : nextRequirementBoundary + 1;
+        while (scenarioEnd > scenarioStart + 1
+                && feature.charAt(scenarioEnd - 1) == '\n'
+                && feature.charAt(scenarioEnd - 2) == '\n') {
+            scenarioEnd--;
+        }
+        return feature.substring(scenarioStart, scenarioEnd).getBytes(StandardCharsets.UTF_8);
+    }
+
     private static JsonNode readPinnedJson(
             Path path, String expectedSha256, String subject) throws Exception {
         require(Files.isRegularFile(path, LinkOption.NOFOLLOW_LINKS), subject + " is absent");
@@ -1756,6 +1846,40 @@ final class ScheduledVanillaRepositoryReconciliationHarness implements AutoClose
         JsonNode document = JSON.readTree(bytes);
         require(document != null && document.isObject(), subject + " is not a JSON object");
         return document;
+    }
+
+    private static JsonNode readPinnedManifestEntryJson(
+            Path root, JsonNode manifest, String relativePath, String subject) throws Exception {
+        JsonNode selected = null;
+        JsonNode entries = manifest.path("entries");
+        require(entries.isArray(), subject + " manifest entries are absent");
+        for (JsonNode entry : entries) {
+            if (relativePath.equals(entry.path("path").asText())) {
+                require(selected == null, subject + " manifest entry is duplicated");
+                selected = entry;
+            }
+        }
+        require(selected != null, subject + " manifest entry is absent");
+        Path path = root.resolve(relativePath);
+        require(Files.isRegularFile(path, LinkOption.NOFOLLOW_LINKS), subject + " is absent");
+        byte[] bytes = Files.readAllBytes(path);
+        require(selected.path("sha256").asText().equals(sha256(bytes))
+                        && selected.path("bytes").asLong() == bytes.length
+                        && selected.path("lines").asLong() == countLf(bytes),
+                subject + " no longer matches its pinned manifest entry");
+        JsonNode document = JSON.readTree(bytes);
+        require(document != null && document.isObject(), subject + " is not a JSON object");
+        return document;
+    }
+
+    private static long countLf(byte[] bytes) {
+        long count = 0L;
+        for (byte value : bytes) {
+            if (value == '\n') {
+                count++;
+            }
+        }
+        return count;
     }
 
     private static void requireRedReceipt(
