@@ -115,7 +115,7 @@ final class ScheduledVanillaRepositoryReconciliationHarness implements AutoClose
     private static final Duration TIMEOUT = Duration.ofSeconds(15);
     private static final Duration ABSENT_RETRY_OBSERVATION = Duration.ofSeconds(5);
     private static final String FEATURE_SHA256 =
-            "28639025bf5eef84899a52d69e8308496517d9a3deffae5b86772c715fc4a8ce";
+            "9f8dec2a1906695ebd8196e6b7198dde190f0be60f5e95b39ba0eecf2cde0b2a";
     private static final String TECHNICAL_EVIDENCE_DIRECTORY =
             "docs/reports/req-repo-010-scheduled-reconciliation";
     private static final String TECHNICAL_MANIFEST_SHA256 =
@@ -1069,7 +1069,7 @@ final class ScheduledVanillaRepositoryReconciliationHarness implements AutoClose
         String text = new String(feature, StandardCharsets.UTF_8);
         require(FEATURE_SHA256.equals(sha256(feature))
                         && text.contains("@REQ-REPO-010 @functional-requirement "
-                                + "@non-functional-requirement @not-implemented\n"
+                                + "@non-functional-requirement @implemented-and-validated\n"
                                 + "  Scenario: Recover one pending VANILLA creation through "
                                 + "serial fixed-delay reconciliation"),
                 "The canonical REQ-REPO-010 feature or status changed");

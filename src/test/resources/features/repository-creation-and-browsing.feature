@@ -199,7 +199,7 @@ Ability: Create and browse hosted repositories
     And abrupt crash, forced kill, power loss, corrupt shutdown, host reboot, and filesystem-failure behavior are not exercised or inferred
     And packaged application, container, deployment, live-socket, scheduled or batched reconciliation, polling, multi-intent, detailed negative matrices, security changes, legacy cutover, and release behavior are not exercised or inferred
 
-  @REQ-REPO-010 @functional-requirement @non-functional-requirement @not-implemented
+  @REQ-REPO-010 @functional-requirement @non-functional-requirement @implemented-and-validated
   Scenario: Recover one pending VANILLA creation through serial fixed-delay reconciliation
     Given one production-wired application context opens a private real file-backed SQLite catalog and a private real hosted-storage root
     And that catalog retains exactly this contract-version-1 pending VANILLA creation
