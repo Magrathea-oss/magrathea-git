@@ -1,0 +1,266 @@
+{
+  "algorithm": {
+    "encoding": "Strict UTF-8 decode and encode",
+    "horizontalWhitespace": "Tabs expanded to four spaces and trailing horizontal whitespace removed",
+    "identities": "Every UUID-shaped literal replaced by a deterministic bundle-wide placeholder that preserves equality and inequality",
+    "lineEndings": "Carriage returns removed; LF count and terminal-LF state preserved",
+    "lineOrder": "No line filtering, reordering, truncation, or causal-line removal",
+    "locations": "Project, private-home, Maven, temporary, and absolute private filesystem locations replaced by stable placeholders",
+    "runtimeInternals": "Build-script and process invocations, quoted raw Git transport commands, raw classpaths, environment assignments, persistence statements, and stack details replaced",
+    "sensitiveValues": "Credential, authorization, key, fingerprint, encoded hosted identity, and persistence connection values replaced"
+  },
+  "logs": [
+    {
+      "id": "focused-req-repo-010",
+      "input": {
+        "bytes": 84730,
+        "lfLines": 744,
+        "retainedInBundle": false,
+        "sha256": "9e530d2068cad0fabd47bf817f148ffc007a64b5d9bb11b6bc39a252e18a2bf3"
+      },
+      "lineFilteringOrTruncation": false,
+      "lineOrderPreserved": true,
+      "output": {
+        "bytes": 82369,
+        "lfLines": 744,
+        "path": "01-focused-req-repo-010.log",
+        "sha256": "624d13989ccf3b9af4f07238569483a452ab4373f67ce7c5ab6c767838a7a0b4"
+      },
+      "terminalLfPreserved": true,
+      "transformations": {
+        "absolutePrivatePaths": 0,
+        "ansiSequencesRemoved": 0,
+        "authorizationValues": 0,
+        "buildScriptInvocations": 6,
+        "carriageReturnsRemoved": 1,
+        "credentialAssignments": 0,
+        "encodedHostedIdentities": 1,
+        "fingerprints": 0,
+        "jdbcUrls": 0,
+        "mavenRepositoryPaths": 1,
+        "mavenWrapperPaths": 1,
+        "phcValues": 0,
+        "projectRootPaths": 56,
+        "quotedRawCommands": 0,
+        "rawClasspaths": 0,
+        "remainingPrivatePaths": 0,
+        "sshKeyValues": 0,
+        "temporaryPaths": 0,
+        "trailingWhitespaceCharactersRemoved": 167,
+        "trailingWhitespaceLines": 167,
+        "uuidLiterals": 10
+      }
+    },
+    {
+      "id": "combined-regression",
+      "input": {
+        "bytes": 180992,
+        "lfLines": 1110,
+        "retainedInBundle": false,
+        "sha256": "8003332e29e06c2f3a92e76a0926c757e813edcfe29931d5f8b0d6dfe3e3c2fd"
+      },
+      "lineFilteringOrTruncation": false,
+      "lineOrderPreserved": true,
+      "output": {
+        "bytes": 175998,
+        "lfLines": 1110,
+        "path": "02-combined-regression.log",
+        "sha256": "fc99bd3c2a5f9eaa627ff9db1d67e838767bc8f0d7526e1eeae24a50a7ddfd80"
+      },
+      "terminalLfPreserved": true,
+      "transformations": {
+        "absolutePrivatePaths": 0,
+        "ansiSequencesRemoved": 0,
+        "authorizationValues": 0,
+        "buildScriptInvocations": 6,
+        "carriageReturnsRemoved": 1,
+        "credentialAssignments": 0,
+        "encodedHostedIdentities": 7,
+        "fingerprints": 7,
+        "jdbcUrls": 0,
+        "mavenRepositoryPaths": 1,
+        "mavenWrapperPaths": 1,
+        "phcValues": 0,
+        "projectRootPaths": 56,
+        "quotedRawCommands": 0,
+        "rawClasspaths": 0,
+        "remainingPrivatePaths": 0,
+        "sshKeyValues": 0,
+        "temporaryPaths": 0,
+        "trailingWhitespaceCharactersRemoved": 167,
+        "trailingWhitespaceLines": 167,
+        "uuidLiterals": 93
+      }
+    },
+    {
+      "id": "reactor-test-compile",
+      "input": {
+        "bytes": 37374,
+        "lfLines": 557,
+        "retainedInBundle": false,
+        "sha256": "903e5aff14518bdb3bb95bea61dc0b1a738a7f386da3c6b689133710880365dd"
+      },
+      "lineFilteringOrTruncation": false,
+      "lineOrderPreserved": true,
+      "output": {
+        "bytes": 35335,
+        "lfLines": 557,
+        "path": "03-reactor-test-compile.log",
+        "sha256": "442417ccfe7b2040b4f115c80cd39ec1f85d72be7ddbbbeb0c0a44996ac10afc"
+      },
+      "terminalLfPreserved": true,
+      "transformations": {
+        "absolutePrivatePaths": 0,
+        "ansiSequencesRemoved": 0,
+        "authorizationValues": 0,
+        "buildScriptInvocations": 6,
+        "carriageReturnsRemoved": 1,
+        "credentialAssignments": 0,
+        "encodedHostedIdentities": 0,
+        "fingerprints": 0,
+        "jdbcUrls": 0,
+        "mavenRepositoryPaths": 0,
+        "mavenWrapperPaths": 1,
+        "phcValues": 0,
+        "projectRootPaths": 56,
+        "quotedRawCommands": 0,
+        "rawClasspaths": 0,
+        "remainingPrivatePaths": 0,
+        "sshKeyValues": 0,
+        "temporaryPaths": 0,
+        "trailingWhitespaceCharactersRemoved": 138,
+        "trailingWhitespaceLines": 138,
+        "uuidLiterals": 0
+      }
+    },
+    {
+      "id": "affected-reactor-verify",
+      "input": {
+        "bytes": 54357,
+        "lfLines": 802,
+        "retainedInBundle": false,
+        "sha256": "4a696a4f195a0f894c0136cefd628a4d3d3d12a958563d8824714e6de3487440"
+      },
+      "lineFilteringOrTruncation": false,
+      "lineOrderPreserved": true,
+      "output": {
+        "bytes": 52184,
+        "lfLines": 802,
+        "path": "04-affected-reactor-verify.log",
+        "sha256": "e152abe5447ed35c7fbe116fad986b84e028fbac45eb12694851584a27f62d5e"
+      },
+      "terminalLfPreserved": true,
+      "transformations": {
+        "absolutePrivatePaths": 0,
+        "ansiSequencesRemoved": 0,
+        "authorizationValues": 0,
+        "buildScriptInvocations": 6,
+        "carriageReturnsRemoved": 1,
+        "credentialAssignments": 0,
+        "encodedHostedIdentities": 0,
+        "fingerprints": 0,
+        "jdbcUrls": 0,
+        "mavenRepositoryPaths": 0,
+        "mavenWrapperPaths": 1,
+        "phcValues": 0,
+        "projectRootPaths": 58,
+        "quotedRawCommands": 0,
+        "rawClasspaths": 0,
+        "remainingPrivatePaths": 0,
+        "sshKeyValues": 0,
+        "temporaryPaths": 0,
+        "trailingWhitespaceCharactersRemoved": 206,
+        "trailingWhitespaceLines": 206,
+        "uuidLiterals": 0
+      }
+    },
+    {
+      "id": "full-unfiltered-verify-attempt-1",
+      "input": {
+        "bytes": 855593,
+        "lfLines": 4540,
+        "retainedInBundle": false,
+        "sha256": "9f2013f6031d64916ba2e6fac13f49c3b8c451e1745b3416aefa786b8f5f3a50"
+      },
+      "lineFilteringOrTruncation": false,
+      "lineOrderPreserved": true,
+      "output": {
+        "bytes": 846120,
+        "lfLines": 4540,
+        "path": "05-full-unfiltered-verify-attempt-1.log",
+        "sha256": "3280049796dd14f2076f01f5f925bbf3aaad3eac5a2cd206a5df02b2154192a9"
+      },
+      "terminalLfPreserved": true,
+      "transformations": {
+        "absolutePrivatePaths": 1,
+        "ansiSequencesRemoved": 0,
+        "authorizationValues": 0,
+        "buildScriptInvocations": 6,
+        "carriageReturnsRemoved": 1,
+        "credentialAssignments": 0,
+        "encodedHostedIdentities": 8,
+        "fingerprints": 12,
+        "jdbcUrls": 0,
+        "mavenRepositoryPaths": 1,
+        "mavenWrapperPaths": 1,
+        "phcValues": 0,
+        "projectRootPaths": 63,
+        "quotedRawCommands": 5,
+        "rawClasspaths": 0,
+        "remainingPrivatePaths": 1,
+        "sshKeyValues": 0,
+        "temporaryPaths": 0,
+        "trailingWhitespaceCharactersRemoved": 217,
+        "trailingWhitespaceLines": 217,
+        "uuidLiterals": 238
+      }
+    }
+  ],
+  "postSanitizationLogScan": {
+    "filesScanned": 5,
+    "findingCount": 0,
+    "findings": [],
+    "result": "PASS",
+    "rules": [
+      "private and absolute filesystem locations",
+      "UUID literals and encoded hosted identities",
+      "credential, authorization, key, and fingerprint values",
+      "persistence connection strings and raw persistence statements",
+      "raw executable invocations, classpaths, environments, and stack details",
+      "ANSI, carriage returns, and trailing horizontal whitespace"
+    ]
+  },
+  "schemaVersion": 1,
+  "totals": {
+    "absolutePrivatePaths": 1,
+    "ansiSequencesRemoved": 0,
+    "authorizationValues": 0,
+    "buildScriptInvocations": 30,
+    "carriageReturnsRemoved": 5,
+    "credentialAssignments": 0,
+    "encodedHostedIdentities": 16,
+    "fingerprints": 19,
+    "inputBytes": 1213046,
+    "inputLfLines": 7753,
+    "jdbcUrls": 0,
+    "mavenRepositoryPaths": 3,
+    "mavenWrapperPaths": 5,
+    "outputBytes": 1192006,
+    "outputLfLines": 7753,
+    "phcValues": 0,
+    "projectRootPaths": 289,
+    "quotedRawCommands": 5,
+    "rawClasspaths": 0,
+    "remainingPrivatePaths": 1,
+    "sshKeyValues": 0,
+    "temporaryPaths": 0,
+    "trailingWhitespaceCharactersRemoved": 895,
+    "trailingWhitespaceLines": 895,
+    "uuidLiterals": 341
+  },
+  "uuidSanitization": {
+    "mappingRetained": false,
+    "placeholderForm": "<UUID_NNN>",
+    "uniqueRawValues": 24
+  }
+}

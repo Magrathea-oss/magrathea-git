@@ -1,0 +1,25 @@
+{
+  "entriesDigest": "4ff2a07c6a89a199d0aeb03728ea677d77add5ba02dd94313b9da124465eb30a",
+  "entryCount": 9,
+  "exactPayloadSetMatched": true,
+  "manifestPath": "manifest.json",
+  "manifestSha256": "01f065df98c7f513ce56e0f51c6fa83c53097bb4caa4b6e4075ea6896613f657",
+  "result": "PASS",
+  "sanitizationScan": {
+    "filesScanned": 10,
+    "findingCount": 0,
+    "result": "PASS"
+  },
+  "schemaVersion": 1,
+  "semanticChecks": {
+    "currentPromotedSource": "PASS",
+    "freshLogs": "PASS",
+    "historicalStatusAndRedBindings": "PASS",
+    "productionHashContinuity": "PASS",
+    "promotionReceipt": "PASS",
+    "sanitizationReport": "PASS",
+    "targetPreconditionBoundary": "PASS"
+  },
+  "sourceBoundaryMatched": true,
+  "violations": []
+}

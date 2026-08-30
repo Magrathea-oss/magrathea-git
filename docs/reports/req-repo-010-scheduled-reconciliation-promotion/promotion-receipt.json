@@ -1,0 +1,329 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "REQ-REPO-010-POST-PROMOTION-AD859E07",
+  "requirementId": "REQ-REPO-010",
+  "evidenceClass": "POST_PROMOTION_TECHNICAL_VERIFICATION",
+  "result": "PASS",
+  "resultBoundary": "This is a technical verification result, not an independent requirements-quality verdict, milestone decision, or release approval.",
+  "source": {
+    "commit": "ad859e07d971afaca83925cb3aacc2d4f2d56494",
+    "tree": "79370802e184648eff31abb468c3a6aeae093ae7",
+    "cleanAtAdmission": true,
+    "sourceTreeUnchangedDuringVerification": true,
+    "cleanGoalRun": false,
+    "commitCreated": false
+  },
+  "reviewBoundary": {
+    "prePromotionVerdict": {
+      "result": "PASS",
+      "source": "DELEGATED_INPUT",
+      "selfIssuedByThisAgent": false,
+      "commit": "9b002a73d10b462aa9147f962209e61b09b28875",
+      "tree": "25653acb8ddfaa19a2c21dc7183fe3a7e5fc34b0",
+      "reviewArtifactSuppliedToThisAgent": false,
+      "authority": "The delegated task statement only; this receipt does not reconstruct or reissue that verdict."
+    },
+    "finalSameRevisionReview": {
+      "status": "PENDING",
+      "requiredRevision": "ad859e07d971afaca83925cb3aacc2d4f2d56494",
+      "requiredTree": "79370802e184648eff31abb468c3a6aeae093ae7",
+      "owner": "requirements-quality-reviewer"
+    }
+  },
+  "promotionBoundary": {
+    "parentCommit": "9b002a73d10b462aa9147f962209e61b09b28875",
+    "parentTree": "25653acb8ddfaa19a2c21dc7183fe3a7e5fc34b0",
+    "promotionCommit": "ad859e07d971afaca83925cb3aacc2d4f2d56494",
+    "promotionTree": "79370802e184648eff31abb468c3a6aeae093ae7",
+    "committedChangedPaths": [
+      "acceptance-tests/src/test/java/works/magrathea/git/reqrepo010/acceptance/ScheduledVanillaRepositoryReconciliationHarness.java",
+      "src/test/resources/features/README.md",
+      "src/test/resources/features/repository-creation-and-browsing.feature"
+    ],
+    "productionPathChanges": 0,
+    "scenarioTitleBodyAndTablesUnchanged": true,
+    "scenarioBodySha256BeforeAndAfter": "a6d232fcfe631856882616afa6db7e3f963639563f442bbc7bf0749beb5f8618",
+    "scenarioBodyBytesBeforeAndAfter": 16158,
+    "scenarioBodyLfLinesBeforeAndAfter": 91,
+    "declaredStatusBefore": "not-implemented",
+    "declaredStatusAfter": "implemented-and-validated"
+  },
+  "currentRequirementSource": {
+    "featurePath": "src/test/resources/features/repository-creation-and-browsing.feature",
+    "featureSha256": "9f8dec2a1906695ebd8196e6b7198dde190f0be60f5e95b39ba0eecf2cde0b2a",
+    "featureGitBlob": "d1a6e8ddcd4118fdc5eb33151a0763452ddb6c20",
+    "effectiveTag": "implemented-and-validated",
+    "scenarioCountForRequirement": 1,
+    "concreteCaseCountForRequirement": 1,
+    "featureIndexPath": "src/test/resources/features/README.md",
+    "featureIndexSha256": "139b0971f1bce84ba7edfbefa559cf97ca73740a22db9727bf4b4885893fcd78",
+    "featureIndexGitBlob": "9ed7d009c3313b1c8057950990ec3da7befd6597"
+  },
+  "inventory": {
+    "source": "DELEGATED_PROMOTION_INPUT_BOUND_TO_CURRENT_FEATURE_AND_INDEX_HASHES",
+    "parser": "io.cucumber:gherkin:36.1.0",
+    "features": 21,
+    "uniqueRequirements": 144,
+    "concreteCases": 218,
+    "functionalTaggedRequirements": 131,
+    "nonFunctionalTaggedRequirements": 122,
+    "statuses": {
+      "implemented-and-validated": 114,
+      "implemented-not-e2e-validated": 5,
+      "partial": 8,
+      "placeholder": 1,
+      "not-implemented": 16,
+      "needs-review": 0
+    },
+    "featureIndexRowsMatched": 21,
+    "selfIssuedParserVerdict": false
+  },
+  "statusGateProof": {
+    "freshFocusedStatusGateStepPassed": true,
+    "currentImplementedTagAndFeatureHashCheckedByAcceptanceHarness": true,
+    "historicalTechnicalManifest": {
+      "path": "docs/reports/req-repo-010-scheduled-reconciliation/manifest.json",
+      "sha256": "54ba072764b439599896ea919c4679b012d3056a0e4eb27fc6654e492a6376ae",
+      "requirementSourceDeclaredStatus": "not-implemented",
+      "statusMeaning": "Historical pre-promotion evidence boundary; intentionally not rewritten by promotion."
+    },
+    "scheduledRetryRed": {
+      "classification": "MEANINGFUL_PRODUCTION_RED",
+      "receiptPath": "docs/reports/req-repo-010-scheduled-reconciliation/scheduled-retry-red-receipt.json",
+      "receiptSha256": "9287db9d9eade87ad60267894eacb3959f1ab9e0c39e7f113b01bf3b4fd26d17",
+      "rawCaptureSha256": "5fddb8ee7b6a0cbeb046fe560627809628b0a7e1d065f25db327589386e365ed",
+      "sanitizedLogSha256": "7dee74e7317c4fc6db8afa7f79365a897c25964630d63699cbb78c55301dc856",
+      "bound": true
+    },
+    "deadlineDrainingRed": {
+      "classification": "MEANINGFUL_PRODUCTION_DEADLINE_RED",
+      "receiptPath": "docs/reports/req-repo-010-scheduled-reconciliation/deadline-draining-red-receipt.json",
+      "receiptSha256": "516eba9021364f1d13e5f3174e630d1d91d74815477c87e0c4053e909ec49d6d",
+      "rawCaptureSha256": "6e1220c629e48336a54c76ab38a733578493c5cbaf98394a4dacfed9dcb7684c",
+      "producerReceiptSha256": "825e82a942315862e17ac19f4457d9adfb468acf3e5a3cbf3a8114971ad595db",
+      "sanitizedLogSha256": "00eb99c4ba0082d00ea81975c406998972d61ba043c7aa9f8300f37a3469c437",
+      "bound": true
+    }
+  },
+  "targetPreconditionBoundary": {
+    "targetDirectory": "docs/reports/req-repo-010-scheduled-reconciliation-promotion",
+    "absentBeforeAllFiveVerificationCaptures": true,
+    "createdOnlyAfterAllFiveVerificationCaptures": true,
+    "trackedReferencesBeforeCreation": 0,
+    "targetUsedAsTestInput": false,
+    "circularEvidenceDependency": false
+  },
+  "productionHashContinuity": [
+    {
+      "path": "bootstrap-application/src/main/java/works/magrathea/git/bootstrap/LocalAuthenticationConfiguration.java",
+      "sha256": "cc7fd7fc40991f862e85f3ada2325b1ee620f6e1dd7f9b9020b7042a5f7fb072",
+      "gitBlob": "a6e2097228d836b44d824aa7d79387f00a387b68",
+      "unchangedFromTechnicalEvidence": true
+    },
+    {
+      "path": "bootstrap-application/src/main/java/works/magrathea/git/bootstrap/LocalAuthenticationProperties.java",
+      "sha256": "e07907fe19a548d9ba6beeb0ad9386c02614b8d3aae5189c9645b96c04ca1488",
+      "gitBlob": "4d6ab79a6209464c3d88ea85017ef7ab66e9d89c",
+      "unchangedFromTechnicalEvidence": true
+    },
+    {
+      "path": "bootstrap-application/src/main/java/works/magrathea/git/bootstrap/VanillaRepositoryStartupReconciliationLifecycle.java",
+      "sha256": "3cfb982b6646738bd646fd8b4a4adff05fc7dee0851fca99eb8f2116d95812c3",
+      "gitBlob": "a3a65a0569304eea81c43cd7f4f7cb7ebc2e4896",
+      "unchangedFromTechnicalEvidence": true
+    },
+    {
+      "path": "namespace-catalog-reactive-application/src/main/java/works/magrathea/git/namespace/catalog/application/VanillaRepositoryStartupReconciler.java",
+      "sha256": "8a00c19ec015c3be7c5852034de9e647cd56d0b94fb4b4e9aea1681d05d8103c",
+      "gitBlob": "873a00e7a94bd9a450073b282d7a2b72c49c1c11",
+      "unchangedFromTechnicalEvidence": true
+    },
+    {
+      "path": "namespace-catalog-reactive-infrastructure/src/main/java/works/magrathea/git/namespace/catalog/infrastructure/SqlitePendingOnlineVanillaRepositoryReconciliationAdapter.java",
+      "sha256": "2f5baa1818bb43ba308ce1e5710bace8c8fbe196644ef0379f688ee6b26b6f36",
+      "gitBlob": "b700d594448a26edffdc69b09fb9a48d81e5ec4e",
+      "unchangedFromTechnicalEvidence": true
+    },
+    {
+      "path": "namespace-catalog-reactive-repository-application/src/main/java/works/magrathea/git/namespace/catalog/repository/application/PendingOnlineVanillaRepositoryReconciliationPort.java",
+      "sha256": "2a4417976167e315d6f65bee9bb6d0e2b009a67887b60202fccc3002ad134382",
+      "gitBlob": "9f0e65fefe862116274e74b7e1e4dfa2aa663af2",
+      "unchangedFromTechnicalEvidence": true
+    }
+  ],
+  "acceptanceSourceHashes": [
+    {
+      "path": "acceptance-tests/src/test/java/works/magrathea/git/acceptance/ReqRepo010AcceptanceTest.java",
+      "sha256": "dd821fb6a7c20140ce0ded021a97ef55c2298535399bd8c42a2d053fc6cb5700",
+      "gitBlob": "061b565e39f2f58c88cb583f0c77ae92ba74c6cc"
+    },
+    {
+      "path": "acceptance-tests/src/test/java/works/magrathea/git/reqrepo010/acceptance/ScheduledVanillaRepositoryReconciliationHarness.java",
+      "sha256": "e4efce1c0a323ba04ba8ad0e75e609b5f018297852062e0287fa5d5f87aecfd7",
+      "gitBlob": "dadd291d412026cd91f7af63763a47b305c92d25"
+    },
+    {
+      "path": "acceptance-tests/src/test/java/works/magrathea/git/reqrepo010/acceptance/ScheduledVanillaRepositoryReconciliationSteps.java",
+      "sha256": "1c8504589eb82d8e9019e4df18d6c68ecbf5fe87ded6604bab0721b9f4cdac32",
+      "gitBlob": "b9a3d9fab4d1a30863d6d96f6587c79a056b9874"
+    }
+  ],
+  "verification": [
+    {
+      "executionSequence": 1,
+      "id": "focused-req-repo-010",
+      "invocationProfile": "acceptance-tests reactor with the REQ-REPO-010 runner selected",
+      "log": "01-focused-req-repo-010.log",
+      "exitCode": 0,
+      "build": "SUCCESS",
+      "cucumber": {
+        "runnerSummaries": 1,
+        "scenarios": {"total": 1, "passed": 1, "failed": 0, "skipped": 0, "undefined": 0},
+        "steps": {"total": 56, "passed": 56, "failed": 0, "skipped": 0, "undefined": 0}
+      },
+      "mavenTests": {"total": 136, "failures": 0, "errors": 0, "skipped": 135, "nonSkipped": 1}
+    },
+    {
+      "executionSequence": 2,
+      "id": "combined-repository-and-catalog-regression",
+      "invocationProfile": "acceptance-tests reactor with REQ-REPO-005/007/008/009/010 and REQ-SQLITE-011/012 runners selected",
+      "log": "02-combined-regression.log",
+      "exitCode": 0,
+      "build": "SUCCESS",
+      "cucumber": {
+        "runnerSummaries": 7,
+        "scenarios": {"total": 7, "passed": 7, "failed": 0, "skipped": 0, "undefined": 0},
+        "steps": {"total": 224, "passed": 224, "failed": 0, "skipped": 0, "undefined": 0}
+      },
+      "mavenTests": {"total": 952, "failures": 0, "errors": 0, "skipped": 945, "nonSkipped": 7}
+    },
+    {
+      "executionSequence": 3,
+      "id": "reactor-test-compile",
+      "invocationProfile": "all-module reactor test compilation",
+      "log": "03-reactor-test-compile.log",
+      "exitCode": 0,
+      "build": "SUCCESS",
+      "moduleCount": 26,
+      "testsExecuted": 0
+    },
+    {
+      "executionSequence": 4,
+      "id": "affected-reactor-verify",
+      "invocationProfile": "bootstrap-application upstream reactor verification",
+      "log": "04-affected-reactor-verify.log",
+      "exitCode": 0,
+      "build": "SUCCESS",
+      "moduleCount": 25,
+      "mavenTests": {"total": 179, "failures": 0, "errors": 0, "skipped": 0, "nonSkipped": 179},
+      "moduleFinals": [
+        [6, 0, 0, 0],
+        [23, 0, 0, 0],
+        [113, 0, 0, 0],
+        [7, 0, 0, 0],
+        [3, 0, 0, 0],
+        [27, 0, 0, 0]
+      ]
+    },
+    {
+      "executionSequence": 5,
+      "id": "full-unfiltered-reactor-verify-attempt-1",
+      "invocationProfile": "all-module unfiltered reactor verification",
+      "log": "05-full-unfiltered-verify-attempt-1.log",
+      "attempt": 1,
+      "firstAttempt": true,
+      "retryPerformed": false,
+      "exitCode": 0,
+      "build": "SUCCESS",
+      "cucumber": {
+        "runnerSummaries": 112,
+        "scenarios": {"total": 172, "passed": 172, "failed": 0, "skipped": 0, "undefined": 0},
+        "steps": {"total": 2214, "passed": 2214, "failed": 0, "skipped": 0, "undefined": 0},
+        "reqRepo010": {"scenarios": 1, "passedScenarios": 1, "steps": 56, "passedSteps": 56}
+      },
+      "mavenTests": {"total": 15416, "failures": 0, "errors": 0, "skipped": 15065, "nonSkipped": 351},
+      "acceptanceModuleFinal": {"total": 15237, "failures": 0, "errors": 0, "skipped": 15065, "nonSkipped": 172},
+      "moduleFinals": [
+        [6, 0, 0, 0],
+        [23, 0, 0, 0],
+        [113, 0, 0, 0],
+        [7, 0, 0, 0],
+        [3, 0, 0, 0],
+        [27, 0, 0, 0],
+        [15237, 0, 0, 15065]
+      ]
+    }
+  ],
+  "durableBoundaryClassification": {
+    "catalog": "CURRENT_STATE_REPOSITORY",
+    "creationWal": "WAL_IDEMPOTENCY_EXACT_RESULT_STORE",
+    "hostedGit": "IMMUTABLE_OBJECT_AND_MUTABLE_REF_STORE",
+    "timersCountersLogsAndReceiptsAreRecoveryAuthority": false,
+    "newPersistencePatternIntroduced": false
+  },
+  "coverageBoundary": {
+    "coverageRerunByThisTask": false,
+    "coverageBundleModified": false,
+    "currentSeparateAuthority": {
+      "path": "docs/reports/req-repo-010-scheduled-reconciliation-coverage-v2/manifest.json",
+      "sha256": "ac93b561c414774e8c5db1d896e331b718679946f73f4540936011e945b16ff7"
+    },
+    "newCoverageClaim": false
+  },
+  "taskWriteBoundary": {
+    "createdOnlyUnder": "docs/reports/req-repo-010-scheduled-reconciliation-promotion",
+    "existingFilesModified": 0,
+    "sourceModified": false,
+    "gherkinOrStatusModified": false,
+    "baselineModified": false,
+    "technicalEvidenceBundleModified": false,
+    "coverageBundleModified": false,
+    "arc42OrC4Modified": false,
+    "pomModified": false,
+    "frontendModified": false,
+    "datasetModified": false
+  },
+  "scenarioExclusions": [
+    "batching or multi-intent processing",
+    "physical termination of non-cooperative work",
+    "active-close races",
+    "detailed timeout, driver, scheduler-saturation, or repeated-timeout matrices",
+    "detailed authorization, mismatch, corruption, storage, or repeated-failure negative matrices",
+    "abrupt crash or forced kill",
+    "power loss",
+    "corrupt shutdown",
+    "host reboot",
+    "filesystem failure",
+    "packaged application",
+    "container or orchestrator operation",
+    "supported deployment",
+    "security changes",
+    "legacy cutover",
+    "release behavior",
+    "retry or retry-backoff semantics",
+    "hard termination",
+    "recovery service-level objective claims"
+  ],
+  "bundleProcess": {
+    "sanitizedLogs": 5,
+    "rawCapturesRetainedInBundle": false,
+    "allCausalLfLinesPreserved": true,
+    "manifestValidatedTwice": true,
+    "validationReceiptsByteIdentical": true,
+    "ignoredLogsForceStagedOnlyForCachedChecks": true,
+    "allBundleFilesUnstagedAfterCachedChecks": true
+  },
+  "implementationProvenance": {
+    "implementationPromptVersion": "bdd-java-story-driven-v6",
+    "workflowName": "bdd-java",
+    "toolRegistryStatus": "TOOL_REGISTRY_UNAVAILABLE",
+    "toolRegistryReason": "The harness supplied no tool-registry fingerprint for this story-driven delegation.",
+    "captureMode": "UNAVAILABLE",
+    "implementationTraceId": "UNAVAILABLE",
+    "implementationTraceReason": "Story-driven work has no persistent raw event stream in this delegation.",
+    "rawEventStreamLocation": "UNAVAILABLE",
+    "rawEventStreamReason": "Story-driven acceptance evidence is not a dataset trajectory."
+  },
+  "datasetRecordingRequested": false,
+  "datasetWriterStatus": "NOT_APPLICABLE_STORY_DRIVEN"
+}

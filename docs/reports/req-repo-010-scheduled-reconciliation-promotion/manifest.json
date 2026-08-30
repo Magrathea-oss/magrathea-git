@@ -1,0 +1,107 @@
+{
+  "algorithms": {
+    "bytes": "exact file length",
+    "digest": "SHA-256",
+    "lines": "count of LF bytes"
+  },
+  "entries": [
+    {
+      "bytes": 82369,
+      "lines": 744,
+      "path": "01-focused-req-repo-010.log",
+      "sha256": "624d13989ccf3b9af4f07238569483a452ab4373f67ce7c5ab6c767838a7a0b4"
+    },
+    {
+      "bytes": 175998,
+      "lines": 1110,
+      "path": "02-combined-regression.log",
+      "sha256": "fc99bd3c2a5f9eaa627ff9db1d67e838767bc8f0d7526e1eeae24a50a7ddfd80"
+    },
+    {
+      "bytes": 35335,
+      "lines": 557,
+      "path": "03-reactor-test-compile.log",
+      "sha256": "442417ccfe7b2040b4f115c80cd39ec1f85d72be7ddbbbeb0c0a44996ac10afc"
+    },
+    {
+      "bytes": 52184,
+      "lines": 802,
+      "path": "04-affected-reactor-verify.log",
+      "sha256": "e152abe5447ed35c7fbe116fad986b84e028fbac45eb12694851584a27f62d5e"
+    },
+    {
+      "bytes": 846120,
+      "lines": 4540,
+      "path": "05-full-unfiltered-verify-attempt-1.log",
+      "sha256": "3280049796dd14f2076f01f5f925bbf3aaad3eac5a2cd206a5df02b2154192a9"
+    },
+    {
+      "bytes": 10032,
+      "lines": 124,
+      "path": "README.md",
+      "sha256": "91d53eba4f4e1888137b8873d85aeebd5b21955855c46da3ea33d65e4803cfbc"
+    },
+    {
+      "bytes": 14670,
+      "lines": 329,
+      "path": "promotion-receipt.json",
+      "sha256": "ecda7434bf5953ba57e2eb7b3e8efcf52151c25f185c1b4265daaa9301e5f06b"
+    },
+    {
+      "bytes": 8888,
+      "lines": 266,
+      "path": "sanitization-report.json",
+      "sha256": "4a55e5634e993c3ad214ba05aa1483389ac484d85eca3b53cf541255c2cdc1dd"
+    },
+    {
+      "bytes": 34810,
+      "lines": 681,
+      "path": "validate-manifest.py",
+      "sha256": "8f9c01ce472ce5bc12ba2585ab26ac7fdc4a93aee13a53d052c0d89ac0f11a41"
+    }
+  ],
+  "excludedSelfReferentialFiles": [
+    "manifest.json",
+    "manifest-validation-1.json",
+    "manifest-validation-2.json"
+  ],
+  "historicalEvidenceBoundary": {
+    "deadlineDrainingRawSha256": "6e1220c629e48336a54c76ab38a733578493c5cbaf98394a4dacfed9dcb7684c",
+    "deadlineDrainingRedReceiptSha256": "516eba9021364f1d13e5f3174e630d1d91d74815477c87e0c4053e909ec49d6d",
+    "scheduledRetryRawSha256": "5fddb8ee7b6a0cbeb046fe560627809628b0a7e1d065f25db327589386e365ed",
+    "scheduledRetryRedReceiptSha256": "9287db9d9eade87ad60267894eacb3959f1ab9e0c39e7f113b01bf3b4fd26d17",
+    "technicalManifestDeclaredStatus": "not-implemented",
+    "technicalManifestSha256": "54ba072764b439599896ea919c4679b012d3056a0e4eb27fc6654e492a6376ae"
+  },
+  "inventory": {
+    "concreteCases": 218,
+    "features": 21,
+    "functionalTaggedRequirements": 131,
+    "nonFunctionalTaggedRequirements": 122,
+    "statuses": {
+      "implemented-and-validated": 114,
+      "implemented-not-e2e-validated": 5,
+      "needs-review": 0,
+      "not-implemented": 16,
+      "partial": 8,
+      "placeholder": 1
+    },
+    "uniqueRequirements": 144
+  },
+  "manifestScope": "SHA-256, exact-byte, and LF-line inventory for the bounded immutable REQ-REPO-010 post-promotion payload",
+  "requirementSource": {
+    "declaredStatus": "implemented-and-validated",
+    "featureSha256": "9f8dec2a1906695ebd8196e6b7198dde190f0be60f5e95b39ba0eecf2cde0b2a",
+    "requirementId": "REQ-REPO-010"
+  },
+  "reviewBoundary": {
+    "finalSameRevisionReview": "PENDING",
+    "prePromotionCommit": "9b002a73d10b462aa9147f962209e61b09b28875",
+    "prePromotionVerdict": "PASS_DELEGATED_INPUT"
+  },
+  "schemaVersion": 1,
+  "source": {
+    "commit": "ad859e07d971afaca83925cb3aacc2d4f2d56494",
+    "tree": "79370802e184648eff31abb468c3a6aeae093ae7"
+  }
+}
