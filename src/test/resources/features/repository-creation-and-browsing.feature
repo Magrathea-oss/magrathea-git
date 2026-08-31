@@ -503,7 +503,7 @@ Ability: Create and browse hosted repositories
     And denial at the second authorization, revocation during JGit verification, inherited-grant variants, changed principal or parent, inactive principal, repeated denial, retained-intent, aggregate, reservation, or direct-grant mismatch, blocked or corrupt rows, and incompatible or failed SQLite or Git storage are not exercised or inferred
     And batch mode, timeout, cancellation, fatal or scheduler-saturation behavior, abrupt crash or process behavior, filesystem or backup recovery, packaged application, public REST or HAL, browser, live socket, supported deployment, broader security behavior, recovery SLO, ADR-0017 completion, and release behavior are not exercised or inferred
 
-  @REQ-REPO-013 @functional-requirement @non-functional-requirement @not-implemented
+  @REQ-REPO-013 @functional-requirement @non-functional-requirement @implemented-and-validated
   Scenario: Deny scheduled VANILLA recovery when current creation authority is revoked after real JGit verification
     Given one production-wired application context opens a private real file-backed SQLite catalog and a private real hosted-storage root
     And that catalog retains exactly this contract-version-1 pending online VANILLA creation
