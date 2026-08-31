@@ -503,6 +503,118 @@ Ability: Create and browse hosted repositories
     And denial at the second authorization, revocation during JGit verification, inherited-grant variants, changed principal or parent, inactive principal, repeated denial, retained-intent, aggregate, reservation, or direct-grant mismatch, blocked or corrupt rows, and incompatible or failed SQLite or Git storage are not exercised or inferred
     And batch mode, timeout, cancellation, fatal or scheduler-saturation behavior, abrupt crash or process behavior, filesystem or backup recovery, packaged application, public REST or HAL, browser, live socket, supported deployment, broader security behavior, recovery SLO, ADR-0017 completion, and release behavior are not exercised or inferred
 
+  @REQ-REPO-013 @functional-requirement @non-functional-requirement @not-implemented
+  Scenario: Deny scheduled VANILLA recovery when current creation authority is revoked after real JGit verification
+    Given one production-wired application context opens a private real file-backed SQLite catalog and a private real hosted-storage root
+    And that catalog retains exactly this contract-version-1 pending online VANILLA creation
+      | retained fact                  | exact value                                                                    |
+      | operation                      | CREATE_VANILLA_REPOSITORY                                                      |
+      | canonical idempotency key      | e13a7c90-4b62-4d85-9f31-a0c2e4b6d8f0                                         |
+      | contract version               | 1                                                                              |
+      | request fingerprint            | the established exact contract-version-1 fingerprint for these retained facts |
+      | retained principal ID          | 3b5d7f91-2468-4ace-8bdf-13579bdf2468                                         |
+      | stable parent GroupId          | e2f3a4b5-c6d7-48e9-80f1-a2b3c4d5e6f7                                         |
+      | allocated RepositoryId         | 7a6b5c4d-3e2f-4981-87d6-c5b4a3928170                                         |
+      | exact RepositoryName           | still-water                                                                    |
+      | RepositoryKind                 | VANILLA                                                                        |
+      | canonical route snapshot       | engineering/recovery/still-water                                               |
+      | Repository aggregate state     | RECOVERY_REQUIRED                                                              |
+      | creation WAL status and result | INTENT and RECOVERY_REQUIRED at revision 1                                     |
+      | blocked reason                 | SQL NULL                                                                       |
+    And the same catalog contains exactly this matching current state and no other creation state
+      | durable record                      | exact current facts                                                                                                                                                                                                                 | exact total |
+      | Repository aggregate                 | the retained RepositoryId, stable parent GroupId, exact RepositoryName, VANILLA kind, and RECOVERY_REQUIRED state                                                                                                                   | 1           |
+      | stable sibling reservation           | the same stable parent GroupId and exact name reserved for owner type REPOSITORY and the same RepositoryId                                                                                                                          | 1           |
+      | creator direct Repository grants     | retained principal ID "3b5d7f91-2468-4ace-8bdf-13579bdf2468" has exactly REPOSITORY_READ and REPOSITORY_PUSH for the same RepositoryId                                                                                           | 2           |
+      | contract-version-1 creation WAL      | the same key, fingerprint, immutable request and result facts, INTENT status, RECOVERY_REQUIRED result, revision 1, and SQL NULL blocked reason                                                                                     | 1           |
+      | current stable-parent creation grant | principal_id "3b5d7f91-2468-4ace-8bdf-13579bdf2468"; group_id "e2f3a4b5-c6d7-48e9-80f1-a2b3c4d5e6f7"; permission REPOSITORY_CREATE                                                                                             | 1           |
+    And UUID-addressed hosted storage contains exactly one real compatible JGit repository for RepositoryId "7a6b5c4d-3e2f-4981-87d6-c5b4a3928170" at derived directory "N2E2YjVjNGQtM2UyZi00OTgxLTg3ZDYtYzViNGEzOTI4MTcw.git" under that private root
+    And that derived directory is the URL-safe Base64 without padding of the RepositoryId UUID text plus ".git" and is a non-symbolic-link bare format-version-1 reftable repository with symbolic HEAD "refs/heads/main" and empty tenant refs and objects
+    And production reconciliation uses the exact unchanged REQ-REPO-010 default/configured-one single-candidate mode, one positive finite maximum cycle duration, the ordinary fixed delay PT3S, and bounded context-owned timing resources
+    And a one-shot acceptance interleaving decorator wraps only the hosted-readiness collaboration, delegates the real JGit publisher, withholds its exact emitted verification until the delegate completes and the admitted grant deletion commits, and delegates unchanged thereafter
+    And acceptance-only observation delegates every other real SQLite, current-authorization, completion, cold-source, timing, and lifecycle collaborator unchanged and records only bounded calls, signals, actual quiescence, logical snapshots, SQLite main-file bytes, and complete hosted-tree relative paths, types, lengths, and SHA-256 values
+    And after every setup commit and before lifecycle start acceptance captures quiescent snapshot S0 with that exact grant-present logical state, its SQLite main-file bytes, and its complete hosted tree
+    When that context publishes exactly one production ApplicationReadyEvent
+    Then Bootstrap starts exactly one outer recurring reconciliation subscription and no second lifecycle, subscription boundary, timer, or retained candidate
+    And cycle 1 begins immediately through a fresh subscription to the existing cold single-candidate reconciliation Mono with 0..1 candidate and 0..1 result cardinality
+    And the production indexed deterministic LIMIT 1 SQLite discovery freshly emits only canonical idempotency key "e13a7c90-4b62-4d85-9f31-a0c2e4b6d8f0"
+    And the online completion path reloads that exact revision-1 INTENT once and subscribes its first fresh current point query using only retained principal ID "3b5d7f91-2468-4ace-8bdf-13579bdf2468", stable parent group_id "e2f3a4b5-c6d7-48e9-80f1-a2b3c4d5e6f7", and permission REPOSITORY_CREATE
+    And that first query observes the exact current tuple and allows before any hosted-readiness collaboration
+    And the underlying real JGit delegate receives only RepositoryId "7a6b5c4d-3e2f-4981-87d6-c5b4a3928170", performs one bounded compatible read-only verification, emits its exact successful verification to the decorator, releases its JGit resources, and signals onComplete without provisioning or changing any Git object, ref, file, or metadata
+    And the decorator records the delegate onNext and onComplete separately while withholding that value from its production-visible publisher, so it has not re-emitted the verification and production has not yet subscribed the second current query
+    And quiescent snapshot J1 after the underlying delegate completion is logically and SQLite-main-file byte-identical to S0, and its complete hosted tree is identical to S0
+    When after J1 and before any decorated re-emission the acceptance interleaving decorator commits exactly one deletion through the real current-grant authority and captures quiescent snapshot S1
+      | principal_id                         | group_id                             | permission        |
+      | 3b5d7f91-2468-4ace-8bdf-13579bdf2468 | e2f3a4b5-c6d7-48e9-80f1-a2b3c4d5e6f7 | REPOSITORY_CREATE |
+    Then S1 differs logically from J1 only by absence of that one tuple, while every aggregate, reservation, direct Repository grant, creation-WAL fact, Group hierarchy value, and unrelated SQLite value remains exact
+    And only after the deletion commit and S1 capture the decorator re-emits the delegate's unchanged verification exactly once without constructing or editing it, causing production to subscribe its separately deferred second current point query
+    And that distinct fresh second query uses only the same exact tuple, observes its committed absence, and raises the existing typed authorization denial
+    And cycle 1 subscribes to zero SQLite completion publisher, performs zero completion transaction, and emits zero completion result or READY result
+    And cycle 1's real cold source actually terminates with onError and reaches quiescence before the lifecycle reports exactly one sanitized FAILED_SAFELY outcome
+    And that FAILED_SAFELY output identifies only the stable reconciliation capability and outcome class and exposes no key, ID, principal, parent, name, route, permission or grant provenance, path, JDBC or SQL detail, Git detail, credential, exception text, stack trace, source detail, or scheduler internal
+    And quiescent post-denial snapshot S2 is logically and SQLite-main-file byte-identical to S1
+    And S1 and S2 retain exactly this deliberate-deletion state
+      | retained authority                        | exact preserved state                                                                                                                      |
+      | Repository aggregate                      | 1; the same RepositoryId in RECOVERY_REQUIRED with every identity and immutable fact unchanged                                            |
+      | stable sibling reservation                | 1; the same parent GroupId, exact name, owner type, and RepositoryId                                                                        |
+      | creator direct Repository grants          | 2; the same REPOSITORY_READ and REPOSITORY_PUSH pair                                                                                        |
+      | contract-version-1 creation WAL           | 1; the same key and frozen facts at INTENT, RECOVERY_REQUIRED, revision 1, and SQL NULL blocked reason                                      |
+      | current stable-parent creation grant      | 0; only the deliberately deleted tuple is absent                                                                                            |
+      | Group hierarchy and unrelated SQLite state | every row and value remains unchanged                                                                                                      |
+    And the complete hosted-tree relative paths, types, lengths, and SHA-256 values are identical at S0, J1, S1, and S2
+    And denial creates no replacement key or RepositoryId, block marker, denial record, retry counter, aggregate or reservation change, direct grant or WAL change, Git or filesystem change, audit record, event, outbox, queue item, legacy row, governance row, or compensating effect
+    And only cycle 1's actual terminal and quiescence boundary starts the complete ordinary PT3S delay, with no immediate retry, retry-backoff, special denial delay, overlap, or scheduler-held recovery authority
+    When after cycle 1 has actually quiesced and before that full delay expires acceptance independently commits exactly one restoration of the same tuple through the real current-grant authority and captures quiescent logical snapshot S3
+    Then S3 differs from S2 only by restoration of that tuple and logically equals the admitted S0 recovery plan, without claiming SQLite physical-byte equality after delete and reinsert
+    And restoration supplies production no candidate, key, intent, result, timer, or recovery authority, and neither resets nor shortens the pending delay
+    When the complete PT3S ordinary delay has elapsed from cycle 1's actual terminal and quiescence boundary
+    Then cycle 2 starts no earlier than that boundary plus the full delay and freshly subscribes to the same cold 0..1 reconciliation source
+    And a fresh indexed deterministic LIMIT 1 SQLite lookup rediscovers only the original canonical key, and the completion path reloads the same revision-1 INTENT rather than using decorator or scheduler memory
+    And cycle 2 performs two distinct fresh current point queries for the same exact tuple, first before JGit and again immediately before SQLite completion, and each query observes the independently restored grant and allows
+    And the now-unarmed decorator delegates unchanged while the real JGit adapter performs a second compatible read-only verification using only original RepositoryId "7a6b5c4d-3e2f-4981-87d6-c5b4a3928170", without provisioning or changing any hosted path, ref, object, content, or metadata
+    And after the second positive authorization one real short SQLite transaction atomically commits only these changes
+      | durable record       | exact committed change                                                                                                                                                       |
+      | Repository aggregate | the same aggregate changes from RECOVERY_REQUIRED to READY while every identity and immutable fact remains unchanged                                                         |
+      | creation WAL         | the same row changes from INTENT to COMPLETED, its result changes from RECOVERY_REQUIRED to READY, and its revision changes from 1 to 2 while every frozen fact remains unchanged |
+    And no completion result is emitted before that commit, and only after commit exactly one READY result names the original RepositoryId while the lifecycle reports one bounded READY outcome without private detail
+    And quiescent snapshot S4 differs logically from S3 only by that aggregate-READY and WAL-COMPLETED result-READY revision-2 transition, while the restored grant, every other SQLite value, and the complete hosted tree remain exact
+    When another complete PT3S ordinary delay has elapsed from cycle 2's actual terminal and quiescence boundary
+    Then cycle 3 freshly subscribes, its indexed LIMIT 1 lookup is empty, and it completes with zero candidate, delegation, intent load, current query, JGit verification, completion, result, READY outcome, or mutation and one bounded EMPTY outcome
+    And quiescent snapshot S5 is logically and SQLite-main-file byte-identical to S4, and its complete hosted tree remains identical to S0
+    When the production application context closes during the following ordinary delay
+    Then the pending cycle 4 is prevented, the sole outer subscription and timer resources are disposed, and bounded observation beyond PT3S sees no cycle 4 or later cycle
+    And bounded acceptance evidence records exactly these totals and order
+      | observed fact                                 | exact total or sequence                          |
+      | fresh indexed lookup subscriptions            | 3                                                |
+      | completion delegations and exact intent loads  | 2                                                |
+      | fresh current stable-parent point queries      | 4; allow, deny, allow, allow                     |
+      | real UUID-only JGit verifications              | 2                                                |
+      | acceptance-only current-grant writes           | 1 exact deletion and 1 exact restoration        |
+      | real SQLite completion transactions            | 1                                                |
+      | committed and emitted READY results            | 1                                                |
+      | sanitized scheduled outcomes                   | FAILED_SAFELY, READY, EMPTY                      |
+      | outer recurring subscriptions                  | 1                                                |
+      | maximum reconciliations in flight              | 1                                                |
+    And after cycle 3 the same aggregate is READY, the same WAL is COMPLETED with result READY at revision 2, the same current stable-parent grant is restored, and every identity, immutable fact, reservation, direct Repository grant, unrelated current grant, and hosted-tree byte remains exact
+    And apart from the admitted acceptance-only delete and restore and the intended completion transition, reconciliation performs zero RepositoryId allocation, online creation-begin operation, aggregate or reservation insert, direct Repository or current Group grant write, creation-WAL insert, Git provisioning or mutation, legacy or governance effect, domain event, audit write, outbox, durable queue, compensation, or duplicate completion
+    And every cycle remains one cold Mono with 0..1 candidate and 0..1 result, maximum in-flight reconciliation one, and no fixed-rate tick, overlap, collection, internal subscribe, block, blockLast, Future.get, or unbounded materialization
+    And Bootstrap remains the sole production subscription boundary, timing resources execute no SQLite, current-grant, JGit, or filesystem blocking work, and all such production work remains behind the existing bounded schedulers
+    And the acceptance interleaving uses reactive composition and one bounded acceptance-only blocking scheduler rather than an internal subscribe, block, sleep, timing race, fake verification, or replacement authority
+    And operational outcome output for READY and EMPTY is as bounded and non-disclosing as FAILED_SAFELY, while timing, counters, snapshots, observations, logs, and receipts never become product discovery, authorization, or recovery authority
+    And the `@not-implemented` status may advance only through these ordered gates
+      | order | mandatory gate                                                                                                                                                                                                                                                                                                                                                   |
+      | 1     | current pinned reactor test-compile plus focused REQ-REPO-005, REQ-REPO-010, REQ-REPO-012, REQ-SQLITE-013, and current creation-authorization semantic suites pass before acceptance edits                                                                                                                            |
+      | 2     | the initial fully bound REQ-REPO-013 run uses production Spring, real file-backed SQLite current-grant and catalog authorities, and real JGit; GREEN is recorded as ALREADY_IMPLEMENTED validation-only evidence with no production or POM edit, while any semantic RED is preserved and re-admitted before production edits |
+      | 3     | focused REQ-REPO-013, named recovery regressions, test compilation, affected and full reactor verification, and aggregate Cucumber plus javaspec coverage pass, and the diff proves no production or POM change                                                                                                     |
+      | 4     | inventory and ARC42/C4 are synchronized and an independent pre-promotion requirements-quality review passes on the same evidence boundary                                                                                                                                                                        |
+      | 5     | only REQ-REPO-013 is promoted and the status transition is sealed without a broader ADR-0017, security, deployment, release, or completion claim                                                                                                                                                                  |
+      | 6     | LATE documentation is reconciled and a fresh independent final review passes on the exact same promoted revision                                                                                                                                                                                                  |
+    And this source authoring, official io.cucumber:gherkin:36.1.0 parser and inventory validation, and bounded Cucumber dry-run with undefined or skipped steps and no REQ-REPO-013 glue are requirement evidence only, cannot count as a semantic RED or GREEN, and cannot upgrade status
+    And first-authorization denial or revocation before JGit remains the distinct REQ-REPO-012 purpose; inherited creation, changed principal or parent, inactive principal, fallback authority, repeated grant toggling or denial, and broader policy semantics are not exercised or inferred
+    And any intent, aggregate, reservation, direct-grant, WAL, identity, key, or RepositoryId mismatch or corruption, missing or duplicate row, incompatible or mutating hosted storage, JGit or SQLite failure, completion conflict, and deletion or restoration failure are not exercised or inferred
+    And batch mode, multiple candidates, timeout, cancellation, fatal or saturation behavior, retry or backoff, repeated failure, active-close race, load, capacity, recovery SLO, abrupt crash or process behavior, filesystem or backup recovery, packaged application, public REST or HAL, browser, SSH, live socket, container, deployment, multi-node ownership, lease, leader election, HA, residual legacy migration, governance behavior, ADR-0017 completion, release, and project completion are not exercised or inferred
+    And no production hook, observer, grant mutation, domain change, Java or Maven change, new port, store, table, state, event, audit mechanism, outbox, queue, block marker, retry counter, compensation, event sourcing, or distributed transaction is authorized by this requirement
+
   @REQ-REPO-007 @functional-requirement @non-functional-requirement @implemented-and-validated
   Scenario: Replay the exact completed online VANILLA creation result without another effect
     Given a real file-backed SQLite catalog retains stable parent GroupId "a1b2c3d4-5e6f-4a8b-9c0d-1e2f3a4b5c6d" at canonical route "engineering/platform"
