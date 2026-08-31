@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "requirementId": "REQ-REPO-013",
+  "result": "PASS",
+  "base": {
+    "commit": "9252648d2f818c15f051aa0e41d388d2e044a590",
+    "tree": "a70015a9546bacbc5ea3510fb78cdd2d05325c8d"
+  },
+  "acceptance": {
+    "commit": "5b744f39dc9974469fb7da993aa50be18b3a07d0",
+    "tree": "9f8d17a693ef5c2183b57bae169d797e85fea864"
+  },
+  "authorities": {
+    "baselineId": "BL-REPOSITORY-RECONCILIATION-SECOND-AUTHORIZATION-REVOCATION-v1",
+    "baselineSha256": "f36a095c340efcf3e02aa75aa46cc166801b1a1b1c7a2b90880488d74d6bf838",
+    "featureSha256": "e1ddbccb5a118460d5be79c382333535b522bb339680759577f1a09bb9ce953e",
+    "scenarioBlockSha256": "55cd6c27c9f8be467a30c2cae39e3d5c458e64a09bd2263571a2e9936b781985",
+    "scenarioSourceSteps": 59,
+    "domainAnalysisSha256": "23b032f70b0281a8725c5875e3703e31b6aa0d8a71a096209565c17773adf606"
+  },
+  "acceptanceFiles": [
+    {
+      "path": "acceptance-tests/src/test/java/works/magrathea/git/acceptance/ReqRepo013AcceptanceTest.java",
+      "preEdit": "ABSENT",
+      "postEditSha256": "448ad0912249fbc025cda0fff5b8c40440328312d313818f513db4f9f37299aa"
+    },
+    {
+      "path": "acceptance-tests/src/test/java/works/magrathea/git/reqrepo013/acceptance/SecondAuthorizationRevocationReconciliationHarness.java",
+      "preEdit": "ABSENT",
+      "postEditSha256": "6881fe78ee48750242723f4f6ba83b7a790488273184fef6d0d5682f701a6f09"
+    },
+    {
+      "path": "acceptance-tests/src/test/java/works/magrathea/git/reqrepo013/acceptance/SecondAuthorizationRevocationReconciliationSteps.java",
+      "preEdit": "ABSENT",
+      "postEditSha256": "a67d184349e10cf91233d1f41ac0c7d933b6554dd8e709a9989fa1872bf5deaf"
+    }
+  ],
+  "unchangedProductionAndBuildFiles": [
+    {
+      "path": "namespace-catalog-reactive-application/src/main/java/works/magrathea/git/namespace/catalog/application/OnlineVanillaRepositoryCompletionUseCase.java",
+      "preEditSha256": "d403c71940fff9bd303f4e70d642a8c946cc1676e3f02f5d25fbc6ea93a63284",
+      "postEditSha256": "d403c71940fff9bd303f4e70d642a8c946cc1676e3f02f5d25fbc6ea93a63284"
+    },
+    {
+      "path": "namespace-catalog-reactive-application/src/main/java/works/magrathea/git/namespace/catalog/application/VanillaRepositoryStartupReconciler.java",
+      "preEditSha256": "5ce42ac9d3ecd0d3004e428bc73069e824b340a67a2d5ba1fb00bea8094fcce5",
+      "postEditSha256": "5ce42ac9d3ecd0d3004e428bc73069e824b340a67a2d5ba1fb00bea8094fcce5"
+    },
+    {
+      "path": "namespace-catalog-reactive-repository-application/src/main/java/works/magrathea/git/namespace/catalog/repository/application/OnlineVanillaHostedRepositoryReadinessPort.java",
+      "preEditSha256": "c7f28358e23700327930d99db1f20667b66872a934ba60c88d2705494e9ab2ab",
+      "postEditSha256": "c7f28358e23700327930d99db1f20667b66872a934ba60c88d2705494e9ab2ab"
+    },
+    {
+      "path": "namespace-catalog-reactive-infrastructure/src/main/java/works/magrathea/git/namespace/catalog/infrastructure/SqliteNamespaceCatalogAdapter.java",
+      "preEditSha256": "2d9333ea4cd8e5b4f884d1ad1c3307de342e79789b9795c0004d399574c53472",
+      "postEditSha256": "2d9333ea4cd8e5b4f884d1ad1c3307de342e79789b9795c0004d399574c53472"
+    },
+    {
+      "path": "bootstrap-application/src/main/java/works/magrathea/git/bootstrap/LocalHostedRepositoryReadinessAcl.java",
+      "preEditSha256": "68b606e63d3192f21302b33197ab246f8d95c155680c219da99ca380fe449989",
+      "postEditSha256": "68b606e63d3192f21302b33197ab246f8d95c155680c219da99ca380fe449989"
+    },
+    {
+      "path": "bootstrap-application/src/main/java/works/magrathea/git/bootstrap/VanillaRepositoryStartupReconciliationLifecycle.java",
+      "preEditSha256": "49e4498e61942d9c5676134ffc759ecb8ccc64313cb74280cf242a57ff3cdc41",
+      "postEditSha256": "49e4498e61942d9c5676134ffc759ecb8ccc64313cb74280cf242a57ff3cdc41"
+    },
+    {
+      "path": "pom.xml",
+      "preEditSha256": "6bd16f797bb767aea0a1679b337b91dcada2ff355e97e398ece53bc7ea7a3206",
+      "postEditSha256": "6bd16f797bb767aea0a1679b337b91dcada2ff355e97e398ece53bc7ea7a3206"
+    },
+    {
+      "path": "acceptance-tests/pom.xml",
+      "preEditSha256": "19eefb2ea16d16c51712d4c67402910909d979e653403ebcb126f4b2af3259c0",
+      "postEditSha256": "19eefb2ea16d16c51712d4c67402910909d979e653403ebcb126f4b2af3259c0"
+    }
+  ],
+  "diffScope": {
+    "changedPathsFromBaseToAcceptance": [
+      "acceptance-tests/src/test/java/works/magrathea/git/acceptance/ReqRepo013AcceptanceTest.java",
+      "acceptance-tests/src/test/java/works/magrathea/git/reqrepo013/acceptance/SecondAuthorizationRevocationReconciliationHarness.java",
+      "acceptance-tests/src/test/java/works/magrathea/git/reqrepo013/acceptance/SecondAuthorizationRevocationReconciliationSteps.java"
+    ],
+    "productionPathsChanged": 0,
+    "pomPathsChanged": 0,
+    "configurationPathsChanged": 0,
+    "featurePathsChanged": 0,
+    "documentationPathsChangedBeforeEvidenceBundle": 0
+  }
+}
