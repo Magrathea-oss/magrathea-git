@@ -1,0 +1,58 @@
+{
+  "algorithms": {
+    "bytes": "exact file length",
+    "digest": "SHA-256",
+    "lines": "count of LF bytes"
+  },
+  "entries": [
+    {
+      "bytes": 215758,
+      "lines": 1707,
+      "path": "00-clean-dual-bdd-aggregate-coverage.log",
+      "sha256": "d670cbe3a7b218c4ef2464fac94cc8222a85e8ee322beb4ca196713ca4edfc31"
+    },
+    {
+      "bytes": 170769,
+      "lines": 5025,
+      "path": "coverage-receipt.json",
+      "sha256": "5b8fdaa3f91b149e9868429024e5e9ebe91554e017aaa823e91337250d3054ab"
+    },
+    {
+      "bytes": 14441,
+      "lines": 144,
+      "path": "coverage-summary.md",
+      "sha256": "ec720f3b6cdcd2f86eb9d9262209ef00845e775da013bf3af23d93d8cd49472a"
+    },
+    {
+      "bytes": 2081,
+      "lines": 51,
+      "path": "sanitization-report.json",
+      "sha256": "da304e646296c57cf42cda27ad43d0c09bcd951e7ddfdf6d7571c32f60323f42"
+    },
+    {
+      "bytes": 47503,
+      "lines": 757,
+      "path": "validate-manifest.py",
+      "sha256": "beedd3e7fc0442c280f6ff8bbd9284c4369d299872628a1483801e966fcf93cf"
+    }
+  ],
+  "excludedSelfReferentialFiles": [
+    "manifest.json",
+    "manifest-validation-1.json",
+    "manifest-validation-2.json"
+  ],
+  "manifestScope": "SHA-256, exact-byte, and LF-line inventory for bounded REQ-SQLITE-013 exact-permission clean aggregate JaCoCo coverage V3 evidence",
+  "schemaVersion": 1,
+  "source": {
+    "baselineSha256": "d82d8de149189215c1888865aabb26d8f3d671a7972cf6f582efe5c9d049ce1b",
+    "commit": "98154f55b540ffa26a521b40448879ca9b4820b6",
+    "coverageV1ManifestSha256": "83b4bc2e426d52fadd6339263d97e6f818070374d0ab61f3dba516597a29feff",
+    "coverageV2ManifestSha256": "7a3647df7595e059bad1f68d32c58dc96cb916fddd9b9751342d794a87d97195",
+    "featureSha256": "328546f7dc1349b0c1b30b2b694585fd55e928614ce945e9435649c78a0b2dec",
+    "requirementStatus": "not-implemented",
+    "schemaV2ManifestSha256": "a729af40fb09c6cde653082218f405578c597dbf906be153cdf340a471212da3",
+    "technicalV1ManifestSha256": "9c9574860aeca34a7a8539e3fc0f84ea380bebfd16cea1ccfe58f696695603c2",
+    "technicalV3ManifestSha256": "626ce7bded6009a5e9487e6b00d448a6d293181f2097ff02166084cd3d412e3e",
+    "tree": "5260c94073855950e78bef859a251718bde99be0"
+  }
+}

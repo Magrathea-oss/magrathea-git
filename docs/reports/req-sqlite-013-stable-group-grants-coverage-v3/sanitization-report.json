@@ -1,0 +1,51 @@
+{
+  "algorithm": {
+    "absoluteLocations": "project, Maven repository/distribution, and private-home paths replaced with stable placeholders",
+    "encoding": "strict UTF-8",
+    "lineEndings": "carriage returns removed; terminal LF state retained",
+    "lineOrder": "preserved; no line filtering, reordering, or truncation",
+    "sensitiveLiterals": "UUID-shaped runtime values, SHA-256-prefixed fingerprints, encoded hosted identities, JDBC URLs, authorization values, credential assignments, and PHC values replaced",
+    "whitespace": "tabs expanded to four spaces and trailing spaces removed"
+  },
+  "log": {
+    "id": "req-sqlite-013-exact-permission-clean-dual-bdd-aggregate-coverage-v3",
+    "inputBytes": 224863,
+    "inputLfLines": 1707,
+    "inputSha256": "862c953d8ee4a5c50b0a4457300d5ecb14e5dbf7e69c6281ef56721f62cc7560",
+    "outputBytes": 215758,
+    "outputLfLines": 1707,
+    "outputPath": "00-clean-dual-bdd-aggregate-coverage.log",
+    "outputSha256": "d670cbe3a7b218c4ef2464fac94cc8222a85e8ee322beb4ca196713ca4edfc31",
+    "rawSourceRetained": false,
+    "sourceLabel": "req-sqlite-013-exact-permission-clean-dual-bdd-aggregate-coverage-v3.raw.log",
+    "terminalLfRetained": true,
+    "transformations": {
+      "authorizationValueReplacements": 0,
+      "carriageReturnsRemoved": 1,
+      "credentialAssignmentReplacements": 0,
+      "encodedHostedIdentityReplacements": 0,
+      "fingerprintReplacements": 0,
+      "jdbcReplacements": 0,
+      "mavenDistributionReplacements": 1,
+      "mavenRepositoryReplacements": 55,
+      "phcReplacements": 0,
+      "privateHomeReplacements": 0,
+      "projectRootReplacements": 222,
+      "tabCharactersExpanded": 0,
+      "trailingWhitespaceCharactersRemoved": 292,
+      "uuidReplacements": 28
+    }
+  },
+  "result": "PASS",
+  "scan": {
+    "ansiFindings": 0,
+    "carriageReturnFindings": 0,
+    "credentialFindings": 0,
+    "encodedHostedIdentityFindings": 0,
+    "privatePathFindings": 0,
+    "rawFingerprintFindings": 0,
+    "rawUuidFindings": 0,
+    "trailingWhitespaceFindings": 0
+  },
+  "schemaVersion": 1
+}
