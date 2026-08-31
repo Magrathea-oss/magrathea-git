@@ -136,11 +136,17 @@ final class CurrentGrantRevocationReconciliationHarness implements AutoCloseable
             "docs/baseline-repository-reconciliation-current-grant-revocation-receipt.md";
     private static final String BASELINE_SHA256 =
             "89fa44b1cad86b4cbbb203d5d7c211804828a650e70df955f3b827f0a885f72a";
-    private static final String SCENARIO_BLOCK_SHA256 =
+    private static final String HISTORICAL_SCENARIO_BLOCK_SHA256 =
             "eba90a2956a2a8dba6416f088392be946d1c0279e672cf57ffe1be08fccdb0d6";
-    private static final String REQUIREMENT_TAG_LINE =
+    private static final String AUTHORIZED_FUTURE_SCENARIO_BLOCK_SHA256 =
+            "b9149822cc3f613159ba348ad3d04807bcf25c432bd7d79b6194b286db5db96e";
+    private static final String REQUIREMENT_TAG_PREFIX = "  @REQ-REPO-012 ";
+    private static final String HISTORICAL_REQUIREMENT_TAG_LINE =
             "  @REQ-REPO-012 @functional-requirement @non-functional-requirement "
                     + "@not-implemented\n";
+    private static final String AUTHORIZED_FUTURE_REQUIREMENT_TAG_LINE =
+            "  @REQ-REPO-012 @functional-requirement @non-functional-requirement "
+                    + "@implemented-and-validated\n";
     private static final String NEXT_REQUIREMENT_TAG = "\n  @REQ-REPO-007 ";
     private static final String DISCOVERY_PORT_CLASS =
             "works.magrathea.git.namespace.catalog.repository.application."
@@ -970,18 +976,18 @@ final class CurrentGrantRevocationReconciliationHarness implements AutoCloseable
                 "The ordered REQ-REPO-012 evidence gates changed");
         Path root = projectRoot();
         byte[] baseline = Files.readAllBytes(root.resolve(BASELINE_PATH));
-        String feature = Files.readString(root.resolve(FEATURE_PATH));
-        int start = feature.indexOf(REQUIREMENT_TAG_LINE);
-        int end = feature.indexOf(NEXT_REQUIREMENT_TAG, start);
+        String feature = Files.readString(root.resolve(FEATURE_PATH), StandardCharsets.UTF_8);
+        int start = feature.indexOf(REQUIREMENT_TAG_PREFIX);
+        int end = start < 0 ? -1 : feature.indexOf(NEXT_REQUIREMENT_TAG, start);
         require(BASELINE_SHA256.equals(sha256(baseline))
                         && start >= 0
                         && end > start
-                        && feature.indexOf(REQUIREMENT_TAG_LINE, start + 1) < 0
-                        && SCENARIO_BLOCK_SHA256.equals(sha256(feature
-                                .substring(start, end + 1)
-                                .getBytes(StandardCharsets.UTF_8)))
-                        && countSourceSteps(feature.substring(start, end + 1)) == 49,
-                "The immutable baseline, not-implemented tag, or 49-step scenario changed");
+                        && feature.indexOf(REQUIREMENT_TAG_PREFIX, start + 1) < 0,
+                "The immutable baseline or unique bounded REQ-REPO-012 source changed");
+        String scenarioBlock = feature.substring(start, end + 1);
+        require(isAuthorizedScenarioBlock(scenarioBlock)
+                        && countSourceSteps(scenarioBlock) == 49,
+                "The closed REQ-REPO-012 status/content/hash gate or 49-step scenario changed");
     }
 
     void requireAuthoringIsNotRuntimeEvidence() {
@@ -1724,6 +1730,30 @@ final class CurrentGrantRevocationReconciliationHarness implements AutoCloseable
         } catch (IllegalArgumentException | NullPointerException failure) {
             throw new AssertionError(subject + " is not a UUID", failure);
         }
+    }
+
+    static boolean isAuthorizedScenarioBlock(String scenarioBlock) {
+        if (scenarioBlock == null) {
+            return false;
+        }
+        int tagLineEnd = scenarioBlock.indexOf('\n');
+        if (tagLineEnd < 0) {
+            return false;
+        }
+        String requirementTagLine = scenarioBlock.substring(0, tagLineEnd + 1);
+        String scenarioBlockSha256 =
+                sha256(scenarioBlock.getBytes(StandardCharsets.UTF_8));
+        return isAuthorizedScenarioStatusHashPair(
+                requirementTagLine, scenarioBlockSha256);
+    }
+
+    static boolean isAuthorizedScenarioStatusHashPair(
+            String requirementTagLine, String scenarioBlockSha256) {
+        return (HISTORICAL_REQUIREMENT_TAG_LINE.equals(requirementTagLine)
+                        && HISTORICAL_SCENARIO_BLOCK_SHA256.equals(scenarioBlockSha256))
+                || (AUTHORIZED_FUTURE_REQUIREMENT_TAG_LINE.equals(requirementTagLine)
+                        && AUTHORIZED_FUTURE_SCENARIO_BLOCK_SHA256.equals(
+                                scenarioBlockSha256));
     }
 
     private static long countSourceSteps(String block) {
