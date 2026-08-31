@@ -402,7 +402,7 @@ Ability: Create and browse hosted repositories
     And batch atomicity or rollback, skip-on-error, dead letter, fairness or starvation prevention, throughput or latency targets, production-load suitability of 32, more than three pending candidates, detailed timeout, cancellation, non-cooperation, saturation, repeated-failure, authorization, mismatch, corruption, or storage matrices are not exercised or inferred
     And abrupt crash or kill, power loss, corrupt shutdown, filesystem or backup recovery, multiple application instances, multi-node scheduling, leader election, leases, distributed locks, packaged application, container or orchestrator, supported deployment, public REST or HAL, browser, live socket, security changes, legacy cutover, ADR-0017 completion, release, or recovery SLO behavior are not exercised or inferred
 
-  @REQ-REPO-012 @functional-requirement @non-functional-requirement @not-implemented
+  @REQ-REPO-012 @functional-requirement @non-functional-requirement @implemented-and-validated
   Scenario: Deny scheduled VANILLA recovery after current stable-parent grant revocation and complete only after restoration
     Given one production-wired application context opens a private real file-backed SQLite catalog and a private real hosted-storage root
     And that catalog retains exactly this contract-version-1 pending online VANILLA creation
