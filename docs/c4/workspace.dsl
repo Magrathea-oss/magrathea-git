@@ -547,10 +547,7 @@ workspace "Magrathea Git" "Designed self-hosted Git collaboration across identit
     magrathea.identityAccess.oidcPreBindValidator -> magrathea.identityAccess.trustedOidcIssuerClient "Proactively fetches issuer metadata at startup" "Reactor Mono" {
       tags "Planned"
     }
-    // REQ-SQLITE-013 planned ACL boundary; this is not implementation evidence.
-    magrathea.namespaceCatalog.namespaceCatalogService -> magrathea.identityAccess "Publishes stable GroupId, ancestry, and exact canonical-route resolution" "In-process ACL port" {
-      tags "Planned"
-    }
+    magrathea.namespaceCatalog.namespaceCatalogService -> magrathea.identityAccess "Publishes stable GroupId, ancestry, and exact canonical-route resolution" "In-process ACL port"
     magrathea.namespaceCatalog.namespaceCatalogService -> magrathea.namespaceCatalog.localFirstCreationStatePort "Uses the shared cross-kind sibling reservation for group creation" "Reactor Mono" {
       tags "Planned"
     }
