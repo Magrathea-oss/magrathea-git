@@ -1,0 +1,16 @@
+{
+  "entriesDigest": "8989876b0fdad1b629bab77ed9ac4dd7c6b594bbcddc79387343dbb5288840cb",
+  "entryCount": 5,
+  "externalAuthorityCount": 16,
+  "manifestPath": "manifest.json",
+  "manifestSha256": "7a3647df7595e059bad1f68d32c58dc96cb916fddd9b9751342d794a87d97195",
+  "requirementId": "REQ-SQLITE-013",
+  "result": "PASS",
+  "sanitizationScan": {
+    "filesScanned": 6,
+    "findingCount": 0,
+    "result": "PASS"
+  },
+  "schemaVersion": 1,
+  "violations": []
+}

@@ -1,0 +1,50 @@
+{
+  "algorithm": {
+    "absoluteLocations": "project, Maven repository/distribution, and private-home paths replaced with stable placeholders",
+    "encoding": "strict UTF-8",
+    "lineEndings": "carriage returns removed; terminal LF state retained",
+    "lineOrder": "preserved; no line filtering, reordering, or truncation",
+    "sensitiveLiterals": "UUID-shaped runtime values, SHA-256-prefixed fingerprints, encoded hosted identities, JDBC URLs, authorization values, credential assignments, and PHC values replaced",
+    "whitespace": "tabs expanded to four spaces and trailing spaces removed"
+  },
+  "log": {
+    "id": "req-sqlite-013-schema-exact-clean-dual-bdd-aggregate-coverage-v2",
+    "inputBytes": 216779,
+    "inputLfLines": 1705,
+    "inputSha256": "8b7b2e51d6554f8a19106e24d9633ec5308e856d78e1d039800b71a8979aacfb",
+    "outputBytes": 207674,
+    "outputLfLines": 1705,
+    "outputPath": "00-clean-dual-bdd-aggregate-coverage.log",
+    "outputSha256": "4d06b06965cff4029f67d9a0319dd84a4ad028b285940404a73e75897c310834",
+    "sourceLabel": "req-sqlite-013-schema-exact-clean-dual-bdd-aggregate-coverage-v2.raw.log",
+    "terminalLfRetained": true,
+    "transformations": {
+      "authorizationValueReplacements": 0,
+      "carriageReturnsRemoved": 1,
+      "credentialAssignmentReplacements": 0,
+      "encodedHostedIdentityReplacements": 0,
+      "fingerprintReplacements": 0,
+      "jdbcReplacements": 0,
+      "mavenDistributionReplacements": 1,
+      "mavenRepositoryReplacements": 55,
+      "phcReplacements": 0,
+      "privateHomeReplacements": 0,
+      "projectRootReplacements": 222,
+      "tabCharactersExpanded": 0,
+      "trailingWhitespaceCharactersRemoved": 292,
+      "uuidReplacements": 28
+    }
+  },
+  "result": "PASS",
+  "scan": {
+    "ansiFindings": 0,
+    "carriageReturnFindings": 0,
+    "credentialFindings": 0,
+    "encodedHostedIdentityFindings": 0,
+    "privatePathFindings": 0,
+    "rawFingerprintFindings": 0,
+    "rawUuidFindings": 0,
+    "trailingWhitespaceFindings": 0
+  },
+  "schemaVersion": 1
+}

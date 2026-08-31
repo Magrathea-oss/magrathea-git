@@ -1,0 +1,56 @@
+{
+  "algorithms": {
+    "bytes": "exact file length",
+    "digest": "SHA-256",
+    "lines": "count of LF bytes"
+  },
+  "entries": [
+    {
+      "bytes": 207674,
+      "lines": 1705,
+      "path": "00-clean-dual-bdd-aggregate-coverage.log",
+      "sha256": "4d06b06965cff4029f67d9a0319dd84a4ad028b285940404a73e75897c310834"
+    },
+    {
+      "bytes": 153217,
+      "lines": 4479,
+      "path": "coverage-receipt.json",
+      "sha256": "60a92145996a46c2a9ce5113a2a58fe205e3e8001d632ef291949632c59a1a9e"
+    },
+    {
+      "bytes": 20551,
+      "lines": 196,
+      "path": "coverage-summary.md",
+      "sha256": "7a05fe4a86d8a300624310f15d7125d97616e42708259e2ee861650f3be07a56"
+    },
+    {
+      "bytes": 2041,
+      "lines": 50,
+      "path": "sanitization-report.json",
+      "sha256": "6935c43bcb2bb7e6d9473bab202a96aa1e8f02e6eb7eccf3d95b0aa13d2264e4"
+    },
+    {
+      "bytes": 43833,
+      "lines": 682,
+      "path": "validate-manifest.py",
+      "sha256": "aec966fdb07df3bb1264d824b0606956e7451ae3a74b20cfa26cdfe993bea8f8"
+    }
+  ],
+  "excludedSelfReferentialFiles": [
+    "manifest.json",
+    "manifest-validation-1.json",
+    "manifest-validation-2.json"
+  ],
+  "manifestScope": "SHA-256, exact-byte, and LF-line inventory for bounded REQ-SQLITE-013 schema-exact clean aggregate JaCoCo coverage V2 evidence",
+  "schemaVersion": 1,
+  "source": {
+    "baselineSha256": "d82d8de149189215c1888865aabb26d8f3d671a7972cf6f582efe5c9d049ce1b",
+    "commit": "a89afe269446eadfff4e0177df722c1fa65ce763",
+    "coverageV1ManifestSha256": "83b4bc2e426d52fadd6339263d97e6f818070374d0ab61f3dba516597a29feff",
+    "featureSha256": "6d8fa5fe0ecebdc336cb7398c40f0575d5c63d9eb0aedbfe770a2b18ec536813",
+    "requirementStatus": "not-implemented",
+    "schemaCorrectionV2ManifestSha256": "a729af40fb09c6cde653082218f405578c597dbf906be153cdf340a471212da3",
+    "technicalV1ManifestSha256": "9c9574860aeca34a7a8539e3fc0f84ea380bebfd16cea1ccfe58f696695603c2",
+    "tree": "9944be2adad8c1dc917f1c9104b07c925e543692"
+  }
+}
