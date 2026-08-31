@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "requirementId": "REQ-SQLITE-013",
+  "findingId": "RQR-REQ-SQLITE-013-SCHEMA-002",
+  "result": "PASS",
+  "oracleKind": "INDEPENDENT_SQLITE_BEHAVIORAL_ADMISSION",
+  "sourceEvidence": {
+    "acceptanceHarnessPath": "acceptance-tests/src/test/java/works/magrathea/git/reqsqlite013/acceptance/SqliteGroupPermissionGrantMigrationHarness.java",
+    "acceptanceHarnessSha256": "1cf0635dff6fd0024fc1bd0bc7d2323c3f546b011853248f5d82cd42ab740883",
+    "behavioralProbeLine": 1717,
+    "insertProbeLine": 1751,
+    "restrictiveFixtureLine": 1506,
+    "stepBindingPath": "acceptance-tests/src/test/java/works/magrathea/git/reqsqlite013/acceptance/SqliteGroupPermissionGrantMigrationSteps.java",
+    "stepBindingSha256": "21204fa337e72fd97f92c0407cc77b271a824618862db3d155db4f916a754632",
+    "stepBindingLine": 115,
+    "productionSqlTextReadForAdmissionOutcome": false,
+    "productionPredicateLogicReused": false
+  },
+  "probeFacts": {
+    "read": {
+      "principalId": "11111111-2222-4333-8444-555555555555",
+      "groupId": "22222222-3333-4444-8555-666666666666",
+      "permission": "REPOSITORY_READ"
+    },
+    "create": {
+      "principalId": "33333333-4444-4555-8666-777777777777",
+      "groupId": "44444444-5555-4666-8777-888888888888",
+      "permission": "REPOSITORY_CREATE"
+    },
+    "allIdentifiersCanonicalLowercaseUuid": true,
+    "allPrincipalAndGroupIdentifiersDistinct": true,
+    "permissionsDistinct": true
+  },
+  "isolation": {
+    "databaseKind": "real file-backed SQLite",
+    "foreignKeysEnabled": true,
+    "autoCommitDuringProbe": false,
+    "readAndCreateAttemptedInsideSameIsolatedWork": true,
+    "rollbackUnconditional": true,
+    "commitCount": 0,
+    "prePostGrantSnapshotEqual": true,
+    "snapshotIncludes": [
+      "table SQL",
+      "table_xinfo columns and primary-key ordinals",
+      "foreign-key metadata",
+      "index_list metadata",
+      "index_info ordered columns",
+      "index_xinfo terms",
+      "index SQL",
+      "ordered tuples",
+      "grant schema-object names"
+    ],
+    "nonConstraintSqlFailuresTreatedAsOracleFailure": true,
+    "recognizedConstraintFailureMechanism": "SQLite primary result code 19"
+  },
+  "positiveStableTableProbe": {
+    "repositoryRead": "ADMITTED",
+    "repositoryCreate": "ADMITTED",
+    "stateAfterRollback": "EXACTLY_UNCHANGED",
+    "focusedGreenRuns": 2
+  },
+  "restrictiveFixtureProbe": {
+    "fixtureName": "extra stable permission CHECK",
+    "tableInitiallyEmpty": true,
+    "sqliteIntegrityCheck": "ok",
+    "foreignKeyCheckRows": 0,
+    "repositoryRead": "ADMITTED",
+    "repositoryCreate": "REJECTED",
+    "stateAfterRollback": "EXACTLY_UNCHANGED",
+    "semanticReason": "CHECK(length(permission) = 15) admits REPOSITORY_READ but rejects valid REPOSITORY_CREATE",
+    "reasonDerivedBySqlSubstringInspection": false
+  },
+  "greenRejectionEvidence": {
+    "productionInitializationResult": "FIXED_TYPED_SAFE_FAILURE",
+    "category": "GROUP_PERMISSION_GRANT_MIGRATION_FAILED",
+    "message": "Current Group permission-grant migration failed",
+    "failureCauseRetained": false,
+    "completeRollback": true,
+    "guessedRepair": false,
+    "fallback": false,
+    "retry": false
+  }
+}

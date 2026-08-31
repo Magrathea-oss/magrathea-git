@@ -112,6 +112,12 @@ public final class SqliteGroupPermissionGrantMigrationSteps {
         harness.requireStableCheckAndPrimaryKey(create, read);
     }
 
+    @Then("the grant table carries exactly one permission constraint: the exact closed predicate admitting both {string} and {string}; no additional column or table constraint can reject either admitted value for any valid principal and GroupId, and an independent acceptance oracle behaviorally probes both admitted permissions without reusing production's SQL-text predicate")
+    public void requireExactPermissionConstraint(
+            String create, String read) throws Exception {
+        harness.requireExactPermissionConstraint(create, read);
+    }
+
     @Then("it has zero foreign keys, including none to namespace_group, namespace_group_catalog, or any other table")
     public void requireNoStableForeignKeys() throws Exception {
         harness.requireNoStableForeignKeys();

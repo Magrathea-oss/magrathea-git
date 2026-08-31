@@ -27,6 +27,18 @@ final class SqliteCurrentGroupPermissionGrantSchema {
     private static final String STABLE_INDEX =
             "current_group_permission_group_lookup";
 
+    private static final String CREATE_LEGACY_TABLE = """
+            CREATE TABLE current_group_permission_grant (
+                principal_id TEXT NOT NULL,
+                permission_scope TEXT NOT NULL REFERENCES namespace_group(path),
+                permission TEXT NOT NULL
+                    CHECK (permission IN (
+                        'REPOSITORY_CREATE',
+                        'REPOSITORY_READ')),
+                PRIMARY KEY (principal_id, permission_scope, permission)
+            )
+            """;
+
     private static final String CREATE_CURRENT_TABLE = """
             CREATE TABLE current_group_permission_grant (
                 principal_id TEXT NOT NULL,
@@ -174,7 +186,7 @@ final class SqliteCurrentGroupPermissionGrantSchema {
             throws SQLException {
         requireColumns(connection, TABLE, LEGACY_COLUMNS);
         requireTablePolicy(connection, TABLE);
-        requireExactPermissionCheck(connection, TABLE);
+        requireExactTableDefinition(connection, TABLE, CREATE_LEGACY_TABLE);
         List<ForeignKeyShape> foreignKeys = readForeignKeys(connection, TABLE);
         List<ForeignKeyShape> expected = List.of(new ForeignKeyShape(
                 0,
@@ -201,7 +213,7 @@ final class SqliteCurrentGroupPermissionGrantSchema {
             throws SQLException {
         requireColumns(connection, TABLE, STABLE_COLUMNS);
         requireTablePolicy(connection, TABLE);
-        requireExactPermissionCheck(connection, TABLE);
+        requireExactTableDefinition(connection, TABLE, CREATE_CURRENT_TABLE);
         if (!readForeignKeys(connection, TABLE).isEmpty()) {
             throw new SQLException(
                     "Current Group grants must not have a cross-context foreign key");
@@ -340,16 +352,14 @@ final class SqliteCurrentGroupPermissionGrantSchema {
         }
     }
 
-    private static void requireExactPermissionCheck(
-            Connection connection, String table) throws SQLException {
-        String normalized = normalizedSql(tableSql(connection, table));
-        String expected =
-                "CHECK(PERMISSIONIN('REPOSITORY_CREATE','REPOSITORY_READ'))";
-        if (!normalized.contains(expected)
-                || countOccurrences(normalized, "'REPOSITORY_CREATE'") != 1
-                || countOccurrences(normalized, "'REPOSITORY_READ'") != 1
-                || normalized.contains("'REPOSITORY_PUSH'")) {
-            throw new SQLException("Unexpected current Group-grant permission CHECK");
+    private static void requireExactTableDefinition(
+            Connection connection, String table, String admittedDefinition)
+            throws SQLException {
+        String actual = normalizedSql(tableSql(connection, table));
+        String admitted = normalizedSql(admittedDefinition);
+        if (!actual.equals(admitted)) {
+            throw new SQLException(
+                    "Unexpected current Group-grant table definition");
         }
     }
 
@@ -718,16 +728,6 @@ final class SqliteCurrentGroupPermissionGrantSchema {
 
     private static String escapedLiteral(String value) {
         return value.replace("'", "''");
-    }
-
-    private static int countOccurrences(String text, String token) {
-        int count = 0;
-        int offset = 0;
-        while ((offset = text.indexOf(token, offset)) >= 0) {
-            count++;
-            offset += token.length();
-        }
-        return count;
     }
 
     private enum TableState {

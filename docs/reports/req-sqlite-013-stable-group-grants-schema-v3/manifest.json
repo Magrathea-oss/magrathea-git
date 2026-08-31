@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "requirementId": "REQ-SQLITE-013",
+  "findingId": "RQR-REQ-SQLITE-013-SCHEMA-002",
+  "result": "PASS_CANDIDATE_NO_PROMOTION",
+  "sourceBoundary": {
+    "baseCommit": "024ce95546b89844616b28aba057f6d676dff7f7",
+    "baseTree": "c606db41acca2abd3e2464cff09cc39a8ce6b9dc",
+    "baselineId": "BL-STABLE-GROUP-PERMISSION-GRANT-MIGRATION-v1",
+    "baselineSha256": "d82d8de149189215c1888865aabb26d8f3d671a7972cf6f582efe5c9d049ce1b",
+    "featureSha256": "328546f7dc1349b0c1b30b2b694585fd55e928614ce945e9435649c78a0b2dec",
+    "declaredStatus": "not-implemented",
+    "promotionPerformed": false
+  },
+  "historicalEvidence": {
+    "technicalV1ManifestSha256": "9c9574860aeca34a7a8539e3fc0f84ea380bebfd16cea1ccfe58f696695603c2",
+    "schemaV2ManifestSha256": "a729af40fb09c6cde653082218f405578c597dbf906be153cdf340a471212da3",
+    "schemaV2ProductionCommit": "a89afe269446eadfff4e0177df722c1fa65ce763",
+    "coverageV2ManifestSha256": "7a3647df7595e059bad1f68d32c58dc96cb916fddd9b9751342d794a87d97195",
+    "secondIndependentReviewVerdict": "FAIL_BLOCKING_PRE_PROMOTION",
+    "secondIndependentReviewFinding": "RQR-REQ-SQLITE-013-SCHEMA-002",
+    "secondIndependentReviewArtifact": "UNAVAILABLE_NOT_SUPPLIED_TO_STORY_DRIVEN",
+    "historicalBundlesRewritten": false
+  },
+  "entries": [
+    {
+      "path": "README.md",
+      "sha256": "d9f692805b6b0bf1ff99bc8c7e253a0bddc0542d1041056f8c4e8969235b2684",
+      "bytes": 7213,
+      "lines": 49
+    },
+    {
+      "path": "behavioral-oracle-proof.json",
+      "sha256": "5b4409baf63e17464e2f5faabef8bb5b5923e6f079ce68fe3e12e5dab3fffd5b",
+      "bytes": 3192,
+      "lines": 83
+    },
+    {
+      "path": "exact-ddl-admission-proof.json",
+      "sha256": "d859c797d816820aa1b7c0de83a2fcb5b5ccdbb87e3b4e44a669394b5ef41f83",
+      "bytes": 4063,
+      "lines": 114
+    },
+    {
+      "path": "focused-green-run-1.log",
+      "sha256": "12e254f4400066f85924bae9ece6e0509ffcafd8c9ff018b681c3864d21a0cd8",
+      "bytes": 51300,
+      "lines": 177
+    },
+    {
+      "path": "focused-green-run-2.log",
+      "sha256": "63b6e2d3903b0565678930e63456e6bb40b0b00e68391526a1e1a92cc02736f0",
+      "bytes": 51300,
+      "lines": 177
+    },
+    {
+      "path": "refinement-red-receipt.json",
+      "sha256": "3d0446690b44611625d4d87eefe9af2452c48b6c15044c351cdfbf9b2df724e3",
+      "bytes": 5353,
+      "lines": 105
+    },
+    {
+      "path": "refinement-red.log",
+      "sha256": "22b0bf9f60dd0ad6e4872d5f9ffd01e203c92a9bc9b40f01f5ecf396d57c741c",
+      "bytes": 56015,
+      "lines": 216
+    },
+    {
+      "path": "sanitization-report.json",
+      "sha256": "9b22ea89ea01d3f88fb4aeecae56b5aebacb8a3d5052369afc796b7f481f089e",
+      "bytes": 1524,
+      "lines": 39
+    },
+    {
+      "path": "source-hashes.json",
+      "sha256": "b0e3b4d34e3df1e242ed5037ea2e7a3a47dce9b001bbe30ff0f67f9dbb077e44",
+      "bytes": 2436,
+      "lines": 47
+    },
+    {
+      "path": "validate-manifest.py",
+      "sha256": "c8764685eb432912dd568b634625d9787fe9531add70ead862a8b28e14a0dd4e",
+      "bytes": 28568,
+      "lines": 599
+    },
+    {
+      "path": "verification-receipt.json",
+      "sha256": "8c23398f820eb2bea6eff359d1172dd5ac2a666fcb2263b4788e5e4b3eccaaff",
+      "bytes": 12392,
+      "lines": 297
+    }
+  ],
+  "excludedFromSelfHash": [
+    "manifest.json",
+    "manifest-validation-1.json",
+    "manifest-validation-2.json"
+  ],
+  "coverageStatus": "PENDING_JAVA_COVERAGE_TOOL_RERUN_AFTER_EXACT_PERMISSION_CONSTRAINT_CORRECTION",
+  "datasetRecordingRequested": false,
+  "datasetWriterStatus": "NOT_APPLICABLE_STORY_DRIVEN"
+}

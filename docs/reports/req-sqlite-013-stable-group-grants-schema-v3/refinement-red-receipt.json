@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "requirementId": "REQ-SQLITE-013",
+  "findingId": "RQR-REQ-SQLITE-013-SCHEMA-002",
+  "classification": "MEANINGFUL_PRODUCTION_EXACT_PERMISSION_CONSTRAINT_RED",
+  "result": "EXPECTED_RED_CONFIRMED",
+  "productionEditBoundary": "BEFORE_PRODUCTION_EDITS",
+  "sourceBoundary": {
+    "baseCommit": "024ce95546b89844616b28aba057f6d676dff7f7",
+    "baseTree": "c606db41acca2abd3e2464cff09cc39a8ce6b9dc",
+    "baselineId": "BL-STABLE-GROUP-PERMISSION-GRANT-MIGRATION-v1",
+    "baselineSha256": "d82d8de149189215c1888865aabb26d8f3d671a7972cf6f582efe5c9d049ce1b",
+    "featureSha256": "328546f7dc1349b0c1b30b2b694585fd55e928614ce945e9435649c78a0b2dec",
+    "declaredStatus": "not-implemented"
+  },
+  "historicalEvidence": {
+    "technicalV1Manifest": "../req-sqlite-013-stable-group-grants/manifest.json",
+    "technicalV1ManifestSha256": "9c9574860aeca34a7a8539e3fc0f84ea380bebfd16cea1ccfe58f696695603c2",
+    "schemaV2Manifest": "../req-sqlite-013-stable-group-grants-schema-v2/manifest.json",
+    "schemaV2ManifestSha256": "a729af40fb09c6cde653082218f405578c597dbf906be153cdf340a471212da3",
+    "schemaV2ProductionCommit": "a89afe269446eadfff4e0177df722c1fa65ce763",
+    "coverageV2Manifest": "../req-sqlite-013-stable-group-grants-coverage-v2/manifest.json",
+    "coverageV2ManifestSha256": "7a3647df7595e059bad1f68d32c58dc96cb916fddd9b9751342d794a87d97195",
+    "secondIndependentReviewFinding": "RQR-REQ-SQLITE-013-SCHEMA-002",
+    "secondIndependentReviewVerdict": "FAIL_BLOCKING_PRE_PROMOTION",
+    "secondIndependentReviewArtifact": "UNAVAILABLE_NOT_SUPPLIED_TO_STORY_DRIVEN",
+    "historicalBundlesRewritten": false
+  },
+  "bindingChronology": {
+    "refinedFeatureBeforeAcceptanceGlue": {
+      "command": "./mvnw -q -pl acceptance-tests -am -Dtest=ReqSqlite013AcceptanceTest -Dsurefire.failIfNoSpecifiedTests=false -Dcucumber.execution.dry-run=true test",
+      "exitCode": 1,
+      "scenarios": 1,
+      "concreteSteps": 61,
+      "passedSteps": 20,
+      "skippedSteps": 40,
+      "undefinedSteps": 1,
+      "undefinedAssertionOnly": true,
+      "ephemeralLogSha256": "69c1b724352b2e15c887633841c4f0b93e7336eaa5cdb56acbad403f51b82b3f"
+    },
+    "fullyBoundBeforeProductionEdit": {
+      "command": "./mvnw -q -pl acceptance-tests -am -Dtest=ReqSqlite013AcceptanceTest -Dsurefire.failIfNoSpecifiedTests=false -Dcucumber.execution.dry-run=true test",
+      "exitCode": 0,
+      "scenarios": 1,
+      "steps": 61,
+      "undefinedSteps": 0,
+      "ephemeralLogSha256": "6282ebfc7077463e9f2ebf8d77560e5bc5e99763fd8d335135420581e6916e4b"
+    }
+  },
+  "acceptanceEditBoundary": {
+    "allowedFiles": [
+      "acceptance-tests/src/test/java/works/magrathea/git/reqsqlite013/acceptance/SqliteGroupPermissionGrantMigrationHarness.java",
+      "acceptance-tests/src/test/java/works/magrathea/git/reqsqlite013/acceptance/SqliteGroupPermissionGrantMigrationSteps.java"
+    ],
+    "productionFilesChangedBeforeRed": 0,
+    "productionSchemaPreEditSha256": "b91891d338e3a4208028d202d3923def5e2ac40c447ecc416af28df8419d8380",
+    "addedRestrictivePermissionFixtures": 1,
+    "totalIndependentRejectionFixtures": 29,
+    "fixtureShape": "Otherwise exact empty stable table with the admitted two-value CHECK plus CHECK(length(permission) = 15)",
+    "fixtureIntegrityBeforeProductionAttempt": "PASS",
+    "fixtureBehaviorBeforeProductionAttempt": {
+      "repositoryRead": "ADMITTED",
+      "repositoryCreate": "REJECTED",
+      "oracleDerivedFromProductionSqlText": false,
+      "isolatedWorkRolledBack": true,
+      "prePostSnapshotEqual": true
+    }
+  },
+  "redExecution": {
+    "command": "./mvnw -q -pl acceptance-tests -am -Dtest=ReqSqlite013AcceptanceTest -Dsurefire.failIfNoSpecifiedTests=false test",
+    "exitCode": 1,
+    "scenarios": 1,
+    "failedScenarios": 1,
+    "concreteSteps": 61,
+    "passedStepsBeforeFailure": 50,
+    "failedSteps": 1,
+    "skippedSteps": 10,
+    "undefinedSteps": 0,
+    "failedStep": "the production migration is attempted independently against every rejection fixture",
+    "failureMessage": "MEANINGFUL_PRODUCTION_EXACT_PERMISSION_CONSTRAINT_RED: production schema helper admitted an integrity-valid empty stable table whose additional permission constraint rejects a valid REPOSITORY_CREATE grant: extra stable permission CHECK",
+    "unexpectedlyAdmittedFixtures": [
+      "extra stable permission CHECK"
+    ],
+    "setupOrOracleFailure": false,
+    "unexpectedGreen": false
+  },
+  "evidence": {
+    "sanitizedLog": "refinement-red.log",
+    "sanitizedLogSha256": "22b0bf9f60dd0ad6e4872d5f9ffd01e203c92a9bc9b40f01f5ecf396d57c741c",
+    "ephemeralProducerLogSha256": "9e7b0034bb46a950df66f30076e4ca40ffff7964d4b3761f98d8a038d08ce984",
+    "privateAbsolutePathsFoundAfterSanitization": false,
+    "credentialsFound": false
+  },
+  "implementationProvenance": {
+    "implementationPromptVersion": "bdd-java-story-driven-v6",
+    "workflowName": "bdd-java",
+    "toolRegistryStatus": "TOOL_REGISTRY_UNAVAILABLE",
+    "toolRegistryReason": "The story-driven harness supplied no tool-registry fingerprint.",
+    "captureMode": "UNAVAILABLE",
+    "implementationTraceId": "UNAVAILABLE_STORY_DRIVEN_NO_RAW_EVENT_STREAM",
+    "rawEventStreamLocation": "UNAVAILABLE_STORY_DRIVEN_NO_RAW_EVENT_STREAM",
+    "datasetRecordingRequested": false,
+    "datasetWriterStatus": "NOT_APPLICABLE_STORY_DRIVEN"
+  }
+}

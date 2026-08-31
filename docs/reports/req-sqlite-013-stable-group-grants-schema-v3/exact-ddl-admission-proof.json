@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "requirementId": "REQ-SQLITE-013",
+  "findingId": "RQR-REQ-SQLITE-013-SCHEMA-002",
+  "result": "PASS",
+  "admissionKind": "STATE_SPECIFIC_NORMALIZED_WHOLE_CREATE_TABLE_DEFINITION_ALLOWLIST",
+  "sourceEvidence": {
+    "productionPath": "namespace-catalog-reactive-infrastructure/src/main/java/works/magrathea/git/namespace/catalog/infrastructure/SqliteCurrentGroupPermissionGrantSchema.java",
+    "productionSha256": "e7c43cc50f9e6001aeeca436c251c2f003a4184a32b9f6daaac929dd951e573c",
+    "legacyCanonicalDdlLine": 30,
+    "stableCanonicalDdlLine": 42,
+    "legacyAdmissionLine": 189,
+    "stableAdmissionLine": 216,
+    "wholeDefinitionEqualityLine": 355,
+    "normalizationLine": 717,
+    "permissivePermissionContainsLogicRetained": false,
+    "permissionLiteralCountLogicRetained": false,
+    "generalSqlParserAdded": false
+  },
+  "stateAllowlist": {
+    "absent": {
+      "admitted": true,
+      "action": "create the fixed canonical stable definition and exact stable lookup index"
+    },
+    "legacy": {
+      "admittedDefinitions": 1,
+      "canonicalConstant": "CREATE_LEGACY_TABLE",
+      "permissionConstraintCount": 1,
+      "permissionPredicate": "permission IN ('REPOSITORY_CREATE', 'REPOSITORY_READ')"
+    },
+    "stable": {
+      "admittedDefinitions": 1,
+      "canonicalConstant": "CREATE_CURRENT_TABLE",
+      "permissionConstraintCount": 1,
+      "permissionPredicate": "permission IN ('REPOSITORY_CREATE', 'REPOSITORY_READ')"
+    },
+    "other": {
+      "admitted": false,
+      "repairGuessed": false
+    }
+  },
+  "normalization": {
+    "case": "uppercase",
+    "whitespace": "removed",
+    "alreadyAdmittedIdentifierQuotingCharacters": [
+      "double quote",
+      "backtick",
+      "opening square bracket",
+      "closing square bracket"
+    ],
+    "comparison": "whole normalized definition equality",
+    "substringPredicateSearch": false,
+    "permissionLiteralCounting": false,
+    "tokenParser": false,
+    "extraCheckAccepted": false,
+    "extraConstraintAccepted": false,
+    "extraCollationAccepted": false,
+    "extraTableModeAccepted": false,
+    "extraConflictClauseAccepted": false
+  },
+  "retainedIndependentMetadataAndIntegrityChecks": {
+    "tableXinfoExactColumns": true,
+    "tablePolicyNcolRowidAndStrict": true,
+    "foreignKeyShape": true,
+    "indexListShape": true,
+    "indexInfoOrder": true,
+    "indexXinfoBinaryAscendingTerms": true,
+    "explicitLookupExactSql": true,
+    "triggerAbsence": true,
+    "migrationResidueAbsence": true,
+    "foreignKeysEnabled": true,
+    "foreignKeyCheck": true,
+    "integrityCheck": true
+  },
+  "positiveAdmissionEvidence": {
+    "exactLegacyFiveTupleMigration": "PASS",
+    "productionCreatedStableDdl": "PASS",
+    "renamedMigrationStableDdl": "PASS",
+    "freshStableInitialization": "PASS",
+    "emptyLegacyMigration": "PASS",
+    "idempotentStableReplay": "PASS_WITH_ZERO_TUPLE_CHANGING_DML",
+    "stableOnlyReadCreate": "PASS",
+    "pushRejection": "PASS",
+    "nearestInheritedRead": "PASS",
+    "compatibilityRouteResolution": "PASS_EXACTLY_ONCE",
+    "repositoryDetailDirectFirst": "PASS"
+  },
+  "restrictiveDefinitionEvidence": {
+    "fixtureName": "extra stable permission CHECK",
+    "otherwiseExactStableMetadata": true,
+    "initialTupleCount": 0,
+    "additionalDefinitionText": "CHECK(length(permission) = 15)",
+    "preAttemptIntegrity": "PASS",
+    "preAttemptBehavioralRead": "ADMITTED",
+    "preAttemptBehavioralCreate": "REJECTED",
+    "productionAdmissionBeforeCorrection": "ADMITTED_MEANINGFUL_RED",
+    "productionAdmissionAfterCorrection": "REJECTED_TYPED_GREEN",
+    "definitionChangedByFailedAttempt": false
+  },
+  "greenFixtureEvidence": {
+    "totalIndependentFixtures": 29,
+    "mappingRejections": 4,
+    "schemaShapeRejections": 23,
+    "sourceIntegrityRejections": 2,
+    "typedSafeFailures": 29,
+    "safeCategoryMatches": 29,
+    "safeMessageMatches": 29,
+    "completeRollbackProofs": 29,
+    "retainedPartialStableCopies": 0,
+    "retainedNewMigrationObjects": 0,
+    "fallbackMappings": 0,
+    "retries": 0
+  }
+}

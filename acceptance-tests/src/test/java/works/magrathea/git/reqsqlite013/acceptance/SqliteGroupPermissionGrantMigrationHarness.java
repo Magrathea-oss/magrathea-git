@@ -70,6 +70,14 @@ final class SqliteGroupPermissionGrantMigrationHarness implements AutoCloseable 
             "b2c3d4e5-6f70-4a8b-9c0d-2e3f4a5b6c7d";
     private static final String REPOSITORY_ID =
             "22222222-3333-4444-5555-666666666666";
+    private static final String READ_PROBE_PRINCIPAL_ID =
+            "11111111-2222-4333-8444-555555555555";
+    private static final String READ_PROBE_GROUP_ID =
+            "22222222-3333-4444-8555-666666666666";
+    private static final String CREATE_PROBE_PRINCIPAL_ID =
+            "33333333-4444-4555-8666-777777777777";
+    private static final String CREATE_PROBE_GROUP_ID =
+            "44444444-5555-4666-8777-888888888888";
 
     private static final String CREATE_LEGACY_TABLE = """
             CREATE TABLE current_group_permission_grant (
@@ -95,6 +103,18 @@ final class SqliteGroupPermissionGrantMigrationHarness implements AutoCloseable 
                     CHECK (permission IN (
                         'REPOSITORY_CREATE',
                         'REPOSITORY_READ')),
+                PRIMARY KEY (principal_id, group_id, permission)
+            )
+            """;
+    private static final String CREATE_RESTRICTIVE_STABLE_TABLE = """
+            CREATE TABLE current_group_permission_grant (
+                principal_id TEXT NOT NULL,
+                group_id TEXT NOT NULL,
+                permission TEXT NOT NULL
+                    CHECK (permission IN (
+                        'REPOSITORY_CREATE',
+                        'REPOSITORY_READ'))
+                    CHECK (length(permission) = 15),
                 PRIMARY KEY (principal_id, group_id, permission)
             )
             """;
@@ -516,6 +536,16 @@ final class SqliteGroupPermissionGrantMigrationHarness implements AutoCloseable 
                 "The scenario supplied an unexpected stable permission catalogue");
         requireExactPermissionCheck(databaseFile);
         requireColumns(databaseFile, expectedStableColumns());
+    }
+
+    void requireExactPermissionConstraint(String create, String read)
+            throws Exception {
+        require("REPOSITORY_CREATE".equals(create)
+                        && "REPOSITORY_READ".equals(read),
+                "The scenario supplied an unexpected permission admission oracle");
+        PermissionAdmission admission = behaviorallyProbePermissions(databaseFile);
+        require(admission.equals(new PermissionAdmission(true, true)),
+                "The independent SQLite oracle did not admit both CREATE and READ");
     }
 
     void requireNoStableForeignKeys() throws Exception {
@@ -946,6 +976,7 @@ final class SqliteGroupPermissionGrantMigrationHarness implements AutoCloseable 
                 "stable lookup collation",
                 "stable descending lookup",
                 "altered permission CHECK",
+                "extra stable permission CHECK",
                 "missing foreign key",
                 "unexpected foreign key",
                 "missing lookup index",
@@ -977,12 +1008,12 @@ final class SqliteGroupPermissionGrantMigrationHarness implements AutoCloseable 
                     false);
             rejectionFixtures.put(name, fixture);
         }
-        require(rejectionFixtures.size() == 28,
-                "The complete twenty-eight-fixture rejection matrix was not prepared");
+        require(rejectionFixtures.size() == 29,
+                "The complete twenty-nine-fixture rejection matrix was not prepared");
     }
 
     void requireRejectionOraclesCaptured() {
-        require(rejectionFixtures.size() == 28
+        require(rejectionFixtures.size() == 29
                         && rejectionFixtures.values().stream()
                                 .allMatch(fixture -> fixture.beforeGrant() != null
                                         && fixture.beforeUnrelated() != null
@@ -1011,7 +1042,7 @@ final class SqliteGroupPermissionGrantMigrationHarness implements AutoCloseable 
             }
         }
         require(admittedMalformedMetadata.isEmpty(),
-                "MEANINGFUL_PRODUCTION_SCHEMA_EXACTNESS_RED: production schema helper accepted forbidden legacy/stable COLLATE NOCASE, COLLATE RTRIM, or descending primary-key metadata: "
+                "MEANINGFUL_PRODUCTION_EXACT_PERMISSION_CONSTRAINT_RED: production schema helper admitted an integrity-valid empty stable table whose additional permission constraint rejects a valid REPOSITORY_CREATE grant: "
                         + String.join(", ", admittedMalformedMetadata));
     }
 
@@ -1119,6 +1150,7 @@ final class SqliteGroupPermissionGrantMigrationHarness implements AutoCloseable 
                 "stable lookup collation",
                 "stable descending lookup",
                 "altered permission CHECK",
+                "extra stable permission CHECK",
                 "missing foreign key",
                 "unexpected foreign key",
                 "missing lookup index",
@@ -1249,7 +1281,7 @@ final class SqliteGroupPermissionGrantMigrationHarness implements AutoCloseable 
                 "The ordered Story BDD evidence gates were not validated");
         require(preMigrationGrant != null
                         && replayAfter != null
-                        && rejectionFixtures.size() == 28,
+                        && rejectionFixtures.size() == 29,
                 "The scenario lacks its meaningful RED/GREEN evidence boundaries");
     }
 
@@ -1471,6 +1503,24 @@ final class SqliteGroupPermissionGrantMigrationHarness implements AutoCloseable 
                         PRIMARY KEY (principal_id, permission_scope, permission)
                     )
                     """, standardInsert(), InsertMode.STANDARD);
+            case "extra stable permission CHECK" -> {
+                rebuildEmptyStableShape(file, CREATE_RESTRICTIVE_STABLE_TABLE);
+                requireColumns(file, expectedStableColumns());
+                requireNoForeignKeys(file);
+                requireExactExplicitIndex(file, STABLE_INDEX,
+                        List.of("group_id", "permission", "principal_id"), false);
+                requireExactIndexMetadata(
+                        file,
+                        STABLE_INDEX,
+                        List.of("principal_id", "group_id", "permission"),
+                        List.of("group_id", "permission", "principal_id"));
+                require(readStableGrants(file).isEmpty(),
+                        "The restrictive stable fixture is not empty");
+                requireDatabaseIntegrity(file);
+                PermissionAdmission admission = behaviorallyProbePermissions(file);
+                require(admission.equals(new PermissionAdmission(true, false)),
+                        "The restrictive fixture did not admit READ and reject CREATE");
+            }
             case "missing foreign key" -> rebuildLegacyShape(file, """
                     CREATE TABLE current_group_permission_grant (
                         principal_id TEXT NOT NULL,
@@ -1643,6 +1693,80 @@ final class SqliteGroupPermissionGrantMigrationHarness implements AutoCloseable 
                 rollback(connection, failure);
                 throw failure;
             }
+        }
+    }
+
+    private static void rebuildEmptyStableShape(Path file, String tableDdl)
+            throws Exception {
+        try (Connection connection = open(file)) {
+            connection.setAutoCommit(false);
+            try {
+                execute(connection, "DROP INDEX IF EXISTS " + LEGACY_INDEX);
+                execute(connection, "DROP INDEX IF EXISTS " + STABLE_INDEX);
+                execute(connection, "DROP TABLE " + GRANT_TABLE);
+                execute(connection, tableDdl);
+                execute(connection, CREATE_STABLE_INDEX);
+                connection.commit();
+            } catch (SQLException | RuntimeException failure) {
+                rollback(connection, failure);
+                throw failure;
+            }
+        }
+    }
+
+    private static PermissionAdmission behaviorallyProbePermissions(Path file)
+            throws Exception {
+        require(Set.of(
+                        canonicalUuid(READ_PROBE_PRINCIPAL_ID),
+                        canonicalUuid(READ_PROBE_GROUP_ID),
+                        canonicalUuid(CREATE_PROBE_PRINCIPAL_ID),
+                        canonicalUuid(CREATE_PROBE_GROUP_ID))
+                        .size() == 4,
+                "The permission admission oracle requires distinct valid IDs");
+        GrantSnapshot before = snapshotGrant(file);
+        boolean readAccepted;
+        boolean createAccepted;
+        try (Connection connection = open(file)) {
+            connection.setAutoCommit(false);
+            try {
+                readAccepted = permissionInsertAccepted(
+                        connection,
+                        READ_PROBE_PRINCIPAL_ID,
+                        READ_PROBE_GROUP_ID,
+                        "REPOSITORY_READ");
+                createAccepted = permissionInsertAccepted(
+                        connection,
+                        CREATE_PROBE_PRINCIPAL_ID,
+                        CREATE_PROBE_GROUP_ID,
+                        "REPOSITORY_CREATE");
+            } finally {
+                connection.rollback();
+            }
+        }
+        require(snapshotGrant(file).equals(before),
+                "The rolled-back permission admission oracle changed SQLite state");
+        return new PermissionAdmission(readAccepted, createAccepted);
+    }
+
+    private static boolean permissionInsertAccepted(
+            Connection connection,
+            String principalId,
+            String groupId,
+            String permission) throws SQLException {
+        try (PreparedStatement insert = connection.prepareStatement("""
+                INSERT INTO current_group_permission_grant(
+                    principal_id, group_id, permission)
+                VALUES (?, ?, ?)
+                """)) {
+            insert.setString(1, principalId);
+            insert.setString(2, groupId);
+            insert.setString(3, permission);
+            return insert.executeUpdate() == 1;
+        } catch (SQLException failure) {
+            if ((failure.getErrorCode() & 0xff) == 19) {
+                return false;
+            }
+            throw failure;
         }
     }
 
@@ -2647,6 +2771,10 @@ final class SqliteGroupPermissionGrantMigrationHarness implements AutoCloseable 
         public int compareTo(StableGroup other) {
             return groupId.compareTo(other.groupId);
         }
+    }
+
+    private record PermissionAdmission(
+            boolean readAccepted, boolean createAccepted) {
     }
 
     private record Cell(String type, String value) {
