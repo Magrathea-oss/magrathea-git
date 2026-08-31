@@ -138,11 +138,10 @@ final class CurrentGrantRevocationReconciliationHarness implements AutoCloseable
             "89fa44b1cad86b4cbbb203d5d7c211804828a650e70df955f3b827f0a885f72a";
     private static final String PROMOTED_SCENARIO_BLOCK_SHA256 =
             "b9149822cc3f613159ba348ad3d04807bcf25c432bd7d79b6194b286db5db96e";
-    private static final String REQUIREMENT_TAG_PREFIX = "  @REQ-REPO-012 ";
+    private static final String REQUIREMENT_TAG = "@REQ-REPO-012";
     private static final String PROMOTED_REQUIREMENT_TAG_LINE =
             "  @REQ-REPO-012 @functional-requirement @non-functional-requirement "
                     + "@implemented-and-validated\n";
-    private static final String NEXT_REQUIREMENT_TAG = "\n  @REQ-REPO-007 ";
     private static final String DISCOVERY_PORT_CLASS =
             "works.magrathea.git.namespace.catalog.repository.application."
                     + "PendingOnlineVanillaRepositoryReconciliationPort";
@@ -972,16 +971,12 @@ final class CurrentGrantRevocationReconciliationHarness implements AutoCloseable
         Path root = projectRoot();
         byte[] baseline = Files.readAllBytes(root.resolve(BASELINE_PATH));
         String feature = Files.readString(root.resolve(FEATURE_PATH), StandardCharsets.UTF_8);
-        int start = feature.indexOf(REQUIREMENT_TAG_PREFIX);
-        int end = start < 0 ? -1 : feature.indexOf(NEXT_REQUIREMENT_TAG, start);
-        require(BASELINE_SHA256.equals(sha256(baseline))
-                        && start >= 0
-                        && end > start
-                        && feature.indexOf(REQUIREMENT_TAG_PREFIX, start + 1) < 0,
-                "The immutable baseline or unique bounded REQ-REPO-012 source changed");
-        String scenarioBlock = feature.substring(start, end + 1);
+        require(BASELINE_SHA256.equals(sha256(baseline)),
+                "The immutable REQ-REPO-012 baseline changed");
+        String scenarioBlock = extractRequirementScenarioBlock(feature);
         require(isPromotedScenarioBlock(scenarioBlock),
                 "The sealed REQ-REPO-012 promoted tag, scoped block, or 49-step scenario changed");
+        requireScopedBlockExtractionChecks(feature, scenarioBlock);
     }
 
     void requireAuthoringIsNotRuntimeEvidence() {
@@ -1724,6 +1719,134 @@ final class CurrentGrantRevocationReconciliationHarness implements AutoCloseable
         } catch (IllegalArgumentException | NullPointerException failure) {
             throw new AssertionError(subject + " is not a UUID", failure);
         }
+    }
+
+    private static void requireScopedBlockExtractionChecks(
+            String feature, String scenarioBlock) {
+        int blockStart = feature.indexOf(scenarioBlock);
+        require(blockStart >= 0
+                        && feature.indexOf(scenarioBlock, blockStart + scenarioBlock.length()) < 0,
+                "The canonical REQ-REPO-012 scoped block is absent or ambiguous");
+        int boundaryStart = blockStart + scenarioBlock.length();
+        require(boundaryStart < feature.length()
+                        && boundaryStart > blockStart
+                        && feature.charAt(boundaryStart - 1) == '\n',
+                "The canonical next requirement boundary is absent");
+        int boundaryLineEnd = feature.indexOf('\n', boundaryStart);
+        int boundaryContentEnd = boundaryLineEnd < 0 ? feature.length() : boundaryLineEnd;
+        int afterBoundaryLine = boundaryLineEnd < 0 ? feature.length() : boundaryLineEnd + 1;
+        String boundaryLine = feature.substring(boundaryStart, boundaryContentEnd).trim();
+        List<String> boundaryTags = boundaryLine.isEmpty()
+                ? List.of()
+                : List.of(boundaryLine.split("\\s+"));
+        require(isRequirementTagLine(boundaryTags)
+                        && !boundaryTags.contains(REQUIREMENT_TAG),
+                "The canonical next requirement tag line is malformed or duplicated");
+
+        String insertedInside = feature.substring(0, boundaryStart - 1)
+                + "    And in-memory inserted content\n"
+                + feature.substring(boundaryStart - 1);
+        require(!promotedRequirementBlockAccepted(insertedInside),
+                "Inserted in-memory REQ-REPO-012 content was accepted");
+
+        String downgraded = replaceExactlyOnce(
+                feature,
+                PROMOTED_REQUIREMENT_TAG_LINE,
+                PROMOTED_REQUIREMENT_TAG_LINE.replace(
+                        "@implemented-and-validated", "@not-implemented"));
+        require(!promotedRequirementBlockAccepted(downgraded),
+                "An in-memory REQ-REPO-012 status downgrade was accepted");
+
+        String duplicated = feature.substring(0, blockStart)
+                + PROMOTED_REQUIREMENT_TAG_LINE
+                + feature.substring(blockStart);
+        require(!promotedRequirementBlockAccepted(duplicated),
+                "Duplicate in-memory REQ-REPO-012 tag lines were accepted");
+
+        String malformedBoundary = feature.substring(0, boundaryContentEnd)
+                + " malformed-boundary"
+                + feature.substring(boundaryContentEnd);
+        require(!promotedRequirementBlockAccepted(malformedBoundary),
+                "A malformed in-memory next requirement boundary was accepted");
+
+        String absentBoundary = feature.substring(0, boundaryStart)
+                + feature.substring(afterBoundaryLine);
+        require(!promotedRequirementBlockAccepted(absentBoundary),
+                "An absent in-memory next boundary before trailing feature content was accepted");
+
+        String targetAtEndOfFile = feature.substring(0, boundaryStart);
+        require(promotedRequirementBlockAccepted(targetAtEndOfFile),
+                "A valid in-memory REQ-REPO-012 block at EOF was rejected");
+
+        String outsideChanges = "# unrelated in-memory prefix change\n"
+                + feature.substring(0, afterBoundaryLine)
+                + "  # unrelated in-memory content after the next requirement boundary\n"
+                + feature.substring(afterBoundaryLine)
+                + "\n# unrelated in-memory suffix change\n";
+        String blockAfterOutsideChanges = extractRequirementScenarioBlock(outsideChanges);
+        require(scenarioBlock.equals(blockAfterOutsideChanges)
+                        && isPromotedScenarioBlock(blockAfterOutsideChanges),
+                "Changes outside REQ-REPO-012 affected its scoped block or hash");
+    }
+
+    private static boolean promotedRequirementBlockAccepted(String feature) {
+        String scenarioBlock = tryExtractRequirementScenarioBlock(feature);
+        return scenarioBlock != null && isPromotedScenarioBlock(scenarioBlock);
+    }
+
+    private static String extractRequirementScenarioBlock(String feature) {
+        String scenarioBlock = tryExtractRequirementScenarioBlock(feature);
+        require(scenarioBlock != null,
+                "The canonical feature must contain exactly one REQ-REPO-012 tag line");
+        return scenarioBlock;
+    }
+
+    private static String tryExtractRequirementScenarioBlock(String feature) {
+        if (feature == null) {
+            return null;
+        }
+        int start = -1;
+        int end = feature.length();
+        int targetTagLines = 0;
+        int cursor = 0;
+        while (cursor < feature.length()) {
+            int newline = feature.indexOf('\n', cursor);
+            int lineEnd = newline < 0 ? feature.length() : newline;
+            int nextLine = newline < 0 ? feature.length() : newline + 1;
+            String trimmed = feature.substring(cursor, lineEnd).trim();
+            List<String> tags = trimmed.isEmpty()
+                    ? List.of()
+                    : List.of(trimmed.split("\\s+"));
+            if (isRequirementTagLine(tags)) {
+                if (tags.contains(REQUIREMENT_TAG)) {
+                    targetTagLines++;
+                    if (start < 0) {
+                        start = cursor;
+                    }
+                } else if (start >= 0 && end == feature.length()) {
+                    end = cursor;
+                }
+            }
+            cursor = nextLine;
+        }
+        return targetTagLines == 1 ? feature.substring(start, end) : null;
+    }
+
+    private static boolean isRequirementTagLine(List<String> tags) {
+        return !tags.isEmpty()
+                && tags.stream().allMatch(tag -> tag.startsWith("@"))
+                && tags.stream().anyMatch(tag -> tag.startsWith("@REQ-"));
+    }
+
+    private static String replaceExactlyOnce(
+            String source, String expected, String replacement) {
+        int first = source.indexOf(expected);
+        require(first >= 0
+                        && source.indexOf(expected, first + expected.length()) < 0,
+                "The in-memory REQ-REPO-012 probe source was absent or ambiguous");
+        return source.substring(0, first)
+                + replacement
+                + source.substring(first + expected.length());
     }
 
     static boolean isPromotedScenarioBlock(String scenarioBlock) {
