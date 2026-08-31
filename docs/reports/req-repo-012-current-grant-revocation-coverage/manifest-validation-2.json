@@ -1,0 +1,16 @@
+{
+  "entriesDigest": "5a5ea9f560c344d168ba4983a5ef3fdc8a11109d1c44ba9e236d07a88ad0f54c",
+  "entryCount": 5,
+  "externalAuthorityCount": 11,
+  "manifestPath": "manifest.json",
+  "manifestSha256": "25f9450da5f33e330dd4f8ce03083c81757764c963ed5b330e2369faf637fbcd",
+  "requirementId": "REQ-REPO-012",
+  "result": "PASS",
+  "sanitizationScan": {
+    "filesScanned": 6,
+    "findingCount": 0,
+    "result": "PASS"
+  },
+  "schemaVersion": 1,
+  "violations": []
+}

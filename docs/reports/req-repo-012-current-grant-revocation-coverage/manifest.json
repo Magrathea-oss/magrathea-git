@@ -1,0 +1,58 @@
+{
+  "algorithms": {
+    "bytes": "exact file length",
+    "digest": "SHA-256",
+    "lines": "count of LF bytes"
+  },
+  "entries": [
+    {
+      "bytes": 311844,
+      "lines": 1899,
+      "path": "00-clean-dual-bdd-aggregate-coverage.log",
+      "sha256": "f248b23533982d1b45c0cfb44411c9f46b38a9fdcf3640540123505a2490bd9d"
+    },
+    {
+      "bytes": 73500,
+      "lines": 1943,
+      "path": "coverage-receipt.json",
+      "sha256": "2edae106a80db1322ffc400e4c719ebe57616f522cf91adfd219a5d90dbaf8d2"
+    },
+    {
+      "bytes": 10778,
+      "lines": 140,
+      "path": "coverage-summary.md",
+      "sha256": "ccf9fbcd50fae7a93458da2ea5248bbf9355e4981ebfa4e60d8925ad4ffb28da"
+    },
+    {
+      "bytes": 2098,
+      "lines": 53,
+      "path": "sanitization-report.json",
+      "sha256": "3f287cccf2f8f6ba0b8eb5182767b8c69e3e50ccf852e73c3ebf3320d46a1f92"
+    },
+    {
+      "bytes": 38496,
+      "lines": 653,
+      "path": "validate-manifest.py",
+      "sha256": "52e97773ebf8f61f0b56e58225ed68d0cb5859ca071680e39dfdce81e0db97b7"
+    }
+  ],
+  "excludedSelfReferentialFiles": [
+    "manifest.json",
+    "manifest-validation-1.json",
+    "manifest-validation-2.json"
+  ],
+  "manifestScope": "SHA-256, exact-byte, and LF-line inventory for bounded REQ-REPO-012 clean aggregate JaCoCo evidence",
+  "schemaVersion": 1,
+  "source": {
+    "baselineId": "BL-REPOSITORY-RECONCILIATION-CURRENT-GRANT-REVOCATION-v1",
+    "baselineSha256": "89fa44b1cad86b4cbbb203d5d7c211804828a650e70df955f3b827f0a885f72a",
+    "commit": "dcdbca0060226753c3a475cd7e63f30abd443ddf",
+    "featureSha256": "d8e9791b35076e14600de423534c21c3c5982952a78ad2d47a0a26b60e794237",
+    "implementationCommit": "39b009272cc34090bc7775ee94f329724c5e1837",
+    "implementationTree": "56598bff51b1e2122a98c5d215e985c9e6ed0ef1",
+    "requirementStatus": "not-implemented",
+    "scenarioBlockSha256": "eba90a2956a2a8dba6416f088392be946d1c0279e672cf57ffe1be08fccdb0d6",
+    "technicalManifestSha256": "9b051e9049e2e39e25d90508124d4ef846110d269698a7ac7a68e1eb17b6cc36",
+    "tree": "9d5186f18cc8a1a7af8db0e98ed9d8f3286ddc40"
+  }
+}
