@@ -136,15 +136,10 @@ final class CurrentGrantRevocationReconciliationHarness implements AutoCloseable
             "docs/baseline-repository-reconciliation-current-grant-revocation-receipt.md";
     private static final String BASELINE_SHA256 =
             "89fa44b1cad86b4cbbb203d5d7c211804828a650e70df955f3b827f0a885f72a";
-    private static final String HISTORICAL_SCENARIO_BLOCK_SHA256 =
-            "eba90a2956a2a8dba6416f088392be946d1c0279e672cf57ffe1be08fccdb0d6";
-    private static final String AUTHORIZED_FUTURE_SCENARIO_BLOCK_SHA256 =
+    private static final String PROMOTED_SCENARIO_BLOCK_SHA256 =
             "b9149822cc3f613159ba348ad3d04807bcf25c432bd7d79b6194b286db5db96e";
     private static final String REQUIREMENT_TAG_PREFIX = "  @REQ-REPO-012 ";
-    private static final String HISTORICAL_REQUIREMENT_TAG_LINE =
-            "  @REQ-REPO-012 @functional-requirement @non-functional-requirement "
-                    + "@not-implemented\n";
-    private static final String AUTHORIZED_FUTURE_REQUIREMENT_TAG_LINE =
+    private static final String PROMOTED_REQUIREMENT_TAG_LINE =
             "  @REQ-REPO-012 @functional-requirement @non-functional-requirement "
                     + "@implemented-and-validated\n";
     private static final String NEXT_REQUIREMENT_TAG = "\n  @REQ-REPO-007 ";
@@ -985,9 +980,8 @@ final class CurrentGrantRevocationReconciliationHarness implements AutoCloseable
                         && feature.indexOf(REQUIREMENT_TAG_PREFIX, start + 1) < 0,
                 "The immutable baseline or unique bounded REQ-REPO-012 source changed");
         String scenarioBlock = feature.substring(start, end + 1);
-        require(isAuthorizedScenarioBlock(scenarioBlock)
-                        && countSourceSteps(scenarioBlock) == 49,
-                "The closed REQ-REPO-012 status/content/hash gate or 49-step scenario changed");
+        require(isPromotedScenarioBlock(scenarioBlock),
+                "The sealed REQ-REPO-012 promoted tag, scoped block, or 49-step scenario changed");
     }
 
     void requireAuthoringIsNotRuntimeEvidence() {
@@ -1732,7 +1726,7 @@ final class CurrentGrantRevocationReconciliationHarness implements AutoCloseable
         }
     }
 
-    static boolean isAuthorizedScenarioBlock(String scenarioBlock) {
+    static boolean isPromotedScenarioBlock(String scenarioBlock) {
         if (scenarioBlock == null) {
             return false;
         }
@@ -1743,17 +1737,9 @@ final class CurrentGrantRevocationReconciliationHarness implements AutoCloseable
         String requirementTagLine = scenarioBlock.substring(0, tagLineEnd + 1);
         String scenarioBlockSha256 =
                 sha256(scenarioBlock.getBytes(StandardCharsets.UTF_8));
-        return isAuthorizedScenarioStatusHashPair(
-                requirementTagLine, scenarioBlockSha256);
-    }
-
-    static boolean isAuthorizedScenarioStatusHashPair(
-            String requirementTagLine, String scenarioBlockSha256) {
-        return (HISTORICAL_REQUIREMENT_TAG_LINE.equals(requirementTagLine)
-                        && HISTORICAL_SCENARIO_BLOCK_SHA256.equals(scenarioBlockSha256))
-                || (AUTHORIZED_FUTURE_REQUIREMENT_TAG_LINE.equals(requirementTagLine)
-                        && AUTHORIZED_FUTURE_SCENARIO_BLOCK_SHA256.equals(
-                                scenarioBlockSha256));
+        return PROMOTED_REQUIREMENT_TAG_LINE.equals(requirementTagLine)
+                && PROMOTED_SCENARIO_BLOCK_SHA256.equals(scenarioBlockSha256)
+                && countSourceSteps(scenarioBlock) == 49;
     }
 
     private static long countSourceSteps(String block) {
