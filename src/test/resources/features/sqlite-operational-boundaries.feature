@@ -348,6 +348,7 @@ Feature: Operate SQLite safely behind reactive application boundaries
       | 1       | group_id     | TEXT          | NOT NULL    | 2                   |
       | 2       | permission   | TEXT          | NOT NULL    | 3                   |
     And its permission CHECK remains closed to exactly "REPOSITORY_CREATE" and "REPOSITORY_READ" and its primary key is exactly (principal_id, group_id, permission)
+    And the grant table carries exactly one permission constraint: the exact closed predicate admitting both "REPOSITORY_CREATE" and "REPOSITORY_READ"; no additional column or table constraint can reject either admitted value for any valid principal and GroupId, and an independent acceptance oracle behaviorally probes both admitted permissions without reusing production's SQL-text predicate
     And it has zero foreign keys, including none to namespace_group, namespace_group_catalog, or any other table
     And its sole grant lookup index is non-unique current_group_permission_group_lookup ordered exactly (group_id, permission, principal_id)
     And SQLite metadata reports every primary-key and lookup-index key term with "BINARY" collation and ascending order, reports no expression key, and reports the explicit lookup index as non-partial
@@ -402,6 +403,7 @@ Feature: Operate SQLite safely behind reactive application boundaries
       | stable lookup collation       | otherwise exact stable lookup index with group_id COLLATE NOCASE                                                                                                                                      |
       | stable descending lookup      | otherwise exact stable lookup index with group_id DESC                                                                                                                                                 |
       | altered permission CHECK      | admit REPOSITORY_PUSH in addition to REPOSITORY_CREATE and REPOSITORY_READ                                                                                                                             |
+      | extra stable permission CHECK | replace the source grant table with an otherwise exact empty stable shape containing the admitted two-value CHECK plus CHECK(length(permission) = 15); the empty table passes SQLite integrity, but the extra CHECK would reject valid REPOSITORY_CREATE and therefore must be rejected as an unexpected stable shape before use |
       | missing foreign key           | omit the permission_scope to namespace_group(path) foreign key                                                                                                                                        |
       | unexpected foreign key        | add a second integrity-valid foreign key from principal_id to namespace_group(path)                                                                                                                    |
       | missing lookup index          | drop current_group_permission_scope_lookup                                                                                                                                                             |
