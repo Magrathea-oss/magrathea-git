@@ -122,6 +122,12 @@ public final class SqliteGroupPermissionGrantMigrationSteps {
         harness.requireStableLookupIndex();
     }
 
+    @Then("SQLite metadata reports every primary-key and lookup-index key term with {string} collation and ascending order, reports no expression key, and reports the explicit lookup index as non-partial")
+    public void requireBinaryAscendingIndexMetadata(String collation)
+            throws Exception {
+        harness.requireBinaryAscendingIndexMetadata(collation);
+    }
+
     @Then("current_group_permission_scope_lookup, every migration-only table or index, and every old or temporary grant schema object are absent")
     public void requireNoMigrationResidue() throws Exception {
         harness.requireNoMigrationResidue();

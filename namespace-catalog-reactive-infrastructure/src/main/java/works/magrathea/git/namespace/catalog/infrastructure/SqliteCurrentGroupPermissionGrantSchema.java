@@ -371,6 +371,7 @@ final class SqliteCurrentGroupPermissionGrantSchema {
                         results.getString("origin"),
                         results.getInt("partial"),
                         readIndexColumns(connection, name),
+                        readIndexTerms(connection, name),
                         indexSql(connection, name)));
             }
         }
@@ -385,7 +386,9 @@ final class SqliteCurrentGroupPermissionGrantSchema {
                 || explicit.size() != 1
                 || primary.getFirst().unique() != 1
                 || primary.getFirst().partial() != 0
-                || !primary.getFirst().columns().equals(expectedPrimaryKeyColumns)) {
+                || !primary.getFirst().columns().equals(expectedPrimaryKeyColumns)
+                || !hasExactBinaryAscendingKeyTerms(
+                        primary.getFirst(), expectedPrimaryKeyColumns)) {
             throw new SQLException("Unexpected current Group-grant primary-key index");
         }
         IndexShape lookup = explicit.getFirst();
@@ -396,9 +399,48 @@ final class SqliteCurrentGroupPermissionGrantSchema {
                 || lookup.unique() != 0
                 || lookup.partial() != 0
                 || !lookup.columns().equals(expectedLookupColumns)
+                || !hasExactBinaryAscendingKeyTerms(
+                        lookup, expectedLookupColumns)
                 || !expectedNormalizedSql.equals(normalizedSql(lookup.sql()))) {
             throw new SQLException("Unexpected current Group-grant lookup index");
         }
+    }
+
+    private static boolean hasExactBinaryAscendingKeyTerms(
+            IndexShape index, List<String> expectedColumns) {
+        List<IndexTermShape> terms = index.terms();
+        if (terms.size() != expectedColumns.size() + 1) {
+            return false;
+        }
+        for (int sequence = 0; sequence < expectedColumns.size(); sequence++) {
+            String expectedColumn = expectedColumns.get(sequence);
+            IndexTermShape term = terms.get(sequence);
+            if (term.sequence() != sequence
+                    || term.columnId() != columnOrdinal(expectedColumn)
+                    || !expectedColumn.equals(term.columnName())
+                    || term.descending() != 0
+                    || !"BINARY".equals(term.collation())
+                    || term.key() != 1) {
+                return false;
+            }
+        }
+        IndexTermShape auxiliaryRowId = terms.getLast();
+        return auxiliaryRowId.sequence() == expectedColumns.size()
+                && auxiliaryRowId.columnId() == -1
+                && auxiliaryRowId.columnName() == null
+                && auxiliaryRowId.descending() == 0
+                && "BINARY".equals(auxiliaryRowId.collation())
+                && auxiliaryRowId.key() == 0;
+    }
+
+    private static int columnOrdinal(String column) {
+        return switch (column) {
+            case "principal_id" -> 0;
+            case "permission_scope", "group_id" -> 1;
+            case "permission" -> 2;
+            default -> throw new IllegalArgumentException(
+                    "Unknown current Group-grant index column");
+        };
     }
 
     private static List<String> readIndexColumns(
@@ -412,6 +454,26 @@ final class SqliteCurrentGroupPermissionGrantSchema {
             }
         }
         return List.copyOf(columns);
+    }
+
+    private static List<IndexTermShape> readIndexTerms(
+            Connection connection, String indexName) throws SQLException {
+        List<IndexTermShape> terms = new ArrayList<>();
+        try (Statement statement = connection.createStatement();
+                ResultSet results = statement.executeQuery(
+                        "PRAGMA index_xinfo('"
+                                + escapedLiteral(indexName) + "')")) {
+            while (results.next()) {
+                terms.add(new IndexTermShape(
+                        results.getInt("seqno"),
+                        results.getInt("cid"),
+                        results.getString("name"),
+                        results.getInt("desc"),
+                        results.getString("coll"),
+                        results.getInt("key")));
+            }
+        }
+        return List.copyOf(terms);
     }
 
     private static List<ForeignKeyShape> readForeignKeys(
@@ -706,6 +768,16 @@ final class SqliteCurrentGroupPermissionGrantSchema {
             String origin,
             int partial,
             List<String> columns,
+            List<IndexTermShape> terms,
             String sql) {
+    }
+
+    private record IndexTermShape(
+            int sequence,
+            int columnId,
+            String columnName,
+            int descending,
+            String collation,
+            int key) {
     }
 }

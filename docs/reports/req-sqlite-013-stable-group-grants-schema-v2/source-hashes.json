@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "requirementId": "REQ-SQLITE-013",
+  "findingId": "RQR-REQ-SQLITE-013-SCHEMA-001",
+  "baseCommit": "432fef65b990e5eadc0b07ba9c0c197dcdc3b0df",
+  "baseTree": "e1d9c3d068a7b69222f8bea7a857dcfb1d97b3d1",
+  "entryCount": 4,
+  "changedExistingFileCount": 3,
+  "entries": [
+    {
+      "path": "acceptance-tests/src/test/java/works/magrathea/git/reqsqlite013/acceptance/SqliteGroupPermissionGrantMigrationHarness.java",
+      "classification": "acceptance-harness",
+      "changed": true,
+      "preEditSha256": "52de0818ba7bb8446dbea4f0774a394b8d54557d24dcb3d4a98456df47a14f6e",
+      "postEditSha256": "56c1ddd75b39650e1bb0103c06df2a9de6e3171e82c92349a6b4a1e4f07744ff",
+      "baseGitBlob": "9b67ffd4b65f098f30c24793a3eba272b63dd8e4",
+      "postEditGitBlob": "78f47ae5ebd615ee5d7d9092cb20b634e07b0a7c"
+    },
+    {
+      "path": "acceptance-tests/src/test/java/works/magrathea/git/reqsqlite013/acceptance/SqliteGroupPermissionGrantMigrationSteps.java",
+      "classification": "cucumber-glue",
+      "changed": true,
+      "preEditSha256": "6b6a45d0e5e64ed47b81dfc8e909763219b7cc335520ed9d96618ee53943ceec",
+      "postEditSha256": "bc8533795638ff050e9c5cf01c31e7f259c2bcbb371d7d8bdb3041b50491a053",
+      "baseGitBlob": "cf246d36ae6e3b9bb1813596e5589cd65bc1f93c",
+      "postEditGitBlob": "9c9dc6efe2383c5c6f3901cb79a4d1e43bcc72e6"
+    },
+    {
+      "path": "namespace-catalog-reactive-infrastructure/src/main/java/works/magrathea/git/namespace/catalog/infrastructure/SqliteCurrentGroupPermissionGrantSchema.java",
+      "classification": "infrastructure-schema-adapter",
+      "changed": true,
+      "preEditSha256": "db7e3e042d8e285253a7473e85cc2d6b1fc3e292dda870d60077a1fe38da4d12",
+      "postEditSha256": "b91891d338e3a4208028d202d3923def5e2ac40c447ecc416af28df8419d8380",
+      "baseGitBlob": "b3abc81068b0a1a7126a4243dc51d94142bdd18b",
+      "postEditGitBlob": "424b49f2e10e9228c4109b7a005bdafc346d8380"
+    },
+    {
+      "path": "src/test/resources/features/sqlite-operational-boundaries.feature",
+      "classification": "refined-feature-boundary",
+      "changed": false,
+      "preEditSha256": "6d8fa5fe0ecebdc336cb7398c40f0575d5c63d9eb0aedbfe770a2b18ec536813",
+      "postEditSha256": "6d8fa5fe0ecebdc336cb7398c40f0575d5c63d9eb0aedbfe770a2b18ec536813",
+      "baseGitBlob": "1fd4938b43f123b04746e782630002e7fa89c233",
+      "postEditGitBlob": "1fd4938b43f123b04746e782630002e7fa89c233"
+    }
+  ]
+}

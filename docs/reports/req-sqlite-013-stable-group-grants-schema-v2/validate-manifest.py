@@ -1,0 +1,504 @@
+#!/usr/bin/env python3
+"""Deterministically validate the REQ-SQLITE-013 schema V2 correction bundle."""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import re
+import subprocess
+import sys
+from pathlib import Path, PurePosixPath
+
+BASE = Path(__file__).resolve().parent
+PROJECT_ROOT = BASE.parents[2]
+MANIFEST_PATH = BASE / "manifest.json"
+BASE_COMMIT = "432fef65b990e5eadc0b07ba9c0c197dcdc3b0df"
+BASE_TREE = "e1d9c3d068a7b69222f8bea7a857dcfb1d97b3d1"
+BASELINE_SHA = "d82d8de149189215c1888865aabb26d8f3d671a7972cf6f582efe5c9d049ce1b"
+FEATURE_SHA = "6d8fa5fe0ecebdc336cb7398c40f0575d5c63d9eb0aedbfe770a2b18ec536813"
+V1_MANIFEST_SHA = "9c9574860aeca34a7a8539e3fc0f84ea380bebfd16cea1ccfe58f696695603c2"
+COVERAGE_MANIFEST_SHA = "83b4bc2e426d52fadd6339263d97e6f818070374d0ab61f3dba516597a29feff"
+EXPECTED_PAYLOADS = sorted([
+    "README.md",
+    "focused-green-run-1.log",
+    "focused-green-run-2.log",
+    "index-xinfo-proof.json",
+    "refinement-red-receipt.json",
+    "refinement-red.log",
+    "sanitization-report.json",
+    "source-hashes.json",
+    "validate-manifest.py",
+    "verification-receipt.json",
+])
+EXPECTED_EXCLUSIONS = [
+    "manifest.json",
+    "manifest-validation-1.json",
+    "manifest-validation-2.json",
+]
+CHANGED_EXISTING = {
+    "acceptance-tests/src/test/java/works/magrathea/git/reqsqlite013/acceptance/SqliteGroupPermissionGrantMigrationHarness.java",
+    "acceptance-tests/src/test/java/works/magrathea/git/reqsqlite013/acceptance/SqliteGroupPermissionGrantMigrationSteps.java",
+    "namespace-catalog-reactive-infrastructure/src/main/java/works/magrathea/git/namespace/catalog/infrastructure/SqliteCurrentGroupPermissionGrantSchema.java",
+}
+PRIVATE_PATH = re.compile(rb"/(?:home|root|tmp|var/tmp)/")
+JDBC_URL = re.compile(rb"(?i)jdbc:[^\s]+")
+PHC_VALUE = re.compile(rb"\$(?:argon2(?:id|i|d)|2[aby]|scrypt)\$[^\s]+", re.I)
+AUTHORIZATION_VALUE = re.compile(
+    rb"(?i)authorization\s*:\s*(?:basic|bearer)\s+[^\s,;]+"
+)
+CREDENTIAL_ASSIGNMENT = re.compile(
+    rb"(?i)(?:password|passwd|client_secret|api[-_]?key|token|secret)"
+    rb"\s*[=:]\s*[^\s,;]+"
+)
+PRIVATE_KEY = re.compile(rb"-----BEGIN[^\n]*PRIVATE KEY-----")
+
+
+def sha256(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()
+
+
+def line_count(data: bytes) -> int:
+    return data.count(b"\n")
+
+
+def add(findings: list[dict[str, str]], path: str, rule: str, detail: str = "") -> None:
+    finding = {"path": path, "rule": rule}
+    if detail:
+        finding["detail"] = detail
+    findings.append(finding)
+
+
+def require(condition: bool, path: str, rule: str,
+            findings: list[dict[str, str]], detail: str = "") -> None:
+    if not condition:
+        add(findings, path, rule, detail)
+
+
+def load_json(name: str, findings: list[dict[str, str]]) -> dict[str, object]:
+    try:
+        value = json.loads((BASE / name).read_bytes())
+    except (OSError, json.JSONDecodeError) as failure:
+        add(findings, name, "JSON", str(failure))
+        return {}
+    if not isinstance(value, dict):
+        add(findings, name, "JSON_OBJECT")
+        return {}
+    return value
+
+
+def scan_text(name: str, data: bytes, findings: list[dict[str, str]]) -> None:
+    try:
+        data.decode("utf-8", errors="strict")
+    except UnicodeDecodeError:
+        add(findings, name, "UTF8")
+        return
+    rules = {
+        "PRIVATE_PATH": PRIVATE_PATH.search(data),
+        "JDBC_URL": JDBC_URL.search(data),
+        "PHC_VALUE": PHC_VALUE.search(data),
+        "AUTHORIZATION_VALUE": AUTHORIZATION_VALUE.search(data),
+        "CREDENTIAL_ASSIGNMENT": CREDENTIAL_ASSIGNMENT.search(data),
+        "PRIVATE_KEY": PRIVATE_KEY.search(data),
+        "ANSI": b"\x1b" in data,
+        "CARRIAGE_RETURN": b"\r" in data,
+    }
+    for rule, matched in rules.items():
+        if matched:
+            add(findings, name, rule)
+
+
+def validate_manifest(findings: list[dict[str, str]]) -> None:
+    manifest = load_json("manifest.json", findings)
+    require(manifest.get("schemaVersion") == 1,
+            "manifest.json", "SCHEMA_VERSION", findings)
+    require(manifest.get("requirementId") == "REQ-SQLITE-013",
+            "manifest.json", "REQUIREMENT", findings)
+    require(manifest.get("findingId") == "RQR-REQ-SQLITE-013-SCHEMA-001",
+            "manifest.json", "FINDING", findings)
+    require(manifest.get("result") == "PASS_CANDIDATE_NO_PROMOTION",
+            "manifest.json", "RESULT", findings)
+    source = manifest.get("sourceBoundary", {})
+    require(isinstance(source, dict)
+            and source.get("baseCommit") == BASE_COMMIT
+            and source.get("baseTree") == BASE_TREE
+            and source.get("baselineSha256") == BASELINE_SHA
+            and source.get("featureSha256") == FEATURE_SHA
+            and source.get("declaredStatus") == "not-implemented",
+            "manifest.json", "SOURCE_BOUNDARY", findings)
+    entries = manifest.get("entries", [])
+    if not isinstance(entries, list):
+        add(findings, "manifest.json", "ENTRIES")
+        return
+    paths = [entry.get("path") for entry in entries if isinstance(entry, dict)]
+    require(paths == EXPECTED_PAYLOADS,
+            "manifest.json", "EXACT_PAYLOADS", findings, repr(paths))
+    require(manifest.get("excludedFromSelfHash") == EXPECTED_EXCLUSIONS,
+            "manifest.json", "EXCLUSIONS", findings)
+    require(manifest.get("datasetRecordingRequested") is False
+            and manifest.get("datasetWriterStatus")
+            == "NOT_APPLICABLE_STORY_DRIVEN",
+            "manifest.json", "DATASET_BOUNDARY", findings)
+    for entry in entries:
+        if not isinstance(entry, dict) or not isinstance(entry.get("path"), str):
+            add(findings, "manifest.json", "ENTRY")
+            continue
+        name = entry["path"]
+        pure = PurePosixPath(name)
+        if pure.is_absolute() or ".." in pure.parts or len(pure.parts) != 1:
+            add(findings, name, "SAFE_RELATIVE_PATH")
+            continue
+        path = BASE / name
+        if not path.is_file() or path.is_symlink():
+            add(findings, name, "REGULAR_FILE")
+            continue
+        data = path.read_bytes()
+        require(entry.get("sha256") == sha256(data), name, "SHA256", findings)
+        require(entry.get("bytes") == len(data), name, "BYTES", findings)
+        require(entry.get("lines") == line_count(data), name, "LINES", findings)
+        if name != "validate-manifest.py":
+            scan_text(name, data, findings)
+    actual = sorted(path.name for path in BASE.iterdir() if path.is_file())
+    allowed = sorted(EXPECTED_PAYLOADS + EXPECTED_EXCLUSIONS)
+    require(actual == allowed, ".", "EXACT_DIRECTORY_INVENTORY", findings,
+            repr(actual))
+
+
+def validate_historical_and_source_boundary(
+        findings: list[dict[str, str]]) -> None:
+    fixed = {
+        "docs/baseline-stable-group-permission-grant-migration-receipt.md": BASELINE_SHA,
+        "src/test/resources/features/sqlite-operational-boundaries.feature": FEATURE_SHA,
+        "docs/reports/req-sqlite-013-stable-group-grants/manifest.json": V1_MANIFEST_SHA,
+        "docs/reports/req-sqlite-013-stable-group-grants-coverage/manifest.json": COVERAGE_MANIFEST_SHA,
+    }
+    for relative, expected in fixed.items():
+        path = PROJECT_ROOT / relative
+        require(path.is_file() and sha256(path.read_bytes()) == expected,
+                relative, "IMMUTABLE_SOURCE_HASH", findings)
+    feature = (PROJECT_ROOT / "src/test/resources/features/sqlite-operational-boundaries.feature")
+    feature_text = feature.read_text(encoding="utf-8") if feature.is_file() else ""
+    require("@REQ-SQLITE-013 @functional-requirement "
+            "@non-functional-requirement @not-implemented" in feature_text,
+            str(feature.relative_to(PROJECT_ROOT)), "DECLARED_STATUS", findings)
+    historical = subprocess.run(
+        ["git", "diff", "--quiet", BASE_COMMIT, "--",
+         "docs/reports/req-sqlite-013-stable-group-grants",
+         "docs/reports/req-sqlite-013-stable-group-grants-coverage"],
+        cwd=PROJECT_ROOT,
+        check=False,
+    )
+    require(historical.returncode == 0,
+            ".", "HISTORICAL_BUNDLE_REWRITE", findings)
+    status = subprocess.run(
+        ["git", "status", "--porcelain=v1", "-z"],
+        cwd=PROJECT_ROOT,
+        capture_output=True,
+        check=False,
+    )
+    require(status.returncode == 0, ".", "GIT_STATUS", findings)
+    for item in status.stdout.decode("utf-8", errors="replace").split("\0"):
+        if not item:
+            continue
+        relative = item[3:]
+        allowed = relative in CHANGED_EXISTING or relative.startswith(
+            "docs/reports/req-sqlite-013-stable-group-grants-schema-v2/")
+        require(allowed, relative, "UNEXPECTED_WORKTREE_PATH", findings)
+
+
+def validate_red(findings: list[dict[str, str]]) -> None:
+    log = (BASE / "refinement-red.log").read_text(encoding="utf-8")
+    message = (
+        "MEANINGFUL_PRODUCTION_SCHEMA_EXACTNESS_RED: production schema helper "
+        "accepted forbidden legacy/stable COLLATE NOCASE, COLLATE RTRIM, or "
+        "descending primary-key metadata: legacy principal collation, legacy "
+        "scope collation, legacy descending primary key, stable principal "
+        "collation, stable GroupId collation, stable descending primary key"
+    )
+    required = [
+        "1 scenarios (1 failed)",
+        "60 steps (49 passed, 10 skipped, 1 failed)",
+        message,
+    ]
+    require(all(value in log for value in required),
+            "refinement-red.log", "RED_SUMMARY", findings)
+    require("UndefinedStepException" not in log,
+            "refinement-red.log", "UNDEFINED_STEP", findings)
+    receipt = load_json("refinement-red-receipt.json", findings)
+    execution = receipt.get("redExecution", {})
+    evidence = receipt.get("evidence", {})
+    boundary = receipt.get("acceptanceEditBoundary", {})
+    require(receipt.get("classification")
+            == "MEANINGFUL_PRODUCTION_SCHEMA_EXACTNESS_RED"
+            and receipt.get("result") == "EXPECTED_RED_CONFIRMED"
+            and receipt.get("productionEditBoundary") == "BEFORE_PRODUCTION_EDITS",
+            "refinement-red-receipt.json", "CLASSIFICATION", findings)
+    require(isinstance(execution, dict)
+            and execution.get("concreteSteps") == 60
+            and execution.get("undefinedSteps") == 0
+            and execution.get("passedStepsBeforeFailure") == 49
+            and execution.get("failureMessage") == message
+            and len(execution.get("unexpectedlyAdmittedFixtures", [])) == 6
+            and execution.get("setupOrOracleFailure") is False
+            and execution.get("unexpectedGreen") is False,
+            "refinement-red-receipt.json", "RED_EXECUTION", findings)
+    require(isinstance(boundary, dict)
+            and boundary.get("productionFilesChangedBeforeRed") == 0
+            and boundary.get("addedMetadataFixtures") == 8
+            and boundary.get("totalIndependentRejectionFixtures") == 28,
+            "refinement-red-receipt.json", "RED_BOUNDARY", findings)
+    require(isinstance(evidence, dict)
+            and evidence.get("sanitizedLogSha256")
+            == sha256((BASE / "refinement-red.log").read_bytes()),
+            "refinement-red-receipt.json", "LOG_BINDING", findings)
+
+
+def validate_green(findings: list[dict[str, str]]) -> None:
+    for name in ["focused-green-run-1.log", "focused-green-run-2.log"]:
+        log = (BASE / name).read_text(encoding="utf-8")
+        require("1 scenarios (1 passed)" in log
+                and "60 steps (60 passed)" in log
+                and "UndefinedStepException" not in log,
+                name, "GREEN_SUMMARY", findings)
+    receipt = load_json("verification-receipt.json", findings)
+    require(receipt.get("result") == "PASS"
+            and receipt.get("status") == "implemented-and-validated-not-promoted"
+            and receipt.get("promotionPerformed") is False,
+            "verification-receipt.json", "RESULT", findings)
+    focused = receipt.get("focusedPasses", [])
+    require(isinstance(focused, list) and len(focused) == 2,
+            "verification-receipt.json", "FOCUSED_COUNT", findings)
+    if isinstance(focused, list):
+        for sequence, entry in enumerate(focused, start=1):
+            if not isinstance(entry, dict):
+                add(findings, "verification-receipt.json", "FOCUSED_ENTRY")
+                continue
+            log_name = entry.get("sanitizedLog")
+            valid_log = isinstance(log_name, str) and (BASE / log_name).is_file()
+            require(entry.get("sequence") == sequence
+                    and entry.get("result") == "PASS"
+                    and entry.get("exitCode") == 0
+                    and entry.get("scenarios") == 1
+                    and entry.get("steps") == 60
+                    and valid_log
+                    and entry.get("sanitizedLogSha256")
+                    == (sha256((BASE / log_name).read_bytes())
+                        if valid_log else "UNAVAILABLE"),
+                    "verification-receipt.json", "FOCUSED_PASS", findings)
+    rejections = receipt.get("rejectionEvidence", {})
+    expected_rejections = {
+        "independentFixtures": 28,
+        "mappingRejections": 4,
+        "schemaShapeRejections": 22,
+        "sourceIntegrityRejections": 2,
+        "addedIndexMetadataRejections": 8,
+        "typedFailures": 28,
+        "safeCategoryMatches": 28,
+        "safeMessageMatches": 28,
+        "completeRollbacks": 28,
+        "retainedPartialStableCopies": 0,
+        "retainedNewMigrationObjects": 0,
+        "fallbackMappings": 0,
+        "retries": 0,
+    }
+    require(isinstance(rejections, dict) and all(
+        rejections.get(key) == value for key, value in expected_rejections.items()),
+        "verification-receipt.json", "REJECTION_TOTALS", findings)
+    verification = receipt.get("verification", [])
+    expected_ids = [
+        "baseline-26-project-test-compile",
+        "baseline-parent-semantics",
+        "fully-bound-dry-run",
+        "focused-req-sqlite-013-pass-1",
+        "parents-plus-req-sqlite-013",
+        "cqrs-sqlite-rest-regressions",
+        "browser-regression",
+        "final-26-project-test-compile",
+        "affected-reactor-verify",
+        "full-unfiltered-reactor-verify",
+        "focused-req-sqlite-013-pass-2",
+    ]
+    observed = [entry.get("id") for entry in verification
+                if isinstance(entry, dict)] if isinstance(verification, list) else []
+    require(observed == expected_ids and all(
+        entry.get("result") == "PASS" and entry.get("exitCode") == 0
+        for entry in verification if isinstance(entry, dict)),
+        "verification-receipt.json", "VERIFICATION_SEQUENCE", findings)
+    if isinstance(verification, list) and len(verification) == len(expected_ids):
+        require(verification[4].get("scenarios") == 9
+                and verification[4].get("steps") == 186
+                and verification[5].get("scenarios") == 6
+                and verification[5].get("steps") == 72
+                and verification[6].get("scenarios") == 1
+                and verification[6].get("steps") == 68
+                and verification[9].get("cucumberScenarios") == 174
+                and verification[9].get("cucumberSteps") == 2314,
+                "verification-receipt.json", "VERIFICATION_TOTALS", findings)
+    coverage = receipt.get("coverage", {})
+    require(coverage == {
+        "cleanCommandRun": False,
+        "coverageRunPerformedForCorrection": False,
+        "coverageClaimMadeForCorrection": False,
+        "historicalCoverageManifestRetained": True,
+        "status": "PENDING_JAVA_COVERAGE_TOOL_RERUN_AFTER_SCHEMA_CORRECTION",
+    }, "verification-receipt.json", "COVERAGE_BOUNDARY", findings)
+    provenance = receipt.get("implementationProvenance", {})
+    require(isinstance(provenance, dict)
+            and provenance.get("implementationPromptVersion")
+            == "bdd-java-story-driven-v6"
+            and provenance.get("workflowName") == "bdd-java"
+            and provenance.get("captureMode") == "UNAVAILABLE"
+            and provenance.get("datasetRecordingRequested") is False
+            and provenance.get("datasetWriterStatus")
+            == "NOT_APPLICABLE_STORY_DRIVEN",
+            "verification-receipt.json", "PROVENANCE", findings)
+
+
+def validate_index_xinfo_proof(findings: list[dict[str, str]]) -> None:
+    proof = load_json("index-xinfo-proof.json", findings)
+    rule = proof.get("exactAdmissionRule", {})
+    fixtures = proof.get("greenFixtureEvidence", {})
+    require(proof.get("result") == "PASS"
+            and proof.get("oracleKind") == "SQLITE_RUNTIME_METADATA"
+            and proof.get("metadataApi") == "PRAGMA index_xinfo",
+            "index-xinfo-proof.json", "RESULT", findings)
+    require(isinstance(rule, dict)
+            and rule.get("keyTerms", {}).get("collation") == "BINARY"
+            and rule.get("keyTerms", {}).get("descendingFlag") == 0
+            and rule.get("keyTerms", {}).get("keyFlag") == 1
+            and rule.get("keyTerms", {}).get("expressionKeyAllowed") is False
+            and rule.get("onlyToleratedNonKeyTerm", {}).get("columnId") == -1
+            and rule.get("onlyToleratedNonKeyTerm", {}).get("keyFlag") == 0,
+            "index-xinfo-proof.json", "EXACT_RULE", findings)
+    require(isinstance(fixtures, dict)
+            and fixtures.get("addedFixturesConstructedAndMetadataVerified") == 8
+            and fixtures.get("totalIndependentFixtures") == 28
+            and fixtures.get("typedSafeFailures") == 28
+            and fixtures.get("completeRollbackProofs") == 28,
+            "index-xinfo-proof.json", "FIXTURE_TOTALS", findings)
+    production = PROJECT_ROOT / (
+        "namespace-catalog-reactive-infrastructure/src/main/java/works/magrathea/"
+        "git/namespace/catalog/infrastructure/SqliteCurrentGroupPermissionGrantSchema.java"
+    )
+    harness = PROJECT_ROOT / (
+        "acceptance-tests/src/test/java/works/magrathea/git/reqsqlite013/"
+        "acceptance/SqliteGroupPermissionGrantMigrationHarness.java"
+    )
+    steps = PROJECT_ROOT / (
+        "acceptance-tests/src/test/java/works/magrathea/git/reqsqlite013/"
+        "acceptance/SqliteGroupPermissionGrantMigrationSteps.java"
+    )
+    production_text = production.read_text(encoding="utf-8")
+    harness_text = harness.read_text(encoding="utf-8")
+    steps_text = steps.read_text(encoding="utf-8")
+    require("PRAGMA index_xinfo" in production_text
+            and "hasExactBinaryAscendingKeyTerms" in production_text
+            and "auxiliaryRowId.columnId() == -1" in production_text
+            and '"BINARY".equals(term.collation())' in production_text
+            and "term.descending() != 0" in production_text
+            and "term.key() != 1" in production_text,
+            str(production.relative_to(PROJECT_ROOT)), "PRODUCTION_RULE", findings)
+    fixture_names = [
+        "legacy principal collation",
+        "legacy scope collation",
+        "legacy descending primary key",
+        "stable principal collation",
+        "stable GroupId collation",
+        "stable descending primary key",
+        "stable lookup collation",
+        "stable descending lookup",
+    ]
+    require("PRAGMA index_xinfo" in harness_text
+            and "rejectionFixtures.size() == 28" in harness_text
+            and all(name in harness_text for name in fixture_names),
+            str(harness.relative_to(PROJECT_ROOT)), "ACCEPTANCE_ORACLE", findings)
+    require("SQLite metadata reports every primary-key" in steps_text,
+            str(steps.relative_to(PROJECT_ROOT)), "STEP_BINDING", findings)
+
+
+def validate_source_hashes(findings: list[dict[str, str]]) -> None:
+    inventory = load_json("source-hashes.json", findings)
+    entries = inventory.get("entries", [])
+    require(inventory.get("baseCommit") == BASE_COMMIT
+            and inventory.get("baseTree") == BASE_TREE
+            and inventory.get("entryCount") == 4
+            and inventory.get("changedExistingFileCount") == 3
+            and isinstance(entries, list) and len(entries) == 4,
+            "source-hashes.json", "INVENTORY", findings)
+    if not isinstance(entries, list):
+        return
+    paths = [entry.get("path") for entry in entries if isinstance(entry, dict)]
+    require(paths == sorted(paths) and len(set(paths)) == 4,
+            "source-hashes.json", "PATH_ORDER", findings)
+    for entry in entries:
+        if not isinstance(entry, dict) or not isinstance(entry.get("path"), str):
+            add(findings, "source-hashes.json", "ENTRY")
+            continue
+        relative = entry["path"]
+        pure = PurePosixPath(relative)
+        if pure.is_absolute() or ".." in pure.parts:
+            add(findings, "source-hashes.json", "SAFE_PATH", relative)
+            continue
+        source = PROJECT_ROOT / relative
+        require(source.is_file()
+                and sha256(source.read_bytes()) == entry.get("postEditSha256"),
+                relative, "POST_HASH", findings)
+        post_blob = subprocess.run(
+            ["git", "hash-object", relative], cwd=PROJECT_ROOT,
+            capture_output=True, text=True, check=False)
+        require(post_blob.returncode == 0
+                and post_blob.stdout.strip() == entry.get("postEditGitBlob"),
+                relative, "POST_BLOB", findings)
+        base = subprocess.run(
+            ["git", "show", f"{BASE_COMMIT}:{relative}"],
+            cwd=PROJECT_ROOT, capture_output=True, check=False)
+        require(base.returncode == 0
+                and sha256(base.stdout) == entry.get("preEditSha256"),
+                relative, "PRE_HASH", findings)
+        base_blob = subprocess.run(
+            ["git", "rev-parse", f"{BASE_COMMIT}:{relative}"],
+            cwd=PROJECT_ROOT, capture_output=True, text=True, check=False)
+        require(base_blob.returncode == 0
+                and base_blob.stdout.strip() == entry.get("baseGitBlob"),
+                relative, "BASE_BLOB", findings)
+        expected_changed = relative in CHANGED_EXISTING
+        require(entry.get("changed") is expected_changed,
+                relative, "CHANGED_FLAG", findings)
+
+
+def validate_sanitization(findings: list[dict[str, str]]) -> None:
+    report = load_json("sanitization-report.json", findings)
+    rules = report.get("rules", {})
+    require(report.get("result") == "PASS",
+            "sanitization-report.json", "RESULT", findings)
+    require(isinstance(rules, dict) and len(rules) == 9
+            and all(value == 0 for value in rules.values()),
+            "sanitization-report.json", "RULE_TOTALS", findings)
+
+
+def main() -> int:
+    findings: list[dict[str, str]] = []
+    validate_manifest(findings)
+    validate_historical_and_source_boundary(findings)
+    validate_red(findings)
+    validate_green(findings)
+    validate_index_xinfo_proof(findings)
+    validate_source_hashes(findings)
+    validate_sanitization(findings)
+    result = {
+        "schemaVersion": 1,
+        "requirementId": "REQ-SQLITE-013",
+        "findingId": "RQR-REQ-SQLITE-013-SCHEMA-001",
+        "result": "PASS" if not findings else "FAIL",
+        "manifestSha256": sha256(MANIFEST_PATH.read_bytes())
+        if MANIFEST_PATH.is_file() else "UNAVAILABLE",
+        "validatedPayloadCount": len(EXPECTED_PAYLOADS),
+        "findings": findings,
+    }
+    json.dump(result, sys.stdout, indent=2, sort_keys=True)
+    sys.stdout.write("\n")
+    return 0 if not findings else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

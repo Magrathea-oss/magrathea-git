@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "requirementId": "REQ-SQLITE-013",
+  "findingId": "RQR-REQ-SQLITE-013-SCHEMA-001",
+  "result": "PASS_CANDIDATE_NO_PROMOTION",
+  "sourceBoundary": {
+    "baseCommit": "432fef65b990e5eadc0b07ba9c0c197dcdc3b0df",
+    "baseTree": "e1d9c3d068a7b69222f8bea7a857dcfb1d97b3d1",
+    "baselineId": "BL-STABLE-GROUP-PERMISSION-GRANT-MIGRATION-v1",
+    "baselineSha256": "d82d8de149189215c1888865aabb26d8f3d671a7972cf6f582efe5c9d049ce1b",
+    "featureSha256": "6d8fa5fe0ecebdc336cb7398c40f0575d5c63d9eb0aedbfe770a2b18ec536813",
+    "declaredStatus": "not-implemented",
+    "promotionPerformed": false
+  },
+  "historicalEvidence": {
+    "technicalV1ManifestSha256": "9c9574860aeca34a7a8539e3fc0f84ea380bebfd16cea1ccfe58f696695603c2",
+    "coverageManifestSha256": "83b4bc2e426d52fadd6339263d97e6f818070374d0ab61f3dba516597a29feff",
+    "reviewVerdict": "FAIL_BLOCKING_PRE_PROMOTION",
+    "historicalBundlesRewritten": false
+  },
+  "entries": [
+    {
+      "path": "README.md",
+      "sha256": "5bf4d7431b40ab5366428438b320aa9fdcd4b4d59f1b3a0178be72f3e9f42c6a",
+      "bytes": 5915,
+      "lines": 47
+    },
+    {
+      "path": "focused-green-run-1.log",
+      "sha256": "0bded31d13e71f374b4fa451d8c7397df212c8338604de14ece6dc245fb432d9",
+      "bytes": 43212,
+      "lines": 175
+    },
+    {
+      "path": "focused-green-run-2.log",
+      "sha256": "6a37e67d5dbfa7b4b46e069f1973437c3d0995f083c17a259b9f1d7a9d186096",
+      "bytes": 43212,
+      "lines": 175
+    },
+    {
+      "path": "index-xinfo-proof.json",
+      "sha256": "eb2901996dde555ff812455b907023b12a4f2abe6adf53182aece5c4c45aa858",
+      "bytes": 3479,
+      "lines": 98
+    },
+    {
+      "path": "refinement-red-receipt.json",
+      "sha256": "aa28ddf235b596ca058e37f64aa11cdf09adef232732e0c35e61440643d3e158",
+      "bytes": 4848,
+      "lines": 95
+    },
+    {
+      "path": "refinement-red.log",
+      "sha256": "d03061d31e008b360ba8a109d007f275e32bff6a8977b0a1dd74617da1cbf8e8",
+      "bytes": 48323,
+      "lines": 214
+    },
+    {
+      "path": "sanitization-report.json",
+      "sha256": "934b65db2d0fc8f29b590e981466af38fc45b4c205029ef97f484ae32f7eab9c",
+      "bytes": 1418,
+      "lines": 38
+    },
+    {
+      "path": "source-hashes.json",
+      "sha256": "e1c1d38bd84372601a2fecd51b81673b0d8423e768ccc5c3eabed28143967f5e",
+      "bytes": 2436,
+      "lines": 47
+    },
+    {
+      "path": "validate-manifest.py",
+      "sha256": "8ec627d4a2d61eb761f2f58526f50d8b4cad37614d45fa2e55ab6d882736a4ab",
+      "bytes": 23419,
+      "lines": 504
+    },
+    {
+      "path": "verification-receipt.json",
+      "sha256": "7daa61b13fc661a58b0d719d2d9e9bf7672a8d6ae51efc811163f25b38a76d69",
+      "bytes": 11378,
+      "lines": 280
+    }
+  ],
+  "excludedFromSelfHash": [
+    "manifest.json",
+    "manifest-validation-1.json",
+    "manifest-validation-2.json"
+  ],
+  "coverageStatus": "PENDING_JAVA_COVERAGE_TOOL_RERUN_AFTER_SCHEMA_CORRECTION",
+  "datasetRecordingRequested": false,
+  "datasetWriterStatus": "NOT_APPLICABLE_STORY_DRIVEN"
+}

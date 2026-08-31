@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "requirementId": "REQ-SQLITE-013",
+  "findingId": "RQR-REQ-SQLITE-013-SCHEMA-001",
+  "classification": "MEANINGFUL_PRODUCTION_SCHEMA_EXACTNESS_RED",
+  "result": "EXPECTED_RED_CONFIRMED",
+  "productionEditBoundary": "BEFORE_PRODUCTION_EDITS",
+  "sourceBoundary": {
+    "baseCommit": "432fef65b990e5eadc0b07ba9c0c197dcdc3b0df",
+    "baseTree": "e1d9c3d068a7b69222f8bea7a857dcfb1d97b3d1",
+    "baselineId": "BL-STABLE-GROUP-PERMISSION-GRANT-MIGRATION-v1",
+    "baselineSha256": "d82d8de149189215c1888865aabb26d8f3d671a7972cf6f582efe5c9d049ce1b",
+    "featureSha256": "6d8fa5fe0ecebdc336cb7398c40f0575d5c63d9eb0aedbfe770a2b18ec536813",
+    "declaredStatus": "not-implemented"
+  },
+  "historicalEvidence": {
+    "technicalV1Manifest": "../req-sqlite-013-stable-group-grants/manifest.json",
+    "technicalV1ManifestSha256": "9c9574860aeca34a7a8539e3fc0f84ea380bebfd16cea1ccfe58f696695603c2",
+    "coverageManifest": "../req-sqlite-013-stable-group-grants-coverage/manifest.json",
+    "coverageManifestSha256": "83b4bc2e426d52fadd6339263d97e6f818070374d0ab61f3dba516597a29feff",
+    "independentReviewFinding": "RQR-REQ-SQLITE-013-SCHEMA-001",
+    "independentReviewVerdict": "FAIL_BLOCKING_PRE_PROMOTION",
+    "historicalBundlesRewritten": false
+  },
+  "bindingChronology": {
+    "refinedFeatureBeforeAcceptanceGlue": {
+      "command": "./mvnw -q -pl acceptance-tests -am -Dtest=ReqSqlite013AcceptanceTest -Dsurefire.failIfNoSpecifiedTests=false -Dcucumber.execution.dry-run=true test",
+      "exitCode": 1,
+      "scenarios": 1,
+      "concreteSteps": 60,
+      "undefinedSteps": 1,
+      "ephemeralLogSha256": "b1cfd0bd1539dd47e1292e893d0f1c86e0151cd9615fa9b2455d73f82bad85f9"
+    },
+    "fullyBoundBeforeProductionEdit": {
+      "command": "./mvnw -q -pl acceptance-tests -am -Dtest=ReqSqlite013AcceptanceTest -Dsurefire.failIfNoSpecifiedTests=false -Dcucumber.execution.dry-run=true test",
+      "exitCode": 0,
+      "scenarios": 1,
+      "steps": 60,
+      "undefinedSteps": 0,
+      "ephemeralLogSha256": "345828865325dd7d7cbfd514f45752eb7bf5f80ed25da8bc532cf90c8732a4bd"
+    }
+  },
+  "acceptanceEditBoundary": {
+    "allowedFiles": [
+      "acceptance-tests/src/test/java/works/magrathea/git/reqsqlite013/acceptance/SqliteGroupPermissionGrantMigrationHarness.java",
+      "acceptance-tests/src/test/java/works/magrathea/git/reqsqlite013/acceptance/SqliteGroupPermissionGrantMigrationSteps.java"
+    ],
+    "productionFilesChangedBeforeRed": 0,
+    "productionSchemaPreEditSha256": "db7e3e042d8e285253a7473e85cc2d6b1fc3e292dda870d60077a1fe38da4d12",
+    "addedMetadataFixtures": 8,
+    "totalIndependentRejectionFixtures": 28,
+    "fixtureOracle": "Real SQLite PRAGMA index_xinfo rows, including key, collation, desc, cid, name, and auxiliary-rowid metadata"
+  },
+  "redExecution": {
+    "command": "./mvnw -q -pl acceptance-tests -am -Dtest=ReqSqlite013AcceptanceTest -Dsurefire.failIfNoSpecifiedTests=false test",
+    "exitCode": 1,
+    "scenarios": 1,
+    "failedScenarios": 1,
+    "concreteSteps": 60,
+    "passedStepsBeforeFailure": 49,
+    "failedSteps": 1,
+    "skippedSteps": 10,
+    "undefinedSteps": 0,
+    "failedStep": "the production migration is attempted independently against every rejection fixture",
+    "failureMessage": "MEANINGFUL_PRODUCTION_SCHEMA_EXACTNESS_RED: production schema helper accepted forbidden legacy/stable COLLATE NOCASE, COLLATE RTRIM, or descending primary-key metadata: legacy principal collation, legacy scope collation, legacy descending primary key, stable principal collation, stable GroupId collation, stable descending primary key",
+    "unexpectedlyAdmittedFixtures": [
+      "legacy principal collation",
+      "legacy scope collation",
+      "legacy descending primary key",
+      "stable principal collation",
+      "stable GroupId collation",
+      "stable descending primary key"
+    ],
+    "setupOrOracleFailure": false,
+    "unexpectedGreen": false
+  },
+  "evidence": {
+    "sanitizedLog": "refinement-red.log",
+    "sanitizedLogSha256": "d03061d31e008b360ba8a109d007f275e32bff6a8977b0a1dd74617da1cbf8e8",
+    "ephemeralProducerLogSha256": "335ef1f547a4e2af0825464bb771493126bc3fef3a3f8e70875a95512a655b42",
+    "privateAbsolutePathsFoundAfterSanitization": false,
+    "credentialsFound": false
+  },
+  "implementationProvenance": {
+    "implementationPromptVersion": "bdd-java-story-driven-v6",
+    "workflowName": "bdd-java",
+    "toolRegistryStatus": "TOOL_REGISTRY_UNAVAILABLE",
+    "toolRegistryReason": "The story-driven harness supplied no tool-registry fingerprint.",
+    "captureMode": "UNAVAILABLE",
+    "implementationTraceId": "UNAVAILABLE_STORY_DRIVEN_NO_RAW_EVENT_STREAM",
+    "rawEventStreamLocation": "UNAVAILABLE_STORY_DRIVEN_NO_RAW_EVENT_STREAM",
+    "datasetRecordingRequested": false,
+    "datasetWriterStatus": "NOT_APPLICABLE_STORY_DRIVEN"
+  }
+}

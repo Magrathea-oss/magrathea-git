@@ -87,6 +87,22 @@ final class SqliteGroupPermissionGrantMigrationHarness implements AutoCloseable 
             ON current_group_permission_grant(
                 permission_scope, permission, principal_id)
             """;
+    private static final String CREATE_STABLE_TABLE = """
+            CREATE TABLE current_group_permission_grant (
+                principal_id TEXT NOT NULL,
+                group_id TEXT NOT NULL,
+                permission TEXT NOT NULL
+                    CHECK (permission IN (
+                        'REPOSITORY_CREATE',
+                        'REPOSITORY_READ')),
+                PRIMARY KEY (principal_id, group_id, permission)
+            )
+            """;
+    private static final String CREATE_STABLE_INDEX = """
+            CREATE INDEX current_group_permission_group_lookup
+            ON current_group_permission_grant(
+                group_id, permission, principal_id)
+            """;
 
     private Path temporaryDirectory;
     private Path databaseFile;
@@ -512,6 +528,17 @@ final class SqliteGroupPermissionGrantMigrationHarness implements AutoCloseable 
                 List.of("group_id", "permission", "principal_id"), false);
     }
 
+    void requireBinaryAscendingIndexMetadata(String collation)
+            throws Exception {
+        require("BINARY".equals(collation),
+                "The scenario supplied an unexpected SQLite collation");
+        requireExactIndexMetadata(
+                databaseFile,
+                STABLE_INDEX,
+                List.of("principal_id", "group_id", "permission"),
+                List.of("group_id", "permission", "principal_id"));
+    }
+
     void requireNoMigrationResidue() throws Exception {
         Set<String> names = grantSchemaObjectNames(databaseFile);
         require(names.equals(Set.of(GRANT_TABLE, STABLE_INDEX)),
@@ -910,6 +937,14 @@ final class SqliteGroupPermissionGrantMigrationHarness implements AutoCloseable 
                 "missing column",
                 "extra column",
                 "wrong primary key",
+                "legacy principal collation",
+                "legacy scope collation",
+                "legacy descending primary key",
+                "stable principal collation",
+                "stable GroupId collation",
+                "stable descending primary key",
+                "stable lookup collation",
+                "stable descending lookup",
                 "altered permission CHECK",
                 "missing foreign key",
                 "unexpected foreign key",
@@ -942,12 +977,12 @@ final class SqliteGroupPermissionGrantMigrationHarness implements AutoCloseable 
                     false);
             rejectionFixtures.put(name, fixture);
         }
-        require(rejectionFixtures.size() == 20,
-                "The complete twenty-fixture rejection matrix was not prepared");
+        require(rejectionFixtures.size() == 28,
+                "The complete twenty-eight-fixture rejection matrix was not prepared");
     }
 
     void requireRejectionOraclesCaptured() {
-        require(rejectionFixtures.size() == 20
+        require(rejectionFixtures.size() == 28
                         && rejectionFixtures.values().stream()
                                 .allMatch(fixture -> fixture.beforeGrant() != null
                                         && fixture.beforeUnrelated() != null
@@ -957,6 +992,7 @@ final class SqliteGroupPermissionGrantMigrationHarness implements AutoCloseable 
 
     void attemptEveryRejectedMigration() throws Exception {
         requireRejectionOraclesCaptured();
+        List<String> admittedMalformedMetadata = new ArrayList<>();
         for (Map.Entry<String, RejectionFixture> entry
                 : new ArrayList<>(rejectionFixtures.entrySet())) {
             RejectionFixture fixture = entry.getValue();
@@ -968,10 +1004,15 @@ final class SqliteGroupPermissionGrantMigrationHarness implements AutoCloseable 
                     failure = observed;
                 }
             }
-            require(failure != null,
-                    "A rejection fixture unexpectedly migrated: " + fixture.name());
-            rejectionFixtures.put(entry.getKey(), fixture.withFailure(failure));
+            if (failure == null) {
+                admittedMalformedMetadata.add(fixture.name());
+            } else {
+                rejectionFixtures.put(entry.getKey(), fixture.withFailure(failure));
+            }
         }
+        require(admittedMalformedMetadata.isEmpty(),
+                "MEANINGFUL_PRODUCTION_SCHEMA_EXACTNESS_RED: production schema helper accepted forbidden legacy/stable COLLATE NOCASE, COLLATE RTRIM, or descending primary-key metadata: "
+                        + String.join(", ", admittedMalformedMetadata));
     }
 
     void requireTypedSafeFailures(String category, String message) {
@@ -1050,8 +1091,10 @@ final class SqliteGroupPermissionGrantMigrationHarness implements AutoCloseable 
         for (RejectionFixture fixture : rejectionFixtures.values()) {
             require(fixture.rollbackVerified(),
                     "A rejection fixture has no rollback proof");
-            require(!schemaObjectExists(fixture.file(), STABLE_INDEX),
-                    "A rejection fixture retained the stable lookup index");
+            require(schemaObjectExists(fixture.file(), STABLE_INDEX)
+                            == fixture.beforeGrant().schemaObjectNames()
+                                    .contains(STABLE_INDEX),
+                    "A rejection fixture changed stable lookup-index presence");
             Set<String> currentNames = grantSchemaObjectNames(fixture.file());
             require(currentNames.equals(fixture.beforeGrant().schemaObjectNames()),
                     "A rejection fixture retained migration residue");
@@ -1067,6 +1110,14 @@ final class SqliteGroupPermissionGrantMigrationHarness implements AutoCloseable 
                 "missing column",
                 "extra column",
                 "wrong primary key",
+                "legacy principal collation",
+                "legacy scope collation",
+                "legacy descending primary key",
+                "stable principal collation",
+                "stable GroupId collation",
+                "stable descending primary key",
+                "stable lookup collation",
+                "stable descending lookup",
                 "altered permission CHECK",
                 "missing foreign key",
                 "unexpected foreign key",
@@ -1198,7 +1249,7 @@ final class SqliteGroupPermissionGrantMigrationHarness implements AutoCloseable 
                 "The ordered Story BDD evidence gates were not validated");
         require(preMigrationGrant != null
                         && replayAfter != null
-                        && rejectionFixtures.size() == 20,
+                        && rejectionFixtures.size() == 28,
                 "The scenario lacks its meaningful RED/GREEN evidence boundaries");
     }
 
@@ -1339,6 +1390,77 @@ final class SqliteGroupPermissionGrantMigrationHarness implements AutoCloseable 
                         PRIMARY KEY (permission_scope, principal_id, permission)
                     )
                     """, standardInsert(), InsertMode.STANDARD);
+            case "legacy principal collation" -> rebuildLegacyShape(file, """
+                    CREATE TABLE current_group_permission_grant (
+                        principal_id TEXT COLLATE NOCASE NOT NULL,
+                        permission_scope TEXT NOT NULL REFERENCES namespace_group(path),
+                        permission TEXT NOT NULL CHECK (permission IN (
+                            'REPOSITORY_CREATE', 'REPOSITORY_READ')),
+                        PRIMARY KEY (principal_id, permission_scope, permission)
+                    )
+                    """, standardInsert(), InsertMode.STANDARD);
+            case "legacy scope collation" -> rebuildLegacyShape(file, """
+                    CREATE TABLE current_group_permission_grant (
+                        principal_id TEXT NOT NULL,
+                        permission_scope TEXT COLLATE RTRIM NOT NULL
+                            REFERENCES namespace_group(path),
+                        permission TEXT NOT NULL CHECK (permission IN (
+                            'REPOSITORY_CREATE', 'REPOSITORY_READ')),
+                        PRIMARY KEY (principal_id, permission_scope, permission)
+                    )
+                    """, standardInsert(), InsertMode.STANDARD);
+            case "legacy descending primary key" -> rebuildLegacyShape(file, """
+                    CREATE TABLE current_group_permission_grant (
+                        principal_id TEXT NOT NULL,
+                        permission_scope TEXT NOT NULL REFERENCES namespace_group(path),
+                        permission TEXT NOT NULL CHECK (permission IN (
+                            'REPOSITORY_CREATE', 'REPOSITORY_READ')),
+                        PRIMARY KEY (principal_id DESC, permission_scope, permission)
+                    )
+                    """, standardInsert(), InsertMode.STANDARD);
+            case "stable principal collation" -> rebuildStableShape(file, """
+                    CREATE TABLE current_group_permission_grant (
+                        principal_id TEXT COLLATE NOCASE NOT NULL,
+                        group_id TEXT NOT NULL,
+                        permission TEXT NOT NULL CHECK (permission IN (
+                            'REPOSITORY_CREATE', 'REPOSITORY_READ')),
+                        PRIMARY KEY (principal_id, group_id, permission)
+                    )
+                    """, CREATE_STABLE_INDEX);
+            case "stable GroupId collation" -> rebuildStableShape(file, """
+                    CREATE TABLE current_group_permission_grant (
+                        principal_id TEXT NOT NULL,
+                        group_id TEXT COLLATE RTRIM NOT NULL,
+                        permission TEXT NOT NULL CHECK (permission IN (
+                            'REPOSITORY_CREATE', 'REPOSITORY_READ')),
+                        PRIMARY KEY (principal_id, group_id, permission)
+                    )
+                    """, CREATE_STABLE_INDEX);
+            case "stable descending primary key" -> rebuildStableShape(file, """
+                    CREATE TABLE current_group_permission_grant (
+                        principal_id TEXT NOT NULL,
+                        group_id TEXT NOT NULL,
+                        permission TEXT NOT NULL CHECK (permission IN (
+                            'REPOSITORY_CREATE', 'REPOSITORY_READ')),
+                        PRIMARY KEY (principal_id DESC, group_id, permission)
+                    )
+                    """, CREATE_STABLE_INDEX);
+            case "stable lookup collation" -> rebuildStableShape(
+                    file,
+                    CREATE_STABLE_TABLE,
+                    """
+                    CREATE INDEX current_group_permission_group_lookup
+                    ON current_group_permission_grant(
+                        group_id COLLATE NOCASE, permission, principal_id)
+                    """);
+            case "stable descending lookup" -> rebuildStableShape(
+                    file,
+                    CREATE_STABLE_TABLE,
+                    """
+                    CREATE INDEX current_group_permission_group_lookup
+                    ON current_group_permission_grant(
+                        group_id DESC, permission, principal_id)
+                    """);
             case "altered permission CHECK" -> rebuildLegacyShape(file, """
                     CREATE TABLE current_group_permission_grant (
                         principal_id TEXT NOT NULL,
@@ -1436,6 +1558,7 @@ final class SqliteGroupPermissionGrantMigrationHarness implements AutoCloseable 
             default -> throw new AssertionError(
                     "Unknown rejection fixture: " + name);
         }
+        requireDeclaredIndexMetadataMutation(file, name);
     }
 
     private void rebuildLegacyShape(
@@ -1484,6 +1607,37 @@ final class SqliteGroupPermissionGrantMigrationHarness implements AutoCloseable 
                 } else {
                     execute(connection, CREATE_LEGACY_INDEX);
                 }
+                connection.commit();
+            } catch (SQLException | RuntimeException failure) {
+                rollback(connection, failure);
+                throw failure;
+            }
+        }
+    }
+
+    private void rebuildStableShape(
+            Path file, String tableDdl, String indexDdl) throws Exception {
+        try (Connection connection = open(file)) {
+            connection.setAutoCommit(false);
+            try {
+                execute(connection, "DROP INDEX IF EXISTS " + LEGACY_INDEX);
+                execute(connection, "DROP INDEX IF EXISTS " + STABLE_INDEX);
+                execute(connection, "DROP TABLE " + GRANT_TABLE);
+                execute(connection, tableDdl);
+                try (PreparedStatement insert = connection.prepareStatement("""
+                        INSERT INTO current_group_permission_grant(
+                            principal_id, group_id, permission)
+                        VALUES (?, ?, ?)
+                        """)) {
+                    for (StableGrant grant : expectedMigratedGrants) {
+                        insert.setString(1, grant.principalId());
+                        insert.setString(2, grant.groupId());
+                        insert.setString(3, grant.permission());
+                        require(insert.executeUpdate() == 1,
+                                "A stable malformed-shape grant was not inserted");
+                    }
+                }
+                execute(connection, indexDdl);
                 connection.commit();
             } catch (SQLException | RuntimeException failure) {
                 rollback(connection, failure);
@@ -1669,6 +1823,184 @@ final class SqliteGroupPermissionGrantMigrationHarness implements AutoCloseable 
                 "The Group grant lookup index differs in name, uniqueness, or order");
     }
 
+    private static void requireExactIndexMetadata(
+            Path file,
+            String lookupName,
+            List<String> primaryKeyColumns,
+            List<String> lookupColumns) throws SQLException {
+        requireIndexTermMetadata(
+                file,
+                lookupName,
+                binaryAscendingTerms(primaryKeyColumns),
+                binaryAscendingTerms(lookupColumns));
+    }
+
+    private static void requireDeclaredIndexMetadataMutation(
+            Path file, String fixtureName) throws SQLException {
+        boolean legacy = fixtureName.startsWith("legacy ");
+        boolean stable = fixtureName.startsWith("stable ");
+        if (!legacy && !stable) {
+            return;
+        }
+
+        List<String> primaryColumns = legacy
+                ? List.of("principal_id", "permission_scope", "permission")
+                : List.of("principal_id", "group_id", "permission");
+        List<String> lookupColumns = legacy
+                ? List.of("permission_scope", "permission", "principal_id")
+                : List.of("group_id", "permission", "principal_id");
+        String lookupName = legacy ? LEGACY_INDEX : STABLE_INDEX;
+        if (legacy) {
+            requireColumns(file, expectedLegacyColumns());
+            require(readForeignKeys(file).equals(List.of(new ForeignKeyShape(
+                            0, 0, "namespace_group", "permission_scope", "path",
+                            "NO ACTION", "NO ACTION", "NONE"))),
+                    "A malformed legacy metadata fixture changed its foreign key");
+        } else {
+            requireColumns(file, expectedStableColumns());
+            requireNoForeignKeys(file);
+        }
+        requireExactPermissionCheck(file);
+        requireExactExplicitIndex(file, lookupName, lookupColumns, false);
+
+        List<IndexTermShape> primaryTerms = binaryAscendingTerms(primaryColumns);
+        List<IndexTermShape> lookupTerms = binaryAscendingTerms(lookupColumns);
+        switch (fixtureName) {
+            case "legacy principal collation", "stable principal collation" -> {
+                primaryTerms = withCollation(
+                        primaryTerms, "principal_id", "NOCASE");
+                lookupTerms = withCollation(
+                        lookupTerms, "principal_id", "NOCASE");
+            }
+            case "legacy scope collation" -> {
+                primaryTerms = withCollation(
+                        primaryTerms, "permission_scope", "RTRIM");
+                lookupTerms = withCollation(
+                        lookupTerms, "permission_scope", "RTRIM");
+            }
+            case "stable GroupId collation" -> {
+                primaryTerms = withCollation(
+                        primaryTerms, "group_id", "RTRIM");
+                lookupTerms = withCollation(
+                        lookupTerms, "group_id", "RTRIM");
+            }
+            case "legacy descending primary key",
+                    "stable descending primary key" -> primaryTerms =
+                            withDescending(primaryTerms, "principal_id");
+            case "stable lookup collation" -> lookupTerms =
+                    withCollation(lookupTerms, "group_id", "NOCASE");
+            case "stable descending lookup" -> lookupTerms =
+                    withDescending(lookupTerms, "group_id");
+            default -> throw new AssertionError(
+                    "Missing index-metadata fixture oracle: " + fixtureName);
+        }
+        requireIndexTermMetadata(
+                file, lookupName, primaryTerms, lookupTerms);
+    }
+
+    private static void requireIndexTermMetadata(
+            Path file,
+            String lookupName,
+            List<IndexTermShape> expectedPrimaryTerms,
+            List<IndexTermShape> expectedLookupTerms) throws SQLException {
+        List<IndexShape> indexes = readIndexes(file);
+        List<IndexShape> primary = indexes.stream()
+                .filter(index -> "pk".equals(index.origin()))
+                .toList();
+        List<IndexShape> explicit = indexes.stream()
+                .filter(index -> "c".equals(index.origin()))
+                .toList();
+        require(indexes.size() == 2
+                        && primary.size() == 1
+                        && explicit.size() == 1,
+                "SQLite did not report exactly one primary and one lookup index");
+        require(primary.getFirst().unique()
+                        && primary.getFirst().partial() == 0
+                        && primary.getFirst().terms()
+                                .equals(expectedPrimaryTerms),
+                "SQLite primary-key index_xinfo differs from the exact oracle");
+        IndexShape lookup = explicit.getFirst();
+        require(lookupName.equals(lookup.name())
+                        && !lookup.unique()
+                        && lookup.partial() == 0
+                        && lookup.terms().equals(expectedLookupTerms),
+                "SQLite lookup-index index_xinfo differs from the exact oracle");
+    }
+
+    private static List<IndexTermShape> binaryAscendingTerms(
+            List<String> columns) {
+        List<IndexTermShape> terms = new ArrayList<>();
+        for (int sequence = 0; sequence < columns.size(); sequence++) {
+            String column = columns.get(sequence);
+            terms.add(new IndexTermShape(
+                    sequence,
+                    columnOrdinal(column),
+                    column,
+                    0,
+                    "BINARY",
+                    1));
+        }
+        terms.add(new IndexTermShape(
+                columns.size(), -1, null, 0, "BINARY", 0));
+        return List.copyOf(terms);
+    }
+
+    private static List<IndexTermShape> withCollation(
+            List<IndexTermShape> source,
+            String column,
+            String collation) {
+        List<IndexTermShape> changed = new ArrayList<>();
+        boolean found = false;
+        for (IndexTermShape term : source) {
+            if (term.key() == 1 && column.equals(term.columnName())) {
+                changed.add(new IndexTermShape(
+                        term.sequence(),
+                        term.columnId(),
+                        term.columnName(),
+                        term.descending(),
+                        collation,
+                        term.key()));
+                found = true;
+            } else {
+                changed.add(term);
+            }
+        }
+        require(found, "The collation oracle named an absent index key");
+        return List.copyOf(changed);
+    }
+
+    private static List<IndexTermShape> withDescending(
+            List<IndexTermShape> source, String column) {
+        List<IndexTermShape> changed = new ArrayList<>();
+        boolean found = false;
+        for (IndexTermShape term : source) {
+            if (term.key() == 1 && column.equals(term.columnName())) {
+                changed.add(new IndexTermShape(
+                        term.sequence(),
+                        term.columnId(),
+                        term.columnName(),
+                        1,
+                        term.collation(),
+                        term.key()));
+                found = true;
+            } else {
+                changed.add(term);
+            }
+        }
+        require(found, "The descending-order oracle named an absent index key");
+        return List.copyOf(changed);
+    }
+
+    private static int columnOrdinal(String column) {
+        return switch (column) {
+            case "principal_id" -> 0;
+            case "permission_scope", "group_id" -> 1;
+            case "permission" -> 2;
+            default -> throw new AssertionError(
+                    "Unknown current Group-grant index column: " + column);
+        };
+    }
+
     private static List<IndexShape> readIndexes(Path file) throws SQLException {
         List<IndexShape> indexes = new ArrayList<>();
         try (Connection connection = open(file);
@@ -1684,6 +2016,7 @@ final class SqliteGroupPermissionGrantMigrationHarness implements AutoCloseable 
                         results.getString("origin"),
                         results.getInt("partial"),
                         readIndexColumns(connection, name),
+                        readIndexTerms(connection, name),
                         schemaSql(connection, "index", name)));
             }
         }
@@ -1702,6 +2035,26 @@ final class SqliteGroupPermissionGrantMigrationHarness implements AutoCloseable 
             }
         }
         return List.copyOf(columns);
+    }
+
+    private static List<IndexTermShape> readIndexTerms(
+            Connection connection, String indexName) throws SQLException {
+        List<IndexTermShape> terms = new ArrayList<>();
+        try (Statement statement = connection.createStatement();
+                ResultSet results = statement.executeQuery(
+                        "PRAGMA index_xinfo('"
+                                + indexName.replace("'", "''") + "')")) {
+            while (results.next()) {
+                terms.add(new IndexTermShape(
+                        results.getInt("seqno"),
+                        results.getInt("cid"),
+                        results.getString("name"),
+                        results.getInt("desc"),
+                        results.getString("coll"),
+                        results.getInt("key")));
+            }
+        }
+        return List.copyOf(terms);
     }
 
     private static String tableSql(Path file, String table) throws SQLException {
@@ -2211,7 +2564,17 @@ final class SqliteGroupPermissionGrantMigrationHarness implements AutoCloseable 
             String origin,
             int partial,
             List<String> columns,
+            List<IndexTermShape> terms,
             String sql) {
+    }
+
+    private record IndexTermShape(
+            int sequence,
+            int columnId,
+            String columnName,
+            int descending,
+            String collation,
+            int key) {
     }
 
     private record LegacyGrant(

@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "requirementId": "REQ-SQLITE-013",
+  "findingId": "RQR-REQ-SQLITE-013-SCHEMA-001",
+  "result": "PASS",
+  "oracleKind": "SQLITE_RUNTIME_METADATA",
+  "metadataApi": "PRAGMA index_xinfo",
+  "sourceEvidence": {
+    "productionPath": "namespace-catalog-reactive-infrastructure/src/main/java/works/magrathea/git/namespace/catalog/infrastructure/SqliteCurrentGroupPermissionGrantSchema.java",
+    "productionSha256": "b91891d338e3a4208028d202d3923def5e2ac40c447ecc416af28df8419d8380",
+    "productionMetadataQueryLine": 464,
+    "productionExactTermValidatorLine": 409,
+    "acceptanceHarnessPath": "acceptance-tests/src/test/java/works/magrathea/git/reqsqlite013/acceptance/SqliteGroupPermissionGrantMigrationHarness.java",
+    "acceptanceHarnessSha256": "56c1ddd75b39650e1bb0103c06df2a9de6e3171e82c92349a6b4a1e4f07744ff",
+    "acceptanceMetadataQueryLine": 2045,
+    "fixtureMetadataOracleLine": 1838,
+    "sourceStringOnlyOracle": false
+  },
+  "exactAdmissionRule": {
+    "appliesTo": [
+      "exact legacy implicit primary-key index",
+      "exact legacy explicit lookup index",
+      "exact stable implicit primary-key index",
+      "exact stable explicit lookup index",
+      "idempotent exact stable replay"
+    ],
+    "keyTerms": {
+      "exactExpectedColumnOrder": true,
+      "collation": "BINARY",
+      "descendingFlag": 0,
+      "keyFlag": 1,
+      "expressionKeyAllowed": false,
+      "expectedColumnIdRequired": true
+    },
+    "onlyToleratedNonKeyTerm": {
+      "kind": "SQLite rowid auxiliary metadata",
+      "position": "after all three key terms",
+      "columnId": -1,
+      "columnName": null,
+      "collation": "BINARY",
+      "descendingFlag": 0,
+      "keyFlag": 0
+    },
+    "explicitLookup": {
+      "unique": false,
+      "partial": false,
+      "existingExactNameOrderAndSqlCheckRetained": true
+    }
+  },
+  "addedMalformedFixtures": [
+    "legacy principal collation",
+    "legacy scope collation",
+    "legacy descending primary key",
+    "stable principal collation",
+    "stable GroupId collation",
+    "stable descending primary key",
+    "stable lookup collation",
+    "stable descending lookup"
+  ],
+  "greenFixtureEvidence": {
+    "addedFixturesConstructedAndMetadataVerified": 8,
+    "totalIndependentFixtures": 28,
+    "typedSafeFailures": 28,
+    "safeCategoryMatches": 28,
+    "safeMessageMatches": 28,
+    "completeRollbackProofs": 28,
+    "retainedPartialStableCopies": 0,
+    "retainedNewMigrationObjects": 0,
+    "fallbackMappings": 0,
+    "retries": 0
+  },
+  "rollbackOracle": {
+    "snapshotIncludes": [
+      "byte-for-byte table SQL",
+      "ordered tuples",
+      "table_xinfo columns and primary-key ordinals",
+      "foreign-key metadata",
+      "index_list metadata",
+      "index_info ordered columns",
+      "index_xinfo key, collation, descending, expression, and auxiliary-rowid metadata",
+      "index SQL",
+      "Group rows",
+      "unrelated SQLite authorities",
+      "hosted Git bytes"
+    ],
+    "comparison": "Exact pre-attempt and post-failure snapshot equality for every independent fixture"
+  },
+  "positivePaths": {
+    "legacyFiveTupleMigration": "PASS",
+    "freshStableInitialization": "PASS",
+    "emptyLegacyMigration": "PASS",
+    "stableOnlyCurrentWritesAndQueries": "PASS",
+    "idempotentStableReplay": "PASS_WITH_ZERO_TUPLE_CHANGING_DML",
+    "nearestInheritedRead": "PASS",
+    "compatibilityRouteResolution": "PASS_EXACTLY_ONCE",
+    "repositoryDetailDirectFirst": "PASS"
+  }
+}
