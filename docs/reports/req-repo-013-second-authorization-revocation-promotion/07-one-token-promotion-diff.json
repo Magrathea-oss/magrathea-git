@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "requirementId": "REQ-REPO-013",
+  "evidenceClass": "PROMOTION_ONLY_DIFF_PROOF",
+  "result": "PASS",
+  "transitionGate": {
+    "commit": "26822883adc9065cac4f27a692ff5de10e57a4fe",
+    "tree": "b504024359b4bdd8d54b996b60d85be04ef9d66b"
+  },
+  "promotion": {
+    "commit": "77d2de24fb116df463b2026ef5d8e1c3e0a9122e",
+    "tree": "29b3dfc379f255bc1a1e0c865eb3e2f3467a6550"
+  },
+  "changedPaths": [
+    "src/test/resources/features/repository-creation-and-browsing.feature"
+  ],
+  "changedPathCount": 1,
+  "insertions": 1,
+  "deletions": 1,
+  "oldFeatureSha256": "e1ddbccb5a118460d5be79c382333535b522bb339680759577f1a09bb9ce953e",
+  "newFeatureSha256": "bb55e06435951e0c81faecfde3ea422d42b93bd6c800f0e4199a7d00f1941dbd",
+  "oldFeatureGitBlob": "c8ed013a2aae04a2d3c84a3b167ff73e981a2d0a",
+  "newFeatureGitBlob": "f469044cb083a65387848b7494dcac8e3cd49b7a",
+  "oldStatusToken": "@not-implemented",
+  "newStatusToken": "@implemented-and-validated",
+  "replacementCount": 1,
+  "allOtherFeatureCharactersRetained": true,
+  "oldScenarioBlockSha256": "55cd6c27c9f8be467a30c2cae39e3d5c458e64a09bd2263571a2e9936b781985",
+  "newScenarioBlockSha256": "e4b410d06ea60b077943ec73284d6e03915f4c3dd4341eb3da5980b65cc00c21",
+  "productionPathChanges": 0,
+  "broaderStatusChanges": 0
+}

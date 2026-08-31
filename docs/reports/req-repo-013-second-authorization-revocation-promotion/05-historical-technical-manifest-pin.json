@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "requirementId": "REQ-REPO-013",
+  "evidenceClass": "HISTORICAL_TECHNICAL_MANIFEST_PIN",
+  "classification": "ALREADY_IMPLEMENTED_VALIDATION_ONLY",
+  "result": "PASS",
+  "path": "docs/reports/req-repo-013-second-authorization-revocation/manifest.json",
+  "sha256": "19da226ed4e6efd5e3b0a7d96a4c0efb8c63ee3ae0319f8cedc510c28a3b2c72",
+  "bundleCommit": "a55462d2a500bba4001b16457470340597a805fb",
+  "bundleTree": "bd0dcb215ff38f4fbf6df81d562f44ddb33696ea",
+  "acceptanceCommit": "5b744f39dc9974469fb7da993aa50be18b3a07d0",
+  "acceptanceTree": "9f8d17a693ef5c2183b57bae169d797e85fea864",
+  "historicalDeclaredStatus": "not-implemented",
+  "historicalFeatureSha256": "e1ddbccb5a118460d5be79c382333535b522bb339680759577f1a09bb9ce953e",
+  "historicalScenarioBlockSha256": "55cd6c27c9f8be467a30c2cae39e3d5c458e64a09bd2263571a2e9936b781985",
+  "historicalHarnessSha256": "6881fe78ee48750242723f4f6ba83b7a790488273184fef6d0d5682f701a6f09",
+  "validatorRerunAgainstPromotedSource": false,
+  "pinMethod": "Exact current manifest bytes are SHA-256 pinned without executing the historical validator against later promoted source.",
+  "rewrittenByPromotion": false
+}

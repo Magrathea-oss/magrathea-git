@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "requirementId": "REQ-REPO-013",
+  "classification": "ALREADY_IMPLEMENTED_VALIDATION_ONLY",
+  "result": "PASS",
+  "manifestScope": "SHA-256, exact-byte, and LF-line inventory for the sanitized REQ-REPO-013 promotion-only acceptance bundle.",
+  "algorithms": {
+    "digest": "SHA-256",
+    "bytes": "exact file length",
+    "lfLines": "count of LF bytes"
+  },
+  "excludedSelfReferentialFiles": [
+    "manifest.json",
+    "manifest-validation-1.json",
+    "manifest-validation-2.json"
+  ],
+  "entries": [
+    {
+      "path": "01-focused-req-repo-013.log",
+      "sha256": "d77eb2b05c00854171ba4dd3acdfdf873407874b134b11fea2d49e9292c2e241",
+      "bytes": 50156,
+      "lfLines": 159
+    },
+    {
+      "path": "02-reactor-test-compile.log",
+      "sha256": "351fbbdfee9d1b2b3cc50b441bd6a03ba6b0525469c6de4c394a5a92d8408342",
+      "bytes": 1751,
+      "lfLines": 35
+    },
+    {
+      "path": "03-official-inventory.json",
+      "sha256": "9d8c7d3db56403ade89b6f640b4ea3f88e0dabc36472c2fbdf27991bad9ff861",
+      "bytes": 1641,
+      "lfLines": 47
+    },
+    {
+      "path": "04-downgrade-mutation-probe.json",
+      "sha256": "2ee95457e9068c0a0169434b0b99873c89575185be34565c86f7c3f0e5a37c84",
+      "bytes": 700,
+      "lfLines": 20
+    },
+    {
+      "path": "05-historical-technical-manifest-pin.json",
+      "sha256": "9b7cc7067e4cbf521c42d7ea7c13877b00744f0e313b9eba4aef7ee90deb2286",
+      "bytes": 1179,
+      "lfLines": 20
+    },
+    {
+      "path": "06-historical-coverage-manifest-pin.json",
+      "sha256": "33d02ec9dbfaebd7a98c8ec2e2601b2f050e0a959ab1255c933ff713a07b7999",
+      "bytes": 1185,
+      "lfLines": 21
+    },
+    {
+      "path": "07-one-token-promotion-diff.json",
+      "sha256": "593b295020db8dd4d8d739b452e5311b7df103bbef57aefb5b344efedda8b721",
+      "bytes": 1290,
+      "lfLines": 32
+    },
+    {
+      "path": "08-pending-documentation-boundary.json",
+      "sha256": "7addae1e09d456e92039b0c038e23064bd6d05f7adf1f4f53688eacb47971ada",
+      "bytes": 3082,
+      "lfLines": 84
+    },
+    {
+      "path": "README.md",
+      "sha256": "6a0568d9f7994130e9ef8c88bfb5c1c64a5adbbdd2c7c9152f99f224ddc8ecb8",
+      "bytes": 8951,
+      "lfLines": 102
+    },
+    {
+      "path": "promotion-receipt.json",
+      "sha256": "26004317579e96e679468b3bb20b2048a8ce7879962b75f3a5aaf78ae18cb0a7",
+      "bytes": 13578,
+      "lfLines": 292
+    },
+    {
+      "path": "sanitization-report.json",
+      "sha256": "5e0c14cddc5d77436d0fba39750538e3b52fbc37d2b9124f0b2a40e822d05d86",
+      "bytes": 2717,
+      "lfLines": 84
+    },
+    {
+      "path": "validate-manifest.py",
+      "sha256": "c5eb8610f348fdb04b7e61e6b76272d5f6105c3fd74d6e4f64a8862206eded0d",
+      "bytes": 40482,
+      "lfLines": 862
+    }
+  ],
+  "datasetRecordingRequested": false,
+  "datasetWriterStatus": "NOT_APPLICABLE_STORY_DRIVEN"
+}

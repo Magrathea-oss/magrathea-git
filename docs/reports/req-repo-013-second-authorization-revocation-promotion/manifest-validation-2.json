@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "requirementId": "REQ-REPO-013",
+  "classification": "ALREADY_IMPLEMENTED_VALIDATION_ONLY",
+  "result": "PASS",
+  "manifestSha256": "c0f7dbb60f1f316976c823c27da1c158d3662b49f5bbb39d903c71d08af1ac71",
+  "payloadEntries": 12,
+  "promotionCommit": "77d2de24fb116df463b2026ef5d8e1c3e0a9122e",
+  "promotionTree": "29b3dfc379f255bc1a1e0c865eb3e2f3467a6550",
+  "sealCommit": "54e548210f1a13d7db9dd8b8e2e1b9a78f1bd238",
+  "sealTree": "2c0365186dab8018a2c7bbcbbedc0d0294cccdb2",
+  "checks": {
+    "payloadIntegrity": "PASS",
+    "sourceAndGitBoundary": "PASS",
+    "semanticEvidence": "PASS",
+    "historicalPins": "PASS",
+    "documentationBoundary": "PASS",
+    "sanitization": "PASS",
+    "datasetBoundary": "PASS"
+  },
+  "findingCount": 0,
+  "findings": []
+}

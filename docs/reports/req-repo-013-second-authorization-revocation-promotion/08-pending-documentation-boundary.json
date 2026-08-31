@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "requirementId": "REQ-REPO-013",
+  "evidenceClass": "PENDING_FINAL_DOCUMENTATION_BOUNDARY",
+  "result": "PENDING",
+  "sourceOfTruth": {
+    "featurePath": "src/test/resources/features/repository-creation-and-browsing.feature",
+    "featureSha256": "bb55e06435951e0c81faecfde3ea422d42b93bd6c800f0e4199a7d00f1941dbd",
+    "declaredStatus": "implemented-and-validated",
+    "officialStatusTotals": {
+      "implemented-and-validated": 118,
+      "implemented-not-e2e-validated": 5,
+      "partial": 8,
+      "config-only": 0,
+      "placeholder": 1,
+      "absent": 0,
+      "not-implemented": 16,
+      "needs-review": 0
+    }
+  },
+  "pendingArtifacts": [
+    {
+      "path": "src/test/resources/features/README.md",
+      "sha256": "d4a860c5111daa42793fb133335dc4a7f5c68c38121751a09e4d95583a6f71ba",
+      "currentRecordedStatus": "not-implemented",
+      "currentRecordedImplementedAndValidated": 117,
+      "currentRecordedNotImplemented": 17,
+      "reconciliationStatus": "PENDING"
+    },
+    {
+      "path": "docs/arc42/appendix-requirements.adoc",
+      "sha256": "3e95244ffa28f03c25dc659e89b40b54b71763ae3339b5314c9fe470c700d1f2",
+      "currentRecordedStatus": "not-implemented",
+      "currentRecordedImplementedAndValidated": 117,
+      "currentRecordedNotImplemented": 17,
+      "reconciliationStatus": "PENDING"
+    },
+    {
+      "path": "docs/arc42/index.adoc",
+      "sha256": "e0c466d63e87e46fb51b6f2998c0fe93f5d539b3dca541fb4557dec3e086f72d",
+      "currentRecordedStatus": "not-implemented",
+      "currentRecordedImplementedAndValidated": 117,
+      "currentRecordedNotImplemented": 17,
+      "reconciliationStatus": "PENDING"
+    },
+    {
+      "path": "docs/arc42/10-quality-requirements.adoc",
+      "sha256": "369536d735df5c1d249dfb49dd9121fdea7803c879e0cdb243d7ae7410c449d6",
+      "currentRecordedStatus": "not-implemented",
+      "reconciliationStatus": "PENDING"
+    },
+    {
+      "path": "docs/arc42/11-risks-and-technical-debt.adoc",
+      "sha256": "329417690b41c9b4f5f2b55ba5f16056b65561ca5c76b80fda3c06959401eb50",
+      "currentRecordedStatus": "not-implemented",
+      "reconciliationStatus": "PENDING"
+    },
+    {
+      "path": "docs/arc42/12-glossary.adoc",
+      "sha256": "f79a0f7ce03af21f6a28f8fe67e2893b55aca1a80aaaacbae2b4e29a2dc75f19",
+      "currentRecordedStatus": "not-implemented",
+      "reconciliationStatus": "PENDING"
+    },
+    {
+      "path": "docs/c4/workspace.dsl",
+      "sha256": "eaee62fa90f74e23403159293f1803379c84516b14f7a0bfa48245107e1692d5",
+      "currentView": "ScheduledVanillaReconciliationSecondAuthorizationRevocation",
+      "reconciliationStatus": "PENDING_ARC42_C4_REVIEW"
+    },
+    {
+      "path": "README.md",
+      "sha256": "8b8459c44461cc3cabf7d9a1062ab60bf2ba6dc9117cdbfaf39d6855b21b8dc4",
+      "reconciliationStatus": "PENDING_REVIEW_IF_HEADLINE_STATUS_OR_LINKS_REQUIRE_CHANGE"
+    }
+  ],
+  "owners": [
+    "arc42",
+    "c4model"
+  ],
+  "modifiedByThisTask": false,
+  "finalIndependentSameRevisionReview": "PENDING",
+  "completionClaimed": false,
+  "releaseClaimed": false
+}

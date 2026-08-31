@@ -1,0 +1,292 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "REQ-REPO-013-PROMOTION-ACCEPTANCE-54E5482",
+  "requirementId": "REQ-REPO-013",
+  "evidenceClass": "PROMOTION_ONLY_ACCEPTANCE_EVIDENCE",
+  "classification": "ALREADY_IMPLEMENTED_VALIDATION_ONLY",
+  "result": "PASS",
+  "resultBoundary": "This receipt seals the authorized REQ-REPO-013 status promotion and its current acceptance gate. It is not final requirements-quality approval, requirement completion, ADR-0017 completion, release approval, deployment evidence, or a new coverage claim.",
+  "taskAdmission": {
+    "commit": "77d2de24fb116df463b2026ef5d8e1c3e0a9122e",
+    "tree": "29b3dfc379f255bc1a1e0c865eb3e2f3467a6550",
+    "cleanAtAdmission": true,
+    "targetDirectoryAbsentAtAdmission": true,
+    "trackedTargetReferencesAtAdmission": 0,
+    "cleanGoalRun": false
+  },
+  "immutableBaseline": {
+    "id": "BL-REPOSITORY-RECONCILIATION-SECOND-AUTHORIZATION-REVOCATION-v1",
+    "path": "docs/baseline-repository-reconciliation-second-authorization-revocation-receipt.md",
+    "sha256": "f36a095c340efcf3e02aa75aa46cc166801b1a1b1c7a2b90880488d74d6bf838"
+  },
+  "preEditAdmissionVerification": [
+    {
+      "id": "reactor-test-compile",
+      "command": "./mvnw -q test-compile",
+      "exitCode": 0,
+      "result": "PASS",
+      "rawCaptureSha256": "581439feb471b0804b3f9bd87d987aa7d9ed84ce8d59177c03b0a22950cc7d56"
+    },
+    {
+      "id": "focused-req-repo-013",
+      "command": "./mvnw -q -pl acceptance-tests -am -Dtest=ReqRepo013AcceptanceTest -Dsurefire.failIfNoSpecifiedTests=false test",
+      "exitCode": 0,
+      "result": "PASS",
+      "scenarios": 1,
+      "passedScenarios": 1,
+      "executedStepsIncludingAfterHook": 60,
+      "passedSteps": 60,
+      "rawCaptureSha256": "05bd5acd5ad4a93f509812e91853864f9f6cf836cccb96addc260132650b0704"
+    }
+  ],
+  "promotionSealRedEvidence": {
+    "classification": "MEANINGFUL_ACCEPTANCE_GATE_RED",
+    "executionCommit": "77d2de24fb116df463b2026ef5d8e1c3e0a9122e",
+    "executionTree": "29b3dfc379f255bc1a1e0c865eb3e2f3467a6550",
+    "predicate": "isAuthorizedScenarioBlock",
+    "canonicalGateAccepted": true,
+    "byteIdenticalDowngradeGateAccepted": true,
+    "expectedResult": "FAIL",
+    "exitCode": 1,
+    "rawCaptureSha256": "c67d3d72de3656dda7f33ac9738fa437e3dcc453a236fbdb80fc989144e16c46",
+    "meaning": "Before the seal edit, the transition harness still accepted the historical not-implemented tag/block pair. The promoted-only downgrade-rejection requirement therefore failed without changing tracked source."
+  },
+  "reviewBoundary": {
+    "independentPrePromotionVerdict": {
+      "result": "PASS",
+      "source": "DELEGATED_INPUT",
+      "selfIssuedByThisAgent": false,
+      "reviewArtifactSuppliedToThisAgent": false,
+      "reviewedCommit": "cd32c1addbc91ffb70e429a628e4ce2b63570309",
+      "reviewedTree": "eb51a864e02dfb58e800144796fe9164c358eb43",
+      "authority": "Authorized the bounded REQ-REPO-013 promotion only; it did not authorize completion, ADR-0017 completion, or release."
+    },
+    "finalSameRevisionReview": {
+      "status": "PENDING",
+      "owner": "requirements-quality-reviewer",
+      "requiredRevision": "FINAL_DOCUMENTATION_RECONCILED_COMMITTED_REVISION",
+      "completionStatus": "WITHHELD"
+    }
+  },
+  "transitionGateBoundary": {
+    "commit": "26822883adc9065cac4f27a692ff5de10e57a4fe",
+    "tree": "b504024359b4bdd8d54b996b60d85be04ef9d66b",
+    "parentCommit": "cd32c1addbc91ffb70e429a628e4ce2b63570309",
+    "historicalTagAndBlockAcceptedAtThatBoundary": true,
+    "historicalScenarioBlockSha256": "55cd6c27c9f8be467a30c2cae39e3d5c458e64a09bd2263571a2e9936b781985",
+    "authorizedPromotedTagAndBlockAcceptedAtThatBoundary": true,
+    "promotedScenarioBlockSha256": "e4b410d06ea60b077943ec73284d6e03915f4c3dd4341eb3da5980b65cc00c21",
+    "requiredSourceSteps": 59
+  },
+  "promotionBoundary": {
+    "commit": "77d2de24fb116df463b2026ef5d8e1c3e0a9122e",
+    "tree": "29b3dfc379f255bc1a1e0c865eb3e2f3467a6550",
+    "parentCommit": "26822883adc9065cac4f27a692ff5de10e57a4fe",
+    "changedPaths": [
+      "src/test/resources/features/repository-creation-and-browsing.feature"
+    ],
+    "changedPathCount": 1,
+    "insertions": 1,
+    "deletions": 1,
+    "oldStatusToken": "@not-implemented",
+    "newStatusToken": "@implemented-and-validated",
+    "replacementCount": 1,
+    "allOtherFeatureCharactersRetained": true,
+    "productionPathChanges": 0,
+    "broaderStatusChanges": 0,
+    "proof": "07-one-token-promotion-diff.json"
+  },
+  "sealBoundary": {
+    "commit": "54e548210f1a13d7db9dd8b8e2e1b9a78f1bd238",
+    "tree": "2c0365186dab8018a2c7bbcbbedc0d0294cccdb2",
+    "parentCommit": "77d2de24fb116df463b2026ef5d8e1c3e0a9122e",
+    "commitMessage": "test(acceptance): seal REQ-REPO-013 promotion",
+    "changedPaths": [
+      "acceptance-tests/src/test/java/works/magrathea/git/reqrepo013/acceptance/SecondAuthorizationRevocationReconciliationHarness.java"
+    ],
+    "changedPathCount": 1,
+    "insertions": 45,
+    "deletions": 45,
+    "preEditHarnessSha256": "de22b4d37f34850cc2b04c5e0465b7ad161c73e34e7ab1538ec7df1d61dd2bd8",
+    "postEditHarnessSha256": "5a7871f8327482cd856ba5a8b546527431c6ccbf3325c116d7c9aee6ca19057c",
+    "postEditHarnessGitBlob": "8e741ebca979a0c5eb0ee73b9d9f55286ec98605",
+    "historicalTagOrHashAcceptanceRemoved": true,
+    "exactPromotedTagRequired": true,
+    "exactPromotedBlockSha256Required": true,
+    "exactSourceStepCountRequired": 59,
+    "dynamicScopedExtractionRetained": true,
+    "inMemoryMismatchAndInsideChangeRejectionRetained": true,
+    "outsideBlockChangeIndependenceRetained": true,
+    "productionPathChanges": 0
+  },
+  "currentRequirementSource": {
+    "featurePath": "src/test/resources/features/repository-creation-and-browsing.feature",
+    "featureSha256": "bb55e06435951e0c81faecfde3ea422d42b93bd6c800f0e4199a7d00f1941dbd",
+    "featureGitBlob": "f469044cb083a65387848b7494dcac8e3cd49b7a",
+    "requirementTagLine": "@REQ-REPO-013 @functional-requirement @non-functional-requirement @implemented-and-validated",
+    "scenarioTitle": "Deny scheduled VANILLA recovery when current creation authority is revoked after real JGit verification",
+    "requirementOccurrences": 1,
+    "concreteCases": 1,
+    "sourceSteps": 59,
+    "executedStepsIncludingAfterHook": 60,
+    "scopedBlockSha256": "e4b410d06ea60b077943ec73284d6e03915f4c3dd4341eb3da5980b65cc00c21",
+    "wholeFeaturePinnedByAcceptanceHarness": false,
+    "promotionReportUsedAsAcceptanceDependency": false
+  },
+  "pinnedHistoricalEvidence": {
+    "technicalManifest": {
+      "path": "docs/reports/req-repo-013-second-authorization-revocation/manifest.json",
+      "sha256": "19da226ed4e6efd5e3b0a7d96a4c0efb8c63ee3ae0319f8cedc510c28a3b2c72",
+      "pinReceipt": "05-historical-technical-manifest-pin.json",
+      "historicalStatusRetained": "not-implemented",
+      "validatorRerunAgainstPromotedSource": false,
+      "rewrittenByPromotion": false
+    },
+    "coverageManifest": {
+      "path": "docs/reports/req-repo-013-second-authorization-revocation-coverage/manifest.json",
+      "sha256": "ad61adadc17f6b064e4986753d3793b25ba979319b15cae8cc6432bb50527225",
+      "historicalResult": "PASS_WITH_GAPS",
+      "pinReceipt": "06-historical-coverage-manifest-pin.json",
+      "historicalStatusRetained": "not-implemented",
+      "coverageRerunByPromotionTask": false,
+      "validatorRerunAgainstPromotedSource": false,
+      "rewrittenByPromotion": false
+    },
+    "boundaryReason": "Historical validators bind their original feature and acceptance-source hashes. This promotion bundle pins those immutable manifests separately and does not rerun them or coverage against later promoted source."
+  },
+  "verification": [
+    {
+      "sequence": 1,
+      "id": "focused-req-repo-013",
+      "command": "./mvnw -q -pl acceptance-tests -am -Dtest=ReqRepo013AcceptanceTest -Dsurefire.failIfNoSpecifiedTests=false test",
+      "executionCommit": "54e548210f1a13d7db9dd8b8e2e1b9a78f1bd238",
+      "executionTree": "2c0365186dab8018a2c7bbcbbedc0d0294cccdb2",
+      "exitCode": 0,
+      "result": "PASS",
+      "output": "01-focused-req-repo-013.log",
+      "outputSha256": "d77eb2b05c00854171ba4dd3acdfdf873407874b134b11fea2d49e9292c2e241",
+      "scenarios": 1,
+      "passedScenarios": 1,
+      "steps": 60,
+      "passedSteps": 60,
+      "undefinedSteps": 0
+    },
+    {
+      "sequence": 2,
+      "id": "reactor-test-compile",
+      "command": "./mvnw -q test-compile",
+      "executionCommit": "54e548210f1a13d7db9dd8b8e2e1b9a78f1bd238",
+      "executionTree": "2c0365186dab8018a2c7bbcbbedc0d0294cccdb2",
+      "exitCode": 0,
+      "result": "PASS",
+      "output": "02-reactor-test-compile.log",
+      "outputSha256": "351fbbdfee9d1b2b3cc50b441bd6a03ba6b0525469c6de4c394a5a92d8408342",
+      "reactorProjects": 26,
+      "moduleCountBasis": "one root reactor project plus 25 declared modules"
+    },
+    {
+      "sequence": 3,
+      "id": "official-gherkin-inventory",
+      "commandProfile": "io.cucumber:gherkin:36.1.0 AST parse over every sorted direct canonical feature",
+      "executionCommit": "54e548210f1a13d7db9dd8b8e2e1b9a78f1bd238",
+      "executionTree": "2c0365186dab8018a2c7bbcbbedc0d0294cccdb2",
+      "exitCode": 0,
+      "result": "PASS",
+      "output": "03-official-inventory.json",
+      "outputSha256": "9d8c7d3db56403ade89b6f640b4ea3f88e0dabc36472c2fbdf27991bad9ff861"
+    },
+    {
+      "sequence": 4,
+      "id": "direct-in-memory-status-downgrade-probe",
+      "commandProfile": "Invoke the compiled package-visible REQ-REPO-013 promoted-block predicate on the exact current dynamically scoped block and on an in-memory copy changing only the tag-line status token to @not-implemented.",
+      "executionCommit": "54e548210f1a13d7db9dd8b8e2e1b9a78f1bd238",
+      "executionTree": "2c0365186dab8018a2c7bbcbbedc0d0294cccdb2",
+      "exitCode": 0,
+      "result": "PASS",
+      "output": "04-downgrade-mutation-probe.json",
+      "outputSha256": "2ee95457e9068c0a0169434b0b99873c89575185be34565c86f7c3f0e5a37c84",
+      "canonicalGateAccepted": true,
+      "downgradedGateRejected": true,
+      "trackedFilesWritten": false
+    }
+  ],
+  "officialInventory": {
+    "features": 21,
+    "uniqueRequirements": 148,
+    "sourceSteps": 1995,
+    "concreteCases": 222,
+    "functionalTaggedRequirements": 135,
+    "nonFunctionalTaggedRequirements": 126,
+    "parseErrors": 0,
+    "inventoryViolations": 0,
+    "statuses": {
+      "implemented-and-validated": 118,
+      "implemented-not-e2e-validated": 5,
+      "partial": 8,
+      "config-only": 0,
+      "placeholder": 1,
+      "absent": 0,
+      "not-implemented": 16,
+      "needs-review": 0
+    }
+  },
+  "downgradeProof": {
+    "canonicalGateAccepted": true,
+    "canonicalScenarioBlockSha256": "e4b410d06ea60b077943ec73284d6e03915f4c3dd4341eb3da5980b65cc00c21",
+    "canonicalSourceSteps": 59,
+    "mutationFrom": "implemented-and-validated",
+    "mutationTo": "not-implemented",
+    "replacementCount": 1,
+    "allOtherCharactersRetained": true,
+    "downgradedScenarioBlockSha256": "55cd6c27c9f8be467a30c2cae39e3d5c458e64a09bd2263571a2e9936b781985",
+    "downgradedGateAccepted": false,
+    "downgradedGateRejected": true
+  },
+  "durableBoundaryClassification": {
+    "identityAndAccessCurrentGrant": "CURRENT_STATE_REPOSITORY",
+    "repositoryAggregate": "CURRENT_STATE_REPOSITORY",
+    "stableSiblingReservation": "CURRENT_STATE_UNIQUENESS_REPOSITORY",
+    "directRepositoryGrants": "CURRENT_STATE_REPOSITORY",
+    "creationRecord": "WAL_IDEMPOTENCY_EXACT_RESULT_STORE",
+    "hostedObjectsAndRefs": "GIT_REPOSITORY_SERVICE_AUTHORITY",
+    "timersCountersLogsAndReceiptsAreRecoveryAuthority": false,
+    "newPersistencePatternIntroduced": false,
+    "newDomainBehaviorIntroduced": false
+  },
+  "documentationAndCompletionBoundary": {
+    "pendingBoundaryReceipt": "08-pending-documentation-boundary.json",
+    "featureIndexReconciliation": "PENDING",
+    "arc42Reconciliation": "PENDING",
+    "c4Reconciliation": "PENDING_ARC42_C4_REVIEW",
+    "finalIndependentReview": "PENDING",
+    "gherkinModifiedBySealOrEvidenceTask": false,
+    "productionModifiedBySealOrEvidenceTask": false,
+    "glueModifiedBySealOrEvidenceTask": false,
+    "featureIndexModifiedBySealOrEvidenceTask": false,
+    "arc42ModifiedBySealOrEvidenceTask": false,
+    "c4ModifiedBySealOrEvidenceTask": false,
+    "projectReadmeModifiedBySealOrEvidenceTask": false,
+    "pomModifiedBySealOrEvidenceTask": false,
+    "baselineModifiedBySealOrEvidenceTask": false,
+    "historicalEvidenceModifiedBySealOrEvidenceTask": false,
+    "completionClaimed": false,
+    "releaseClaimed": false
+  },
+  "implementationProvenance": {
+    "implementationPromptVersion": "bdd-java-story-driven-v6",
+    "workflowName": "bdd-java",
+    "toolRegistryStatus": "TOOL_REGISTRY_UNAVAILABLE",
+    "toolRegistryReason": "The delegation environment supplied no tool-registry fingerprint.",
+    "captureMode": "UNAVAILABLE",
+    "implementationTraceId": "UNAVAILABLE",
+    "implementationTraceReason": "Story-driven work has no persistent raw event stream in this delegation.",
+    "rawEventStreamLocation": "UNAVAILABLE",
+    "rawEventStreamReason": "Story-driven acceptance evidence is not a dataset trajectory.",
+    "baseCommit": "77d2de24fb116df463b2026ef5d8e1c3e0a9122e",
+    "baseTree": "29b3dfc379f255bc1a1e0c865eb3e2f3467a6550",
+    "finalAcceptanceCommit": "54e548210f1a13d7db9dd8b8e2e1b9a78f1bd238",
+    "finalAcceptanceTree": "2c0365186dab8018a2c7bbcbbedc0d0294cccdb2"
+  },
+  "datasetRecordingRequested": false,
+  "datasetWriterStatus": "NOT_APPLICABLE_STORY_DRIVEN"
+}

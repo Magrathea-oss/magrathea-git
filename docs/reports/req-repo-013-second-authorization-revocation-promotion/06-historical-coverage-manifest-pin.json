@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "requirementId": "REQ-REPO-013",
+  "evidenceClass": "HISTORICAL_COVERAGE_MANIFEST_PIN",
+  "classification": "ALREADY_IMPLEMENTED_VALIDATION_ONLY",
+  "historicalResult": "PASS_WITH_GAPS",
+  "result": "PASS",
+  "path": "docs/reports/req-repo-013-second-authorization-revocation-coverage/manifest.json",
+  "sha256": "ad61adadc17f6b064e4986753d3793b25ba979319b15cae8cc6432bb50527225",
+  "bundleCommit": "08ae7a758541181153ba2140dbf10fdd5daa418f",
+  "bundleTree": "523ebcb349fbfba3eb547a741514eb3c43938fe7",
+  "sourceCommit": "a55462d2a500bba4001b16457470340597a805fb",
+  "sourceTree": "bd0dcb215ff38f4fbf6df81d562f44ddb33696ea",
+  "historicalDeclaredStatus": "not-implemented",
+  "historicalFeatureSha256": "e1ddbccb5a118460d5be79c382333535b522bb339680759577f1a09bb9ce953e",
+  "historicalScenarioBlockSha256": "55cd6c27c9f8be467a30c2cae39e3d5c458e64a09bd2263571a2e9936b781985",
+  "coverageRerunByPromotionTask": false,
+  "validatorRerunAgainstPromotedSource": false,
+  "pinMethod": "Exact current manifest bytes are SHA-256 pinned without executing the historical validator or rerunning coverage against later promoted source.",
+  "rewrittenByPromotion": false
+}
