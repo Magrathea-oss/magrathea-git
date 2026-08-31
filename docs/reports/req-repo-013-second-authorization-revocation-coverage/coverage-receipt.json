@@ -1,0 +1,2313 @@
+{
+  "aggregateReport": {
+    "boundedSelectionWarning": "Counters describe all 39 committed domain javaspec specifications plus nine selected Cucumber runners; they are not project-wide completion or threshold evidence.",
+    "bundles": [
+      {
+        "classes": 10,
+        "module": "identity-access-domain"
+      },
+      {
+        "classes": 11,
+        "module": "identity-access-reactive-repository-application"
+      },
+      {
+        "classes": 24,
+        "module": "identity-access-reactive-application"
+      },
+      {
+        "classes": 24,
+        "module": "identity-access-reactive-infrastructure"
+      },
+      {
+        "classes": 15,
+        "module": "namespace-catalog-domain"
+      },
+      {
+        "classes": 52,
+        "module": "namespace-catalog-reactive-repository-application"
+      },
+      {
+        "classes": 89,
+        "module": "namespace-catalog-reactive-application"
+      },
+      {
+        "classes": 37,
+        "module": "namespace-catalog-reactive-infrastructure"
+      },
+      {
+        "classes": 0,
+        "module": "git-repository-domain"
+      },
+      {
+        "classes": 0,
+        "module": "git-repository-reactive-repository-application"
+      },
+      {
+        "classes": 58,
+        "module": "git-repository-reactive-application"
+      },
+      {
+        "classes": 11,
+        "module": "git-repository-reactive-infrastructure"
+      },
+      {
+        "classes": 189,
+        "module": "repository-governance-domain"
+      },
+      {
+        "classes": 217,
+        "module": "repository-governance-reactive-repository-application"
+      },
+      {
+        "classes": 137,
+        "module": "repository-governance-reactive-application"
+      },
+      {
+        "classes": 84,
+        "module": "repository-governance-reactive-infrastructure"
+      },
+      {
+        "classes": 7,
+        "module": "code-review-domain"
+      },
+      {
+        "classes": 18,
+        "module": "code-review-reactive-repository-application"
+      },
+      {
+        "classes": 14,
+        "module": "code-review-reactive-application"
+      },
+      {
+        "classes": 6,
+        "module": "code-review-reactive-infrastructure"
+      },
+      {
+        "classes": 25,
+        "module": "ssh-transport-reactive-application"
+      },
+      {
+        "classes": 32,
+        "module": "ssh-transport-reactive-infrastructure"
+      },
+      {
+        "classes": 25,
+        "module": "web-experience-adapter"
+      },
+      {
+        "classes": 43,
+        "module": "bootstrap-application"
+      }
+    ],
+    "counters": {
+      "branch": {
+        "covered": 1759,
+        "missed": 7579,
+        "percent": 18.84,
+        "total": 9338
+      },
+      "class": {
+        "covered": 361,
+        "missed": 544,
+        "percent": 39.89,
+        "total": 905
+      },
+      "complexity": {
+        "covered": 1784,
+        "missed": 7516,
+        "percent": 19.18,
+        "total": 9300
+      },
+      "instruction": {
+        "covered": 32093,
+        "missed": 89561,
+        "percent": 26.38,
+        "total": 121654
+      },
+      "line": {
+        "covered": 6790,
+        "missed": 18773,
+        "percent": 26.56,
+        "total": 25563
+      },
+      "method": {
+        "covered": 1285,
+        "missed": 3319,
+        "percent": 27.91,
+        "total": 4604
+      }
+    },
+    "crossModuleCorrelation": {
+      "cucumberExecutionDataModule": "acceptance-tests",
+      "dependentModulesObservedWithoutModuleLocalExec": [
+        "namespace-catalog-reactive-application",
+        "namespace-catalog-reactive-infrastructure",
+        "git-repository-reactive-infrastructure",
+        "bootstrap-application"
+      ],
+      "javaspecExecutionDataModules": [
+        "identity-access-domain",
+        "namespace-catalog-domain",
+        "repository-governance-domain",
+        "code-review-domain"
+      ],
+      "result": "PASS_WITH_KNOWN_CHILD_JVM_GAP",
+      "statement": "The aggregate report loaded all four domain javaspec exec files plus acceptance-tests exec data and analyzed dependent reactor classes exercised by Cucumber."
+    },
+    "executionData": [
+      {
+        "bytes": 57030,
+        "durable": false,
+        "lfLines": 63,
+        "observationOnly": true,
+        "path": "identity-access-domain/target/jacoco.exec",
+        "sha256": "16ec82fedeb1a36450e639e5705232f8bfeb6dadb75da0b3f799c9f3c629e385"
+      },
+      {
+        "bytes": 59974,
+        "durable": false,
+        "lfLines": 66,
+        "observationOnly": true,
+        "path": "namespace-catalog-domain/target/jacoco.exec",
+        "sha256": "1dd5aaf1db74ed0a30fa53f786ca55fed5b7c4c38f9e092208a6035fe8e0a1d3"
+      },
+      {
+        "bytes": 80399,
+        "durable": false,
+        "lfLines": 85,
+        "observationOnly": true,
+        "path": "repository-governance-domain/target/jacoco.exec",
+        "sha256": "3eb307c1b264cc0046b0a38bdba370025e09f7452ce0b06b9dd024623ac96143"
+      },
+      {
+        "bytes": 56464,
+        "durable": false,
+        "lfLines": 65,
+        "observationOnly": true,
+        "path": "code-review-domain/target/jacoco.exec",
+        "sha256": "c1e1c2a0c316065a3a373cdadc9faac062cec24514bcc9a496d52713f8899c1b"
+      },
+      {
+        "bytes": 368691,
+        "durable": false,
+        "lfLines": 330,
+        "observationOnly": true,
+        "path": "acceptance-tests/target/jacoco.exec",
+        "sha256": "439f819669591b31fe5caaa6f39c95b34e67ecb4855d0056d46abac39b6b20e9"
+      }
+    ],
+    "reports": [
+      {
+        "bytes": 20525,
+        "durable": false,
+        "lfLines": 0,
+        "observationOnly": true,
+        "path": "coverage-report/target/site/jacoco-aggregate/index.html",
+        "sha256": "6b9cf801a5946f3242238d3016611497e3ca2e6e47179fd205451d8aa03b48df"
+      },
+      {
+        "bytes": 3496728,
+        "durable": false,
+        "lfLines": 0,
+        "observationOnly": true,
+        "path": "coverage-report/target/site/jacoco-aggregate/jacoco.xml",
+        "sha256": "76b77cf5a6e01323052bee2af86383b8b38fbfa2cadbb438d2736ac881d3614b"
+      },
+      {
+        "bytes": 169592,
+        "durable": false,
+        "lfLines": 906,
+        "observationOnly": true,
+        "path": "coverage-report/target/site/jacoco-aggregate/jacoco.csv",
+        "sha256": "4590c4acd6677b6c8bb3f56723e6bef881d83424721c8abc76302cc8d848a102"
+      }
+    ],
+    "result": "PASS",
+    "tool": "JaCoCo 0.8.13"
+  },
+  "attempts": [
+    {
+      "aggregateReportGenerated": false,
+      "cleanGoalExecutions": 25,
+      "cleanInvocation": true,
+      "cucumber": {
+        "failure": {
+          "executionsFailed": 1,
+          "executionsPassed": 16,
+          "executionsSkipped": 33,
+          "message": "Cycle 1 did not freshly emit only the canonical key",
+          "runner": "ReqRepo012AcceptanceTest"
+        },
+        "reqRepo013": {
+          "executionsPassed": 60,
+          "scenariosPassed": 1
+        },
+        "scenariosFailed": 1,
+        "scenariosPassed": 8
+      },
+      "javaspec": {
+        "examplesPassed": 169,
+        "specificationClassesPassed": 39
+      },
+      "logPath": "00-clean-dual-bdd-aggregate-coverage-attempt-1-failed.log",
+      "mavenExit": 1,
+      "ordinal": 1,
+      "rawCaptureSha256": "1bf4bb4ce6af789ba529732becb40559fd3683754f1d3efbdda96a738dd0b302",
+      "reactor": {
+        "failure": 1,
+        "skipped": 1,
+        "success": 25,
+        "total": 27
+      },
+      "result": "BUILD_FAILURE",
+      "sanitizedLogSha256": "f0df5e28fe661208ccb23eb57fb49d29aab7a986e7beaf9af7423370b2386bf9",
+      "totalTime": "02:38 min"
+    },
+    {
+      "aggregateReportGenerated": true,
+      "cleanGoalExecutions": 26,
+      "cleanInvocation": true,
+      "logPath": "01-clean-dual-bdd-aggregate-coverage-attempt-2-passed.log",
+      "mavenExit": 0,
+      "ordinal": 2,
+      "rawCaptureSha256": "f32cb931de25de6ea7beb68ba45235c316a9b6b05cf101f34983aa92c03ddf7c",
+      "reactor": {
+        "failure": 0,
+        "skipped": 0,
+        "success": 27,
+        "total": 27
+      },
+      "result": "BUILD_SUCCESS",
+      "sanitizedLogSha256": "d50d549e12b1e3b100746d40dd9108d3f1fb7d661d9f7116d91f096638e6d216",
+      "surefireSelectedDiscovery": {
+        "errors": 0,
+        "failures": 0,
+        "skipped": 1251,
+        "tests": 1260
+      },
+      "totalTime": "01:59 min"
+    }
+  ],
+  "authorityBoundary": {
+    "acceptanceOrGherkinModified": false,
+    "arc42C4ReadmeModified": false,
+    "baselineId": "BL-REPOSITORY-RECONCILIATION-SECOND-AUTHORIZATION-REVOCATION-v1",
+    "baselineModified": false,
+    "baselineSha256": "f36a095c340efcf3e02aa75aa46cc166801b1a1b1c7a2b90880488d74d6bf838",
+    "declaredRequirementStatus": "not-implemented",
+    "pomOrCoverageConfigurationModified": false,
+    "productionModified": false,
+    "sourceCommit": "a55462d2a500bba4001b16457470340597a805fb",
+    "sourceTree": "bd0dcb215ff38f4fbf6df81d562f44ddb33696ea",
+    "technicalManifestPath": "docs/reports/req-repo-013-second-authorization-revocation/manifest.json",
+    "technicalManifestSha256": "19da226ed4e6efd5e3b0a7d96a4c0efb8c63ee3ae0319f8cedc510c28a3b2c72",
+    "technicalValidatorCommand": "python3 docs/reports/req-repo-013-second-authorization-revocation/validate-manifest.py",
+    "technicalValidatorOutputsByteIdentical": true,
+    "technicalValidatorRuns": [
+      {
+        "ordinal": 1,
+        "outputSha256": "1c09b5d90b5e0c7dd03eb223af7b0fc18277a200014930fd3af67692c474154e",
+        "result": "PASS"
+      },
+      {
+        "ordinal": 2,
+        "outputSha256": "1c09b5d90b5e0c7dd03eb223af7b0fc18277a200014930fd3af67692c474154e",
+        "result": "PASS"
+      }
+    ]
+  },
+  "authorizationPathCorrelation": {
+    "coverage": "OnlineVanillaRepositoryCompletionUseCase is 153/153 instructions, 2/2 branches, 29/29 lines, and 12/12 methods; lambda$authorize$2 is 2/2 branches.",
+    "limitation": "JaCoCo merges both invocations of the shared authorize(Intent) method; invocation ordinal comes from the correlated Cucumber evidence, not the branch counter alone.",
+    "semanticEvidence": "REQ-REPO-012 passes the first current-authorization revocation path; REQ-REPO-013 passes denial after real JGit verification at the second fresh query and a later cycle with both queries allowed."
+  },
+  "classification": "ALREADY_IMPLEMENTED_VALIDATION_ONLY",
+  "coverageCommand": "./mvnw clean verify -Pcoverage -Dtest=CanonicalExplanationEvidenceSpec,CanonicalExplanationHashSpec,CanonicalExplanationIdentifierSpec,CanonicalExplanationOrdinalSpec,CanonicalExplanationTextSpec,CanonicalExplanationValueSpec,CanonicalExplanationViewSpec,CompiledPolicySpec,DiffSpec,DirectRemoteIpAddressSpec,EvidenceSpec,ExternalSubjectKeySpec,GovernanceLimitSetSpec,GroupSpec,LocalLoginAttemptKeySpec,LocalLoginRollingLimiterSpec,NamespacePathSpec,NextSchemaCapabilityCompletenessSpec,ProfileFamilyContinuitySpec,ProfileSelectionSpec,PublicPrimitiveSpec,PullRequestCommentSpec,PullRequestIdSpec,PullRequestSpec,PullRequestStatusSpec,ReasonSpec,RepositoryIdSpec,RepositoryKindSpec,RepositoryNameSpec,RepositoryReadinessMismatchSpec,RepositoryReadinessVerificationSpec,RepositorySpec,RepositoryStateSpec,SemanticEquivalenceVerifierSpec,SemanticParityResultSpec,SemanticPolicyHashSpec,SemanticResultSpec,TransactionEffectSpec,TransactionGroupSpec,ReqRepo001AcceptanceTest,ReqRepo005AcceptanceTest,ReqRepo008AcceptanceTest,ReqRepo009AcceptanceTest,ReqRepo010AcceptanceTest,ReqRepo011AcceptanceTest,ReqRepo012AcceptanceTest,ReqRepo013AcceptanceTest,ReqSqlite013AcceptanceTest -Dsurefire.failIfNoSpecifiedTests=false -Dstyle.color=never",
+  "datasetRecordingRequested": false,
+  "datasetWriterStatus": "NOT_APPLICABLE_COVERAGE",
+  "honestGaps": [
+    "The first exact clean aggregate attempt failed only ReqRepo012AcceptanceTest at its cycle-1 canonical-key freshness assertion; REQ-REPO-013 itself passed 1 scenario and 60 executions. A second unchanged exact clean invocation passed all 27 projects, so the bundle is PASS_WITH_GAPS rather than an unqualified reproducibility claim.",
+    "REQ-REPO-009 launches child JVMs with a direct argument vector that has no JaCoCo javaagent and clears inherited environment; production work occurring only in those children is absent from aggregate execution data.",
+    "JaCoCo merges the two OnlineVanillaRepositoryCompletionUseCase authorization invocations; the first-versus-second gate attribution relies on the separately passing REQ-REPO-012 and REQ-REPO-013 Cucumber semantics.",
+    "CurrentStableGroupRepositoryCreationAuthorizationAcl misses only its blank-principal defensive branch in the selected run.",
+    "VanillaRepositoryStartupReconciliationLifecycle remains partial in constructor/input rejection, duplicate/foreign ready-event handling, subscriber terminal callbacks, and idempotent-close defenses despite full selected cycle/classification paths.",
+    "Sqlite current-query and completion collaborators retain duplicate-row, malformed-input, conditional-conflict, rollback/resource-failure, and other defensive gaps; success writes are fully covered but failure matrices are not.",
+    "LocalHostedRepositoryReadinessAcl misses the mismatched RepositoryId rejection, and LocalBareHostedRepositoryProvisioningAdapter retains symlink, incompatible/non-empty storage, and convenience-constructor gaps.",
+    "No direct hand-written JUnit behavior test or artificial percentage-only test was added."
+  ],
+  "requirementId": "REQ-REPO-013",
+  "result": "PASS_WITH_GAPS",
+  "schemaVersion": 1,
+  "sourceHashes": {
+    "acceptance-tests/pom.xml": "19eefb2ea16d16c51712d4c67402910909d979e653403ebcb126f4b2af3259c0",
+    "acceptance-tests/src/test/java/works/magrathea/git/acceptance/ReqRepo013AcceptanceTest.java": "448ad0912249fbc025cda0fff5b8c40440328312d313818f513db4f9f37299aa",
+    "acceptance-tests/src/test/java/works/magrathea/git/reqrepo009/acceptance/BoundedChildJvm.java": "ac3cec14c2ad16fb49eb382f35c1646bd67e85f21721eeb0dbf1aba4c391176f",
+    "acceptance-tests/src/test/java/works/magrathea/git/reqrepo013/acceptance/SecondAuthorizationRevocationReconciliationHarness.java": "6881fe78ee48750242723f4f6ba83b7a790488273184fef6d0d5682f701a6f09",
+    "acceptance-tests/src/test/java/works/magrathea/git/reqrepo013/acceptance/SecondAuthorizationRevocationReconciliationSteps.java": "a67d184349e10cf91233d1f41ac0c7d933b6554dd8e709a9989fa1872bf5deaf",
+    "bootstrap-application/src/main/java/works/magrathea/git/bootstrap/CurrentStableGroupRepositoryCreationAuthorizationAcl.java": "1e41f02cc0b425122d1b35b31c420ce8c30e59201643ae990f3f3de04a008728",
+    "bootstrap-application/src/main/java/works/magrathea/git/bootstrap/LocalHostedRepositoryReadinessAcl.java": "68b606e63d3192f21302b33197ab246f8d95c155680c219da99ca380fe449989",
+    "bootstrap-application/src/main/java/works/magrathea/git/bootstrap/VanillaRepositoryStartupReconciliationLifecycle.java": "49e4498e61942d9c5676134ffc759ecb8ccc64313cb74280cf242a57ff3cdc41",
+    "coverage-report/pom.xml": "a2380d2ecbf15e1d84fad05151b1b8d1a55a29c2e4b8e73148ba9b9769f9c54a",
+    "docs/baseline-repository-reconciliation-second-authorization-revocation-receipt.md": "f36a095c340efcf3e02aa75aa46cc166801b1a1b1c7a2b90880488d74d6bf838",
+    "docs/reports/req-repo-013-second-authorization-revocation/manifest.json": "19da226ed4e6efd5e3b0a7d96a4c0efb8c63ee3ae0319f8cedc510c28a3b2c72",
+    "git-repository-reactive-infrastructure/src/main/java/works/magrathea/git/git/repository/infrastructure/LocalBareHostedRepositoryProvisioningAdapter.java": "38412059b1c6d97176a0411260542422f2d53d88342eaf9c9431a6abbf164bec",
+    "namespace-catalog-reactive-application/src/main/java/works/magrathea/git/namespace/catalog/application/OnlineVanillaRepositoryCompletionUseCase.java": "d403c71940fff9bd303f4e70d642a8c946cc1676e3f02f5d25fbc6ea93a63284",
+    "namespace-catalog-reactive-infrastructure/src/main/java/works/magrathea/git/namespace/catalog/infrastructure/SqliteCurrentGroupPermissionAccess.java": "7f63baa673ac783e9fc01c865e60680f2c25197509d501985342a2cb259e8ed9",
+    "namespace-catalog-reactive-infrastructure/src/main/java/works/magrathea/git/namespace/catalog/infrastructure/SqliteNamespaceCatalogAdapter.java": "2d9333ea4cd8e5b4f884d1ad1c3307de342e79789b9795c0004d399574c53472",
+    "namespace-catalog-reactive-infrastructure/src/main/java/works/magrathea/git/namespace/catalog/infrastructure/SqliteOnlineVanillaRepositoryCompletionTransaction.java": "307754b3e26f5df06329fadc8aa19a4c21fe272cea8f916189e05559db3075ce",
+    "pom.xml": "6bd16f797bb767aea0a1679b337b91dcada2ff355e97e398ece53bc7ea7a3206",
+    "src/test/resources/features/repository-creation-and-browsing.feature": "e1ddbccb5a118460d5be79c382333535b522bb339680759577f1a09bb9ce953e"
+  },
+  "successfulTestEvidence": {
+    "cucumber": {
+      "passingExecutions": 377,
+      "reportEvidence": "Cucumber console output and Surefire XML from the same Maven invocation",
+      "reqRepo013": {
+        "passingExecutionsIncludingScopedHook": 60,
+        "scenarios": 1,
+        "sourceSteps": 59
+      },
+      "result": "PASS",
+      "runners": [
+        {
+          "passingExecutions": 9,
+          "requirement": "REQ-REPO-001",
+          "runner": "ReqRepo001AcceptanceTest",
+          "scenarios": 1
+        },
+        {
+          "passingExecutions": 24,
+          "requirement": "REQ-REPO-005",
+          "runner": "ReqRepo005AcceptanceTest",
+          "scenarios": 1
+        },
+        {
+          "passingExecutions": 37,
+          "requirement": "REQ-REPO-008",
+          "runner": "ReqRepo008AcceptanceTest",
+          "scenarios": 1
+        },
+        {
+          "passingExecutions": 40,
+          "requirement": "REQ-REPO-009",
+          "runner": "ReqRepo009AcceptanceTest",
+          "scenarios": 1
+        },
+        {
+          "passingExecutions": 56,
+          "requirement": "REQ-REPO-010",
+          "runner": "ReqRepo010AcceptanceTest",
+          "scenarios": 1
+        },
+        {
+          "passingExecutions": 40,
+          "requirement": "REQ-REPO-011",
+          "runner": "ReqRepo011AcceptanceTest",
+          "scenarios": 1
+        },
+        {
+          "passingExecutions": 50,
+          "requirement": "REQ-REPO-012",
+          "runner": "ReqRepo012AcceptanceTest",
+          "scenarios": 1
+        },
+        {
+          "passingExecutions": 60,
+          "requirement": "REQ-REPO-013",
+          "runner": "ReqRepo013AcceptanceTest",
+          "scenarios": 1
+        },
+        {
+          "passingExecutions": 61,
+          "requirement": "REQ-SQLITE-013",
+          "runner": "ReqSqlite013AcceptanceTest",
+          "scenarios": 1
+        }
+      ],
+      "scenarios": 9
+    },
+    "javaspec": {
+      "examples": 169,
+      "modules": [
+        {
+          "examples": 6,
+          "module": "identity-access-domain",
+          "specificationClasses": 4
+        },
+        {
+          "examples": 23,
+          "module": "namespace-catalog-domain",
+          "specificationClasses": 9
+        },
+        {
+          "examples": 113,
+          "module": "repository-governance-domain",
+          "specificationClasses": 22
+        },
+        {
+          "examples": 27,
+          "module": "code-review-domain",
+          "specificationClasses": 4
+        }
+      ],
+      "reportEvidence": "Surefire XML and console evidence from the same Maven invocation",
+      "result": "PASS",
+      "specificationClasses": 39
+    }
+  },
+  "targetCoverage": [
+    {
+      "class": "works.magrathea.git.namespace.catalog.application.OnlineVanillaRepositoryCompletionUseCase",
+      "counters": {
+        "branch": {
+          "covered": 2,
+          "missed": 0,
+          "percent": 100.0,
+          "total": 2
+        },
+        "class": {
+          "covered": 1,
+          "missed": 0,
+          "percent": 100.0,
+          "total": 1
+        },
+        "complexity": {
+          "covered": 13,
+          "missed": 0,
+          "percent": 100.0,
+          "total": 13
+        },
+        "instruction": {
+          "covered": 153,
+          "missed": 0,
+          "percent": 100.0,
+          "total": 153
+        },
+        "line": {
+          "covered": 29,
+          "missed": 0,
+          "percent": 100.0,
+          "total": 29
+        },
+        "method": {
+          "covered": 12,
+          "missed": 0,
+          "percent": 100.0,
+          "total": 12
+        }
+      },
+      "module": "namespace-catalog-reactive-application",
+      "selectedMethods": [
+        {
+          "counters": {
+            "complexity": {
+              "covered": 1,
+              "missed": 0,
+              "percent": 100.0,
+              "total": 1
+            },
+            "instruction": {
+              "covered": 22,
+              "missed": 0,
+              "percent": 100.0,
+              "total": 22
+            },
+            "line": {
+              "covered": 6,
+              "missed": 0,
+              "percent": 100.0,
+              "total": 6
+            },
+            "method": {
+              "covered": 1,
+              "missed": 0,
+              "percent": 100.0,
+              "total": 1
+            }
+          },
+          "descriptor": "(Lworks/magrathea/git/namespace/catalog/application/OnlineVanillaRepositoryCompletionCommand;)Lreactor/core/publisher/Mono;",
+          "firstLine": 49,
+          "name": "execute"
+        },
+        {
+          "counters": {
+            "complexity": {
+              "covered": 1,
+              "missed": 0,
+              "percent": 100.0,
+              "total": 1
+            },
+            "instruction": {
+              "covered": 12,
+              "missed": 0,
+              "percent": 100.0,
+              "total": 12
+            },
+            "line": {
+              "covered": 4,
+              "missed": 0,
+              "percent": 100.0,
+              "total": 4
+            },
+            "method": {
+              "covered": 1,
+              "missed": 0,
+              "percent": 100.0,
+              "total": 1
+            }
+          },
+          "descriptor": "(Lworks/magrathea/git/namespace/catalog/repository/application/OnlineVanillaRepositoryCompletionIntentPort$Intent;)Lreactor/core/publisher/Mono;",
+          "firstLine": 70,
+          "name": "authorize"
+        },
+        {
+          "counters": {
+            "branch": {
+              "covered": 2,
+              "missed": 0,
+              "percent": 100.0,
+              "total": 2
+            },
+            "complexity": {
+              "covered": 2,
+              "missed": 0,
+              "percent": 100.0,
+              "total": 2
+            },
+            "instruction": {
+              "covered": 12,
+              "missed": 0,
+              "percent": 100.0,
+              "total": 12
+            },
+            "line": {
+              "covered": 3,
+              "missed": 0,
+              "percent": 100.0,
+              "total": 3
+            },
+            "method": {
+              "covered": 1,
+              "missed": 0,
+              "percent": 100.0,
+              "total": 1
+            }
+          },
+          "descriptor": "(Ljava/lang/Boolean;)Lreactor/core/publisher/Mono;",
+          "firstLine": 74,
+          "name": "lambda$authorize$2"
+        },
+        {
+          "counters": {
+            "complexity": {
+              "covered": 1,
+              "missed": 0,
+              "percent": 100.0,
+              "total": 1
+            },
+            "instruction": {
+              "covered": 13,
+              "missed": 0,
+              "percent": 100.0,
+              "total": 13
+            },
+            "line": {
+              "covered": 3,
+              "missed": 0,
+              "percent": 100.0,
+              "total": 3
+            },
+            "method": {
+              "covered": 1,
+              "missed": 0,
+              "percent": 100.0,
+              "total": 1
+            }
+          },
+          "descriptor": "(Lworks/magrathea/git/namespace/catalog/repository/application/OnlineVanillaRepositoryCompletionIntentPort$Intent;)Lreactor/core/publisher/Mono;",
+          "firstLine": 53,
+          "name": "lambda$execute$1"
+        },
+        {
+          "counters": {
+            "complexity": {
+              "covered": 1,
+              "missed": 0,
+              "percent": 100.0,
+              "total": 1
+            },
+            "instruction": {
+              "covered": 10,
+              "missed": 0,
+              "percent": 100.0,
+              "total": 10
+            },
+            "line": {
+              "covered": 2,
+              "missed": 0,
+              "percent": 100.0,
+              "total": 2
+            },
+            "method": {
+              "covered": 1,
+              "missed": 0,
+              "percent": 100.0,
+              "total": 1
+            }
+          },
+          "descriptor": "(Lworks/magrathea/git/namespace/catalog/repository/application/OnlineVanillaRepositoryCompletionIntentPort$Intent;Lworks/magrathea/git/namespace/catalog/repository/application/OnlineVanillaHostedRepositoryReadinessPort$Verification;)Lreactor/core/publisher/Mono;",
+          "firstLine": 56,
+          "name": "lambda$execute$3"
+        },
+        {
+          "counters": {
+            "complexity": {
+              "covered": 1,
+              "missed": 0,
+              "percent": 100.0,
+              "total": 1
+            },
+            "instruction": {
+              "covered": 9,
+              "missed": 0,
+              "percent": 100.0,
+              "total": 9
+            },
+            "line": {
+              "covered": 1,
+              "missed": 0,
+              "percent": 100.0,
+              "total": 1
+            },
+            "method": {
+              "covered": 1,
+              "missed": 0,
+              "percent": 100.0,
+              "total": 1
+            }
+          },
+          "descriptor": "(Lworks/magrathea/git/namespace/catalog/repository/application/OnlineVanillaRepositoryCompletionIntentPort$Intent;Lworks/magrathea/git/namespace/catalog/repository/application/OnlineVanillaHostedRepositoryReadinessPort$Verification;)Lreactor/core/publisher/Mono;",
+          "firstLine": 57,
+          "name": "lambda$execute$4"
+        }
+      ],
+      "sourceBlob": "cedafd1fe9fad643571eb7600831749a945e5716",
+      "sourcePath": "namespace-catalog-reactive-application/src/main/java/works/magrathea/git/namespace/catalog/application/OnlineVanillaRepositoryCompletionUseCase.java",
+      "sourceSha256": "d403c71940fff9bd303f4e70d642a8c946cc1676e3f02f5d25fbc6ea93a63284"
+    },
+    {
+      "class": "works.magrathea.git.bootstrap.CurrentStableGroupRepositoryCreationAuthorizationAcl",
+      "counters": {
+        "branch": {
+          "covered": 1,
+          "missed": 1,
+          "percent": 50.0,
+          "total": 2
+        },
+        "class": {
+          "covered": 1,
+          "missed": 0,
+          "percent": 100.0,
+          "total": 1
+        },
+        "complexity": {
+          "covered": 5,
+          "missed": 1,
+          "percent": 83.33,
+          "total": 6
+        },
+        "instruction": {
+          "covered": 43,
+          "missed": 3,
+          "percent": 93.48,
+          "total": 46
+        },
+        "line": {
+          "covered": 10,
+          "missed": 1,
+          "percent": 90.91,
+          "total": 11
+        },
+        "method": {
+          "covered": 5,
+          "missed": 0,
+          "percent": 100.0,
+          "total": 5
+        }
+      },
+      "module": "bootstrap-application",
+      "selectedMethods": [
+        {
+          "counters": {
+            "branch": {
+              "covered": 1,
+              "missed": 1,
+              "percent": 50.0,
+              "total": 2
+            },
+            "complexity": {
+              "covered": 1,
+              "missed": 1,
+              "percent": 50.0,
+              "total": 2
+            },
+            "instruction": {
+              "covered": 21,
+              "missed": 3,
+              "percent": 87.5,
+              "total": 24
+            },
+            "line": {
+              "covered": 6,
+              "missed": 1,
+              "percent": 85.71,
+              "total": 7
+            },
+            "method": {
+              "covered": 1,
+              "missed": 0,
+              "percent": 100.0,
+              "total": 1
+            }
+          },
+          "descriptor": "(Ljava/lang/String;Lworks/magrathea/git/namespace/catalog/domain/GroupId;)Lreactor/core/publisher/Mono;",
+          "firstLine": 42,
+          "name": "resolveCurrentPrincipalCapabilities"
+        },
+        {
+          "counters": {
+            "complexity": {
+              "covered": 1,
+              "missed": 0,
+              "percent": 100.0,
+              "total": 1
+            },
+            "instruction": {
+              "covered": 7,
+              "missed": 0,
+              "percent": 100.0,
+              "total": 7
+            },
+            "line": {
+              "covered": 1,
+              "missed": 0,
+              "percent": 100.0,
+              "total": 1
+            },
+            "method": {
+              "covered": 1,
+              "missed": 0,
+              "percent": 100.0,
+              "total": 1
+            }
+          },
+          "descriptor": "(Ljava/lang/String;Lworks/magrathea/git/namespace/catalog/domain/GroupId;)Lreactor/core/publisher/Mono;",
+          "firstLine": 47,
+          "name": "lambda$resolveCurrentPrincipalCapabilities$0"
+        },
+        {
+          "counters": {
+            "complexity": {
+              "covered": 1,
+              "missed": 0,
+              "percent": 100.0,
+              "total": 1
+            },
+            "instruction": {
+              "covered": 3,
+              "missed": 0,
+              "percent": 100.0,
+              "total": 3
+            },
+            "line": {
+              "covered": 1,
+              "missed": 0,
+              "percent": 100.0,
+              "total": 1
+            },
+            "method": {
+              "covered": 1,
+              "missed": 0,
+              "percent": 100.0,
+              "total": 1
+            }
+          },
+          "descriptor": "(Lworks/magrathea/git/namespace/catalog/repository/application/CurrentGroupPermissionGrantRow;)Ljava/util/Set;",
+          "firstLine": 49,
+          "name": "lambda$resolveCurrentPrincipalCapabilities$1"
+        }
+      ],
+      "sourceBlob": "89e8cd72aaa65d30f8c93d6d72ab20f7b882fb92",
+      "sourcePath": "bootstrap-application/src/main/java/works/magrathea/git/bootstrap/CurrentStableGroupRepositoryCreationAuthorizationAcl.java",
+      "sourceSha256": "1e41f02cc0b425122d1b35b31c420ce8c30e59201643ae990f3f3de04a008728"
+    },
+    {
+      "class": "works.magrathea.git.bootstrap.VanillaRepositoryStartupReconciliationLifecycle",
+      "counters": {
+        "branch": {
+          "covered": 26,
+          "missed": 14,
+          "percent": 65.0,
+          "total": 40
+        },
+        "class": {
+          "covered": 1,
+          "missed": 0,
+          "percent": 100.0,
+          "total": 1
+        },
+        "complexity": {
+          "covered": 26,
+          "missed": 15,
+          "percent": 63.41,
+          "total": 41
+        },
+        "instruction": {
+          "covered": 297,
+          "missed": 44,
+          "percent": 87.1,
+          "total": 341
+        },
+        "line": {
+          "covered": 83,
+          "missed": 10,
+          "percent": 89.25,
+          "total": 93
+        },
+        "method": {
+          "covered": 17,
+          "missed": 2,
+          "percent": 89.47,
+          "total": 19
+        }
+      },
+      "module": "bootstrap-application",
+      "selectedMethods": [
+        {
+          "counters": {
+            "complexity": {
+              "covered": 1,
+              "missed": 0,
+              "percent": 100.0,
+              "total": 1
+            },
+            "instruction": {
+              "covered": 4,
+              "missed": 0,
+              "percent": 100.0,
+              "total": 4
+            },
+            "line": {
+              "covered": 1,
+              "missed": 0,
+              "percent": 100.0,
+              "total": 1
+            },
+            "method": {
+              "covered": 1,
+              "missed": 0,
+              "percent": 100.0,
+              "total": 1
+            }
+          },
+          "descriptor": "()Lreactor/core/publisher/Mono;",
+          "firstLine": 110,
+          "name": "runCycleThenDelay"
+        },
+        {
+          "counters": {
+            "complexity": {
+              "covered": 1,
+              "missed": 0,
+              "percent": 100.0,
+              "total": 1
+            },
+            "instruction": {
+              "covered": 45,
+              "missed": 0,
+              "percent": 100.0,
+              "total": 45
+            },
+            "line": {
+              "covered": 15,
+              "missed": 0,
+              "percent": 100.0,
+              "total": 15
+            },
+            "method": {
+              "covered": 1,
+              "missed": 0,
+              "percent": 100.0,
+              "total": 1
+            }
+          },
+          "descriptor": "()Lreactor/core/publisher/Mono;",
+          "firstLine": 111,
+          "name": "lambda$runCycleThenDelay$0"
+        },
+        {
+          "counters": {
+            "branch": {
+              "covered": 6,
+              "missed": 0,
+              "percent": 100.0,
+              "total": 6
+            },
+            "complexity": {
+              "covered": 4,
+              "missed": 0,
+              "percent": 100.0,
+              "total": 4
+            },
+            "instruction": {
+              "covered": 25,
+              "missed": 0,
+              "percent": 100.0,
+              "total": 25
+            },
+            "line": {
+              "covered": 8,
+              "missed": 0,
+              "percent": 100.0,
+              "total": 8
+            },
+            "method": {
+              "covered": 1,
+              "missed": 0,
+              "percent": 100.0,
+              "total": 1
+            }
+          },
+          "descriptor": "(Lreactor/core/publisher/Signal;)Lworks/magrathea/git/bootstrap/VanillaRepositoryStartupReconciliationLifecycle$CycleOutcome;",
+          "firstLine": 139,
+          "name": "classifyCycleOutcome"
+        },
+        {
+          "counters": {
+            "branch": {
+              "covered": 2,
+              "missed": 0,
+              "percent": 100.0,
+              "total": 2
+            },
+            "complexity": {
+              "covered": 2,
+              "missed": 0,
+              "percent": 100.0,
+              "total": 2
+            },
+            "instruction": {
+              "covered": 12,
+              "missed": 0,
+              "percent": 100.0,
+              "total": 12
+            },
+            "line": {
+              "covered": 4,
+              "missed": 0,
+              "percent": 100.0,
+              "total": 4
+            },
+            "method": {
+              "covered": 1,
+              "missed": 0,
+              "percent": 100.0,
+              "total": 1
+            }
+          },
+          "descriptor": "(Lreactor/core/publisher/Signal;)V",
+          "firstLine": 152,
+          "name": "preserveFatalFailure"
+        },
+        {
+          "counters": {
+            "branch": {
+              "covered": 5,
+              "missed": 1,
+              "percent": 83.33,
+              "total": 6
+            },
+            "complexity": {
+              "covered": 5,
+              "missed": 1,
+              "percent": 83.33,
+              "total": 6
+            },
+            "instruction": {
+              "covered": 23,
+              "missed": 0,
+              "percent": 100.0,
+              "total": 23
+            },
+            "line": {
+              "covered": 7,
+              "missed": 0,
+              "percent": 100.0,
+              "total": 7
+            },
+            "method": {
+              "covered": 1,
+              "missed": 0,
+              "percent": 100.0,
+              "total": 1
+            }
+          },
+          "descriptor": "(Lworks/magrathea/git/bootstrap/VanillaRepositoryStartupReconciliationLifecycle$CycleOutcome;)V",
+          "firstLine": 159,
+          "name": "reportCycleOutcome"
+        },
+        {
+          "counters": {
+            "branch": {
+              "covered": 2,
+              "missed": 2,
+              "percent": 50.0,
+              "total": 4
+            },
+            "complexity": {
+              "covered": 1,
+              "missed": 2,
+              "percent": 33.33,
+              "total": 3
+            },
+            "instruction": {
+              "covered": 31,
+              "missed": 3,
+              "percent": 91.18,
+              "total": 34
+            },
+            "line": {
+              "covered": 10,
+              "missed": 1,
+              "percent": 90.91,
+              "total": 11
+            },
+            "method": {
+              "covered": 1,
+              "missed": 0,
+              "percent": 100.0,
+              "total": 1
+            }
+          },
+          "descriptor": "()V",
+          "firstLine": 207,
+          "name": "close"
+        }
+      ],
+      "sourceBlob": "c954d4447959b8efb6069f91b05d65ab5606d09b",
+      "sourcePath": "bootstrap-application/src/main/java/works/magrathea/git/bootstrap/VanillaRepositoryStartupReconciliationLifecycle.java",
+      "sourceSha256": "49e4498e61942d9c5676134ffc759ecb8ccc64313cb74280cf242a57ff3cdc41"
+    },
+    {
+      "class": "works.magrathea.git.namespace.catalog.infrastructure.SqliteNamespaceCatalogAdapter",
+      "counters": {
+        "branch": {
+          "covered": 22,
+          "missed": 194,
+          "percent": 10.19,
+          "total": 216
+        },
+        "class": {
+          "covered": 1,
+          "missed": 0,
+          "percent": 100.0,
+          "total": 1
+        },
+        "complexity": {
+          "covered": 45,
+          "missed": 161,
+          "percent": 21.84,
+          "total": 206
+        },
+        "instruction": {
+          "covered": 878,
+          "missed": 2089,
+          "percent": 29.59,
+          "total": 2967
+        },
+        "line": {
+          "covered": 215,
+          "missed": 521,
+          "percent": 29.21,
+          "total": 736
+        },
+        "method": {
+          "covered": 39,
+          "missed": 59,
+          "percent": 39.8,
+          "total": 98
+        }
+      },
+      "module": "namespace-catalog-reactive-infrastructure",
+      "selectedMethods": [
+        {
+          "counters": {
+            "complexity": {
+              "covered": 1,
+              "missed": 0,
+              "percent": 100.0,
+              "total": 1
+            },
+            "instruction": {
+              "covered": 8,
+              "missed": 0,
+              "percent": 100.0,
+              "total": 8
+            },
+            "line": {
+              "covered": 1,
+              "missed": 0,
+              "percent": 100.0,
+              "total": 1
+            },
+            "method": {
+              "covered": 1,
+              "missed": 0,
+              "percent": 100.0,
+              "total": 1
+            }
+          },
+          "descriptor": "(Ljava/lang/String;Lworks/magrathea/git/namespace/catalog/domain/GroupId;Lworks/magrathea/git/namespace/catalog/repository/application/RepositoryPermission;)Lreactor/core/publisher/Mono;",
+          "firstLine": 860,
+          "name": "findCurrentGroupPermission"
+        },
+        {
+          "counters": {
+            "complexity": {
+              "covered": 1,
+              "missed": 0,
+              "percent": 100.0,
+              "total": 1
+            },
+            "instruction": {
+              "covered": 13,
+              "missed": 0,
+              "percent": 100.0,
+              "total": 13
+            },
+            "line": {
+              "covered": 2,
+              "missed": 0,
+              "percent": 100.0,
+              "total": 2
+            },
+            "method": {
+              "covered": 1,
+              "missed": 0,
+              "percent": 100.0,
+              "total": 1
+            }
+          },
+          "descriptor": "(Ljava/lang/String;Lworks/magrathea/git/namespace/catalog/domain/GroupId;Lworks/magrathea/git/namespace/catalog/repository/application/RepositoryPermission;)Lworks/magrathea/git/namespace/catalog/repository/application/CurrentGroupPermissionGrantRow;",
+          "firstLine": 861,
+          "name": "lambda$findCurrentGroupPermission$0"
+        },
+        {
+          "counters": {
+            "complexity": {
+              "covered": 1,
+              "missed": 0,
+              "percent": 100.0,
+              "total": 1
+            },
+            "instruction": {
+              "covered": 4,
+              "missed": 0,
+              "percent": 100.0,
+              "total": 4
+            },
+            "line": {
+              "covered": 1,
+              "missed": 0,
+              "percent": 100.0,
+              "total": 1
+            },
+            "method": {
+              "covered": 1,
+              "missed": 0,
+              "percent": 100.0,
+              "total": 1
+            }
+          },
+          "descriptor": "()Ljava/sql/Connection;",
+          "firstLine": 1693,
+          "name": "open"
+        },
+        {
+          "counters": {
+            "complexity": {
+              "covered": 1,
+              "missed": 0,
+              "percent": 100.0,
+              "total": 1
+            },
+            "instruction": {
+              "covered": 4,
+              "missed": 0,
+              "percent": 100.0,
+              "total": 4
+            },
+            "line": {
+              "covered": 1,
+              "missed": 0,
+              "percent": 100.0,
+              "total": 1
+            },
+            "method": {
+              "covered": 1,
+              "missed": 0,
+              "percent": 100.0,
+              "total": 1
+            }
+          },
+          "descriptor": "()Ljava/sql/Connection;",
+          "firstLine": 1706,
+          "name": "openExistingSchema"
+        },
+        {
+          "counters": {
+            "branch": {
+              "covered": 4,
+              "missed": 2,
+              "percent": 66.67,
+              "total": 6
+            },
+            "complexity": {
+              "covered": 3,
+              "missed": 1,
+              "percent": 75.0,
+              "total": 4
+            },
+            "instruction": {
+              "covered": 42,
+              "missed": 6,
+              "percent": 87.5,
+              "total": 48
+            },
+            "line": {
+              "covered": 16,
+              "missed": 3,
+              "percent": 84.21,
+              "total": 19
+            },
+            "method": {
+              "covered": 1,
+              "missed": 0,
+              "percent": 100.0,
+              "total": 1
+            }
+          },
+          "descriptor": "(Z)Ljava/sql/Connection;",
+          "firstLine": 1710,
+          "name": "open"
+        }
+      ],
+      "sourceBlob": "473a495b093d6786648410b09a32126ef9a9fe04",
+      "sourcePath": "namespace-catalog-reactive-infrastructure/src/main/java/works/magrathea/git/namespace/catalog/infrastructure/SqliteNamespaceCatalogAdapter.java",
+      "sourceSha256": "2d9333ea4cd8e5b4f884d1ad1c3307de342e79789b9795c0004d399574c53472"
+    },
+    {
+      "class": "works.magrathea.git.namespace.catalog.infrastructure.SqliteCurrentGroupPermissionAccess",
+      "counters": {
+        "branch": {
+          "covered": 11,
+          "missed": 5,
+          "percent": 68.75,
+          "total": 16
+        },
+        "class": {
+          "covered": 1,
+          "missed": 0,
+          "percent": 100.0,
+          "total": 1
+        },
+        "complexity": {
+          "covered": 7,
+          "missed": 5,
+          "percent": 58.33,
+          "total": 12
+        },
+        "instruction": {
+          "covered": 128,
+          "missed": 15,
+          "percent": 89.51,
+          "total": 143
+        },
+        "line": {
+          "covered": 32,
+          "missed": 3,
+          "percent": 91.43,
+          "total": 35
+        },
+        "method": {
+          "covered": 4,
+          "missed": 0,
+          "percent": 100.0,
+          "total": 4
+        }
+      },
+      "module": "namespace-catalog-reactive-infrastructure",
+      "selectedMethods": [
+        {
+          "counters": {
+            "branch": {
+              "covered": 5,
+              "missed": 3,
+              "percent": 62.5,
+              "total": 8
+            },
+            "complexity": {
+              "covered": 2,
+              "missed": 3,
+              "percent": 40.0,
+              "total": 5
+            },
+            "instruction": {
+              "covered": 64,
+              "missed": 5,
+              "percent": 92.75,
+              "total": 69
+            },
+            "line": {
+              "covered": 16,
+              "missed": 1,
+              "percent": 94.12,
+              "total": 17
+            },
+            "method": {
+              "covered": 1,
+              "missed": 0,
+              "percent": 100.0,
+              "total": 1
+            }
+          },
+          "descriptor": "(Ljava/sql/Connection;Ljava/lang/String;Lworks/magrathea/git/namespace/catalog/domain/GroupId;Lworks/magrathea/git/namespace/catalog/repository/application/RepositoryPermission;)Lworks/magrathea/git/namespace/catalog/repository/application/CurrentGroupPermissionGrantRow;",
+          "firstLine": 21,
+          "name": "findExact"
+        },
+        {
+          "counters": {
+            "branch": {
+              "covered": 2,
+              "missed": 0,
+              "percent": 100.0,
+              "total": 2
+            },
+            "complexity": {
+              "covered": 2,
+              "missed": 0,
+              "percent": 100.0,
+              "total": 2
+            },
+            "instruction": {
+              "covered": 39,
+              "missed": 0,
+              "percent": 100.0,
+              "total": 39
+            },
+            "line": {
+              "covered": 9,
+              "missed": 0,
+              "percent": 100.0,
+              "total": 9
+            },
+            "method": {
+              "covered": 1,
+              "missed": 0,
+              "percent": 100.0,
+              "total": 1
+            }
+          },
+          "descriptor": "(Ljava/sql/Connection;Ljava/lang/String;Lworks/magrathea/git/namespace/catalog/domain/GroupId;Lworks/magrathea/git/namespace/catalog/repository/application/RepositoryPermission;)Lworks/magrathea/git/namespace/catalog/domain/GroupId;",
+          "firstLine": 53,
+          "name": "findNearest"
+        },
+        {
+          "counters": {
+            "branch": {
+              "covered": 4,
+              "missed": 2,
+              "percent": 66.67,
+              "total": 6
+            },
+            "complexity": {
+              "covered": 2,
+              "missed": 2,
+              "percent": 50.0,
+              "total": 4
+            },
+            "instruction": {
+              "covered": 22,
+              "missed": 10,
+              "percent": 68.75,
+              "total": 32
+            },
+            "line": {
+              "covered": 6,
+              "missed": 2,
+              "percent": 75.0,
+              "total": 8
+            },
+            "method": {
+              "covered": 1,
+              "missed": 0,
+              "percent": 100.0,
+              "total": 1
+            }
+          },
+          "descriptor": "(Ljava/lang/String;Lworks/magrathea/git/namespace/catalog/domain/GroupId;Lworks/magrathea/git/namespace/catalog/repository/application/RepositoryPermission;)V",
+          "firstLine": 138,
+          "name": "requireQuery"
+        }
+      ],
+      "sourceBlob": "73113b6416ff347679b732b4a8f01aa9e0c1a0a2",
+      "sourcePath": "namespace-catalog-reactive-infrastructure/src/main/java/works/magrathea/git/namespace/catalog/infrastructure/SqliteCurrentGroupPermissionAccess.java",
+      "sourceSha256": "7f63baa673ac783e9fc01c865e60680f2c25197509d501985342a2cb259e8ed9"
+    },
+    {
+      "class": "works.magrathea.git.namespace.catalog.infrastructure.SqliteOnlineVanillaRepositoryCompletionTransaction",
+      "counters": {
+        "branch": {
+          "covered": 46,
+          "missed": 42,
+          "percent": 52.27,
+          "total": 88
+        },
+        "class": {
+          "covered": 1,
+          "missed": 0,
+          "percent": 100.0,
+          "total": 1
+        },
+        "complexity": {
+          "covered": 26,
+          "missed": 43,
+          "percent": 37.68,
+          "total": 69
+        },
+        "instruction": {
+          "covered": 714,
+          "missed": 125,
+          "percent": 85.1,
+          "total": 839
+        },
+        "line": {
+          "covered": 186,
+          "missed": 44,
+          "percent": 80.87,
+          "total": 230
+        },
+        "method": {
+          "covered": 22,
+          "missed": 3,
+          "percent": 88.0,
+          "total": 25
+        }
+      },
+      "module": "namespace-catalog-reactive-infrastructure",
+      "selectedMethods": [
+        {
+          "counters": {
+            "complexity": {
+              "covered": 1,
+              "missed": 0,
+              "percent": 100.0,
+              "total": 1
+            },
+            "instruction": {
+              "covered": 10,
+              "missed": 0,
+              "percent": 100.0,
+              "total": 10
+            },
+            "line": {
+              "covered": 2,
+              "missed": 0,
+              "percent": 100.0,
+              "total": 2
+            },
+            "method": {
+              "covered": 1,
+              "missed": 0,
+              "percent": 100.0,
+              "total": 1
+            }
+          },
+          "descriptor": "(Ljava/util/UUID;)Lreactor/core/publisher/Mono;",
+          "firstLine": 79,
+          "name": "loadExactIntent"
+        },
+        {
+          "counters": {
+            "complexity": {
+              "covered": 1,
+              "missed": 0,
+              "percent": 100.0,
+              "total": 1
+            },
+            "instruction": {
+              "covered": 10,
+              "missed": 0,
+              "percent": 100.0,
+              "total": 10
+            },
+            "line": {
+              "covered": 2,
+              "missed": 0,
+              "percent": 100.0,
+              "total": 2
+            },
+            "method": {
+              "covered": 1,
+              "missed": 0,
+              "percent": 100.0,
+              "total": 1
+            }
+          },
+          "descriptor": "(Lworks/magrathea/git/namespace/catalog/repository/application/OnlineVanillaRepositoryCompletionPort$Request;)Lreactor/core/publisher/Mono;",
+          "firstLine": 93,
+          "name": "complete"
+        },
+        {
+          "counters": {
+            "branch": {
+              "covered": 2,
+              "missed": 2,
+              "percent": 50.0,
+              "total": 4
+            },
+            "complexity": {
+              "covered": 1,
+              "missed": 2,
+              "percent": 33.33,
+              "total": 3
+            },
+            "instruction": {
+              "covered": 69,
+              "missed": 22,
+              "percent": 75.82,
+              "total": 91
+            },
+            "line": {
+              "covered": 22,
+              "missed": 9,
+              "percent": 70.97,
+              "total": 31
+            },
+            "method": {
+              "covered": 1,
+              "missed": 0,
+              "percent": 100.0,
+              "total": 1
+            }
+          },
+          "descriptor": "(Ljava/sql/Connection;Lworks/magrathea/git/namespace/catalog/repository/application/OnlineVanillaRepositoryCompletionPort$Request;)Lworks/magrathea/git/namespace/catalog/repository/application/OnlineVanillaRepositoryCompletionPort$Result;",
+          "firstLine": 103,
+          "name": "executeCompletion"
+        },
+        {
+          "counters": {
+            "branch": {
+              "covered": 9,
+              "missed": 7,
+              "percent": 56.25,
+              "total": 16
+            },
+            "complexity": {
+              "covered": 2,
+              "missed": 7,
+              "percent": 22.22,
+              "total": 9
+            },
+            "instruction": {
+              "covered": 97,
+              "missed": 6,
+              "percent": 94.17,
+              "total": 103
+            },
+            "line": {
+              "covered": 26,
+              "missed": 2,
+              "percent": 92.86,
+              "total": 28
+            },
+            "method": {
+              "covered": 1,
+              "missed": 0,
+              "percent": 100.0,
+              "total": 1
+            }
+          },
+          "descriptor": "(Ljava/sql/Connection;Lworks/magrathea/git/namespace/catalog/repository/application/OnlineVanillaRepositoryCompletionIntentPort$Intent;)Lworks/magrathea/git/namespace/catalog/domain/Repository;",
+          "firstLine": 216,
+          "name": "requireExactRecoveryAggregate"
+        },
+        {
+          "counters": {
+            "branch": {
+              "covered": 8,
+              "missed": 6,
+              "percent": 57.14,
+              "total": 14
+            },
+            "complexity": {
+              "covered": 2,
+              "missed": 6,
+              "percent": 25.0,
+              "total": 8
+            },
+            "instruction": {
+              "covered": 77,
+              "missed": 6,
+              "percent": 92.77,
+              "total": 83
+            },
+            "line": {
+              "covered": 18,
+              "missed": 2,
+              "percent": 90.0,
+              "total": 20
+            },
+            "method": {
+              "covered": 1,
+              "missed": 0,
+              "percent": 100.0,
+              "total": 1
+            }
+          },
+          "descriptor": "(Ljava/sql/Connection;Lworks/magrathea/git/namespace/catalog/repository/application/OnlineVanillaRepositoryCompletionIntentPort$Intent;)V",
+          "firstLine": 259,
+          "name": "requireExactReservation"
+        },
+        {
+          "counters": {
+            "branch": {
+              "covered": 3,
+              "missed": 1,
+              "percent": 75.0,
+              "total": 4
+            },
+            "complexity": {
+              "covered": 2,
+              "missed": 1,
+              "percent": 66.67,
+              "total": 3
+            },
+            "instruction": {
+              "covered": 65,
+              "missed": 5,
+              "percent": 92.86,
+              "total": 70
+            },
+            "line": {
+              "covered": 15,
+              "missed": 2,
+              "percent": 88.24,
+              "total": 17
+            },
+            "method": {
+              "covered": 1,
+              "missed": 0,
+              "percent": 100.0,
+              "total": 1
+            }
+          },
+          "descriptor": "(Ljava/sql/Connection;Lworks/magrathea/git/namespace/catalog/repository/application/OnlineVanillaRepositoryCompletionIntentPort$Intent;)V",
+          "firstLine": 292,
+          "name": "requireExactCreatorGrants"
+        },
+        {
+          "counters": {
+            "branch": {
+              "covered": 8,
+              "missed": 8,
+              "percent": 50.0,
+              "total": 16
+            },
+            "complexity": {
+              "covered": 1,
+              "missed": 8,
+              "percent": 11.11,
+              "total": 9
+            },
+            "instruction": {
+              "covered": 37,
+              "missed": 6,
+              "percent": 86.05,
+              "total": 43
+            },
+            "line": {
+              "covered": 9,
+              "missed": 2,
+              "percent": 81.82,
+              "total": 11
+            },
+            "method": {
+              "covered": 1,
+              "missed": 0,
+              "percent": 100.0,
+              "total": 1
+            }
+          },
+          "descriptor": "(Lworks/magrathea/git/namespace/catalog/repository/application/OnlineVanillaRepositoryCompletionIntentPort$Intent;Lworks/magrathea/git/namespace/catalog/repository/application/OnlineVanillaHostedRepositoryReadinessPort$Verification;)V",
+          "firstLine": 322,
+          "name": "requireTrustedStorageVerification"
+        },
+        {
+          "counters": {
+            "complexity": {
+              "covered": 1,
+              "missed": 0,
+              "percent": 100.0,
+              "total": 1
+            },
+            "instruction": {
+              "covered": 28,
+              "missed": 0,
+              "percent": 100.0,
+              "total": 28
+            },
+            "line": {
+              "covered": 6,
+              "missed": 0,
+              "percent": 100.0,
+              "total": 6
+            },
+            "method": {
+              "covered": 1,
+              "missed": 0,
+              "percent": 100.0,
+              "total": 1
+            }
+          },
+          "descriptor": "(Ljava/sql/Connection;Lworks/magrathea/git/namespace/catalog/repository/application/OnlineVanillaRepositoryCompletionIntentPort$Intent;)V",
+          "firstLine": 340,
+          "name": "conditionallyUpdateAggregate"
+        },
+        {
+          "counters": {
+            "complexity": {
+              "covered": 1,
+              "missed": 0,
+              "percent": 100.0,
+              "total": 1
+            },
+            "instruction": {
+              "covered": 64,
+              "missed": 0,
+              "percent": 100.0,
+              "total": 64
+            },
+            "line": {
+              "covered": 12,
+              "missed": 0,
+              "percent": 100.0,
+              "total": 12
+            },
+            "method": {
+              "covered": 1,
+              "missed": 0,
+              "percent": 100.0,
+              "total": 1
+            }
+          },
+          "descriptor": "(Ljava/sql/Connection;Lworks/magrathea/git/namespace/catalog/repository/application/OnlineVanillaRepositoryCompletionIntentPort$Intent;)V",
+          "firstLine": 358,
+          "name": "conditionallyCompleteWal"
+        },
+        {
+          "counters": {
+            "branch": {
+              "covered": 1,
+              "missed": 1,
+              "percent": 50.0,
+              "total": 2
+            },
+            "complexity": {
+              "covered": 1,
+              "missed": 1,
+              "percent": 50.0,
+              "total": 2
+            },
+            "instruction": {
+              "covered": 5,
+              "missed": 5,
+              "percent": 50.0,
+              "total": 10
+            },
+            "line": {
+              "covered": 2,
+              "missed": 2,
+              "percent": 50.0,
+              "total": 4
+            },
+            "method": {
+              "covered": 1,
+              "missed": 0,
+              "percent": 100.0,
+              "total": 1
+            }
+          },
+          "descriptor": "(Ljava/sql/PreparedStatement;Lworks/magrathea/git/namespace/catalog/repository/application/OnlineVanillaRepositoryCompletionIntentPort$Intent;)V",
+          "firstLine": 392,
+          "name": "requireConditionalWrite"
+        }
+      ],
+      "sourceBlob": "08965d8c07917e7123dd368c9215b925b1259632",
+      "sourcePath": "namespace-catalog-reactive-infrastructure/src/main/java/works/magrathea/git/namespace/catalog/infrastructure/SqliteOnlineVanillaRepositoryCompletionTransaction.java",
+      "sourceSha256": "307754b3e26f5df06329fadc8aa19a4c21fe272cea8f916189e05559db3075ce"
+    },
+    {
+      "class": "works.magrathea.git.bootstrap.LocalHostedRepositoryReadinessAcl",
+      "counters": {
+        "branch": {
+          "covered": 1,
+          "missed": 1,
+          "percent": 50.0,
+          "total": 2
+        },
+        "class": {
+          "covered": 1,
+          "missed": 0,
+          "percent": 100.0,
+          "total": 1
+        },
+        "complexity": {
+          "covered": 4,
+          "missed": 1,
+          "percent": 80.0,
+          "total": 5
+        },
+        "instruction": {
+          "covered": 44,
+          "missed": 5,
+          "percent": 89.8,
+          "total": 49
+        },
+        "line": {
+          "covered": 9,
+          "missed": 1,
+          "percent": 90.0,
+          "total": 10
+        },
+        "method": {
+          "covered": 4,
+          "missed": 0,
+          "percent": 100.0,
+          "total": 4
+        }
+      },
+      "module": "bootstrap-application",
+      "selectedMethods": [
+        {
+          "counters": {
+            "complexity": {
+              "covered": 1,
+              "missed": 0,
+              "percent": 100.0,
+              "total": 1
+            },
+            "instruction": {
+              "covered": 13,
+              "missed": 0,
+              "percent": 100.0,
+              "total": 13
+            },
+            "line": {
+              "covered": 3,
+              "missed": 0,
+              "percent": 100.0,
+              "total": 3
+            },
+            "method": {
+              "covered": 1,
+              "missed": 0,
+              "percent": 100.0,
+              "total": 1
+            }
+          },
+          "descriptor": "(Lworks/magrathea/git/namespace/catalog/domain/RepositoryId;)Lreactor/core/publisher/Mono;",
+          "firstLine": 29,
+          "name": "provisionAndVerifyEmpty"
+        },
+        {
+          "counters": {
+            "branch": {
+              "covered": 1,
+              "missed": 1,
+              "percent": 50.0,
+              "total": 2
+            },
+            "complexity": {
+              "covered": 1,
+              "missed": 1,
+              "percent": 50.0,
+              "total": 2
+            },
+            "instruction": {
+              "covered": 18,
+              "missed": 5,
+              "percent": 78.26,
+              "total": 23
+            },
+            "line": {
+              "covered": 3,
+              "missed": 1,
+              "percent": 75.0,
+              "total": 4
+            },
+            "method": {
+              "covered": 1,
+              "missed": 0,
+              "percent": 100.0,
+              "total": 1
+            }
+          },
+          "descriptor": "(Lworks/magrathea/git/namespace/catalog/domain/RepositoryId;Lworks/magrathea/git/git/repository/application/HostedRepositoryReadinessPort$Verification;)Lworks/magrathea/git/namespace/catalog/repository/application/OnlineVanillaHostedRepositoryReadinessPort$Verification;",
+          "firstLine": 37,
+          "name": "translate"
+        }
+      ],
+      "sourceBlob": "cbc30c0c11316573ce5a04f5bbc4a860dc979a5c",
+      "sourcePath": "bootstrap-application/src/main/java/works/magrathea/git/bootstrap/LocalHostedRepositoryReadinessAcl.java",
+      "sourceSha256": "68b606e63d3192f21302b33197ab246f8d95c155680c219da99ca380fe449989"
+    },
+    {
+      "class": "works.magrathea.git.git.repository.infrastructure.LocalBareHostedRepositoryProvisioningAdapter",
+      "counters": {
+        "branch": {
+          "covered": 31,
+          "missed": 23,
+          "percent": 57.41,
+          "total": 54
+        },
+        "class": {
+          "covered": 1,
+          "missed": 0,
+          "percent": 100.0,
+          "total": 1
+        },
+        "complexity": {
+          "covered": 23,
+          "missed": 23,
+          "percent": 50.0,
+          "total": 46
+        },
+        "instruction": {
+          "covered": 389,
+          "missed": 66,
+          "percent": 85.49,
+          "total": 455
+        },
+        "line": {
+          "covered": 98,
+          "missed": 13,
+          "percent": 88.29,
+          "total": 111
+        },
+        "method": {
+          "covered": 18,
+          "missed": 1,
+          "percent": 94.74,
+          "total": 19
+        }
+      },
+      "module": "git-repository-reactive-infrastructure",
+      "selectedMethods": [
+        {
+          "counters": {
+            "complexity": {
+              "covered": 1,
+              "missed": 0,
+              "percent": 100.0,
+              "total": 1
+            },
+            "instruction": {
+              "covered": 12,
+              "missed": 0,
+              "percent": 100.0,
+              "total": 12
+            },
+            "line": {
+              "covered": 3,
+              "missed": 0,
+              "percent": 100.0,
+              "total": 3
+            },
+            "method": {
+              "covered": 1,
+              "missed": 0,
+              "percent": 100.0,
+              "total": 1
+            }
+          },
+          "descriptor": "(Ljava/util/UUID;)Lreactor/core/publisher/Mono;",
+          "firstLine": 76,
+          "name": "provisionAndVerifyEmpty"
+        },
+        {
+          "counters": {
+            "branch": {
+              "covered": 3,
+              "missed": 3,
+              "percent": 50.0,
+              "total": 6
+            },
+            "complexity": {
+              "covered": 1,
+              "missed": 3,
+              "percent": 25.0,
+              "total": 4
+            },
+            "instruction": {
+              "covered": 57,
+              "missed": 10,
+              "percent": 85.07,
+              "total": 67
+            },
+            "line": {
+              "covered": 15,
+              "missed": 2,
+              "percent": 88.24,
+              "total": 17
+            },
+            "method": {
+              "covered": 1,
+              "missed": 0,
+              "percent": 100.0,
+              "total": 1
+            }
+          },
+          "descriptor": "(Ljava/util/UUID;)Lworks/magrathea/git/git/repository/application/HostedRepositoryReadinessPort$Verification;",
+          "firstLine": 107,
+          "name": "provisionAndVerifyEmptySynchronously"
+        },
+        {
+          "counters": {
+            "branch": {
+              "covered": 2,
+              "missed": 0,
+              "percent": 100.0,
+              "total": 2
+            },
+            "complexity": {
+              "covered": 2,
+              "missed": 0,
+              "percent": 100.0,
+              "total": 2
+            },
+            "instruction": {
+              "covered": 31,
+              "missed": 0,
+              "percent": 100.0,
+              "total": 31
+            },
+            "line": {
+              "covered": 6,
+              "missed": 0,
+              "percent": 100.0,
+              "total": 6
+            },
+            "method": {
+              "covered": 1,
+              "missed": 0,
+              "percent": 100.0,
+              "total": 1
+            }
+          },
+          "descriptor": "(Ljava/nio/file/Path;)V",
+          "firstLine": 140,
+          "name": "ensureConfigured"
+        },
+        {
+          "counters": {
+            "branch": {
+              "covered": 2,
+              "missed": 0,
+              "percent": 100.0,
+              "total": 2
+            },
+            "complexity": {
+              "covered": 2,
+              "missed": 0,
+              "percent": 100.0,
+              "total": 2
+            },
+            "instruction": {
+              "covered": 25,
+              "missed": 0,
+              "percent": 100.0,
+              "total": 25
+            },
+            "line": {
+              "covered": 6,
+              "missed": 0,
+              "percent": 100.0,
+              "total": 6
+            },
+            "method": {
+              "covered": 1,
+              "missed": 0,
+              "percent": 100.0,
+              "total": 1
+            }
+          },
+          "descriptor": "(Lorg/eclipse/jgit/lib/Repository;Ljava/nio/file/Path;)V",
+          "firstLine": 156,
+          "name": "ensureStorageDatabases"
+        },
+        {
+          "counters": {
+            "branch": {
+              "covered": 5,
+              "missed": 5,
+              "percent": 50.0,
+              "total": 10
+            },
+            "complexity": {
+              "covered": 2,
+              "missed": 4,
+              "percent": 33.33,
+              "total": 6
+            },
+            "instruction": {
+              "covered": 30,
+              "missed": 15,
+              "percent": 66.67,
+              "total": 45
+            },
+            "line": {
+              "covered": 11,
+              "missed": 2,
+              "percent": 84.62,
+              "total": 13
+            },
+            "method": {
+              "covered": 1,
+              "missed": 0,
+              "percent": 100.0,
+              "total": 1
+            }
+          },
+          "descriptor": "(Lorg/eclipse/jgit/lib/Repository;)V",
+          "firstLine": 165,
+          "name": "ensureSymbolicMainHead"
+        },
+        {
+          "counters": {
+            "branch": {
+              "covered": 7,
+              "missed": 7,
+              "percent": 50.0,
+              "total": 14
+            },
+            "complexity": {
+              "covered": 1,
+              "missed": 7,
+              "percent": 12.5,
+              "total": 8
+            },
+            "instruction": {
+              "covered": 48,
+              "missed": 10,
+              "percent": 82.76,
+              "total": 58
+            },
+            "line": {
+              "covered": 10,
+              "missed": 2,
+              "percent": 83.33,
+              "total": 12
+            },
+            "method": {
+              "covered": 1,
+              "missed": 0,
+              "percent": 100.0,
+              "total": 1
+            }
+          },
+          "descriptor": "(Lorg/eclipse/jgit/lib/Repository;)V",
+          "firstLine": 184,
+          "name": "requireCompatible"
+        },
+        {
+          "counters": {
+            "branch": {
+              "covered": 1,
+              "missed": 1,
+              "percent": 50.0,
+              "total": 2
+            },
+            "complexity": {
+              "covered": 1,
+              "missed": 1,
+              "percent": 50.0,
+              "total": 2
+            },
+            "instruction": {
+              "covered": 7,
+              "missed": 5,
+              "percent": 58.33,
+              "total": 12
+            },
+            "line": {
+              "covered": 2,
+              "missed": 1,
+              "percent": 66.67,
+              "total": 3
+            },
+            "method": {
+              "covered": 1,
+              "missed": 0,
+              "percent": 100.0,
+              "total": 1
+            }
+          },
+          "descriptor": "(Lorg/eclipse/jgit/lib/Repository;)V",
+          "firstLine": 203,
+          "name": "requireEmptyTenantRefs"
+        },
+        {
+          "counters": {
+            "branch": {
+              "covered": 9,
+              "missed": 5,
+              "percent": 64.29,
+              "total": 14
+            },
+            "complexity": {
+              "covered": 3,
+              "missed": 5,
+              "percent": 37.5,
+              "total": 8
+            },
+            "instruction": {
+              "covered": 57,
+              "missed": 10,
+              "percent": 85.07,
+              "total": 67
+            },
+            "line": {
+              "covered": 12,
+              "missed": 2,
+              "percent": 85.71,
+              "total": 14
+            },
+            "method": {
+              "covered": 1,
+              "missed": 0,
+              "percent": 100.0,
+              "total": 1
+            }
+          },
+          "descriptor": "(Ljava/nio/file/Path;)V",
+          "firstLine": 209,
+          "name": "requireEmptyTenantObjects"
+        }
+      ],
+      "sourceBlob": "fddff39effb9a7296cb73279fe4e012c60fadc5a",
+      "sourcePath": "git-repository-reactive-infrastructure/src/main/java/works/magrathea/git/git/repository/infrastructure/LocalBareHostedRepositoryProvisioningAdapter.java",
+      "sourceSha256": "38412059b1c6d97176a0411260542422f2d53d88342eaf9c9431a6abbf164bec"
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "algorithm": {
+    "absoluteLocations": "project, Maven repository/distribution, private-home, and temporary paths replaced with stable placeholders",
+    "encoding": "strict UTF-8",
+    "lineEndings": "carriage returns removed; terminal LF state retained",
+    "lineOrder": "preserved; no line filtering, reordering, or truncation",
+    "sensitiveLiterals": "UUID-shaped fixture values, SHA-256-prefixed fixture fingerprints, encoded hosted identities, JDBC locations, authorization values, credential assignments, and PHC values replaced",
+    "whitespace": "tabs expanded to four spaces and trailing spaces removed"
+  },
+  "logs": [
+    {
+      "attempt": 1,
+      "inputBytes": 371117,
+      "inputLfLines": 2004,
+      "inputSha256": "1bf4bb4ce6af789ba529732becb40559fd3683754f1d3efbdda96a738dd0b302",
+      "outputBytes": 359145,
+      "outputLfLines": 2004,
+      "outputPath": "00-clean-dual-bdd-aggregate-coverage-attempt-1-failed.log",
+      "outputSha256": "f0df5e28fe661208ccb23eb57fb49d29aab7a986e7beaf9af7423370b2386bf9",
+      "scan": {
+        "ansiFindings": 0,
+        "authorizationFindings": 0,
+        "carriageReturnFindings": 0,
+        "credentialFindings": 0,
+        "encodedHostedIdentityFindings": 0,
+        "jdbcFindings": 0,
+        "phcFindings": 0,
+        "privatePathFindings": 0,
+        "rawFingerprintFindings": 0,
+        "rawUuidFindings": 0,
+        "tabFindings": 0,
+        "trailingWhitespaceFindings": 0
+      },
+      "sourceLabel": "external temporary raw Maven capture",
+      "terminalLfRetained": true,
+      "transformations": {
+        "ansiSequencesRemoved": 0,
+        "authorizationValueReplacements": 0,
+        "carriageReturnsRemoved": 1,
+        "credentialAssignmentReplacements": 0,
+        "fingerprintReplacements": 4,
+        "hostedIdentityReplacements": 11,
+        "jdbcReplacements": 0,
+        "mavenDistributionReplacements": 1,
+        "mavenRepositoryReplacements": 52,
+        "phcReplacements": 0,
+        "privateHomeReplacements": 0,
+        "projectRootReplacements": 213,
+        "tabCharactersExpanded": 12,
+        "temporaryPathReplacements": 0,
+        "trailingWhitespaceCharactersRemoved": 291,
+        "uuidReplacements": 117
+      }
+    },
+    {
+      "attempt": 2,
+      "inputBytes": 371785,
+      "inputLfLines": 2020,
+      "inputSha256": "f32cb931de25de6ea7beb68ba45235c316a9b6b05cf101f34983aa92c03ddf7c",
+      "outputBytes": 359548,
+      "outputLfLines": 2020,
+      "outputPath": "01-clean-dual-bdd-aggregate-coverage-attempt-2-passed.log",
+      "outputSha256": "d50d549e12b1e3b100746d40dd9108d3f1fb7d661d9f7116d91f096638e6d216",
+      "scan": {
+        "ansiFindings": 0,
+        "authorizationFindings": 0,
+        "carriageReturnFindings": 0,
+        "credentialFindings": 0,
+        "encodedHostedIdentityFindings": 0,
+        "jdbcFindings": 0,
+        "phcFindings": 0,
+        "privatePathFindings": 0,
+        "rawFingerprintFindings": 0,
+        "rawUuidFindings": 0,
+        "tabFindings": 0,
+        "trailingWhitespaceFindings": 0
+      },
+      "sourceLabel": "external temporary raw Maven capture",
+      "terminalLfRetained": true,
+      "transformations": {
+        "ansiSequencesRemoved": 0,
+        "authorizationValueReplacements": 0,
+        "carriageReturnsRemoved": 1,
+        "credentialAssignmentReplacements": 0,
+        "fingerprintReplacements": 4,
+        "hostedIdentityReplacements": 11,
+        "jdbcReplacements": 0,
+        "mavenDistributionReplacements": 1,
+        "mavenRepositoryReplacements": 55,
+        "phcReplacements": 0,
+        "privateHomeReplacements": 0,
+        "projectRootReplacements": 222,
+        "tabCharactersExpanded": 0,
+        "temporaryPathReplacements": 0,
+        "trailingWhitespaceCharactersRemoved": 292,
+        "uuidReplacements": 114
+      }
+    }
+  ],
+  "result": "PASS",
+  "scan": {
+    "findingCount": 0,
+    "result": "PASS"
+  },
+  "schemaVersion": 1
+}

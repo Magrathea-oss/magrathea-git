@@ -1,0 +1,19 @@
+{
+  "classification": "ALREADY_IMPLEMENTED_VALIDATION_ONLY",
+  "entriesDigest": "6fd361f43ea2c47f3c2f3ebb6d13ae67d383cb899ebe4ac36c501870cc3a6640",
+  "entryCount": 6,
+  "externalAuthorityCount": 18,
+  "manifestPath": "manifest.json",
+  "manifestSha256": "ad61adadc17f6b064e4986753d3793b25ba979319b15cae8cc6432bb50527225",
+  "requirementId": "REQ-REPO-013",
+  "result": "PASS",
+  "sanitizationScan": {
+    "filesScanned": 7,
+    "findingCount": 0,
+    "result": "PASS"
+  },
+  "schemaVersion": 1,
+  "sourceCommit": "a55462d2a500bba4001b16457470340597a805fb",
+  "sourceTree": "bd0dcb215ff38f4fbf6df81d562f44ddb33696ea",
+  "violations": []
+}

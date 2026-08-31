@@ -1,0 +1,81 @@
+{
+  "algorithms": {
+    "bytes": "exact file length",
+    "digest": "SHA-256",
+    "lines": "count of LF bytes"
+  },
+  "classification": "ALREADY_IMPLEMENTED_VALIDATION_ONLY",
+  "coverageAttempts": [
+    {
+      "aggregateReportGenerated": false,
+      "mavenExit": 1,
+      "ordinal": 1,
+      "result": "BUILD_FAILURE"
+    },
+    {
+      "aggregateReportGenerated": true,
+      "mavenExit": 0,
+      "ordinal": 2,
+      "result": "BUILD_SUCCESS"
+    }
+  ],
+  "entries": [
+    {
+      "bytes": 359145,
+      "lines": 2004,
+      "path": "00-clean-dual-bdd-aggregate-coverage-attempt-1-failed.log",
+      "sha256": "f0df5e28fe661208ccb23eb57fb49d29aab7a986e7beaf9af7423370b2386bf9"
+    },
+    {
+      "bytes": 359548,
+      "lines": 2020,
+      "path": "01-clean-dual-bdd-aggregate-coverage-attempt-2-passed.log",
+      "sha256": "d50d549e12b1e3b100746d40dd9108d3f1fb7d661d9f7116d91f096638e6d216"
+    },
+    {
+      "bytes": 71634,
+      "lines": 2313,
+      "path": "coverage-receipt.json",
+      "sha256": "3e98bb25db0cb6a4246a4411b4c6c01f4fd16a52f2d870dcf0c5289f4588530e"
+    },
+    {
+      "bytes": 13429,
+      "lines": 127,
+      "path": "coverage-summary.md",
+      "sha256": "e7016d2c9c43719afdc22527827334d71b32cf6e4a5e521747ad71c83b844afe"
+    },
+    {
+      "bytes": 3927,
+      "lines": 106,
+      "path": "sanitization-report.json",
+      "sha256": "138d4038a6eb476ab41edcfaa8d1bdd47ecb254d0b0995a97a95a932c2d563b0"
+    },
+    {
+      "bytes": 32506,
+      "lines": 607,
+      "path": "validate-manifest.py",
+      "sha256": "43f7e12804131aa451a0d8d020576c58ee055e48a4467d7d6d4f65dedb7aa8f6"
+    }
+  ],
+  "excludedSelfReferentialFiles": [
+    "manifest.json",
+    "manifest-validation-1.json",
+    "manifest-validation-2.json"
+  ],
+  "manifestScope": "SHA-256, exact-byte, and LF-line inventory for bounded REQ-REPO-013 clean aggregate JaCoCo evidence",
+  "requirementId": "REQ-REPO-013",
+  "result": "PASS_WITH_GAPS",
+  "schemaVersion": 1,
+  "source": {
+    "acceptanceOrGherkinModified": false,
+    "baselineId": "BL-REPOSITORY-RECONCILIATION-SECOND-AUTHORIZATION-REVOCATION-v1",
+    "baselineSha256": "f36a095c340efcf3e02aa75aa46cc166801b1a1b1c7a2b90880488d74d6bf838",
+    "commit": "a55462d2a500bba4001b16457470340597a805fb",
+    "pomOrConfigurationModified": false,
+    "productionModified": false,
+    "requirementStatus": "not-implemented",
+    "technicalManifestSha256": "19da226ed4e6efd5e3b0a7d96a4c0efb8c63ee3ae0319f8cedc510c28a3b2c72",
+    "technicalValidationSha256": "1c09b5d90b5e0c7dd03eb223af7b0fc18277a200014930fd3af67692c474154e",
+    "tree": "bd0dcb215ff38f4fbf6df81d562f44ddb33696ea"
+  }
+}
