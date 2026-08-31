@@ -1,0 +1,338 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "REQ-SQLITE-013-PROMOTION-ACCEPTANCE-84CD949",
+  "requirementId": "REQ-SQLITE-013",
+  "evidenceClass": "PROMOTION_ACCEPTANCE_AND_TECHNICAL_EVIDENCE",
+  "result": "PASS",
+  "resultBoundary": "This receipt seals the authorized status-promotion acceptance boundary. It is not a final requirements-quality verdict, completion decision, release approval, deployment claim, or new coverage claim.",
+  "admissionSource": {
+    "commit": "84cd9496ea3ace0220ad9579ed7e1c4978a5805c",
+    "tree": "e4e3b704e6ab41e49e41069031ec075e3b6268aa",
+    "parent": "76c750dec5f63f3acbb404429a942a90153f2f96",
+    "cleanAtAdmission": true,
+    "targetDirectoryAbsentAtAdmission": true,
+    "trackedTargetReferencesAtAdmission": 0,
+    "cleanGoalRun": false
+  },
+  "reviewBoundary": {
+    "independentPrePromotionVerdict": {
+      "result": "PASS",
+      "source": "DELEGATED_INPUT",
+      "selfIssuedByThisAgent": false,
+      "reviewArtifactSuppliedToThisAgent": false,
+      "reviewedCommit": "76c750dec5f63f3acbb404429a942a90153f2f96",
+      "reviewedTree": "1eaa6dc92726eb15195be195ea8112acc80522c4",
+      "authority": "Authorized the bounded REQ-SQLITE-013 promotion only; it did not authorize completion or release."
+    },
+    "finalSameRevisionReview": {
+      "status": "PENDING",
+      "owner": "requirements-quality-reviewer",
+      "requiredRevision": "FINAL_COMMITTED_REVISION_REPORTED_IN_HANDOFF",
+      "requiredTree": "FINAL_COMMITTED_TREE_REPORTED_IN_HANDOFF",
+      "completionStatus": "WITHHELD"
+    }
+  },
+  "promotionBoundary": {
+    "prePromotionCommit": "76c750dec5f63f3acbb404429a942a90153f2f96",
+    "prePromotionTree": "1eaa6dc92726eb15195be195ea8112acc80522c4",
+    "promotionCommit": "84cd9496ea3ace0220ad9579ed7e1c4978a5805c",
+    "promotionTree": "e4e3b704e6ab41e49e41069031ec075e3b6268aa",
+    "promotionChangedPaths": [
+      "src/test/resources/features/sqlite-operational-boundaries.feature"
+    ],
+    "promotionProductionPathChanges": 0,
+    "declaredStatusBefore": "not-implemented",
+    "declaredStatusAfter": "implemented-and-validated",
+    "scenarioTitleUnchanged": true,
+    "orderedGatePhraseChanged": true,
+    "otherScenarioLinesChanged": 0,
+    "prePromotionFeatureSha256": "328546f7dc1349b0c1b30b2b694585fd55e928614ce945e9435649c78a0b2dec",
+    "promotedFeatureSha256": "a41dc66ec001ef5cf3d5369a22ae9eb7f3369f14cb0991da7fc4fa856508d3a9",
+    "prePromotionScopedBlockSha256": "0d5bb0539ca1b60e8753da7bfdab8b468d8fd816abb4ef1981186aa061197701",
+    "promotedScopedBlockSha256": "1ddd0f224294634b503c8eec3285fe0d7f9ad30f0f4d80949a8b3df01a14d9f4"
+  },
+  "currentRequirementSource": {
+    "featurePath": "src/test/resources/features/sqlite-operational-boundaries.feature",
+    "featureSha256": "a41dc66ec001ef5cf3d5369a22ae9eb7f3369f14cb0991da7fc4fa856508d3a9",
+    "featureGitBlob": "51a4f69cd45ddc49ff4ac3ea8c11bfe770af5f10",
+    "requirementTagLine": "@REQ-SQLITE-013 @functional-requirement @non-functional-requirement @implemented-and-validated",
+    "scenarioTitle": "Migrate current Group grants from canonical routes to stable GroupId authority",
+    "scenarioCountForRequirement": 1,
+    "concreteCaseCountForRequirement": 1,
+    "sourceStepCount": 60,
+    "executedStepCountIncludingAfterHook": 61,
+    "scopedBlockExtraction": "UTF-8 content from the unique REQ-SQLITE-013 requirement-tag line through the byte before the next requirement-tag line or EOF",
+    "scopedBlockSha256": "1ddd0f224294634b503c8eec3285fe0d7f9ad30f0f4d80949a8b3df01a14d9f4",
+    "scopedBlockBytes": 23627,
+    "scopedBlockLfLines": 132,
+    "wholeFeaturePinnedByAcceptanceHarness": false,
+    "promotionReportUsedAsAcceptanceDependency": false
+  },
+  "pinnedGateAuthorities": {
+    "baseline": {
+      "path": "docs/baseline-stable-group-permission-grant-migration-receipt.md",
+      "sha256": "d82d8de149189215c1888865aabb26d8f3d671a7972cf6f582efe5c9d049ce1b"
+    },
+    "technicalV3Manifest": {
+      "path": "docs/reports/req-sqlite-013-stable-group-grants-schema-v3/manifest.json",
+      "sha256": "626ce7bded6009a5e9487e6b00d448a6d293181f2097ff02166084cd3d412e3e",
+      "historicalStatusRetained": "not-implemented",
+      "rewrittenByPromotion": false
+    },
+    "coverageV3Manifest": {
+      "path": "docs/reports/req-sqlite-013-stable-group-grants-coverage-v3/manifest.json",
+      "sha256": "aaff05bc98acb005e16eded6029247df6dd3e3f29705d45175ba3b78dbc55a1c",
+      "historicalStatusRetained": "not-implemented",
+      "rewrittenByPromotion": false,
+      "coverageRerunByThisTask": false
+    },
+    "meaningfulV3RedReceipt": {
+      "path": "docs/reports/req-sqlite-013-stable-group-grants-schema-v3/refinement-red-receipt.json",
+      "sha256": "3d0446690b44611625d4d87eefe9af2452c48b6c15044c351cdfbf9b2df724e3",
+      "classification": "MEANINGFUL_PRODUCTION_EXACT_PERMISSION_CONSTRAINT_RED"
+    },
+    "meaningfulV3RedLog": {
+      "path": "docs/reports/req-sqlite-013-stable-group-grants-schema-v3/refinement-red.log",
+      "sha256": "22b0bf9f60dd0ad6e4872d5f9ffd01e203c92a9bc9b40f01f5ecf396d57c741c",
+      "scenarios": 1,
+      "concreteSteps": 61,
+      "undefinedSteps": 0,
+      "passedStepsBeforeFailure": 50
+    }
+  },
+  "historicalEvidence": {
+    "v1": {
+      "implementationCommit": "2cb1a01f39ac1b42d7db7e2224901bbd9003fd71",
+      "implementationTree": "8c1a19b0df7a7a499ca158ed45a95a29481b51a1",
+      "technicalManifestPath": "docs/reports/req-sqlite-013-stable-group-grants/manifest.json",
+      "technicalManifestSha256": "9c9574860aeca34a7a8539e3fc0f84ea380bebfd16cea1ccfe58f696695603c2",
+      "coverageManifestPath": "docs/reports/req-sqlite-013-stable-group-grants-coverage/manifest.json",
+      "coverageManifestSha256": "83b4bc2e426d52fadd6339263d97e6f818070374d0ab61f3dba516597a29feff",
+      "laterReviewFinding": "RQR-REQ-SQLITE-013-SCHEMA-001",
+      "promotionAuthority": false
+    },
+    "v2": {
+      "refinementCommit": "432fef65b990e5eadc0b07ba9c0c197dcdc3b0df",
+      "correctionCommit": "a89afe269446eadfff4e0177df722c1fa65ce763",
+      "technicalManifestPath": "docs/reports/req-sqlite-013-stable-group-grants-schema-v2/manifest.json",
+      "technicalManifestSha256": "a729af40fb09c6cde653082218f405578c597dbf906be153cdf340a471212da3",
+      "coverageManifestPath": "docs/reports/req-sqlite-013-stable-group-grants-coverage-v2/manifest.json",
+      "coverageManifestSha256": "7a3647df7595e059bad1f68d32c58dc96cb916fddd9b9751342d794a87d97195",
+      "laterReviewFinding": "RQR-REQ-SQLITE-013-SCHEMA-002",
+      "laterReviewVerdict": "FAIL_BLOCKING_PRE_PROMOTION",
+      "promotionAuthority": false
+    },
+    "v3": {
+      "refinementCommit": "024ce95546b89844616b28aba057f6d676dff7f7",
+      "correctionCommit": "98154f55b540ffa26a521b40448879ca9b4820b6",
+      "correctionTree": "5260c94073855950e78bef859a251718bde99be0",
+      "technicalManifestSha256": "626ce7bded6009a5e9487e6b00d448a6d293181f2097ff02166084cd3d412e3e",
+      "coverageManifestSha256": "aaff05bc98acb005e16eded6029247df6dd3e3f29705d45175ba3b78dbc55a1c",
+      "meaningfulRedLogSha256": "22b0bf9f60dd0ad6e4872d5f9ffd01e203c92a9bc9b40f01f5ecf396d57c741c",
+      "promotionAuthority": true
+    },
+    "historicalBundlesRewritten": false
+  },
+  "acceptanceGateChange": {
+    "allowedExistingPaths": [
+      "acceptance-tests/src/test/java/works/magrathea/git/reqsqlite013/acceptance/SqliteGroupPermissionGrantMigrationHarness.java",
+      "acceptance-tests/src/test/java/works/magrathea/git/reqsqlite013/acceptance/SqliteGroupPermissionGrantMigrationSteps.java",
+      "acceptance-tests/src/test/java/works/magrathea/git/reqsqlite013/acceptance/ReqSqlite013AcceptanceTest.java"
+    ],
+    "changedExistingPaths": [
+      "acceptance-tests/src/test/java/works/magrathea/git/reqsqlite013/acceptance/SqliteGroupPermissionGrantMigrationHarness.java"
+    ],
+    "preEditSha256": {
+      "acceptance-tests/src/test/java/works/magrathea/git/reqsqlite013/acceptance/SqliteGroupPermissionGrantMigrationHarness.java": "1cf0635dff6fd0024fc1bd0bc7d2323c3f546b011853248f5d82cd42ab740883",
+      "acceptance-tests/src/test/java/works/magrathea/git/reqsqlite013/acceptance/SqliteGroupPermissionGrantMigrationSteps.java": "21204fa337e72fd97f92c0407cc77b271a824618862db3d155db4f916a754632",
+      "acceptance-tests/src/test/java/works/magrathea/git/reqsqlite013/acceptance/ReqSqlite013AcceptanceTest.java": "8e3b4c1974bac57d6305211ee98f7034943e27c714fcacf8133de4877c1925ac"
+    },
+    "postEditSha256": {
+      "acceptance-tests/src/test/java/works/magrathea/git/reqsqlite013/acceptance/SqliteGroupPermissionGrantMigrationHarness.java": "e7696cdfd42828a7d98c0551d865cb0efa627248435d5ce5e53a3ffceec85f28",
+      "acceptance-tests/src/test/java/works/magrathea/git/reqsqlite013/acceptance/SqliteGroupPermissionGrantMigrationSteps.java": "21204fa337e72fd97f92c0407cc77b271a824618862db3d155db4f916a754632",
+      "acceptance-tests/src/test/java/works/magrathea/git/reqsqlite013/acceptance/ReqSqlite013AcceptanceTest.java": "8e3b4c1974bac57d6305211ee98f7034943e27c714fcacf8133de4877c1925ac"
+    },
+    "preEditGap": "Ordered rows only; promoted source and immutable evidence were unbound.",
+    "historicalNotImplementedBlockAcceptedAfterChange": false,
+    "obsoletePhraseBindingPresent": false,
+    "promotedTagAndTitleRequired": true,
+    "promotedScopedBlockRequired": true,
+    "orderedPromotionPhraseBoundToRealGate": true,
+    "baselineTechnicalCoverageAndRedPinsRequired": true,
+    "wholeFeaturePinned": false,
+    "targetDirectoryDependency": false
+  },
+  "officialInventory": {
+    "output": "04-official-inventory.json",
+    "outputSha256": "f6c99286ffa5bd030562b47594e3ddfc8f94c600e59f8ff1dbc68821d1007448",
+    "parserArtifact": "io.cucumber:gherkin:36.1.0",
+    "features": 21,
+    "uniqueRequirements": 146,
+    "sourceSteps": 1887,
+    "concreteCases": 220,
+    "functionalTaggedRequirements": 133,
+    "nonFunctionalTaggedRequirements": 124,
+    "statusesBefore": {
+      "implemented-and-validated": 115,
+      "implemented-not-e2e-validated": 5,
+      "partial": 8,
+      "placeholder": 1,
+      "not-implemented": 17
+    },
+    "statusesAfter": {
+      "implemented-and-validated": 116,
+      "implemented-not-e2e-validated": 5,
+      "partial": 8,
+      "placeholder": 1,
+      "not-implemented": 16
+    },
+    "statusTransitionOnly": true
+  },
+  "verification": [
+    {
+      "sequence": 1,
+      "id": "focused-req-sqlite-013",
+      "command": "./mvnw -q -pl acceptance-tests -am -Dtest=ReqSqlite013AcceptanceTest -Dsurefire.failIfNoSpecifiedTests=false test",
+      "exitCode": 0,
+      "result": "PASS",
+      "log": "01-focused-req-sqlite-013.log",
+      "logSha256": "6c53b9f24d43f0beec602fa7dc0c2ba10de85826c0655e4669708f13beead995",
+      "scenarios": 1,
+      "steps": 61,
+      "undefinedSteps": 0,
+      "promotedGateBindingObserved": true
+    },
+    {
+      "sequence": 2,
+      "id": "parents-plus-req-sqlite-013",
+      "command": "./mvnw -q -pl acceptance-tests -am -Dtest=ReqSqlite010AcceptanceTest,ReqSqlite013AcceptanceTest,ReqNs002AcceptanceTest,ReqNs003AcceptanceTest,ReqWeb027AcceptanceTest,ReqRepo001AcceptanceTest,ReqRepo002AcceptanceTest,ReqRepo003AcceptanceTest,ReqRepo006AcceptanceTest -Dsurefire.failIfNoSpecifiedTests=false test",
+      "exitCode": 0,
+      "result": "PASS",
+      "log": "02-parents-plus-req-sqlite-013.log",
+      "logSha256": "97d69b3514a760e0b1f33259ad02877e9ce0ec152d877c662862472cfe7d9ab6",
+      "runnerSummaries": 9,
+      "scenarios": 9,
+      "steps": 187,
+      "undefinedSteps": 0
+    },
+    {
+      "sequence": 3,
+      "id": "reactor-test-compile",
+      "command": "./mvnw -q test-compile",
+      "exitCode": 0,
+      "result": "PASS",
+      "log": "03-reactor-test-compile.log",
+      "logSha256": "5791d32c6e8486c01f05f3fac3db080759a5aa1dd4b00a0d649ef9ae026592fd",
+      "reactorProjects": 26
+    },
+    {
+      "sequence": 4,
+      "id": "official-gherkin-inventory",
+      "commandProfile": "io.cucumber:gherkin:36.1.0 AST inventory over the canonical feature root",
+      "exitCode": 0,
+      "result": "PASS",
+      "output": "04-official-inventory.json"
+    },
+    {
+      "sequence": 5,
+      "id": "v3-technical-evidence-validator",
+      "command": "python3 docs/reports/req-sqlite-013-stable-group-grants-schema-v3/validate-manifest.py",
+      "executionBoundaryCommit": "98154f55b540ffa26a521b40448879ca9b4820b6",
+      "executionBoundaryTree": "5260c94073855950e78bef859a251718bde99be0",
+      "exitCode": 0,
+      "result": "PASS",
+      "output": "05-v3-technical-validation.json",
+      "outputSha256": "ca184f5fc5e66c80eb69b11f3841b1ef09ed3a326ebd95dc8018e474aaeec0fa"
+    },
+    {
+      "sequence": 6,
+      "id": "v3-coverage-evidence-validator",
+      "command": "python3 docs/reports/req-sqlite-013-stable-group-grants-coverage-v3/validate-manifest.py",
+      "executionBoundaryCommit": "5b0222177100f843549cbcb863bd63dc019fcfcf",
+      "executionBoundaryTree": "72c36fe64ceb366d1d85d9f11983992d13e7e135",
+      "sourceBoundaryCommit": "98154f55b540ffa26a521b40448879ca9b4820b6",
+      "exitCode": 0,
+      "result": "PASS",
+      "output": "06-v3-coverage-validation.json",
+      "outputSha256": "962b409a8146ea9a189210378f1fff4d9a6410938fc7adb1963cfe9473e1ed96"
+    },
+    {
+      "sequence": 7,
+      "id": "in-memory-promotion-gate-mutations",
+      "commandProfile": "Evaluate exact scoped promotion predicate against canonical bytes, a promoted-to-not-implemented in-memory mutation, and an obsolete gate-four in-memory mutation without writing a tracked file",
+      "exitCode": 0,
+      "result": "PASS",
+      "output": "07-downgrade-mutation-probe.json",
+      "outputSha256": "b687a4b538c737e76b224b8b2159f7f98d1653a0e7e5296bd94e9d88ebab7314",
+      "canonicalGateAccepted": true,
+      "downgradeRejected": true,
+      "obsoleteGateFourRejected": true,
+      "trackedFilesWritten": false
+    },
+    {
+      "sequence": 8,
+      "id": "production-hash-continuity",
+      "commandProfile": "Compare SHA-256 and Git blobs for 14 requirement-relevant production paths at original implementation, corrected V3 source, and promotion admission",
+      "exitCode": 0,
+      "result": "PASS",
+      "output": "08-production-hash-continuity.json",
+      "outputSha256": "dd8ed0c7e958179d350b3d0f36e78c9e72df7a4c7412dce9adb36d246f2e9dab"
+    }
+  ],
+  "productionHashContinuity": {
+    "originalImplementationCommit": "2cb1a01f39ac1b42d7db7e2224901bbd9003fd71",
+    "originalImplementationTree": "8c1a19b0df7a7a499ca158ed45a95a29481b51a1",
+    "correctedV3Commit": "98154f55b540ffa26a521b40448879ca9b4820b6",
+    "correctedV3Tree": "5260c94073855950e78bef859a251718bde99be0",
+    "productionPathCount": 14,
+    "pathsUnchangedFromCorrectedV3": 14,
+    "pathsUnchangedFromOriginalImplementation": 13,
+    "onlyCorrectedPath": "namespace-catalog-reactive-infrastructure/src/main/java/works/magrathea/git/namespace/catalog/infrastructure/SqliteCurrentGroupPermissionGrantSchema.java",
+    "detail": "08-production-hash-continuity.json",
+    "unchangedAtPromotionAdmission": true
+  },
+  "durableBoundaryClassification": {
+    "groupGrantStore": "CURRENT_STATE_REPOSITORY",
+    "namespaceCatalogFacts": "UPSTREAM_ACL_INPUT",
+    "receiptsLogsAndInventoryAreRecoveryAuthority": false,
+    "newPersistencePatternIntroduced": false
+  },
+  "documentationAndCompletionBoundary": {
+    "gherkinModifiedByThisTask": false,
+    "featureIndexModifiedByThisTask": false,
+    "readmeModifiedByThisTask": false,
+    "arc42ModifiedByThisTask": false,
+    "c4ModifiedByThisTask": false,
+    "baselineModifiedByThisTask": false,
+    "pomModifiedByThisTask": false,
+    "productionModifiedByThisTask": false,
+    "historicalManifestOrStatusRewritten": false,
+    "prePromotionInventoryAndArchitectureSynchronization": "PASSED_BEFORE_PROMOTION",
+    "finalIndependentReview": "PENDING",
+    "completionClaimed": false,
+    "releaseClaimed": false
+  },
+  "targetPreconditionBoundary": {
+    "targetDirectory": "docs/reports/req-sqlite-013-stable-group-grants-promotion",
+    "absentBeforeFocusedParentTestCompileInventoryHistoricalValidationAndMutationCaptures": true,
+    "createdOnlyAfterThoseCaptures": true,
+    "trackedReferencesBeforeCreation": 0,
+    "targetUsedAsAcceptanceInput": false,
+    "circularEvidenceDependency": false
+  },
+  "implementationProvenance": {
+    "implementationPromptVersion": "bdd-java-story-driven-v6",
+    "workflowName": "bdd-java",
+    "toolRegistryStatus": "TOOL_REGISTRY_UNAVAILABLE",
+    "toolRegistryReason": "The delegation environment supplied no tool-registry fingerprint.",
+    "captureMode": "UNAVAILABLE",
+    "implementationTraceId": "UNAVAILABLE_STORY_DRIVEN_NO_RAW_EVENT_STREAM",
+    "rawEventStreamLocation": "UNAVAILABLE_STORY_DRIVEN_NO_RAW_EVENT_STREAM",
+    "baseCommit": "84cd9496ea3ace0220ad9579ed7e1c4978a5805c",
+    "baseTree": "e4e3b704e6ab41e49e41069031ec075e3b6268aa",
+    "finalCommit": "REPORTED_IN_HANDOFF_AFTER_COMMIT",
+    "finalTree": "REPORTED_IN_HANDOFF_AFTER_COMMIT"
+  },
+  "datasetRecordingRequested": false,
+  "datasetWriterStatus": "NOT_APPLICABLE_STORY_DRIVEN"
+}

@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "requirementId": "REQ-SQLITE-013",
+  "result": "PASS_WITH_ACCEPTANCE_GATE_GAP",
+  "admission": {
+    "commit": "84cd9496ea3ace0220ad9579ed7e1c4978a5805c",
+    "tree": "e4e3b704e6ab41e49e41069031ec075e3b6268aa",
+    "clean": true,
+    "targetDirectoryAbsent": true,
+    "trackedTargetReferences": 0
+  },
+  "architectureAdmission": {
+    "owningBoundedContext": "Identity and Access",
+    "upstreamAclFacts": "Namespace Catalog stable GroupId, ancestry, and exact route resolution",
+    "durablePattern": "current-state repository",
+    "changedTypeClassification": "Cucumber acceptance harness",
+    "productionOrDomainBehaviorChangedByThisTask": false,
+    "newPersistencePattern": false,
+    "newSerialization": false,
+    "newReactiveBoundary": false
+  },
+  "preEditSource": {
+    "path": "acceptance-tests/src/test/java/works/magrathea/git/reqsqlite013/acceptance/SqliteGroupPermissionGrantMigrationHarness.java",
+    "sha256": "1cf0635dff6fd0024fc1bd0bc7d2323c3f546b011853248f5d82cd42ab740883",
+    "gitBlob": "86d4f7db6ae7e89159bacdcaba567f82d17cf308",
+    "gapClassification": "ACCEPTANCE_PROMOTION_GATE_UNBOUND",
+    "gap": "The ordered-evidence method validated only four ordered, nonblank rows. It did not extract the unique promoted requirement block, reject an in-memory downgrade or obsolete gate-four wording, or pin baseline/V3 technical/V3 coverage/V3 RED authorities.",
+    "productionRedRequiredForThisAcceptanceOnlyCorrection": false
+  },
+  "verification": [
+    {
+      "sequence": 1,
+      "id": "pre-edit-reactor-test-compile",
+      "command": "./mvnw -q test-compile",
+      "exitCode": 0,
+      "result": "PASS",
+      "reactorProjects": 26,
+      "ephemeralRawLogSha256": "5cbb762da2564baca245644a97fee9bbcca50d9dfdd4c8f55313258f49b23a56",
+      "ephemeralRawBytes": 1823,
+      "ephemeralRawLfLines": 34
+    },
+    {
+      "sequence": 2,
+      "id": "pre-edit-focused-req-sqlite-013",
+      "command": "./mvnw -q -pl acceptance-tests -am -Dtest=ReqSqlite013AcceptanceTest -Dsurefire.failIfNoSpecifiedTests=false test",
+      "exitCode": 0,
+      "result": "PASS",
+      "scenarios": 1,
+      "steps": 61,
+      "ephemeralRawLogSha256": "1c8e937bbdcb56d8b7f47826bdaf3a0cd087ec82f5db3b077248a3a388d6c26b",
+      "ephemeralRawBytes": 51398,
+      "ephemeralRawLfLines": 176
+    }
+  ],
+  "retention": {
+    "rawCapturesRetained": false,
+    "reason": "Raw captures contain private machine paths; fresh post-edit equivalents are retained only after deterministic sanitization.",
+    "factsReconstructed": false
+  },
+  "datasetRecordingRequested": false,
+  "datasetWriterStatus": "NOT_APPLICABLE_STORY_DRIVEN"
+}

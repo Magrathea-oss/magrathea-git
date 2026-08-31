@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "requirementId": "REQ-SQLITE-013",
+  "result": "PASS",
+  "scope": "Promotion acceptance evidence only; no raw event stream or dataset trajectory exists.",
+  "transforms": [
+    {
+      "input": "ephemeral focused Maven capture",
+      "inputSha256": "1ffa991250f35c6b0a8c83a1af04245ef1b0240249abc48e4402f55170e9821e",
+      "inputBytes": 51398,
+      "inputLfLines": 176,
+      "output": "01-focused-req-sqlite-013.log",
+      "outputSha256": "6c53b9f24d43f0beec602fa7dc0c2ba10de85826c0655e4669708f13beead995",
+      "outputBytes": 51332,
+      "outputLfLines": 177,
+      "privateProjectRootReplacements": 2,
+      "privateMavenRepositoryReplacements": 2,
+      "carriageReturnsNormalized": 1,
+      "ansiSequencesRemoved": 0
+    },
+    {
+      "input": "ephemeral parent-plus-REQ-SQLITE-013 Maven capture",
+      "inputSha256": "6bb8bd4f8a10f58efb4e7918b1af50428c19b9302d8a1ad1cead324c9b890762",
+      "inputBytes": 97256,
+      "inputLfLines": 395,
+      "output": "02-parents-plus-req-sqlite-013.log",
+      "outputSha256": "97d69b3514a760e0b1f33259ad02877e9ce0ec152d877c662862472cfe7d9ab6",
+      "outputBytes": 97190,
+      "outputLfLines": 396,
+      "privateProjectRootReplacements": 2,
+      "privateMavenRepositoryReplacements": 2,
+      "carriageReturnsNormalized": 1,
+      "ansiSequencesRemoved": 0
+    },
+    {
+      "input": "ephemeral reactor test-compile Maven capture",
+      "inputSha256": "002830794b5f650fa15fe0e4561b5039ecdaaefa4330a6b192ac1674255cfffe",
+      "inputBytes": 1823,
+      "inputLfLines": 34,
+      "output": "03-reactor-test-compile.log",
+      "outputSha256": "5791d32c6e8486c01f05f3fac3db080759a5aa1dd4b00a0d649ef9ae026592fd",
+      "outputBytes": 1757,
+      "outputLfLines": 35,
+      "privateProjectRootReplacements": 2,
+      "privateMavenRepositoryReplacements": 1,
+      "carriageReturnsNormalized": 1,
+      "ansiSequencesRemoved": 0
+    }
+  ],
+  "scan": {
+    "filesScannedBeforeSelfManifestAndValidator": 11,
+    "utf8": "PASS",
+    "privateAbsolutePathsFound": false,
+    "jdbcUrlsFound": false,
+    "phcValuesFound": false,
+    "authorizationValuesFound": false,
+    "credentialAssignmentsFound": false,
+    "privateKeysFound": false,
+    "ansiSequencesFound": false,
+    "carriageReturnsFound": false,
+    "symlinksFound": false
+  },
+  "rawCaptureRetention": {
+    "retainedInBundle": false,
+    "factsInventedOrReconstructed": false,
+    "harnessTrajectoryRetained": false
+  },
+  "datasetRecordingRequested": false,
+  "datasetWriterStatus": "NOT_APPLICABLE_STORY_DRIVEN"
+}

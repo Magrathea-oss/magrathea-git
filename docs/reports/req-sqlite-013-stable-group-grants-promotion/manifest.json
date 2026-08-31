@@ -1,0 +1,109 @@
+{
+  "schemaVersion": 1,
+  "requirementId": "REQ-SQLITE-013",
+  "result": "PASS",
+  "sourceBoundary": {
+    "admissionCommit": "84cd9496ea3ace0220ad9579ed7e1c4978a5805c",
+    "admissionTree": "e4e3b704e6ab41e49e41069031ec075e3b6268aa",
+    "prePromotionPassCommit": "76c750dec5f63f3acbb404429a942a90153f2f96",
+    "prePromotionPassTree": "1eaa6dc92726eb15195be195ea8112acc80522c4",
+    "featureSha256": "a41dc66ec001ef5cf3d5369a22ae9eb7f3369f14cb0991da7fc4fa856508d3a9",
+    "scopedBlockSha256": "1ddd0f224294634b503c8eec3285fe0d7f9ad30f0f4d80949a8b3df01a14d9f4",
+    "finalIndependentReview": "PENDING",
+    "completionClaimed": false,
+    "releaseClaimed": false
+  },
+  "algorithms": {
+    "digest": "SHA-256",
+    "bytes": "exact file length",
+    "lines": "count of LF bytes"
+  },
+  "manifestScope": "SHA-256, exact-byte, and LF-line inventory for the bounded immutable REQ-SQLITE-013 promotion acceptance payload",
+  "entries": [
+    {
+      "path": "00-pre-edit-baseline.json",
+      "sha256": "36112dfd6e5aa640d82d7e1a749a49b43f2b2ebad80179c2b33155954f7abbd9",
+      "bytes": 2658,
+      "lines": 62
+    },
+    {
+      "path": "01-focused-req-sqlite-013.log",
+      "sha256": "6c53b9f24d43f0beec602fa7dc0c2ba10de85826c0655e4669708f13beead995",
+      "bytes": 51332,
+      "lines": 177
+    },
+    {
+      "path": "02-parents-plus-req-sqlite-013.log",
+      "sha256": "97d69b3514a760e0b1f33259ad02877e9ce0ec152d877c662862472cfe7d9ab6",
+      "bytes": 97190,
+      "lines": 396
+    },
+    {
+      "path": "03-reactor-test-compile.log",
+      "sha256": "5791d32c6e8486c01f05f3fac3db080759a5aa1dd4b00a0d649ef9ae026592fd",
+      "bytes": 1757,
+      "lines": 35
+    },
+    {
+      "path": "04-official-inventory.json",
+      "sha256": "f6c99286ffa5bd030562b47594e3ddfc8f94c600e59f8ff1dbc68821d1007448",
+      "bytes": 2795,
+      "lines": 84
+    },
+    {
+      "path": "05-v3-technical-validation.json",
+      "sha256": "ca184f5fc5e66c80eb69b11f3841b1ef09ed3a326ebd95dc8018e474aaeec0fa",
+      "bytes": 267,
+      "lines": 9
+    },
+    {
+      "path": "06-v3-coverage-validation.json",
+      "sha256": "962b409a8146ea9a189210378f1fff4d9a6410938fc7adb1963cfe9473e1ed96",
+      "bytes": 490,
+      "lines": 17
+    },
+    {
+      "path": "07-downgrade-mutation-probe.json",
+      "sha256": "b687a4b538c737e76b224b8b2159f7f98d1653a0e7e5296bd94e9d88ebab7314",
+      "bytes": 1133,
+      "lines": 25
+    },
+    {
+      "path": "08-production-hash-continuity.json",
+      "sha256": "dd8ed0c7e958179d350b3d0f36e78c9e72df7a4c7412dce9adb36d246f2e9dab",
+      "bytes": 13238,
+      "lines": 305
+    },
+    {
+      "path": "README.md",
+      "sha256": "9007ef11134f001865e9fcf64f9d38edeeabb2a58839ea49c37990f87fe5d7c6",
+      "bytes": 7199,
+      "lines": 76
+    },
+    {
+      "path": "promotion-receipt.json",
+      "sha256": "70eb9ef9e9dd6912fc26f70e0bbab043d4428dab799becd6d0b6ff466f2ba8fa",
+      "bytes": 17059,
+      "lines": 338
+    },
+    {
+      "path": "sanitization-report.json",
+      "sha256": "f3c28d1ed59067c5d959abd23b50e38029ec9b58f2dfc0f1b1fc6f7f73ddea33",
+      "bytes": 2551,
+      "lines": 70
+    },
+    {
+      "path": "validate-manifest.py",
+      "sha256": "f1dc7b3119194ae49fd04e880e7f8223115d2c12e487e52589704ce5e5cf63f4",
+      "bytes": 36037,
+      "lines": 773
+    }
+  ],
+  "excludedSelfReferentialFiles": [
+    "manifest.json",
+    "manifest-validation-1.json",
+    "manifest-validation-2.json"
+  ],
+  "datasetRecordingRequested": false,
+  "datasetWriterStatus": "NOT_APPLICABLE_STORY_DRIVEN"
+}

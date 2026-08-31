@@ -1,0 +1,25 @@
+{
+  "canonicalFeatureSha256": "a41dc66ec001ef5cf3d5369a22ae9eb7f3369f14cb0991da7fc4fa856508d3a9",
+  "canonicalGateAccepted": true,
+  "canonicalRequirementTagLines": 1,
+  "canonicalScopedBlockBytes": 23627,
+  "canonicalScopedBlockLfLines": 132,
+  "canonicalScopedBlockSha256": "1ddd0f224294634b503c8eec3285fe0d7f9ad30f0f4d80949a8b3df01a14d9f4",
+  "downgradeMutation": {
+    "gateAccepted": false,
+    "gateRejected": true,
+    "scopedBlockSha256": "6a6e560019cc44ec6d0546b720303b65d291566baca6149b09f3563a84384433",
+    "status": "not-implemented"
+  },
+  "obsoleteGateFourMutation": {
+    "gateAccepted": false,
+    "gateRejected": true,
+    "scopedBlockSha256": "542235dd75e91d2cc1962ac47f9716b5e6802d64c79fa86751249d3b0bb2eaf3",
+    "wording": "inventory and ARC42/C4 are synchronized, an independent pre-promotion requirements-quality review passes, only then is REQ-SQLITE-013 promoted, and a fresh independent final review passes on that exact promoted revision"
+  },
+  "probe": "IN_MEMORY_PROMOTION_GATE_MUTATIONS",
+  "requirementId": "REQ-SQLITE-013",
+  "result": "PASS",
+  "schemaVersion": 1,
+  "trackedFilesWritten": false
+}

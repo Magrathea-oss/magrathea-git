@@ -1,0 +1,14 @@
+{
+  "externalAuthorityCount": 9,
+  "findings": [],
+  "manifestSha256": "e25b944b44d2049874dc537fddff80b6f34638f961a9f40045ae359e596b91e0",
+  "productionContinuityCount": 14,
+  "requirementId": "REQ-SQLITE-013",
+  "result": "PASS",
+  "sanitizationScan": {
+    "findingCount": 0,
+    "result": "PASS"
+  },
+  "schemaVersion": 1,
+  "validatedPayloadCount": 13
+}

@@ -8,6 +8,7 @@ import java.lang.reflect.Method;
 import java.lang.reflect.Proxy;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
+import java.nio.file.LinkOption;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
 import java.security.MessageDigest;
@@ -60,6 +61,49 @@ final class SqliteGroupPermissionGrantMigrationHarness implements AutoCloseable 
             "GROUP_PERMISSION_GRANT_MIGRATION_FAILED";
     private static final String SAFE_MESSAGE =
             "Current Group permission-grant migration failed";
+    private static final String REQUIREMENT_TAG = "@REQ-SQLITE-013";
+    private static final String FEATURE_PATH =
+            "src/test/resources/features/sqlite-operational-boundaries.feature";
+    private static final String PROMOTED_REQUIREMENT_TAG_LINE =
+            "@REQ-SQLITE-013 @functional-requirement "
+                    + "@non-functional-requirement @implemented-and-validated";
+    private static final String PROMOTED_SCENARIO_TITLE =
+            "Scenario: Migrate current Group grants from canonical routes "
+                    + "to stable GroupId authority";
+    private static final String PROMOTED_SCENARIO_BLOCK_SHA256 =
+            "1ddd0f224294634b503c8eec3285fe0d7f9ad30f0f4d80949a8b3df01a14d9f4";
+    private static final String PROMOTED_GATE_FOUR =
+            "inventory and ARC42/C4 were synchronized and independent "
+                    + "pre-promotion review passed before promotion; completion "
+                    + "remains withheld until a fresh independent final review "
+                    + "passes on the exact promoted revision";
+    private static final String OBSOLETE_GATE_FOUR =
+            "inventory and ARC42/C4 are synchronized, an independent "
+                    + "pre-promotion requirements-quality review passes, only then "
+                    + "is REQ-SQLITE-013 promoted, and a fresh independent final "
+                    + "review passes on that exact promoted revision";
+    private static final String BASELINE_PATH =
+            "docs/baseline-stable-group-permission-grant-migration-receipt.md";
+    private static final String BASELINE_SHA256 =
+            "d82d8de149189215c1888865aabb26d8f3d671a7972cf6f582efe5c9d049ce1b";
+    private static final String TECHNICAL_V3_MANIFEST_PATH =
+            "docs/reports/req-sqlite-013-stable-group-grants-schema-v3/manifest.json";
+    private static final String TECHNICAL_V3_MANIFEST_SHA256 =
+            "626ce7bded6009a5e9487e6b00d448a6d293181f2097ff02166084cd3d412e3e";
+    private static final String COVERAGE_V3_MANIFEST_PATH =
+            "docs/reports/req-sqlite-013-stable-group-grants-coverage-v3/manifest.json";
+    private static final String COVERAGE_V3_MANIFEST_SHA256 =
+            "aaff05bc98acb005e16eded6029247df6dd3e3f29705d45175ba3b78dbc55a1c";
+    private static final String RED_V3_RECEIPT_PATH =
+            "docs/reports/req-sqlite-013-stable-group-grants-schema-v3/"
+                    + "refinement-red-receipt.json";
+    private static final String RED_V3_RECEIPT_SHA256 =
+            "3d0446690b44611625d4d87eefe9af2452c48b6c15044c351cdfbf9b2df724e3";
+    private static final String RED_V3_LOG_PATH =
+            "docs/reports/req-sqlite-013-stable-group-grants-schema-v3/"
+                    + "refinement-red.log";
+    private static final String RED_V3_LOG_SHA256 =
+            "22b0bf9f60dd0ad6e4872d5f9ffd01e203c92a9bc9b40f01f5ecf396d57c741c";
     private static final String ENGINEERING_ID =
             "e1b2c3d4-5f6a-7b8c-9d0e-f1a2b3c4d5e6";
     private static final String PLATFORM_ID =
@@ -1273,6 +1317,50 @@ final class SqliteGroupPermissionGrantMigrationHarness implements AutoCloseable 
                         && rows.stream().allMatch(row ->
                                 !fact(row, "required evidence").isBlank()),
                 "The ordered evidence gate table changed");
+        String gateFour = fact(rows.getLast(), "required evidence");
+        require(PROMOTED_GATE_FOUR.equals(gateFour)
+                        && !OBSOLETE_GATE_FOUR.equals(gateFour),
+                "The promoted gate-four wording changed or regressed");
+
+        Path root = projectRoot();
+        try {
+            String feature = Files.readString(
+                    root.resolve(FEATURE_PATH), StandardCharsets.UTF_8);
+            require(promotedRequirementBlockAccepted(feature),
+                    "The exact promoted REQ-SQLITE-013 tag, title, or scoped block changed");
+            String downgraded = replaceExactlyOnce(
+                    feature,
+                    PROMOTED_REQUIREMENT_TAG_LINE,
+                    PROMOTED_REQUIREMENT_TAG_LINE.replace(
+                            "@implemented-and-validated", "@not-implemented"));
+            require(!promotedRequirementBlockAccepted(downgraded),
+                    "An in-memory REQ-SQLITE-013 status downgrade was accepted");
+            String obsoleteGate = replaceExactlyOnce(
+                    feature, PROMOTED_GATE_FOUR, OBSOLETE_GATE_FOUR);
+            require(!promotedRequirementBlockAccepted(obsoleteGate),
+                    "The obsolete REQ-SQLITE-013 gate-four wording was accepted");
+
+            requirePinnedFile(root.resolve(BASELINE_PATH), BASELINE_SHA256,
+                    "immutable REQ-SQLITE-013 baseline receipt");
+            requirePinnedFile(
+                    root.resolve(TECHNICAL_V3_MANIFEST_PATH),
+                    TECHNICAL_V3_MANIFEST_SHA256,
+                    "REQ-SQLITE-013 V3 technical manifest");
+            requirePinnedFile(
+                    root.resolve(COVERAGE_V3_MANIFEST_PATH),
+                    COVERAGE_V3_MANIFEST_SHA256,
+                    "REQ-SQLITE-013 V3 aggregate coverage manifest");
+            requirePinnedFile(
+                    root.resolve(RED_V3_RECEIPT_PATH),
+                    RED_V3_RECEIPT_SHA256,
+                    "REQ-SQLITE-013 V3 RED receipt");
+            requirePinnedFile(root.resolve(RED_V3_LOG_PATH), RED_V3_LOG_SHA256,
+                    "REQ-SQLITE-013 V3 RED log");
+        } catch (IOException failure) {
+            throw new AssertionError(
+                    "The promoted REQ-SQLITE-013 evidence gate could not be read",
+                    failure);
+        }
         evidenceGatesValidated = true;
     }
 
@@ -1283,6 +1371,78 @@ final class SqliteGroupPermissionGrantMigrationHarness implements AutoCloseable 
                         && replayAfter != null
                         && rejectionFixtures.size() == 29,
                 "The scenario lacks its meaningful RED/GREEN evidence boundaries");
+    }
+
+    private static boolean promotedRequirementBlockAccepted(String feature) {
+        String block = extractRequirementScenarioBlock(feature);
+        String promotedHeader = "  " + PROMOTED_REQUIREMENT_TAG_LINE + "\n  "
+                + PROMOTED_SCENARIO_TITLE + "\n";
+        return block.startsWith(promotedHeader)
+                && PROMOTED_SCENARIO_BLOCK_SHA256.equals(
+                        sha256(block.getBytes(StandardCharsets.UTF_8)));
+    }
+
+    private static String extractRequirementScenarioBlock(String feature) {
+        int start = -1;
+        int end = feature.length();
+        int targetTagLines = 0;
+        int cursor = 0;
+        while (cursor < feature.length()) {
+            int newline = feature.indexOf('\n', cursor);
+            int lineEnd = newline < 0 ? feature.length() : newline;
+            int nextLine = newline < 0 ? feature.length() : newline + 1;
+            String trimmed = feature.substring(cursor, lineEnd).trim();
+            List<String> tags = trimmed.isEmpty()
+                    ? List.of()
+                    : List.of(trimmed.split("\\s+"));
+            if (isRequirementTagLine(tags)) {
+                if (tags.contains(REQUIREMENT_TAG)) {
+                    targetTagLines++;
+                    if (start < 0) {
+                        start = cursor;
+                    }
+                } else if (start >= 0 && end == feature.length()) {
+                    end = cursor;
+                }
+            }
+            cursor = nextLine;
+        }
+        require(targetTagLines == 1,
+                "The canonical feature must contain exactly one REQ-SQLITE-013 tag line");
+        return feature.substring(start, end);
+    }
+
+    private static boolean isRequirementTagLine(List<String> tags) {
+        return !tags.isEmpty()
+                && tags.stream().allMatch(tag -> tag.startsWith("@"))
+                && tags.stream().anyMatch(tag -> tag.startsWith("@REQ-"));
+    }
+
+    private static String replaceExactlyOnce(
+            String source, String expected, String replacement) {
+        int first = source.indexOf(expected);
+        require(first >= 0
+                        && source.indexOf(expected, first + expected.length()) < 0,
+                "The in-memory promotion probe source was absent or ambiguous");
+        return source.substring(0, first)
+                + replacement
+                + source.substring(first + expected.length());
+    }
+
+    private static void requirePinnedFile(
+            Path path, String expectedSha256, String subject) throws IOException {
+        require(Files.isRegularFile(path, LinkOption.NOFOLLOW_LINKS)
+                        && expectedSha256.equals(sha256(Files.readAllBytes(path))),
+                "The pinned " + subject + " changed");
+    }
+
+    private static String sha256(byte[] bytes) {
+        try {
+            return java.util.HexFormat.of().formatHex(
+                    MessageDigest.getInstance("SHA-256").digest(bytes));
+        } catch (java.security.NoSuchAlgorithmException impossible) {
+            throw new AssertionError("SHA-256 is unavailable", impossible);
+        }
     }
 
     private GroupId invokeNearestQuery(

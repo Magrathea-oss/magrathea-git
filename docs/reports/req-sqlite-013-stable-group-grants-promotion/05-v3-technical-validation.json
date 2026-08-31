@@ -1,0 +1,9 @@
+{
+  "findingId": "RQR-REQ-SQLITE-013-SCHEMA-002",
+  "findings": [],
+  "manifestSha256": "626ce7bded6009a5e9487e6b00d448a6d293181f2097ff02166084cd3d412e3e",
+  "requirementId": "REQ-SQLITE-013",
+  "result": "PASS",
+  "schemaVersion": 1,
+  "validatedPayloadCount": 11
+}

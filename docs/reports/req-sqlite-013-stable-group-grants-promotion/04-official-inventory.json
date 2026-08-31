@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "requirementId": "REQ-SQLITE-013",
+  "result": "PASS",
+  "parser": {
+    "artifact": "io.cucumber:gherkin:36.1.0",
+    "sha256": "6dc395ac9d8b1a0b1b86c26a8664626b3a50fd7464729029f6324b87f382b2b2"
+  },
+  "messages": {
+    "artifact": "io.cucumber:messages:30.1.0",
+    "sha256": "287910c8ee20e4ffe832d4d321479ac56bc9ef4e945b34d5f8f07ea52d01b733"
+  },
+  "featureRoot": "src/test/resources/features",
+  "featureSetSha256": "de72ba266c94a419e9e89fdfb3b92bc7e8140288695ec9e553ecd340027e1e34",
+  "inventoryMethod": "Official Gherkin AST parse of every sorted direct .feature file; source steps count scenario and scenario-outline source steps once, concrete cases count plain scenarios plus Examples rows, and effective tags inherit from Feature and Rule.",
+  "promotionAdmission": {
+    "commit": "84cd9496ea3ace0220ad9579ed7e1c4978a5805c",
+    "tree": "e4e3b704e6ab41e49e41069031ec075e3b6268aa",
+    "features": 21,
+    "uniqueRequirements": 146,
+    "sourceSteps": 1887,
+    "concreteCases": 220,
+    "functionalTaggedRequirements": 133,
+    "nonFunctionalTaggedRequirements": 124,
+    "parseErrors": 0,
+    "inventoryViolations": 0,
+    "statuses": {
+      "implemented-and-validated": 116,
+      "implemented-not-e2e-validated": 5,
+      "partial": 8,
+      "config-only": 0,
+      "placeholder": 1,
+      "absent": 0,
+      "not-implemented": 16,
+      "needs-review": 0
+    }
+  },
+  "prePromotionBoundary": {
+    "commit": "76c750dec5f63f3acbb404429a942a90153f2f96",
+    "tree": "1eaa6dc92726eb15195be195ea8112acc80522c4",
+    "features": 21,
+    "uniqueRequirements": 146,
+    "sourceSteps": 1887,
+    "concreteCases": 220,
+    "functionalTaggedRequirements": 133,
+    "nonFunctionalTaggedRequirements": 124,
+    "parseErrors": 0,
+    "inventoryViolations": 0,
+    "statuses": {
+      "implemented-and-validated": 115,
+      "implemented-not-e2e-validated": 5,
+      "partial": 8,
+      "config-only": 0,
+      "placeholder": 1,
+      "absent": 0,
+      "not-implemented": 17,
+      "needs-review": 0
+    }
+  },
+  "statusTransition": {
+    "implemented-and-validated": 1,
+    "not-implemented": -1,
+    "allOtherStatuses": 0,
+    "featureCount": 0,
+    "requirementCount": 0,
+    "sourceStepCount": 0,
+    "concreteCaseCount": 0,
+    "functionalTaggedRequirementCount": 0,
+    "nonFunctionalTaggedRequirementCount": 0
+  },
+  "reqSqlite013": {
+    "requirementOccurrences": 1,
+    "concreteCases": 1,
+    "sourceSteps": 60,
+    "executedStepsIncludingAfterHook": 61,
+    "classification": [
+      "functional-requirement",
+      "non-functional-requirement"
+    ],
+    "declaredStatusBefore": "not-implemented",
+    "declaredStatusAfter": "implemented-and-validated",
+    "title": "Migrate current Group grants from canonical routes to stable GroupId authority"
+  }
+}
