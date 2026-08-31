@@ -297,7 +297,7 @@ Feature: Operate SQLite safely behind reactive application boundaries
     And the original Repository aggregate, stable sibling reservation, two creator grants, and INTENT WAL row retain exactly their pre-invocation logical values and counts
     And no invocation follows a fallback path or generates, substitutes, or retries with a new idempotency key
 
-  @REQ-SQLITE-013 @functional-requirement @non-functional-requirement @not-implemented
+  @REQ-SQLITE-013 @functional-requirement @non-functional-requirement @implemented-and-validated
   Scenario: Migrate current Group grants from canonical routes to stable GroupId authority
     Given Identity and Access owns each current positive Group permission grant as the tuple (principal_id, stable GroupId, permission)
     And Namespace Catalog publishes stable GroupId, current parent ancestry, canonical-route projection, and exact route-to-ID resolution through the bounded-context ACL
@@ -427,5 +427,5 @@ Feature: Operate SQLite safely behind reactive application boundaries
       | 1    | before production edits, reactor test-compile and the narrow REQ-SQLITE-010, REQ-NS-002/003, REQ-WEB-027, repository-creation, browsing, and ref-discovery semantic baselines pass                                                                                                                                                |
       | 2    | every step is bound and a preserved meaningful RED from real production behavior proves permission_scope, the namespace_group foreign key, and route-keyed current authorization remain; undefined glue, parser success, schema smoke, or an oracle defect is not RED                                                               |
       | 3    | focused REQ-SQLITE-013, the complete independent migration and authorization regression matrix, test compilation, affected and full reactor verification, and aggregate Cucumber and javaspec coverage pass on pinned evidence                                                                                                         |
-      | 4    | inventory and ARC42/C4 are synchronized, an independent pre-promotion requirements-quality review passes, only then is REQ-SQLITE-013 promoted, and a fresh independent final review passes on that exact promoted revision                                                                                                            |
+      | 4    | inventory and ARC42/C4 were synchronized and independent pre-promotion review passed before promotion; completion remains withheld until a fresh independent final review passes on the exact promoted revision |
     And this Gherkin authoring, official parser and inventory result, and bounded Cucumber dry-run are requirement evidence only, request no dataset recording, cannot substitute for the meaningful production RED, and cannot upgrade implementation status
