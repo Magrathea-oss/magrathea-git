@@ -63,7 +63,7 @@ import reactor.core.scheduler.Scheduler;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.ObjectMapper;
 import tools.jackson.databind.json.JsonMapper;
-import works.magrathea.git.bootstrap.LocalGroupCatalogAuthorizationPort;
+import works.magrathea.git.bootstrap.CurrentStableGroupRepositoryCreationAuthorizationAcl;
 import works.magrathea.git.bootstrap.LocalHostedRepositoryReadinessAcl;
 import works.magrathea.git.bootstrap.MagratheaGitApplication;
 import works.magrathea.git.git.repository.infrastructure.LocalBareHostedRepositoryProvisioningAdapter;
@@ -82,10 +82,12 @@ import works.magrathea.git.namespace.catalog.domain.RepositoryName;
 import works.magrathea.git.namespace.catalog.infrastructure.SqliteNamespaceCatalogAdapter;
 import works.magrathea.git.namespace.catalog.infrastructure.SqliteOnlineVanillaRepositoryCompletionTransaction;
 import works.magrathea.git.namespace.catalog.infrastructure.SqliteOnlineVanillaRepositoryCreationBeginTransaction;
+import works.magrathea.git.namespace.catalog.repository.application.CurrentGroupPermissionGrantRow;
 import works.magrathea.git.namespace.catalog.repository.application.OnlineVanillaHostedRepositoryReadinessPort;
 import works.magrathea.git.namespace.catalog.repository.application.OnlineVanillaRepositoryCompletionIntentPort;
 import works.magrathea.git.namespace.catalog.repository.application.OnlineVanillaRepositoryCompletionIntentPort.Intent;
 import works.magrathea.git.namespace.catalog.repository.application.OnlineVanillaRepositoryCompletionPort;
+import works.magrathea.git.namespace.catalog.repository.application.RepositoryPermission;
 
 /** Real production lifecycle, file SQLite, and UUID-addressed JGit harness for REQ-REPO-010. */
 final class ScheduledVanillaRepositoryReconciliationHarness implements AutoCloseable {
@@ -302,7 +304,8 @@ final class ScheduledVanillaRepositoryReconciliationHarness implements AutoClose
                         && REQUIRED_CAPABILITY.equals(capability)
                         && PARENT_GROUP_ID.equals(canonicalUuid(parentGroupId, "stable parent")),
                 "The retained authorization input changed");
-        Set<String> capabilities = context.getBean(GroupCatalogAuthorizationPort.class)
+        Set<String> capabilities = context
+                .getBean(CurrentStableGroupRepositoryCreationAuthorizationAcl.class)
                 .resolveCurrentPrincipalCapabilities(
                         PRINCIPAL_ID.toString(), GroupId.of(PARENT_GROUP_ID))
                 .block(TIMEOUT);
@@ -1273,6 +1276,11 @@ final class ScheduledVanillaRepositoryReconciliationHarness implements AutoClose
                     context.getBean(SqliteNamespaceCatalogAdapter.class);
             catalog.initialize().block(TIMEOUT);
             insertStableParent();
+            catalog.saveCurrentGroupPermissionGrant(new CurrentGroupPermissionGrantRow(
+                            PRINCIPAL_ID.toString(),
+                            GroupId.of(PARENT_GROUP_ID),
+                            RepositoryPermission.REPOSITORY_CREATE))
+                    .block(TIMEOUT);
             OnlineVanillaRepositoryCreationUseCase creation =
                     context.getBean(OnlineVanillaRepositoryCreationUseCase.class);
             beginResult = creation.execute(new OnlineVanillaRepositoryCreationCommand(
@@ -2004,7 +2012,8 @@ final class ScheduledVanillaRepositoryReconciliationHarness implements AutoClose
 
         private OnlineVanillaRepositoryCompletionUseCase observedCompletionUseCase(
                 GenericApplicationContext context) {
-            realAuthorization = context.getBean(GroupCatalogAuthorizationPort.class);
+            realAuthorization = context.getBean(
+                    CurrentStableGroupRepositoryCreationAuthorizationAcl.class);
             realCompletion = context.getBean(
                     SqliteOnlineVanillaRepositoryCompletionTransaction.class);
             realHostedReadiness = context.getBean(LocalHostedRepositoryReadinessAcl.class);

@@ -27,6 +27,7 @@ import org.springframework.context.ConfigurableApplicationContext;
 import org.springframework.context.support.GenericApplicationContext;
 import reactor.core.publisher.Mono;
 import reactor.core.publisher.Signal;
+import works.magrathea.git.bootstrap.CurrentStableGroupRepositoryCreationAuthorizationAcl;
 import works.magrathea.git.bootstrap.LocalHostedRepositoryReadinessAcl;
 import works.magrathea.git.bootstrap.MagratheaGitApplication;
 import works.magrathea.git.identity.access.infrastructure.OwnerOnlyInstallationLock;
@@ -42,10 +43,12 @@ import works.magrathea.git.namespace.catalog.infrastructure.SqliteNamespaceCatal
 import works.magrathea.git.namespace.catalog.infrastructure.SqliteOnlineVanillaRepositoryCompletionTransaction;
 import works.magrathea.git.namespace.catalog.infrastructure.SqliteOnlineVanillaRepositoryCreationBeginTransaction;
 import works.magrathea.git.namespace.catalog.infrastructure.SqlitePendingOnlineVanillaRepositoryReconciliationAdapter;
+import works.magrathea.git.namespace.catalog.repository.application.CurrentGroupPermissionGrantRow;
 import works.magrathea.git.namespace.catalog.repository.application.OnlineVanillaHostedRepositoryReadinessPort;
 import works.magrathea.git.namespace.catalog.repository.application.OnlineVanillaRepositoryCompletionIntentPort;
 import works.magrathea.git.namespace.catalog.repository.application.OnlineVanillaRepositoryCompletionPort;
 import works.magrathea.git.namespace.catalog.repository.application.PendingOnlineVanillaRepositoryReconciliationPort;
+import works.magrathea.git.namespace.catalog.repository.application.RepositoryPermission;
 
 /** Opt-in child-JVM driver; it is never a production launcher or recovery authority. */
 public final class SeparateJvmRepositoryRecoveryChild {
@@ -281,7 +284,9 @@ public final class SeparateJvmRepositoryRecoveryChild {
     private static void initializeCatalogAndStableParent(
             ConfigurableApplicationContext context,
             Path database) throws SQLException {
-        context.getBean(SqliteNamespaceCatalogAdapter.class).initialize().block(TIMEOUT);
+        SqliteNamespaceCatalogAdapter catalog =
+                context.getBean(SqliteNamespaceCatalogAdapter.class);
+        catalog.initialize().block(TIMEOUT);
         try (Connection connection = DriverManager.getConnection("jdbc:sqlite:" + database)) {
             connection.setAutoCommit(false);
             try (PreparedStatement legacy = connection.prepareStatement(
@@ -328,6 +333,11 @@ public final class SeparateJvmRepositoryRecoveryChild {
             }
             connection.commit();
         }
+        catalog.saveCurrentGroupPermissionGrant(new CurrentGroupPermissionGrantRow(
+                        ReqRepo009Contract.PRINCIPAL_ID.toString(),
+                        GroupId.of(ReqRepo009Contract.PARENT_GROUP_ID),
+                        RepositoryPermission.REPOSITORY_CREATE))
+                .block(TIMEOUT);
     }
 
     private static final class ChildProbe {
@@ -427,7 +437,8 @@ public final class SeparateJvmRepositoryRecoveryChild {
             SqliteOnlineVanillaRepositoryCompletionTransaction transaction = context.getBean(
                     SqliteOnlineVanillaRepositoryCompletionTransaction.class);
             return observedUseCase(
-                    context.getBean(GroupCatalogAuthorizationPort.class),
+                    context.getBean(
+                            CurrentStableGroupRepositoryCreationAuthorizationAcl.class),
                     transaction,
                     context.getBean(LocalHostedRepositoryReadinessAcl.class),
                     request -> Mono.defer(() -> {
@@ -460,7 +471,8 @@ public final class SeparateJvmRepositoryRecoveryChild {
                         });
             });
             return observedUseCase(
-                    context.getBean(GroupCatalogAuthorizationPort.class),
+                    context.getBean(
+                            CurrentStableGroupRepositoryCreationAuthorizationAcl.class),
                     transaction,
                     context.getBean(LocalHostedRepositoryReadinessAcl.class),
                     observedCompletion);

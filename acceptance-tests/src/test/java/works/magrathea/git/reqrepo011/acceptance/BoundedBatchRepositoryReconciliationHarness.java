@@ -364,8 +364,9 @@ final class BoundedBatchRepositoryReconciliationHarness implements AutoCloseable
     }
 
     void requireCurrentAuthorization() {
-        GroupCatalogAuthorizationPort authorization =
-                context.getBean(GroupCatalogAuthorizationPort.class);
+        GroupCatalogAuthorizationPort authorization = context.getBean(
+                "reqRepo011ObservedAuthorization",
+                GroupCatalogAuthorizationPort.class);
         for (CandidateFixture fixture : SQL_ORDER) {
             Set<String> capabilities = authorization.resolveCurrentPrincipalCapabilities(
                             fixture.principalId().toString(),

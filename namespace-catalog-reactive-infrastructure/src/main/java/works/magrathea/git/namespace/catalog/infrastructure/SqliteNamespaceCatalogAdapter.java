@@ -858,7 +858,7 @@ public final class SqliteNamespaceCatalogAdapter
             GroupId groupId,
             RepositoryPermission permission) {
         return blocking(() -> {
-            try (Connection connection = open()) {
+            try (Connection connection = openExistingSchema()) {
                 return groupPermissionAccess.findExact(
                         connection, principalId, groupId, permission);
             }
@@ -1690,6 +1690,23 @@ public final class SqliteNamespaceCatalogAdapter
     }
 
     private Connection open() throws SQLException {
+        return open(true);
+    }
+
+    /**
+     * Opens an already admitted catalog without replaying general Namespace schema work.
+     *
+     * <p>Exact current-creation authorization can run only for a retained stable parent and a
+     * pre-existing grant table. Skipping general schema application keeps this read-only point query
+     * from backfilling compatibility reservations or performing unrelated DDL during authorization.
+     * Missing or malformed admitted storage remains an infrastructure error rather than becoming an
+     * empty grant or guessed repair.</p>
+     */
+    private Connection openExistingSchema() throws SQLException {
+        return open(false);
+    }
+
+    private Connection open(boolean initializeSchema) throws SQLException {
         Connection connection = DriverManager.getConnection(jdbcUrl);
         boolean handedOff = false;
         Throwable pendingFailure = null;
@@ -1698,10 +1715,12 @@ public final class SqliteNamespaceCatalogAdapter
                 statement.execute("PRAGMA busy_timeout = " + busyTimeoutMilliseconds);
                 statement.execute("PRAGMA foreign_keys = ON");
             }
-            // Apply the schema lazily and idempotently on the first connection so
-            // production bootstrap never blocks on initialize(); each blocking
-            // call opens a connection that triggers the one-time DDL if needed.
-            ensureSchema(connection);
+            // Apply the schema lazily and idempotently on ordinary adapter work so
+            // production bootstrap never blocks on initialize(). The exact current
+            // authorization query deliberately consumes only an already admitted schema.
+            if (initializeSchema) {
+                ensureSchema(connection);
+            }
             handedOff = true;
             return connection;
         } catch (SQLException | RuntimeException failure) {

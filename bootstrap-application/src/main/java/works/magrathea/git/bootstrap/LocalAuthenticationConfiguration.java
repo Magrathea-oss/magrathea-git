@@ -10,6 +10,7 @@ import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.Primary;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.HttpStatus;
@@ -50,7 +51,6 @@ import works.magrathea.git.web.experience.adapter.PullRequestRestHandler;
 import works.magrathea.git.web.experience.adapter.RepositoryBrowsingRestHandler;
 import works.magrathea.git.web.experience.adapter.RepositoryRefRestHandler;
 import works.magrathea.git.namespace.catalog.application.CurrentRepositoryReadAuthorizationPort;
-import works.magrathea.git.namespace.catalog.application.GroupCatalogAuthorizationPort;
 import works.magrathea.git.namespace.catalog.application.GroupCatalogService;
 import works.magrathea.git.namespace.catalog.application.OnlineVanillaRepositoryCompletionUseCase;
 import works.magrathea.git.namespace.catalog.application.OnlineVanillaRepositoryCreationUseCase;
@@ -65,6 +65,7 @@ import works.magrathea.git.namespace.catalog.infrastructure.SqliteNamespaceCatal
 import works.magrathea.git.namespace.catalog.infrastructure.SqliteOnlineVanillaRepositoryCompletionTransaction;
 import works.magrathea.git.namespace.catalog.infrastructure.SqliteOnlineVanillaRepositoryCreationBeginTransaction;
 import works.magrathea.git.namespace.catalog.infrastructure.SqlitePendingOnlineVanillaRepositoryReconciliationAdapter;
+import works.magrathea.git.namespace.catalog.repository.application.CurrentGroupPermissionQueryRepository;
 import works.magrathea.git.namespace.catalog.repository.application.PendingOnlineVanillaRepositoryReconciliationPort;
 import works.magrathea.git.git.repository.application.RepositoryBrowsingUseCases;
 import works.magrathea.git.git.repository.application.RepositoryReadAuthorizationPort;
@@ -276,7 +277,7 @@ public class LocalAuthenticationConfiguration {
     @Bean
     GroupCatalogService groupCatalogService(
             SqliteNamespaceCatalogAdapter namespaceCatalogSqliteAdapter,
-            GroupCatalogAuthorizationPort groupCatalogAuthorizationPort) {
+            LocalGroupCatalogAuthorizationPort groupCatalogAuthorizationPort) {
         return new GroupCatalogService(
                 namespaceCatalogSqliteAdapter,
                 namespaceCatalogSqliteAdapter,
@@ -289,10 +290,19 @@ public class LocalAuthenticationConfiguration {
     }
 
     @Bean
-    GroupCatalogAuthorizationPort groupCatalogAuthorizationPort(
+    @Primary
+    LocalGroupCatalogAuthorizationPort groupCatalogAuthorizationPort(
             SqliteLocalCredentialExchangeRepository localCredentialExchangeRepository) {
         return new LocalGroupCatalogAuthorizationPort(
                 localCredentialExchangeRepository);
+    }
+
+    @Bean
+    CurrentStableGroupRepositoryCreationAuthorizationAcl
+            currentStableGroupRepositoryCreationAuthorizationAcl(
+                    CurrentGroupPermissionQueryRepository currentGroupPermissions) {
+        return new CurrentStableGroupRepositoryCreationAuthorizationAcl(
+                currentGroupPermissions);
     }
 
     @Bean
@@ -358,7 +368,7 @@ public class LocalAuthenticationConfiguration {
 
     @Bean
     OnlineVanillaRepositoryCreationUseCase onlineVanillaRepositoryCreationUseCase(
-            GroupCatalogAuthorizationPort authorization,
+            CurrentStableGroupRepositoryCreationAuthorizationAcl authorization,
             JacksonCoreSha256OnlineVanillaRepositoryCreationFingerprint fingerprint,
             SqliteOnlineVanillaRepositoryCreationBeginTransaction beginTransaction) {
         return new OnlineVanillaRepositoryCreationUseCase(
@@ -367,7 +377,7 @@ public class LocalAuthenticationConfiguration {
 
     @Bean
     OnlineVanillaRepositoryCompletionUseCase onlineVanillaRepositoryCompletionUseCase(
-            GroupCatalogAuthorizationPort authorization,
+            CurrentStableGroupRepositoryCreationAuthorizationAcl authorization,
             SqliteOnlineVanillaRepositoryCompletionTransaction completionTransaction,
             LocalHostedRepositoryReadinessAcl hostedReadiness) {
         return new OnlineVanillaRepositoryCompletionUseCase(

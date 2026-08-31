@@ -42,7 +42,7 @@ import org.springframework.context.support.GenericApplicationContext;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 import reactor.core.publisher.Signal;
-import works.magrathea.git.bootstrap.LocalGroupCatalogAuthorizationPort;
+import works.magrathea.git.bootstrap.CurrentStableGroupRepositoryCreationAuthorizationAcl;
 import works.magrathea.git.bootstrap.LocalHostedRepositoryReadinessAcl;
 import works.magrathea.git.bootstrap.MagratheaGitApplication;
 import works.magrathea.git.git.repository.infrastructure.LocalBareHostedRepositoryProvisioningAdapter;
@@ -60,10 +60,12 @@ import works.magrathea.git.namespace.catalog.domain.RepositoryName;
 import works.magrathea.git.namespace.catalog.infrastructure.SqliteNamespaceCatalogAdapter;
 import works.magrathea.git.namespace.catalog.infrastructure.SqliteOnlineVanillaRepositoryCompletionTransaction;
 import works.magrathea.git.namespace.catalog.infrastructure.SqliteOnlineVanillaRepositoryCreationBeginTransaction;
+import works.magrathea.git.namespace.catalog.repository.application.CurrentGroupPermissionGrantRow;
 import works.magrathea.git.namespace.catalog.repository.application.OnlineVanillaHostedRepositoryReadinessPort;
 import works.magrathea.git.namespace.catalog.repository.application.OnlineVanillaRepositoryCompletionIntentPort;
 import works.magrathea.git.namespace.catalog.repository.application.OnlineVanillaRepositoryCompletionIntentPort.Intent;
 import works.magrathea.git.namespace.catalog.repository.application.OnlineVanillaRepositoryCompletionPort;
+import works.magrathea.git.namespace.catalog.repository.application.RepositoryPermission;
 
 /** Real production-context, file SQLite, and UUID-addressed JGit harness for REQ-REPO-008. */
 final class VanillaRepositoryStartupReconciliationHarness implements AutoCloseable {
@@ -164,6 +166,11 @@ final class VanillaRepositoryStartupReconciliationHarness implements AutoCloseab
         require(Files.notExists(hostedRoot) || directoryIsEmpty(hostedRoot),
                 "The first context changed the initially empty hosted-storage root");
         insertStableParent();
+        catalog.saveCurrentGroupPermissionGrant(new CurrentGroupPermissionGrantRow(
+                        PRINCIPAL_ID.toString(),
+                        GroupId.of(PARENT_GROUP_ID),
+                        RepositoryPermission.REPOSITORY_CREATE))
+                .block(TIMEOUT);
         catalogFileKey = fileKey(catalogDatabase);
     }
 
@@ -213,7 +220,8 @@ final class VanillaRepositoryStartupReconciliationHarness implements AutoCloseab
                 "The required completion capability changed");
         require(PARENT_GROUP_ID.equals(canonicalUuid(parentGroupId, "stable parent")),
                 "The retained stable parent changed");
-        Set<String> capabilities = firstContext.getBean(GroupCatalogAuthorizationPort.class)
+        Set<String> capabilities = firstContext
+                .getBean(CurrentStableGroupRepositoryCreationAuthorizationAcl.class)
                 .resolveCurrentPrincipalCapabilities(
                         PRINCIPAL_ID.toString(), GroupId.of(PARENT_GROUP_ID))
                 .block(TIMEOUT);
@@ -1296,8 +1304,8 @@ final class VanillaRepositoryStartupReconciliationHarness implements AutoCloseab
 
         private OnlineVanillaRepositoryCompletionUseCase observedCompletionUseCase(
                 GenericApplicationContext context) {
-            GroupCatalogAuthorizationPort authorization =
-                    context.getBean(GroupCatalogAuthorizationPort.class);
+            GroupCatalogAuthorizationPort authorization = context.getBean(
+                    CurrentStableGroupRepositoryCreationAuthorizationAcl.class);
             SqliteOnlineVanillaRepositoryCompletionTransaction completion =
                     context.getBean(SqliteOnlineVanillaRepositoryCompletionTransaction.class);
             LocalHostedRepositoryReadinessAcl hosted =
