@@ -1725,31 +1725,34 @@ workspace "Magrathea Git" "Designed self-hosted Git collaboration across identit
       autoLayout lr
     }
 
-    // Planned architecture only; this view is not implementation or release evidence.
     dynamic magrathea.namespaceCatalog "ScheduledVanillaReconciliationCurrentGrantRevocation" {
       title "Runtime: Current-Grant Denial and Fresh VANILLA Recovery"
-      description "A cycle checks current stable-parent authority before Git. Absence ends safely before Git or completion. After the ordinary delay and independent restoration, a fresh cycle rediscovers the same key and completes the same identity."
+      description "An exact-parent creation ACL serves online begin and completion; LOCAL REST ACLs remain separate. Denial preserves state before Git. After delay and grant restoration, the same key and RepositoryId reach READY; later discovery is empty."
       magrathea.namespaceCatalog.bootstrapRecurringVanillaReconciliationLifecycleAdapter -> magrathea.namespaceCatalog.singleCandidateVanillaRepositoryReconciler "1. Start a fresh single-candidate cycle under one quiescence fence"
       magrathea.namespaceCatalog.singleCandidateVanillaRepositoryReconciler -> magrathea.namespaceCatalog.sqlitePendingVanillaReconciliationQueryAdapter "2. Subscribe to fresh cold key-only Mono 0..1 discovery"
       magrathea.namespaceCatalog.sqlitePendingVanillaReconciliationQueryAdapter -> magrathea.metadataStore "3. Select the pending key by index order and LIMIT 1"
-      magrathea.namespaceCatalog.singleCandidateVanillaRepositoryReconciler -> magrathea.namespaceCatalog.onlineVanillaRepositoryCompletionUseCase "4. Delegate only the freshly discovered canonical key"
+      magrathea.namespaceCatalog.singleCandidateVanillaRepositoryReconciler -> magrathea.namespaceCatalog.onlineVanillaRepositoryCompletionUseCase "4. Delegate only the freshly discovered canonical idempotency key"
       magrathea.namespaceCatalog.onlineVanillaRepositoryCompletionUseCase -> magrathea.namespaceCatalog.sqliteOnlineVanillaCreationStateAdapter "5. Reload the exact retained intent"
-      magrathea.namespaceCatalog.sqliteOnlineVanillaCreationStateAdapter -> magrathea.metadataStore "6. Read retained principal, parent GroupId, and recovery state"
-      magrathea.namespaceCatalog.onlineVanillaRepositoryCompletionUseCase -> magrathea.identityAccess "7. Current (principal, GroupId, REPOSITORY_CREATE) absence denies before JGit"
-      magrathea.namespaceCatalog.bootstrapRecurringVanillaReconciliationLifecycleAdapter -> magrathea.namespaceCatalog.singleCandidateVanillaRepositoryReconciler "8. End with no JGit or SQLite completion call and retain recovery state"
-      magrathea.namespaceCatalog.bootstrapRecurringVanillaReconciliationLifecycleAdapter -> magrathea.namespaceCatalog.singleCandidateVanillaRepositoryReconciler "9. Wait the full ordinary delay; restoration neither resets nor shortens it"
+      magrathea.namespaceCatalog.sqliteOnlineVanillaCreationStateAdapter -> magrathea.metadataStore "6. Read retained principal, parent GroupId, RepositoryId, and recovery state"
+      magrathea.namespaceCatalog.onlineVanillaRepositoryCompletionUseCase -> magrathea.identityAccess "7. No current positive REPOSITORY_CREATE tuple for principal + parent GroupId"
+      magrathea.namespaceCatalog.bootstrapRecurringVanillaReconciliationLifecycleAdapter -> magrathea.namespaceCatalog.singleCandidateVanillaRepositoryReconciler "8. Stop before Git, second authorization, or completion; preserve recovery state"
+      magrathea.namespaceCatalog.bootstrapRecurringVanillaReconciliationLifecycleAdapter -> magrathea.namespaceCatalog.singleCandidateVanillaRepositoryReconciler "9. Wait the full ordinary delay; restoring that exact grant does not shorten it"
       magrathea.namespaceCatalog.bootstrapRecurringVanillaReconciliationLifecycleAdapter -> magrathea.namespaceCatalog.singleCandidateVanillaRepositoryReconciler "10. Start a fresh cycle after the full delay with no retained key"
       magrathea.namespaceCatalog.singleCandidateVanillaRepositoryReconciler -> magrathea.namespaceCatalog.sqlitePendingVanillaReconciliationQueryAdapter "11. Subscribe to a new cold key-only Mono 0..1 discovery"
-      magrathea.namespaceCatalog.sqlitePendingVanillaReconciliationQueryAdapter -> magrathea.metadataStore "12. Rediscover the same key by index order and LIMIT 1"
-      magrathea.namespaceCatalog.singleCandidateVanillaRepositoryReconciler -> magrathea.namespaceCatalog.onlineVanillaRepositoryCompletionUseCase "13. Delegate only the freshly rediscovered canonical key"
-      magrathea.namespaceCatalog.onlineVanillaRepositoryCompletionUseCase -> magrathea.namespaceCatalog.sqliteOnlineVanillaCreationStateAdapter "14. Reload the same retained intent and recovery state"
-      magrathea.namespaceCatalog.onlineVanillaRepositoryCompletionUseCase -> magrathea.identityAccess "15. Current (principal, GroupId, REPOSITORY_CREATE) grant allows Git"
+      magrathea.namespaceCatalog.sqlitePendingVanillaReconciliationQueryAdapter -> magrathea.metadataStore "12. Rediscover the same idempotency key by index order and LIMIT 1"
+      magrathea.namespaceCatalog.singleCandidateVanillaRepositoryReconciler -> magrathea.namespaceCatalog.onlineVanillaRepositoryCompletionUseCase "13. Delegate only the freshly rediscovered idempotency key"
+      magrathea.namespaceCatalog.onlineVanillaRepositoryCompletionUseCase -> magrathea.namespaceCatalog.sqliteOnlineVanillaCreationStateAdapter "14. Reload the same intent, RepositoryId, and recovery state"
+      magrathea.namespaceCatalog.onlineVanillaRepositoryCompletionUseCase -> magrathea.identityAccess "15. Restored exact current positive REPOSITORY_CREATE allows Git"
       magrathea.namespaceCatalog.onlineVanillaRepositoryCompletionUseCase -> magrathea.namespaceCatalog.hostedRepositoryReadinessAcl "16. Request RepositoryId-only hosted readiness verification"
       magrathea.namespaceCatalog.hostedRepositoryReadinessAcl -> magrathea.gitRepository.localBareHostedRepositoryProvisioningAdapter "17. Verify the same compatible UUID-addressed hosted repository"
       magrathea.gitRepository.localBareHostedRepositoryProvisioningAdapter -> magrathea.bareRepositoryStore "18. Read the same bare repository without mutation"
-      magrathea.namespaceCatalog.onlineVanillaRepositoryCompletionUseCase -> magrathea.identityAccess "19. Recheck current (principal, GroupId, REPOSITORY_CREATE)"
-      magrathea.namespaceCatalog.onlineVanillaRepositoryCompletionUseCase -> magrathea.namespaceCatalog.sqliteOnlineVanillaCreationStateAdapter "20. Request verified atomic completion for the same identity"
-      magrathea.namespaceCatalog.sqliteOnlineVanillaCreationStateAdapter -> magrathea.metadataStore "21. Commit READY for the retained RepositoryId and exact WAL result"
+      magrathea.namespaceCatalog.onlineVanillaRepositoryCompletionUseCase -> magrathea.identityAccess "19. The same exact current positive REPOSITORY_CREATE allows completion"
+      magrathea.namespaceCatalog.onlineVanillaRepositoryCompletionUseCase -> magrathea.namespaceCatalog.sqliteOnlineVanillaCreationStateAdapter "20. Request verified atomic completion for the same RepositoryId"
+      magrathea.namespaceCatalog.sqliteOnlineVanillaCreationStateAdapter -> magrathea.metadataStore "21. Commit READY for the same RepositoryId and complete the exact WAL result"
+      magrathea.namespaceCatalog.bootstrapRecurringVanillaReconciliationLifecycleAdapter -> magrathea.namespaceCatalog.singleCandidateVanillaRepositoryReconciler "22. After actual terminal, wait the full ordinary delay"
+      magrathea.namespaceCatalog.singleCandidateVanillaRepositoryReconciler -> magrathea.namespaceCatalog.sqlitePendingVanillaReconciliationQueryAdapter "23. Subscribe to a later fresh key-only Mono 0..1 lookup"
+      magrathea.namespaceCatalog.sqlitePendingVanillaReconciliationQueryAdapter -> magrathea.metadataStore "24. Observe no eligible pending candidate after READY"
+      magrathea.namespaceCatalog.bootstrapRecurringVanillaReconciliationLifecycleAdapter -> magrathea.namespaceCatalog.singleCandidateVanillaRepositoryReconciler "25. Empty lookup completes without delegation, result, or mutation"
       autoLayout lr
     }
 
