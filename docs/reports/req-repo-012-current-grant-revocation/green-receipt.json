@@ -1,0 +1,134 @@
+{
+  "schemaVersion": 1,
+  "requirementId": "REQ-REPO-012",
+  "classification": "STORY_BDD_PRODUCTION_GREEN",
+  "result": "PASS",
+  "implementationCommit": "39b009272cc34090bc7775ee94f329724c5e1837",
+  "implementationTree": "56598bff51b1e2122a98c5d215e985c9e6ed0ef1",
+  "baseCommit": "e1ff10502d911c45db46a61ec63af4aa3d010836",
+  "baseTree": "baa353a580d04de4e6dcf168bf2be3744b5b5135",
+  "baselineId": "BL-REPOSITORY-RECONCILIATION-CURRENT-GRANT-REVOCATION-v1",
+  "baselineSha256": "89fa44b1cad86b4cbbb203d5d7c211804828a650e70df955f3b827f0a885f72a",
+  "featureSha256": "d8e9791b35076e14600de423534c21c3c5982952a78ad2d47a0a26b60e794237",
+  "scenarioBlockSha256": "eba90a2956a2a8dba6416f088392be946d1c0279e672cf57ffe1be08fccdb0d6",
+  "declaredFeatureStatus": "not-implemented",
+  "statusPromotionPerformed": false,
+  "focused": {
+    "command": "./mvnw -B -ntp -pl acceptance-tests -am -Dtest=ReqRepo012AcceptanceTest -Dsurefire.failIfNoSpecifiedTests=false test",
+    "scenariosPassed": 1,
+    "sourceSteps": 49,
+    "reportedExecutionsIncludingHook": 50,
+    "passedExecutions": 50,
+    "undefined": 0,
+    "sanitizedLog": "green-focused.log",
+    "sanitizedLogSha256": "d8387c416d8bfe803b5328eefcd06668fca922b8e8cd3d5ce92fd01a0c0a37af",
+    "ephemeralProducerLogSha256": "9db2aeb4e0ce2730eb94aee3471b3a57bbafe58a8b4cec23211e60395de2a97b"
+  },
+  "cycleEvidence": [
+    {
+      "cycle": 1,
+      "lookupSubscriptions": 1,
+      "candidates": 1,
+      "completionDelegations": 1,
+      "intentLoads": 1,
+      "exactCurrentStableParentQueries": 1,
+      "jgitVerifications": 0,
+      "sqliteCompletionTransactions": 0,
+      "readyResults": 0,
+      "sourceTerminal": "onError",
+      "scheduledOutcome": "FAILED_SAFELY"
+    },
+    {
+      "cycle": 2,
+      "lookupSubscriptions": 1,
+      "candidates": 1,
+      "completionDelegations": 1,
+      "intentLoads": 1,
+      "exactCurrentStableParentQueries": 2,
+      "jgitVerifications": 1,
+      "sqliteCompletionTransactions": 1,
+      "readyResults": 1,
+      "sourceTerminal": "onComplete",
+      "scheduledOutcome": "COMPLETED"
+    },
+    {
+      "cycle": 3,
+      "lookupSubscriptions": 1,
+      "candidates": 0,
+      "completionDelegations": 0,
+      "intentLoads": 0,
+      "exactCurrentStableParentQueries": 0,
+      "jgitVerifications": 0,
+      "sqliteCompletionTransactions": 0,
+      "readyResults": 0,
+      "sourceTerminal": "onComplete",
+      "scheduledOutcome": "EMPTY"
+    }
+  ],
+  "timingEvidence": {
+    "fixedDelay": "PT3S",
+    "cycle2StartedNoEarlierThanCycle1TerminalPlusDelay": true,
+    "cycle3StartedNoEarlierThanCycle2TerminalPlusDelay": true,
+    "grantRestorationOccurredAfterCycle1TerminalAndBeforeCycle2Start": true,
+    "grantRestorationResetOrShortenedDelay": false,
+    "maximumReconciliationsInFlight": 1,
+    "contextClosePreventedCycle4BeyondFullDelay": true
+  },
+  "preservationEvidence": {
+    "deniedCycleLogicalSnapshotByteEquivalent": true,
+    "deniedCycleSqliteMainFileByteEquivalent": true,
+    "deniedCycleCompleteHostedTreeByteEquivalent": true,
+    "typedDenialBeforeJgitAndCompletion": true,
+    "blockedReasonRemainedSqlNull": true,
+    "sameIdempotencyKey": true,
+    "sameRepositoryId": true,
+    "sameReservationAndDirectRepositoryGrants": true,
+    "noLegacyOrGovernanceEffect": true,
+    "noAuditEventOutboxQueueCompensationOrBlockMarker": true
+  },
+  "regressions": {
+    "command": "./mvnw -B -ntp -pl acceptance-tests -am -Dtest=ReqRepo001AcceptanceTest,ReqRepo005AcceptanceTest,ReqRepo008AcceptanceTest,ReqRepo009AcceptanceTest,ReqRepo010AcceptanceTest,ReqRepo011AcceptanceTest,ReqRepo012AcceptanceTest,ReqSqlite013AcceptanceTest -Dsurefire.failIfNoSpecifiedTests=false test",
+    "scenariosPassed": 8,
+    "stepsPassed": 317,
+    "mavenExecutions": 1112,
+    "mavenSkipped": 1104,
+    "failures": 0,
+    "errors": 0,
+    "sanitizedLog": "green-combined.log",
+    "sanitizedLogSha256": "261a28b6d53fb9cc8dba1dfdf3a9997df04ba64777f9b633c9ea52bfe6b8479e"
+  },
+  "testCompile": {
+    "command": "./mvnw -B -ntp test-compile",
+    "reactorProjects": 26,
+    "result": "PASS",
+    "sanitizedLog": "green-test-compile.log",
+    "sanitizedLogSha256": "fc176685a19ac014eaeba5a8c7a2ba3f1255548391a770f7c664bf81fa17c1d9"
+  },
+  "affectedReactor": {
+    "command": "./mvnw -B -ntp -pl namespace-catalog-reactive-infrastructure,bootstrap-application,acceptance-tests -am -Dtest=ReqRepo001AcceptanceTest,ReqRepo005AcceptanceTest,ReqRepo008AcceptanceTest,ReqRepo009AcceptanceTest,ReqRepo010AcceptanceTest,ReqRepo011AcceptanceTest,ReqRepo012AcceptanceTest,ReqSqlite013AcceptanceTest -Dsurefire.failIfNoSpecifiedTests=false verify",
+    "scenariosPassed": 8,
+    "stepsPassed": 317,
+    "result": "PASS",
+    "sanitizedLog": "green-affected-verify.log",
+    "sanitizedLogSha256": "8652055c8cbba53c1f11ce8bf2f3f790e37610aebc20e35f41f32a2aec44fb5a"
+  },
+  "fullReactor": {
+    "command": "./mvnw -B -ntp verify",
+    "cucumberScenariosPassed": 175,
+    "cucumberStepsPassed": 2365,
+    "mavenExecutions": 15990,
+    "mavenSkipped": 15815,
+    "failures": 0,
+    "errors": 0,
+    "result": "PASS",
+    "sanitizedLog": "green-full-reactor.log",
+    "sanitizedLogSha256": "0dec1ff0f37501839483a991c018249e7e22afa87f9924fa180de65f4262ee74"
+  },
+  "coverage": {
+    "status": "NOT_RUN_BY_STORY_DRIVEN",
+    "recommendation": "Delegate a fresh aggregate JaCoCo run to java-coverage-tool for Cucumber plus javaspec, including bootstrap wiring and dependent production classes."
+  },
+  "rawTrajectory": "UNAVAILABLE",
+  "datasetRecordingRequested": false,
+  "datasetWriterStatus": "NOT_APPLICABLE_STORY_DRIVEN"
+}

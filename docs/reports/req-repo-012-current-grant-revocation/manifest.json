@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "requirementId": "REQ-REPO-012",
+  "bundleStatus": "PASS",
+  "baselineId": "BL-REPOSITORY-RECONCILIATION-CURRENT-GRANT-REVOCATION-v1",
+  "baselineSha256": "89fa44b1cad86b4cbbb203d5d7c211804828a650e70df955f3b827f0a885f72a",
+  "featureSha256": "d8e9791b35076e14600de423534c21c3c5982952a78ad2d47a0a26b60e794237",
+  "scenarioBlockSha256": "eba90a2956a2a8dba6416f088392be946d1c0279e672cf57ffe1be08fccdb0d6",
+  "implementationCommit": "39b009272cc34090bc7775ee94f329724c5e1837",
+  "implementationTree": "56598bff51b1e2122a98c5d215e985c9e6ed0ef1",
+  "declaredFeatureStatus": "not-implemented",
+  "datasetRecordingRequested": false,
+  "datasetWriterStatus": "NOT_APPLICABLE_STORY_DRIVEN",
+  "entries": [
+    {
+      "path": "evidence-summary.md",
+      "sha256": "6338ccade86510b33fbc005c324cdaae36a561d907f5a64b45a83509be7f3ad0",
+      "bytes": 4859,
+      "lines": 54
+    },
+    {
+      "path": "green-affected-verify.log",
+      "sha256": "8652055c8cbba53c1f11ce8bf2f3f790e37610aebc20e35f41f32a2aec44fb5a",
+      "bytes": 262475,
+      "lines": 1397
+    },
+    {
+      "path": "green-combined.log",
+      "sha256": "261a28b6d53fb9cc8dba1dfdf3a9997df04ba64777f9b633c9ea52bfe6b8479e",
+      "bytes": 258699,
+      "lines": 1334
+    },
+    {
+      "path": "green-focused.log",
+      "sha256": "d8387c416d8bfe803b5328eefcd06668fca922b8e8cd3d5ce92fd01a0c0a37af",
+      "bytes": 72131,
+      "lines": 751
+    },
+    {
+      "path": "green-full-reactor.log",
+      "sha256": "0dec1ff0f37501839483a991c018249e7e22afa87f9924fa180de65f4262ee74",
+      "bytes": 970797,
+      "lines": 4909
+    },
+    {
+      "path": "green-receipt.json",
+      "sha256": "233152026cb95c068ae0e52a9182288ceb7e412893137e2eed795d383ec149b7",
+      "bytes": 5594,
+      "lines": 134
+    },
+    {
+      "path": "green-test-compile.log",
+      "sha256": "fc176685a19ac014eaeba5a8c7a2ba3f1255548391a770f7c664bf81fa17c1d9",
+      "bytes": 35380,
+      "lines": 558
+    },
+    {
+      "path": "red-focused.log",
+      "sha256": "533905b2d8349731bc2d01f9a34c35252977479b14bd41e24a533d0be900a4bf",
+      "bytes": 77212,
+      "lines": 789
+    },
+    {
+      "path": "red-receipt.json",
+      "sha256": "125e6879b1fe4418b52a245601a8220d566f965d9af3c982f814318822d13ac8",
+      "bytes": 1920,
+      "lines": 45
+    },
+    {
+      "path": "validate_evidence.py",
+      "sha256": "eb412300ba8845e22701b63c3cce7afa0d75f4535f591c06a523d1b2ad4a146e",
+      "bytes": 5139,
+      "lines": 113
+    }
+  ],
+  "integrityBoundary": {
+    "manifestSelfHashExcluded": true,
+    "validationLogExcluded": true,
+    "validator": "validate_evidence.py"
+  }
+}

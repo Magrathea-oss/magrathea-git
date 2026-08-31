@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "requirementId": "REQ-REPO-012",
+  "classification": "MEANINGFUL_PRODUCTION_RED",
+  "result": "EXPECTED_RED_CONFIRMED",
+  "baseCommit": "e1ff10502d911c45db46a61ec63af4aa3d010836",
+  "baseTree": "baa353a580d04de4e6dcf168bf2be3744b5b5135",
+  "baselineId": "BL-REPOSITORY-RECONCILIATION-CURRENT-GRANT-REVOCATION-v1",
+  "baselineSha256": "89fa44b1cad86b4cbbb203d5d7c211804828a650e70df955f3b827f0a885f72a",
+  "featureSha256": "d8e9791b35076e14600de423534c21c3c5982952a78ad2d47a0a26b60e794237",
+  "scenarioBlockSha256": "eba90a2956a2a8dba6416f088392be946d1c0279e672cf57ffe1be08fccdb0d6",
+  "command": "./mvnw -B -ntp -pl acceptance-tests -am -Dtest=ReqRepo012AcceptanceTest -Dsurefire.failIfNoSpecifiedTests=false test",
+  "exitCode": 1,
+  "cucumber": {
+    "scenariosPassed": 0,
+    "scenariosFailed": 1,
+    "sourceSteps": 49,
+    "reportedExecutionsIncludingHook": 50,
+    "passed": 17,
+    "failed": 1,
+    "skipped": 32,
+    "undefined": 0
+  },
+  "expectedFailure": "MEANINGFUL_PRODUCTION_RED: current stable-group authorization was bypassed; intentLoads=1, authorizationCalls=2, stableQueries=0, gitInvocations=1, completionInvocations=1, readyResults=1, outcome=COMPLETED",
+  "observableProductionDefect": {
+    "intentLoads": 1,
+    "localCapabilityAuthorizations": 2,
+    "stableCurrentGrantQueries": 0,
+    "realJgitInvocations": 1,
+    "realSqliteCompletionInvocations": 1,
+    "readyResults": 1,
+    "scheduledOutcome": "COMPLETED"
+  },
+  "fullyBound": true,
+  "undefinedOrTestSubstituteFailure": false,
+  "sanitizedLog": {
+    "path": "red-focused.log",
+    "sha256": "533905b2d8349731bc2d01f9a34c35252977479b14bd41e24a533d0be900a4bf",
+    "lines": 789
+  },
+  "ephemeralProducerLogSha256": "42b314b31af9461b918d4f30937b9d395aedc1507fcd325d2982c9e86f2c31a7",
+  "rawTrajectory": "UNAVAILABLE",
+  "datasetRecordingRequested": false,
+  "datasetWriterStatus": "NOT_APPLICABLE_STORY_DRIVEN"
+}
