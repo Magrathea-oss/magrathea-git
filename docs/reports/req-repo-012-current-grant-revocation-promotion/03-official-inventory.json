@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "requirementId": "REQ-REPO-012",
+  "result": "PASS",
+  "parser": {
+    "artifact": "io.cucumber:gherkin:36.1.0",
+    "sha256": "6dc395ac9d8b1a0b1b86c26a8664626b3a50fd7464729029f6324b87f382b2b2"
+  },
+  "messages": {
+    "artifact": "io.cucumber:messages:30.1.0",
+    "sha256": "287910c8ee20e4ffe832d4d321479ac56bc9ef4e945b34d5f8f07ea52d01b733"
+  },
+  "featureRoot": "src/test/resources/features",
+  "featureSetSha256": "4beac7a103ddb1c3bc853eea59fd31bb57415154da361c59a5405e138488da95",
+  "inventoryMethod": "Official Gherkin AST parse of every sorted direct .feature file; source steps count scenario and scenario-outline definitions once, concrete cases count emitted pickles, and effective tags inherit from Feature and Rule.",
+  "features": 21,
+  "uniqueRequirements": 147,
+  "sourceSteps": 1936,
+  "concreteCases": 221,
+  "functionalTaggedRequirements": 134,
+  "nonFunctionalTaggedRequirements": 125,
+  "parseErrors": 0,
+  "inventoryViolations": 0,
+  "statuses": {
+    "implemented-and-validated": 117,
+    "implemented-not-e2e-validated": 5,
+    "partial": 8,
+    "config-only": 0,
+    "placeholder": 1,
+    "absent": 0,
+    "not-implemented": 16,
+    "needs-review": 0
+  },
+  "reqRepo012": {
+    "requirementOccurrences": 1,
+    "concreteCases": 1,
+    "sourceSteps": 49,
+    "executedStepsIncludingAfterHook": 50,
+    "classification": [
+      "functional-requirement",
+      "non-functional-requirement"
+    ],
+    "declaredStatus": "implemented-and-validated",
+    "title": "Deny scheduled VANILLA recovery after current stable-parent grant revocation and complete only after restoration"
+  }
+}

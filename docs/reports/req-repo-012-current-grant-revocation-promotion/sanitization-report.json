@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "requirementId": "REQ-REPO-012",
+  "result": "PASS",
+  "rawCapturesRetainedInBundle": false,
+  "targetDirectoryAbsentDuringCaptures": true,
+  "transformations": [
+    {
+      "rawCapture": "focused-req-repo-012.raw.log",
+      "rawSha256": "13d61f7be5050f4dc277fdf2513925344ced0927ddb3ecbad81f643bf0ede151",
+      "rawBytes": 35229,
+      "rawLfLines": 147,
+      "sanitizedOutput": "01-focused-req-repo-012.log",
+      "sanitizedSha256": "50eb7e9c71b6ae7707dc617fa40e124b903f3fbb6061ed29a61a2b347fd09915",
+      "sanitizedBytes": 35151,
+      "sanitizedLfLines": 148,
+      "replacementCounts": {
+        "projectRoot": 2,
+        "mavenHome": 2,
+        "carriageReturn": 1,
+        "ansiSequence": 0
+      }
+    },
+    {
+      "rawCapture": "reactor-test-compile.raw.log",
+      "rawSha256": "e9a9c5636f35f5fdbf6cbd89cf5bf8d6ee3e9db9d9da23682bc5db8c9df5c194",
+      "rawBytes": 1823,
+      "rawLfLines": 34,
+      "sanitizedOutput": "02-reactor-test-compile.log",
+      "sanitizedSha256": "f584df1e7f84122937d7dee5d16275adbd43f8b6fbcd29e52851b3ff7b3c01a1",
+      "sanitizedBytes": 1751,
+      "sanitizedLfLines": 35,
+      "replacementCounts": {
+        "projectRoot": 2,
+        "mavenHome": 1,
+        "carriageReturn": 1,
+        "ansiSequence": 0
+      }
+    },
+    {
+      "rawCapture": "official-inventory.raw.json",
+      "rawSha256": "36776e16c0d8d82995740d68b7bba1cbc4297dd733f394febfff8ccebaed2c19",
+      "rawBytes": 1630,
+      "rawLfLines": 46,
+      "sanitizedOutput": "03-official-inventory.json",
+      "sanitizedSha256": "36776e16c0d8d82995740d68b7bba1cbc4297dd733f394febfff8ccebaed2c19",
+      "sanitizedBytes": 1630,
+      "sanitizedLfLines": 46,
+      "replacementCounts": {
+        "projectRoot": 0,
+        "mavenHome": 0,
+        "carriageReturn": 0,
+        "ansiSequence": 0
+      }
+    },
+    {
+      "rawCapture": "downgrade-mutation-probe.raw.json",
+      "rawSha256": "b6d6be7e4622ad72305eaacf75c8b5d07a305723eee6d388620fdc98d52b916d",
+      "rawBytes": 658,
+      "rawLfLines": 19,
+      "sanitizedOutput": "04-downgrade-mutation-probe.json",
+      "sanitizedSha256": "b6d6be7e4622ad72305eaacf75c8b5d07a305723eee6d388620fdc98d52b916d",
+      "sanitizedBytes": 658,
+      "sanitizedLfLines": 19,
+      "replacementCounts": {
+        "projectRoot": 0,
+        "mavenHome": 0,
+        "carriageReturn": 0,
+        "ansiSequence": 0
+      }
+    }
+  ],
+  "rules": {
+    "privateAbsolutePathFindings": 0,
+    "jdbcUrlFindings": 0,
+    "phcValueFindings": 0,
+    "authorizationHeaderValueFindings": 0,
+    "credentialAssignmentFindings": 0,
+    "privateKeyFindings": 0,
+    "ansiSequenceFindings": 0,
+    "carriageReturnFindings": 0,
+    "nulByteFindings": 0
+  }
+}

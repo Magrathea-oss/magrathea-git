@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "requirementId": "REQ-REPO-012",
+  "evidenceClass": "PENDING_FINAL_DOCUMENTATION_BOUNDARY",
+  "result": "PENDING",
+  "sourceOfTruth": {
+    "featurePath": "src/test/resources/features/repository-creation-and-browsing.feature",
+    "featureSha256": "e9d50e3bff20435993229d1bd394effd5a2b6e26ac0bf6e1bd46661a60117886",
+    "declaredStatus": "implemented-and-validated",
+    "officialStatusTotals": {
+      "implemented-and-validated": 117,
+      "implemented-not-e2e-validated": 5,
+      "partial": 8,
+      "config-only": 0,
+      "placeholder": 1,
+      "absent": 0,
+      "not-implemented": 16,
+      "needs-review": 0
+    }
+  },
+  "pendingArtifacts": [
+    {
+      "path": "src/test/resources/features/README.md",
+      "sha256": "af0fe09ce938d26d47042fd9cd3462c9ec02a4a7c4c1a383750e572ab1bc5278",
+      "currentRecordedStatus": "not-implemented",
+      "currentRecordedImplementedAndValidated": 116,
+      "currentRecordedNotImplemented": 17,
+      "reconciliationStatus": "PENDING"
+    },
+    {
+      "path": "docs/arc42/appendix-requirements.adoc",
+      "sha256": "93df991f1b4d1195b3478771a00e3dc33251ebd166919bc242573ac96876984a",
+      "currentRecordedStatus": "not-implemented",
+      "currentRecordedImplementedAndValidated": 116,
+      "currentRecordedNotImplemented": 17,
+      "reconciliationStatus": "PENDING"
+    },
+    {
+      "path": "docs/c4/workspace.dsl",
+      "sha256": "defc06a54a0c225145de45fd1c2461dabe2c88e436014f8ba2bd9073dd3410c0",
+      "currentView": "ScheduledVanillaReconciliationCurrentGrantRevocation",
+      "reconciliationStatus": "PENDING_ARC42_C4_REVIEW"
+    }
+  ],
+  "owners": [
+    "arc42",
+    "c4model"
+  ],
+  "modifiedByThisTask": false,
+  "finalIndependentSameRevisionReview": "PENDING",
+  "completionClaimed": false,
+  "releaseClaimed": false
+}

@@ -1,0 +1,718 @@
+#!/usr/bin/env python3
+"""Validate the immutable REQ-REPO-012 promotion-only evidence bundle."""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import re
+import subprocess
+import sys
+from pathlib import Path
+from typing import Any
+
+BASE = Path(__file__).resolve().parent
+PROJECT_ROOT = BASE.parents[2]
+MANIFEST_PATH = BASE / "manifest.json"
+REQUIREMENT = "REQ-REPO-012"
+BASE_COMMIT = "5ec2f0053d7fa7972da0d0e535a36b899a402cf1"
+BASE_TREE = "2382b2879a883bb8a185d1823ee5f58a3b85bf6b"
+REVIEW_COMMIT = "75776983db259e83a2896c1736280fc1f1aa9d1f"
+REVIEW_TREE = "492143bcdeddd8bceebb1687361491c4259a55a4"
+TRANSITION_COMMIT = "9127ff4f93366dfa68b726b22d97758a8235b223"
+TRANSITION_TREE = "53876f33aeec6deeb763d56113344bcd6cc78462"
+PROMOTION_COMMIT = BASE_COMMIT
+PROMOTION_TREE = BASE_TREE
+SEAL_COMMIT = "37110a44d2cff7b9a462f136ad5e39bd5b7cb6ed"
+SEAL_TREE = "e7dd2681ec2a05823afa1347fb2f842470cdadf0"
+BASELINE_PATH = (
+    "docs/baseline-repository-reconciliation-current-grant-revocation-receipt.md"
+)
+BASELINE_SHA256 = "89fa44b1cad86b4cbbb203d5d7c211804828a650e70df955f3b827f0a885f72a"
+FEATURE_PATH = "src/test/resources/features/repository-creation-and-browsing.feature"
+FEATURE_SHA256 = "e9d50e3bff20435993229d1bd394effd5a2b6e26ac0bf6e1bd46661a60117886"
+FEATURE_BLOB = "08512162678a1f7cd69801f63638d05b35fd2a89"
+PRE_FEATURE_SHA256 = "d8e9791b35076e14600de423534c21c3c5982952a78ad2d47a0a26b60e794237"
+PRE_FEATURE_BLOB = "8686f3b72fc00cbda96ceed4b33b8ffc4726de11"
+PROMOTED_BLOCK_SHA256 = "b9149822cc3f613159ba348ad3d04807bcf25c432bd7d79b6194b286db5db96e"
+HISTORICAL_BLOCK_SHA256 = "eba90a2956a2a8dba6416f088392be946d1c0279e672cf57ffe1be08fccdb0d6"
+HARNESS_PATH = (
+    "acceptance-tests/src/test/java/works/magrathea/git/reqrepo012/acceptance/"
+    "CurrentGrantRevocationReconciliationHarness.java"
+)
+PRE_HARNESS_SHA256 = "6e189dce2b9fafac6f252dcbe8babc02c3cec0495662190246485b00f57cca1b"
+SEALED_HARNESS_SHA256 = "7de4e038366b7c3196a8a2236a8a145da47a58602619726708af421eeeb4f9f9"
+SEALED_HARNESS_BLOB = "e2d8214e6b314bfb1a4dd46ce94a971e197d39c8"
+TECHNICAL_MANIFEST_PATH = (
+    "docs/reports/req-repo-012-current-grant-revocation/manifest.json"
+)
+TECHNICAL_MANIFEST_SHA256 = (
+    "9b051e9049e2e39e25d90508124d4ef846110d269698a7ac7a68e1eb17b6cc36"
+)
+COVERAGE_MANIFEST_PATH = (
+    "docs/reports/req-repo-012-current-grant-revocation-coverage/manifest.json"
+)
+COVERAGE_MANIFEST_SHA256 = (
+    "25f9450da5f33e330dd4f8ce03083c81757764c963ed5b330e2369faf637fbcd"
+)
+FEATURE_INDEX_PATH = "src/test/resources/features/README.md"
+FEATURE_INDEX_SHA256 = "af0fe09ce938d26d47042fd9cd3462c9ec02a4a7c4c1a383750e572ab1bc5278"
+APPENDIX_PATH = "docs/arc42/appendix-requirements.adoc"
+APPENDIX_SHA256 = "93df991f1b4d1195b3478771a00e3dc33251ebd166919bc242573ac96876984a"
+C4_PATH = "docs/c4/workspace.dsl"
+C4_SHA256 = "defc06a54a0c225145de45fd1c2461dabe2c88e436014f8ba2bd9073dd3410c0"
+FEATURE_SET_SHA256 = "4beac7a103ddb1c3bc853eea59fd31bb57415154da361c59a5405e138488da95"
+PARSER_SHA256 = "6dc395ac9d8b1a0b1b86c26a8664626b3a50fd7464729029f6324b87f382b2b2"
+MESSAGES_SHA256 = "287910c8ee20e4ffe832d4d321479ac56bc9ef4e945b34d5f8f07ea52d01b733"
+EXPECTED_PAYLOADS = sorted([
+    "01-focused-req-repo-012.log",
+    "02-reactor-test-compile.log",
+    "03-official-inventory.json",
+    "04-downgrade-mutation-probe.json",
+    "05-historical-technical-manifest-pin.json",
+    "06-historical-coverage-manifest-pin.json",
+    "07-one-token-promotion-diff.json",
+    "08-pending-documentation-boundary.json",
+    "README.md",
+    "promotion-receipt.json",
+    "sanitization-report.json",
+    "validate-manifest.py",
+])
+EXPECTED_EXCLUSIONS = [
+    "manifest.json",
+    "manifest-validation-1.json",
+    "manifest-validation-2.json",
+]
+PROMOTED_TAG_LINE = (
+    "  @REQ-REPO-012 @functional-requirement @non-functional-requirement "
+    "@implemented-and-validated\n"
+)
+HISTORICAL_TAG_LINE = (
+    "  @REQ-REPO-012 @functional-requirement @non-functional-requirement "
+    "@not-implemented\n"
+)
+STATUS_TOTALS = {
+    "implemented-and-validated": 117,
+    "implemented-not-e2e-validated": 5,
+    "partial": 8,
+    "config-only": 0,
+    "placeholder": 1,
+    "absent": 0,
+    "not-implemented": 16,
+    "needs-review": 0,
+}
+PRIVATE_PATH = re.compile(
+    rb"/(?:(?:" + b"home|root|tmp" + rb")/|var/" + b"tmp" + rb"/)"
+)
+JDBC_URL = re.compile((b"jd" + b"bc:") + rb"[^\s]+", re.IGNORECASE)
+PHC_VALUE = re.compile(rb"\$(?:argon(?:id|i|d)|2[aby]|scrypt)\$[^\s]+", re.IGNORECASE)
+AUTHORIZATION_VALUE = re.compile(
+    rb"authorization\s*:\s*(?:basic|bearer)\s+[^\s,;]+", re.IGNORECASE
+)
+CREDENTIAL_ASSIGNMENT = re.compile(
+    rb"(?:password|passwd|client_secret|api[-_]?key|token|secret)"
+    rb"\s*[=:]\s*[^\s,;]+",
+    re.IGNORECASE,
+)
+PRIVATE_KEY = re.compile(b"-----BE" + b"GIN[^\n]*PRIVATE KEY-----")
+
+
+def sha256(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()
+
+
+def lf_lines(data: bytes) -> int:
+    return data.count(b"\n")
+
+
+def add(findings: list[dict[str, str]], path: str, rule: str,
+        detail: str = "") -> None:
+    finding = {"path": path, "rule": rule}
+    if detail:
+        finding["detail"] = detail
+    findings.append(finding)
+
+
+def require(condition: bool, findings: list[dict[str, str]], path: str,
+            rule: str, detail: str = "") -> None:
+    if not condition:
+        add(findings, path, rule, detail)
+
+
+def load_json(path: Path, findings: list[dict[str, str]]) -> dict[str, Any]:
+    try:
+        value = json.loads(path.read_bytes())
+    except (OSError, json.JSONDecodeError) as failure:
+        add(findings, path.name, "JSON", str(failure))
+        return {}
+    if not isinstance(value, dict):
+        add(findings, path.name, "JSON_OBJECT")
+        return {}
+    return value
+
+
+def git_text(*arguments: str) -> str:
+    return subprocess.check_output(
+        ["git", *arguments], cwd=PROJECT_ROOT, text=True
+    ).strip()
+
+
+def git_bytes(revision: str, path: str) -> bytes:
+    return subprocess.check_output(
+        ["git", "show", f"{revision}:{path}"], cwd=PROJECT_ROOT
+    )
+
+
+def extract_requirement_block(feature: str) -> tuple[str, int]:
+    start = -1
+    end = len(feature)
+    target_lines = 0
+    cursor = 0
+    while cursor < len(feature):
+        newline = feature.find("\n", cursor)
+        line_end = len(feature) if newline < 0 else newline
+        next_line = len(feature) if newline < 0 else newline + 1
+        trimmed = feature[cursor:line_end].strip()
+        tags = [] if not trimmed else trimmed.split()
+        requirement_line = (
+            bool(tags)
+            and all(tag.startswith("@") for tag in tags)
+            and any(tag.startswith("@REQ-") for tag in tags)
+        )
+        if requirement_line:
+            if "@REQ-REPO-012" in tags:
+                target_lines += 1
+                if start < 0:
+                    start = cursor
+            elif start >= 0 and end == len(feature):
+                end = cursor
+        cursor = next_line
+    return (feature[start:end] if start >= 0 else "", target_lines)
+
+
+def count_source_steps(block: str) -> int:
+    prefixes = ("Given ", "When ", "Then ", "And ", "But ")
+    return sum(
+        1 for line in block.splitlines()
+        if line.lstrip().startswith(prefixes)
+    )
+
+
+def feature_set_sha256() -> str:
+    digest = hashlib.sha256()
+    root = PROJECT_ROOT / "src/test/resources/features"
+    for path in sorted(root.glob("*.feature")):
+        digest.update(path.relative_to(PROJECT_ROOT).as_posix().encode("utf-8"))
+        digest.update(b"\0")
+        digest.update(path.read_bytes())
+        digest.update(b"\xff")
+    return digest.hexdigest()
+
+
+def validate_payload_manifest(findings: list[dict[str, str]]) -> dict[str, Any]:
+    manifest = load_json(MANIFEST_PATH, findings)
+    require(manifest.get("schemaVersion") == 1, findings,
+            "manifest.json", "SCHEMA_VERSION")
+    require(manifest.get("requirementId") == REQUIREMENT, findings,
+            "manifest.json", "REQUIREMENT")
+    require(manifest.get("result") == "PASS", findings,
+            "manifest.json", "RESULT")
+    require(manifest.get("datasetRecordingRequested") is False, findings,
+            "manifest.json", "DATASET_RECORDING")
+    require(manifest.get("datasetWriterStatus")
+            == "NOT_APPLICABLE_STORY_DRIVEN", findings,
+            "manifest.json", "DATASET_WRITER")
+    require(manifest.get("excludedSelfReferentialFiles") == EXPECTED_EXCLUSIONS,
+            findings, "manifest.json", "EXCLUSIONS")
+    entries = manifest.get("entries")
+    require(isinstance(entries, list), findings,
+            "manifest.json", "ENTRIES")
+    if not isinstance(entries, list):
+        return manifest
+    paths = [entry.get("path") for entry in entries if isinstance(entry, dict)]
+    require(paths == EXPECTED_PAYLOADS, findings,
+            "manifest.json", "PAYLOAD_PATHS")
+    for entry in entries:
+        if not isinstance(entry, dict):
+            add(findings, "manifest.json", "ENTRY_OBJECT")
+            continue
+        relative = entry.get("path")
+        if not isinstance(relative, str):
+            add(findings, "manifest.json", "ENTRY_PATH")
+            continue
+        path = BASE / relative
+        try:
+            data = path.read_bytes()
+        except OSError as failure:
+            add(findings, relative, "READ", str(failure))
+            continue
+        require(entry.get("sha256") == sha256(data), findings,
+                relative, "SHA256")
+        require(entry.get("bytes") == len(data), findings,
+                relative, "BYTES")
+        require(entry.get("lfLines") == lf_lines(data), findings,
+                relative, "LF_LINES")
+    actual = {path.name for path in BASE.iterdir() if path.is_file()}
+    allowed = set(EXPECTED_PAYLOADS) | set(EXPECTED_EXCLUSIONS)
+    require(set(EXPECTED_PAYLOADS) | {"manifest.json"} <= actual,
+            findings, "manifest.json", "MISSING_BUNDLE_FILE")
+    require(actual <= allowed, findings,
+            "manifest.json", "UNEXPECTED_BUNDLE_FILE",
+            ",".join(sorted(actual - allowed)))
+    return manifest
+
+
+def validate_git_and_source(findings: list[dict[str, str]]) -> None:
+    boundaries = [
+        (REVIEW_COMMIT, REVIEW_TREE),
+        (TRANSITION_COMMIT, TRANSITION_TREE),
+        (PROMOTION_COMMIT, PROMOTION_TREE),
+        (SEAL_COMMIT, SEAL_TREE),
+    ]
+    for commit, tree in boundaries:
+        require(git_text("rev-parse", f"{commit}^{{tree}}") == tree,
+                findings, "git", "TREE", commit)
+    require(git_text("rev-parse", f"{TRANSITION_COMMIT}^") == REVIEW_COMMIT,
+            findings, "git", "TRANSITION_PARENT")
+    require(git_text("rev-parse", f"{PROMOTION_COMMIT}^") == TRANSITION_COMMIT,
+            findings, "git", "PROMOTION_PARENT")
+    require(git_text("rev-parse", f"{SEAL_COMMIT}^") == PROMOTION_COMMIT,
+            findings, "git", "SEAL_PARENT")
+
+    promotion_paths = git_text(
+        "diff", "--name-only", TRANSITION_COMMIT, PROMOTION_COMMIT
+    ).splitlines()
+    require(promotion_paths == [FEATURE_PATH], findings,
+            "07-one-token-promotion-diff.json", "PROMOTION_PATHS")
+    require(git_text("diff", "--numstat", TRANSITION_COMMIT, PROMOTION_COMMIT)
+            == f"1\t1\t{FEATURE_PATH}", findings,
+            "07-one-token-promotion-diff.json", "PROMOTION_NUMSTAT")
+    old_feature = git_bytes(TRANSITION_COMMIT, FEATURE_PATH)
+    new_feature = git_bytes(PROMOTION_COMMIT, FEATURE_PATH)
+    require(sha256(old_feature) == PRE_FEATURE_SHA256, findings,
+            FEATURE_PATH, "PRE_FEATURE_SHA256")
+    require(sha256(new_feature) == FEATURE_SHA256, findings,
+            FEATURE_PATH, "FEATURE_SHA256")
+    require(git_text("rev-parse", f"{TRANSITION_COMMIT}:{FEATURE_PATH}")
+            == PRE_FEATURE_BLOB, findings, FEATURE_PATH, "PRE_FEATURE_BLOB")
+    require(git_text("rev-parse", f"{PROMOTION_COMMIT}:{FEATURE_PATH}")
+            == FEATURE_BLOB, findings, FEATURE_PATH, "FEATURE_BLOB")
+    require(old_feature.count(HISTORICAL_TAG_LINE.encode("utf-8")) == 1,
+            findings, FEATURE_PATH, "HISTORICAL_TAG_COUNT")
+    require(new_feature.count(PROMOTED_TAG_LINE.encode("utf-8")) == 1,
+            findings, FEATURE_PATH, "PROMOTED_TAG_COUNT")
+    require(old_feature.replace(
+        HISTORICAL_TAG_LINE.encode("utf-8"),
+        PROMOTED_TAG_LINE.encode("utf-8"), 1) == new_feature,
+        findings, FEATURE_PATH, "ONE_TOKEN_PROMOTION")
+
+    current_feature = (PROJECT_ROOT / FEATURE_PATH).read_bytes()
+    require(current_feature == git_bytes(SEAL_COMMIT, FEATURE_PATH), findings,
+            FEATURE_PATH, "CURRENT_FEATURE_BOUNDARY")
+    current_block, occurrences = extract_requirement_block(
+        current_feature.decode("utf-8")
+    )
+    require(occurrences == 1, findings,
+            FEATURE_PATH, "REQUIREMENT_OCCURRENCES")
+    require(current_block.startswith(PROMOTED_TAG_LINE), findings,
+            FEATURE_PATH, "PROMOTED_TAG")
+    require(sha256(current_block.encode("utf-8")) == PROMOTED_BLOCK_SHA256,
+            findings, FEATURE_PATH, "PROMOTED_BLOCK_SHA256")
+    require(count_source_steps(current_block) == 49, findings,
+            FEATURE_PATH, "SOURCE_STEPS")
+    downgraded = current_block.replace(
+        PROMOTED_TAG_LINE, HISTORICAL_TAG_LINE, 1
+    )
+    require(sha256(downgraded.encode("utf-8")) == HISTORICAL_BLOCK_SHA256,
+            findings, FEATURE_PATH, "DOWNGRADED_BLOCK_SHA256")
+
+    seal_paths = git_text(
+        "diff", "--name-only", PROMOTION_COMMIT, SEAL_COMMIT
+    ).splitlines()
+    require(seal_paths == [HARNESS_PATH], findings,
+            HARNESS_PATH, "SEAL_PATHS")
+    require(git_text("diff", "--numstat", PROMOTION_COMMIT, SEAL_COMMIT)
+            == f"8\t22\t{HARNESS_PATH}", findings,
+            HARNESS_PATH, "SEAL_NUMSTAT")
+    pre_harness = git_bytes(PROMOTION_COMMIT, HARNESS_PATH)
+    sealed_harness = git_bytes(SEAL_COMMIT, HARNESS_PATH)
+    current_harness = (PROJECT_ROOT / HARNESS_PATH).read_bytes()
+    require(sha256(pre_harness) == PRE_HARNESS_SHA256, findings,
+            HARNESS_PATH, "PRE_HARNESS_SHA256")
+    require(sha256(sealed_harness) == SEALED_HARNESS_SHA256, findings,
+            HARNESS_PATH, "SEALED_HARNESS_SHA256")
+    require(current_harness == sealed_harness, findings,
+            HARNESS_PATH, "CURRENT_HARNESS_BOUNDARY")
+    require(git_text("rev-parse", f"{SEAL_COMMIT}:{HARNESS_PATH}")
+            == SEALED_HARNESS_BLOB, findings,
+            HARNESS_PATH, "SEALED_HARNESS_BLOB")
+    harness_text = sealed_harness.decode("utf-8")
+    require(HISTORICAL_BLOCK_SHA256 not in harness_text, findings,
+            HARNESS_PATH, "HISTORICAL_HASH_REMOVED")
+    require("HISTORICAL_REQUIREMENT_TAG_LINE" not in harness_text, findings,
+            HARNESS_PATH, "HISTORICAL_TAG_REMOVED")
+    require("AUTHORIZED_FUTURE_SCENARIO_BLOCK_SHA256" not in harness_text,
+            findings, HARNESS_PATH, "FUTURE_ALIAS_REMOVED")
+    require("PROMOTED_SCENARIO_BLOCK_SHA256" in harness_text
+            and PROMOTED_BLOCK_SHA256 in harness_text,
+            findings, HARNESS_PATH, "PROMOTED_HASH_REQUIRED")
+    require("PROMOTED_REQUIREMENT_TAG_LINE" in harness_text
+            and "@implemented-and-validated\\n" in harness_text,
+            findings, HARNESS_PATH, "PROMOTED_TAG_REQUIRED")
+    require("countSourceSteps(scenarioBlock) == 49" in harness_text,
+            findings, HARNESS_PATH, "SOURCE_STEP_GATE")
+
+
+def validate_external_pins(findings: list[dict[str, str]]) -> None:
+    pins = {
+        BASELINE_PATH: BASELINE_SHA256,
+        TECHNICAL_MANIFEST_PATH: TECHNICAL_MANIFEST_SHA256,
+        COVERAGE_MANIFEST_PATH: COVERAGE_MANIFEST_SHA256,
+        FEATURE_INDEX_PATH: FEATURE_INDEX_SHA256,
+        APPENDIX_PATH: APPENDIX_SHA256,
+        C4_PATH: C4_SHA256,
+    }
+    for relative, expected in pins.items():
+        path = PROJECT_ROOT / relative
+        try:
+            data = path.read_bytes()
+        except OSError as failure:
+            add(findings, relative, "READ", str(failure))
+            continue
+        require(sha256(data) == expected, findings,
+                relative, "EXTERNAL_PIN_SHA256")
+    feature_index = (PROJECT_ROOT / FEATURE_INDEX_PATH).read_text("utf-8")
+    appendix = (PROJECT_ROOT / APPENDIX_PATH).read_text("utf-8")
+    c4 = (PROJECT_ROOT / C4_PATH).read_text("utf-8")
+    require("REQ-REPO-012" in feature_index
+            and "source-declared `@not-implemented`" in feature_index,
+            findings, FEATURE_INDEX_PATH, "PENDING_RECONCILIATION")
+    require("116 `@implemented-and-validated`" in appendix
+            and "17 `@not-implemented`" in appendix
+            and "REQ-REPO-012` remains one source-declared `@not-implemented`"
+            in appendix,
+            findings, APPENDIX_PATH, "PENDING_RECONCILIATION")
+    require("ScheduledVanillaReconciliationCurrentGrantRevocation" in c4,
+            findings, C4_PATH, "CURRENT_VIEW")
+
+
+def validate_captures(findings: list[dict[str, str]]) -> None:
+    focused = (BASE / "01-focused-req-repo-012.log").read_text("utf-8")
+    require("1 scenarios (1 passed)" in focused, findings,
+            "01-focused-req-repo-012.log", "SCENARIO_TOTAL")
+    require("50 steps (50 passed)" in focused, findings,
+            "01-focused-req-repo-012.log", "STEP_TOTAL")
+    require("ReqRepo012AcceptanceTest" not in focused
+            or "BUILD FAILURE" not in focused,
+            findings, "01-focused-req-repo-012.log", "FOCUSED_FAILURE")
+    require("<PROJECT_ROOT>" in focused and "<MAVEN_HOME>" in focused,
+            findings, "01-focused-req-repo-012.log", "SANITIZED_ROOTS")
+
+    compile_log = (BASE / "02-reactor-test-compile.log").read_text("utf-8")
+    require("PASS emitted icon inventory" in compile_log
+            and "package:static" in compile_log
+            and "BUILD FAILURE" not in compile_log,
+            findings, "02-reactor-test-compile.log", "TEST_COMPILE_CAPTURE")
+    require("<PROJECT_ROOT>" in compile_log and "<MAVEN_HOME>" in compile_log,
+            findings, "02-reactor-test-compile.log", "SANITIZED_ROOTS")
+
+    inventory = load_json(BASE / "03-official-inventory.json", findings)
+    parser = inventory.get("parser")
+    messages = inventory.get("messages")
+    require(inventory.get("result") == "PASS", findings,
+            "03-official-inventory.json", "RESULT")
+    require(isinstance(parser, dict)
+            and parser.get("artifact") == "io.cucumber:gherkin:36.1.0"
+            and parser.get("sha256") == PARSER_SHA256,
+            findings, "03-official-inventory.json", "PARSER")
+    require(isinstance(messages, dict)
+            and messages.get("artifact") == "io.cucumber:messages:30.1.0"
+            and messages.get("sha256") == MESSAGES_SHA256,
+            findings, "03-official-inventory.json", "MESSAGES")
+    expected_inventory = {
+        "features": 21,
+        "uniqueRequirements": 147,
+        "sourceSteps": 1936,
+        "concreteCases": 221,
+        "functionalTaggedRequirements": 134,
+        "nonFunctionalTaggedRequirements": 125,
+        "parseErrors": 0,
+        "inventoryViolations": 0,
+    }
+    for key, expected in expected_inventory.items():
+        require(inventory.get(key) == expected, findings,
+                "03-official-inventory.json", key)
+    require(inventory.get("statuses") == STATUS_TOTALS, findings,
+            "03-official-inventory.json", "STATUSES")
+    require(inventory.get("featureSetSha256") == FEATURE_SET_SHA256
+            and feature_set_sha256() == FEATURE_SET_SHA256,
+            findings, "03-official-inventory.json", "FEATURE_SET_SHA256")
+    req_inventory = inventory.get("reqRepo012")
+    require(isinstance(req_inventory, dict)
+            and req_inventory.get("requirementOccurrences") == 1
+            and req_inventory.get("concreteCases") == 1
+            and req_inventory.get("sourceSteps") == 49
+            and req_inventory.get("executedStepsIncludingAfterHook") == 50
+            and req_inventory.get("declaredStatus")
+            == "implemented-and-validated",
+            findings, "03-official-inventory.json", "REQ_REPO_012")
+
+    probe = load_json(BASE / "04-downgrade-mutation-probe.json", findings)
+    mutation = probe.get("mutation")
+    require(probe.get("result") == "PASS"
+            and probe.get("canonicalGateAccepted") is True
+            and probe.get("canonicalScopedBlockSha256")
+            == PROMOTED_BLOCK_SHA256
+            and probe.get("canonicalSourceSteps") == 49
+            and probe.get("downgradedGateAccepted") is False
+            and probe.get("downgradedGateRejected") is True
+            and probe.get("downgradedScopedBlockSha256")
+            == HISTORICAL_BLOCK_SHA256
+            and probe.get("trackedFilesWritten") is False,
+            findings, "04-downgrade-mutation-probe.json", "PROBE")
+    require(isinstance(mutation, dict)
+            and mutation.get("from") == "implemented-and-validated"
+            and mutation.get("to") == "not-implemented"
+            and mutation.get("replacementCount") == 1
+            and mutation.get("allOtherCharactersRetained") is True,
+            findings, "04-downgrade-mutation-probe.json", "MUTATION")
+
+
+def validate_pin_receipts(findings: list[dict[str, str]]) -> None:
+    technical = load_json(
+        BASE / "05-historical-technical-manifest-pin.json", findings
+    )
+    coverage = load_json(
+        BASE / "06-historical-coverage-manifest-pin.json", findings
+    )
+    require(technical.get("result") == "PASS"
+            and technical.get("path") == TECHNICAL_MANIFEST_PATH
+            and technical.get("sha256") == TECHNICAL_MANIFEST_SHA256
+            and technical.get("historicalDeclaredStatus") == "not-implemented"
+            and technical.get("validatorRerunAgainstPromotedSource") is False
+            and technical.get("rewrittenByPromotion") is False,
+            findings, "05-historical-technical-manifest-pin.json", "PIN")
+    require(coverage.get("result") == "PASS"
+            and coverage.get("path") == COVERAGE_MANIFEST_PATH
+            and coverage.get("sha256") == COVERAGE_MANIFEST_SHA256
+            and coverage.get("historicalDeclaredStatus") == "not-implemented"
+            and coverage.get("coverageRerunByPromotionTask") is False
+            and coverage.get("validatorRerunAgainstPromotedSource") is False
+            and coverage.get("rewrittenByPromotion") is False,
+            findings, "06-historical-coverage-manifest-pin.json", "PIN")
+
+    diff_proof = load_json(BASE / "07-one-token-promotion-diff.json", findings)
+    require(diff_proof.get("result") == "PASS"
+            and diff_proof.get("changedPaths") == [FEATURE_PATH]
+            and diff_proof.get("changedPathCount") == 1
+            and diff_proof.get("insertions") == 1
+            and diff_proof.get("deletions") == 1
+            and diff_proof.get("oldStatusToken") == "@not-implemented"
+            and diff_proof.get("newStatusToken")
+            == "@implemented-and-validated"
+            and diff_proof.get("replacementCount") == 1
+            and diff_proof.get("allOtherFeatureCharactersRetained") is True
+            and diff_proof.get("oldScenarioBlockSha256")
+            == HISTORICAL_BLOCK_SHA256
+            and diff_proof.get("newScenarioBlockSha256")
+            == PROMOTED_BLOCK_SHA256
+            and diff_proof.get("productionPathChanges") == 0
+            and diff_proof.get("broaderStatusChanges") == 0,
+            findings, "07-one-token-promotion-diff.json", "DIFF_PROOF")
+
+    pending = load_json(
+        BASE / "08-pending-documentation-boundary.json", findings
+    )
+    require(pending.get("result") == "PENDING"
+            and pending.get("modifiedByThisTask") is False
+            and pending.get("finalIndependentSameRevisionReview") == "PENDING"
+            and pending.get("completionClaimed") is False
+            and pending.get("releaseClaimed") is False,
+            findings, "08-pending-documentation-boundary.json", "PENDING")
+    source = pending.get("sourceOfTruth")
+    require(isinstance(source, dict)
+            and source.get("featureSha256") == FEATURE_SHA256
+            and source.get("declaredStatus") == "implemented-and-validated"
+            and source.get("officialStatusTotals") == STATUS_TOTALS,
+            findings, "08-pending-documentation-boundary.json", "SOURCE")
+
+
+def validate_receipt_and_sanitization(findings: list[dict[str, str]]) -> None:
+    receipt = load_json(BASE / "promotion-receipt.json", findings)
+    require(receipt.get("result") == "PASS"
+            and receipt.get("evidenceClass")
+            == "PROMOTION_ONLY_ACCEPTANCE_EVIDENCE",
+            findings, "promotion-receipt.json", "RESULT")
+    admission = receipt.get("taskAdmission")
+    require(isinstance(admission, dict)
+            and admission.get("commit") == BASE_COMMIT
+            and admission.get("tree") == BASE_TREE
+            and admission.get("cleanAtAdmission") is True
+            and admission.get("targetDirectoryAbsentAtAdmission") is True,
+            findings, "promotion-receipt.json", "ADMISSION")
+    review = receipt.get("reviewBoundary")
+    require(isinstance(review, dict), findings,
+            "promotion-receipt.json", "REVIEW")
+    if isinstance(review, dict):
+        pre = review.get("independentPrePromotionVerdict")
+        final = review.get("finalSameRevisionReview")
+        require(isinstance(pre, dict)
+                and pre.get("result") == "PASS"
+                and pre.get("source") == "DELEGATED_INPUT"
+                and pre.get("selfIssuedByThisAgent") is False
+                and pre.get("reviewedCommit") == REVIEW_COMMIT
+                and pre.get("reviewedTree") == REVIEW_TREE,
+                findings, "promotion-receipt.json", "PRE_REVIEW")
+        require(isinstance(final, dict)
+                and final.get("status") == "PENDING"
+                and final.get("completionStatus") == "WITHHELD",
+                findings, "promotion-receipt.json", "FINAL_REVIEW")
+    current = receipt.get("currentRequirementSource")
+    require(isinstance(current, dict)
+            and current.get("featureSha256") == FEATURE_SHA256
+            and current.get("featureGitBlob") == FEATURE_BLOB
+            and current.get("scopedBlockSha256") == PROMOTED_BLOCK_SHA256
+            and current.get("sourceSteps") == 49
+            and current.get("executedStepsIncludingAfterHook") == 50,
+            findings, "promotion-receipt.json", "CURRENT_SOURCE")
+    require(receipt.get("officialInventory", {}).get("statuses")
+            == STATUS_TOTALS, findings,
+            "promotion-receipt.json", "INVENTORY")
+    downgrade = receipt.get("downgradeProof")
+    require(isinstance(downgrade, dict)
+            and downgrade.get("canonicalGateAccepted") is True
+            and downgrade.get("downgradedGateAccepted") is False
+            and downgrade.get("downgradedGateRejected") is True
+            and downgrade.get("allOtherCharactersRetained") is True,
+            findings, "promotion-receipt.json", "DOWNGRADE")
+    documentation = receipt.get("documentationAndCompletionBoundary")
+    require(isinstance(documentation, dict)
+            and documentation.get("featureIndexReconciliation") == "PENDING"
+            and documentation.get("arc42Reconciliation") == "PENDING"
+            and documentation.get("c4Reconciliation")
+            == "PENDING_ARC42_C4_REVIEW"
+            and documentation.get("finalIndependentReview") == "PENDING"
+            and documentation.get("completionClaimed") is False
+            and documentation.get("releaseClaimed") is False,
+            findings, "promotion-receipt.json", "COMPLETION_BOUNDARY")
+    provenance = receipt.get("implementationProvenance")
+    require(isinstance(provenance, dict)
+            and provenance.get("implementationPromptVersion")
+            == "bdd-java-story-driven-v6"
+            and provenance.get("workflowName") == "bdd-java"
+            and provenance.get("toolRegistryStatus")
+            == "TOOL_REGISTRY_UNAVAILABLE"
+            and provenance.get("captureMode") == "UNAVAILABLE"
+            and provenance.get("implementationTraceId") == "UNAVAILABLE"
+            and provenance.get("rawEventStreamLocation") == "UNAVAILABLE"
+            and provenance.get("baseCommit") == BASE_COMMIT
+            and provenance.get("baseTree") == BASE_TREE
+            and provenance.get("finalAcceptanceCommit") == SEAL_COMMIT
+            and provenance.get("finalAcceptanceTree") == SEAL_TREE,
+            findings, "promotion-receipt.json", "PROVENANCE")
+    require(receipt.get("datasetRecordingRequested") is False
+            and receipt.get("datasetWriterStatus")
+            == "NOT_APPLICABLE_STORY_DRIVEN",
+            findings, "promotion-receipt.json", "DATASET_BOUNDARY")
+
+    sanitization = load_json(BASE / "sanitization-report.json", findings)
+    require(sanitization.get("result") == "PASS"
+            and sanitization.get("rawCapturesRetainedInBundle") is False
+            and sanitization.get("targetDirectoryAbsentDuringCaptures") is True,
+            findings, "sanitization-report.json", "BOUNDARY")
+    transformations = sanitization.get("transformations")
+    require(isinstance(transformations, list)
+            and len(transformations) == 4,
+            findings, "sanitization-report.json", "TRANSFORMATIONS")
+    if isinstance(transformations, list):
+        for transformation in transformations:
+            if not isinstance(transformation, dict):
+                add(findings, "sanitization-report.json", "TRANSFORMATION_OBJECT")
+                continue
+            output = transformation.get("sanitizedOutput")
+            if not isinstance(output, str):
+                add(findings, "sanitization-report.json", "OUTPUT")
+                continue
+            data = (BASE / output).read_bytes()
+            require(transformation.get("sanitizedSha256") == sha256(data),
+                    findings, "sanitization-report.json", "OUTPUT_SHA256", output)
+            require(transformation.get("sanitizedBytes") == len(data),
+                    findings, "sanitization-report.json", "OUTPUT_BYTES", output)
+            require(transformation.get("sanitizedLfLines") == lf_lines(data),
+                    findings, "sanitization-report.json", "OUTPUT_LINES", output)
+    rules = sanitization.get("rules")
+    require(isinstance(rules, dict)
+            and all(value == 0 for value in rules.values()),
+            findings, "sanitization-report.json", "RULES")
+
+
+def validate_sensitive_content(findings: list[dict[str, str]]) -> None:
+    scanned = [path for path in EXPECTED_PAYLOADS
+               if path != "validate-manifest.py"] + ["manifest.json"]
+    patterns = [
+        ("PRIVATE_PATH", PRIVATE_PATH),
+        ("JDBC_URL", JDBC_URL),
+        ("PHC_VALUE", PHC_VALUE),
+        ("AUTHORIZATION_VALUE", AUTHORIZATION_VALUE),
+        ("CREDENTIAL_ASSIGNMENT", CREDENTIAL_ASSIGNMENT),
+        ("PRIVATE_KEY", PRIVATE_KEY),
+    ]
+    for relative in scanned:
+        data = (BASE / relative).read_bytes()
+        for rule, pattern in patterns:
+            require(pattern.search(data) is None, findings, relative, rule)
+        require(b"\x1b" not in data, findings, relative, "ANSI")
+        require(b"\r" not in data, findings, relative, "CARRIAGE_RETURN")
+        require(b"\0" not in data, findings, relative, "NUL")
+    validator = (BASE / "validate-manifest.py").read_bytes()
+    private_literals = (
+        b"/" + b"home" + b"/",
+        b"/" + b"root" + b"/",
+        b"/" + b"tmp" + b"/",
+        b"/" + b"var" + b"/" + b"tmp" + b"/",
+    )
+    for literal in private_literals:
+        require(literal not in validator, findings,
+                "validate-manifest.py", "PRIVATE_PATH_LITERAL")
+
+
+def main() -> int:
+    findings: list[dict[str, str]] = []
+    manifest = validate_payload_manifest(findings)
+    validate_git_and_source(findings)
+    validate_external_pins(findings)
+    validate_captures(findings)
+    validate_pin_receipts(findings)
+    validate_receipt_and_sanitization(findings)
+    validate_sensitive_content(findings)
+    result = "PASS" if not findings else "FAIL"
+    output: dict[str, Any] = {
+        "schemaVersion": 1,
+        "requirementId": REQUIREMENT,
+        "result": result,
+        "manifestSha256": sha256(MANIFEST_PATH.read_bytes())
+        if MANIFEST_PATH.is_file() else "UNAVAILABLE",
+        "payloadEntries": len(manifest.get("entries", []))
+        if isinstance(manifest, dict) else 0,
+        "promotionCommit": PROMOTION_COMMIT,
+        "promotionTree": PROMOTION_TREE,
+        "sealCommit": SEAL_COMMIT,
+        "sealTree": SEAL_TREE,
+        "checks": {
+            "payloadIntegrity": result,
+            "sourceAndGitBoundary": result,
+            "semanticEvidence": result,
+            "historicalPins": result,
+            "documentationBoundary": result,
+            "sanitization": result,
+            "datasetBoundary": result,
+        },
+        "findingCount": len(findings),
+        "findings": findings,
+    }
+    print(json.dumps(output, indent=2, ensure_ascii=True))
+    return 0 if not findings else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

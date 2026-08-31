@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "requirementId": "REQ-REPO-012",
+  "evidenceClass": "HISTORICAL_TECHNICAL_MANIFEST_PIN",
+  "result": "PASS",
+  "path": "docs/reports/req-repo-012-current-grant-revocation/manifest.json",
+  "sha256": "9b051e9049e2e39e25d90508124d4ef846110d269698a7ac7a68e1eb17b6cc36",
+  "bundleCommit": "dcdbca0060226753c3a475cd7e63f30abd443ddf",
+  "bundleTree": "9d5186f18cc8a1a7af8db0e98ed9d8f3286ddc40",
+  "implementationCommit": "39b009272cc34090bc7775ee94f329724c5e1837",
+  "implementationTree": "56598bff51b1e2122a98c5d215e985c9e6ed0ef1",
+  "historicalDeclaredStatus": "not-implemented",
+  "historicalFeatureSha256": "d8e9791b35076e14600de423534c21c3c5982952a78ad2d47a0a26b60e794237",
+  "historicalScenarioBlockSha256": "eba90a2956a2a8dba6416f088392be946d1c0279e672cf57ffe1be08fccdb0d6",
+  "validatorRerunAgainstPromotedSource": false,
+  "pinMethod": "Exact current bytes are SHA-256 pinned without executing the historical validator against later promoted source.",
+  "rewrittenByPromotion": false
+}

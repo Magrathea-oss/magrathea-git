@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "requirementId": "REQ-REPO-012",
+  "probe": "DIRECT_IN_MEMORY_PROMOTION_GATE_ASSERTION",
+  "result": "PASS",
+  "canonicalGateAccepted": true,
+  "canonicalScopedBlockSha256": "b9149822cc3f613159ba348ad3d04807bcf25c432bd7d79b6194b286db5db96e",
+  "canonicalSourceSteps": 49,
+  "mutation": {
+    "from": "implemented-and-validated",
+    "to": "not-implemented",
+    "replacementCount": 1,
+    "allOtherCharactersRetained": true
+  },
+  "downgradedGateAccepted": false,
+  "downgradedGateRejected": true,
+  "downgradedScopedBlockSha256": "eba90a2956a2a8dba6416f088392be946d1c0279e672cf57ffe1be08fccdb0d6",
+  "trackedFilesWritten": false
+}

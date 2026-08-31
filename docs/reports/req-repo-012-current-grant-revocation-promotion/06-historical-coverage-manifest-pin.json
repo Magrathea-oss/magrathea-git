@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "requirementId": "REQ-REPO-012",
+  "evidenceClass": "HISTORICAL_COVERAGE_MANIFEST_PIN",
+  "result": "PASS",
+  "path": "docs/reports/req-repo-012-current-grant-revocation-coverage/manifest.json",
+  "sha256": "25f9450da5f33e330dd4f8ce03083c81757764c963ed5b330e2369faf637fbcd",
+  "bundleCommit": "dbef1fbcf3c8581d6f5cd7c7b6638fb266619bc7",
+  "bundleTree": "b6a9b906019793c12e71c95cd975d85050362748",
+  "implementationCommit": "39b009272cc34090bc7775ee94f329724c5e1837",
+  "implementationTree": "56598bff51b1e2122a98c5d215e985c9e6ed0ef1",
+  "historicalDeclaredStatus": "not-implemented",
+  "historicalFeatureSha256": "d8e9791b35076e14600de423534c21c3c5982952a78ad2d47a0a26b60e794237",
+  "historicalScenarioBlockSha256": "eba90a2956a2a8dba6416f088392be946d1c0279e672cf57ffe1be08fccdb0d6",
+  "coverageRerunByPromotionTask": false,
+  "validatorRerunAgainstPromotedSource": false,
+  "pinMethod": "Exact current bytes are SHA-256 pinned without executing the historical validator against later promoted source.",
+  "rewrittenByPromotion": false
+}
