@@ -41,6 +41,15 @@ Identity and Access source-provenly owns stable `(principal_id, group_id, permis
 
 The V3 correction and status promotion add no C4 element, store, relationship, view, deployment node, container instance, or durable decision. Delegated `c4model` owner validation returned `PASS_NO_CHANGE`: unchanged xref:../c4/workspace.dsl[`docs/c4/workspace.dsl`] SHA-256 `787ec7359c47a5720e3b78ea18b0143ca51726e9e75182c29f9960537eb3fc29` passed Structurizr validation, and no stable-text update was warranted. ADR-0017 remains Accepted and partial, and no ADR was created.
 
+[[req-repo-012-architecture-admission]]
+== Planned Current-grant Recovery Denial (candidate `REQ-REPO-012`)
+
+Status: *Phase 1 EARLY / planned / baseline-backed / no Gherkin, implementation, validation, or release claim*. This admission starts from clean documentation boundary `d8fabf026eed7d6c448fc91e433bbc834a5eab91` (tree `86fa98c57aac25ca4de7e48112e26b0523c9ddf3`). The scope authority is xref:../baseline-repository-reconciliation-current-grant-revocation-receipt.md[`BL-REPOSITORY-RECONCILIATION-CURRENT-GRANT-REVOCATION-v1`] (SHA-256 `89fa44b1cad86b4cbbb203d5d7c211804828a650e70df955f3b827f0a885f72a`). The supplied domain-admission analysis `scheduled-recovery-current-grant-revocation-admission`, reviewed 2026-08-31 at SHA-256 `fe94aafc61bf3b400780e74e9db464c9903803cafdd359d9050a4014daad689d`, returned PASS for the bounded Story-BDD slice defined by `REVOCATION-AC-01..10`. Candidate `REQ-REPO-012` remains outside the generated executable-requirements inventory and appendix until its feature exists.
+
+The planned correction keeps the existing scheduled default/configured-`1` reconciliation path but makes the retained principal's current stable-parent `(principal, GroupId, REPOSITORY_CREATE)` tuple the sole creation authority. A committed absence must deny the first cycle before JGit/readiness or SQLite completion, preserve the exact durable recovery state, produce one sanitized `FAILED_SAFELY` outcome, and use the ordinary full fixed delay. Independent restoration of only the same tuple during that delay supplies no timer, candidate, or in-memory authority. The next fresh cycle may rediscover the same key, reauthorize around the existing same-`RepositoryId` Git verification, complete that identity to `READY`, and leave a later cycle empty.
+
+The supplied source inspection identifies the current production LOCAL-administrator fallback as the expected meaningful RED gap: `LocalGroupCatalogAuthorizationPort` derives `CREATE_REPOSITORY` from LOCAL administrator identity and does not consume the stable-parent current Group grant. This is an implementation-informed gap, not evidence that the planned behavior exists. ADR-0017 remains Accepted and partial; no ADR is added. Delegated C4 ownership added only the planned `ScheduledVanillaReconciliationCurrentGrantRevocation` dynamic view over existing participants and validated Structurizr. No person, system, container, component, store, relationship, deployment node, or release status changed.
+
 [[repository-aggregate-conformance]]
 == Namespace Catalog Repository Aggregate Conformance
 

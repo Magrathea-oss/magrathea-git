@@ -464,6 +464,25 @@ Collection, buffering, prefetch, `flatMap` fan-out, eager inner subscription, de
 
 Delegated `c4model` reconciliation reuses the existing participants and `ScheduledSingleCandidateVanillaReconciliation` view key to show the implementation-informed terminal fence and A/B/C sequence. It adds no C1/C2/C3 element, store, relationship, acceptance participant, deployment node, or competing view; canonical Structurizr validation passed. ADR-0017 remains Accepted and partial; no new ADR is required.
 
+[[repository-current-grant-revocation-runtime]]
+== Planned Current-grant Revocation Denial and Restored Recovery
+
+Status: *Phase 1 EARLY / planned / baseline-backed / no feature, RED/GREEN result, validation, or release claim*. The authority is xref:../baseline-repository-reconciliation-current-grant-revocation-receipt.md[`BL-REPOSITORY-RECONCILIATION-CURRENT-GRANT-REVOCATION-v1`] (SHA-256 `89fa44b1cad86b4cbbb203d5d7c211804828a650e70df955f3b827f0a885f72a`). Candidate `REQ-REPO-012` is not yet part of the executable-requirements appendix. Planned Structurizr dynamic view: `ScheduledVanillaReconciliationCurrentGrantRevocation`.
+
+. One real file-backed catalog retains one exact contract-version-1 online VANILLA creation: the same canonical key, principal, stable parent `GroupId`, stable `RepositoryId`, exact name, `RECOVERY_REQUIRED` aggregate, stable reservation, direct creator READ/PUSH grants, revision-1 WAL `INTENT` with null blocked reason, and compatible UUID-addressed hosted repository. Acceptance setup commits removal of only `(principal, parent GroupId, REPOSITORY_CREATE)` before the lifecycle starts.
+. One readiness event installs the existing sole Bootstrap subscription and the immediate default/configured-`1` cycle. The existing indexed deterministic `LIMIT 1` query freshly discovers only the canonical key; completion reloads the exact intent.
+. Completion performs exactly one fresh current-authority query for retained principal, retained parent `GroupId`, and `REPOSITORY_CREATE`. No route, LOCAL-administrator designation, prior capability, direct Repository grant, hosted path, legacy table, or scheduler memory participates.
+. Absence raises the existing typed authorization denial before RepositoryId-only JGit/readiness and before SQLite completion. The denied cycle emits no result or `READY` and invokes no second authorization, JGit verification, completion transaction, allocation, begin transaction, or compensating effect.
+. The aggregate, reservation, direct Repository grants, revision-1 WAL and null blocked reason, Group hierarchy, unrelated current grants, catalog main-file bytes at the post-revocation boundary, and complete hosted-repository bytes remain exact. No denial row, block marker, retry counter, event, audit row, outbox, queue item, replacement key, alternate ID, Git ref/object, governance row, or legacy row is created.
+. The existing lifecycle materializes the non-fatal terminal as exactly one sanitized `FAILED_SAFELY` outcome. Actual source termination retains the quiescence fence; only then does the unchanged complete ordinary fixed delay begin. There is no immediate retry, backoff, special denial delay, overlap, or second subscription.
+. During that wait, acceptance orchestration may independently commit restoration of only the same current Group grant. Restoration does not alter durable recovery facts, reset or shorten the delay, or supply candidate/timing authority.
+. Cycle 2 starts no earlier than the denied cycle's actual terminal plus the full delay. It freshly rediscovers the same key, reloads the same intent, observes restored current authority at both existing gates, performs the same-ID non-mutating JGit verification, conditionally commits only aggregate `READY` plus WAL `COMPLETED`/`READY` revision 2, and emits exactly one post-commit READY result for the original `RepositoryId`.
+. A later ordinary cycle performs a fresh lookup and completes empty. Context close during its following wait retains the existing single-owner resource-disposal behavior.
+
+The current production LOCAL-administrator fallback is the expected meaningful RED: the supplied admission reports that production completion is wired to `LocalGroupCatalogAuthorizationPort` rather than the stable current Group-grant query, so committed grant removal can still reach Git/completion. No step above is claimed implemented. The exclusions in xref:04-solution-strategy.adoc#repository-current-grant-revocation-reconciliation-strategy[the planned solution strategy] are binding, including the second-gate, mismatch/corruption, timeout/fatal/saturation, batch/retry, crash/deployment/public, residual-legacy-migration, and new-persistence/policy alternatives.
+
+The dynamic view reuses Bootstrap, the existing reconciliation lifecycle/application service, the Identity and Access current-grant boundary, SQLite, Git Repository Service, and hosted storage. It adds no stable participant, model element, store, relationship, or deployment node. ADR-0017 remains Accepted and partial.
+
 [[req-repo-007-completed-result-replay]]
 == Verified Reconstructed Completed-result Replay (`REQ-REPO-007`)
 
