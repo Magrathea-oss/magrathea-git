@@ -135,12 +135,17 @@ final class SecondAuthorizationRevocationReconciliationHarness implements AutoCl
             "docs/baseline-repository-reconciliation-second-authorization-revocation-receipt.md";
     private static final String BASELINE_SHA256 =
             "f36a095c340efcf3e02aa75aa46cc166801b1a1b1c7a2b90880488d74d6bf838";
-    private static final String SCENARIO_BLOCK_SHA256 =
+    private static final String HISTORICAL_SCENARIO_BLOCK_SHA256 =
             "55cd6c27c9f8be467a30c2cae39e3d5c458e64a09bd2263571a2e9936b781985";
+    private static final String AUTHORIZED_FUTURE_SCENARIO_BLOCK_SHA256 =
+            "e4b410d06ea60b077943ec73284d6e03915f4c3dd4341eb3da5980b65cc00c21";
     private static final String REQUIREMENT_TAG = "@REQ-REPO-013";
-    private static final String REQUIREMENT_TAG_LINE =
+    private static final String HISTORICAL_REQUIREMENT_TAG_LINE =
             "  @REQ-REPO-013 @functional-requirement @non-functional-requirement "
                     + "@not-implemented\n";
+    private static final String AUTHORIZED_FUTURE_REQUIREMENT_TAG_LINE =
+            "  @REQ-REPO-013 @functional-requirement @non-functional-requirement "
+                    + "@implemented-and-validated\n";
     private static final String DISCOVERY_PORT_CLASS =
             "works.magrathea.git.namespace.catalog.repository.application."
                     + "PendingOnlineVanillaRepositoryReconciliationPort";
@@ -1114,8 +1119,8 @@ final class SecondAuthorizationRevocationReconciliationHarness implements AutoCl
         require(BASELINE_SHA256.equals(sha256(baseline)),
                 "The immutable REQ-REPO-013 baseline changed");
         String scenarioBlock = extractRequirementScenarioBlock(feature);
-        require(isCanonicalScenarioBlock(scenarioBlock),
-                "The canonical REQ-REPO-013 @not-implemented 59-step block changed");
+        require(isAuthorizedScenarioBlock(scenarioBlock),
+                "The closed REQ-REPO-013 status/content/hash gate or 59-step scenario changed");
         requireScopedBlockExtractionChecks(feature, scenarioBlock);
     }
 
@@ -2005,39 +2010,62 @@ final class SecondAuthorizationRevocationReconciliationHarness implements AutoCl
                         && !boundaryTags.contains(REQUIREMENT_TAG),
                 "The canonical next requirement tag line is malformed or duplicated");
 
+        int tagLineEnd = scenarioBlock.indexOf('\n');
+        require(tagLineEnd >= 0,
+                "The canonical REQ-REPO-013 tag line has no content boundary");
+        String currentRequirementTagLine = scenarioBlock.substring(0, tagLineEnd + 1);
+        String scenarioContent = scenarioBlock.substring(tagLineEnd + 1);
+        String historicalScenarioBlock = HISTORICAL_REQUIREMENT_TAG_LINE + scenarioContent;
+        String authorizedFutureScenarioBlock =
+                AUTHORIZED_FUTURE_REQUIREMENT_TAG_LINE + scenarioContent;
+        require(isAuthorizedScenarioBlock(historicalScenarioBlock)
+                        && isAuthorizedScenarioBlock(authorizedFutureScenarioBlock)
+                        && historicalScenarioBlock
+                                .substring(HISTORICAL_REQUIREMENT_TAG_LINE.length())
+                                .equals(authorizedFutureScenarioBlock.substring(
+                                        AUTHORIZED_FUTURE_REQUIREMENT_TAG_LINE.length())),
+                "The authorized REQ-REPO-013 variants changed bytes beyond the status tag");
+        require(!isAuthorizedScenarioStatusHashPair(
+                                HISTORICAL_REQUIREMENT_TAG_LINE,
+                                AUTHORIZED_FUTURE_SCENARIO_BLOCK_SHA256)
+                        && !isAuthorizedScenarioStatusHashPair(
+                                AUTHORIZED_FUTURE_REQUIREMENT_TAG_LINE,
+                                HISTORICAL_SCENARIO_BLOCK_SHA256),
+                "A mismatched REQ-REPO-013 status/hash pair was accepted");
+
         String insertedInside = feature.substring(0, boundaryStart - 1)
                 + "    And in-memory inserted content\n"
                 + feature.substring(boundaryStart - 1);
-        require(!canonicalRequirementBlockAccepted(insertedInside),
+        require(!authorizedRequirementBlockAccepted(insertedInside),
                 "Inserted in-memory REQ-REPO-013 content was accepted");
 
-        String promoted = replaceExactlyOnce(
+        String unauthorizedStatus = replaceExactlyOnce(
                 feature,
-                REQUIREMENT_TAG_LINE,
-                REQUIREMENT_TAG_LINE.replace(
-                        "@not-implemented", "@implemented-and-validated"));
-        require(!canonicalRequirementBlockAccepted(promoted),
-                "An in-memory REQ-REPO-013 status promotion was accepted");
+                currentRequirementTagLine,
+                HISTORICAL_REQUIREMENT_TAG_LINE.replace(
+                        "@not-implemented", "@partial"));
+        require(!authorizedRequirementBlockAccepted(unauthorizedStatus),
+                "An unauthorized in-memory REQ-REPO-013 status was accepted");
 
         String duplicated = feature.substring(0, blockStart)
-                + REQUIREMENT_TAG_LINE
+                + currentRequirementTagLine
                 + feature.substring(blockStart);
-        require(!canonicalRequirementBlockAccepted(duplicated),
+        require(!authorizedRequirementBlockAccepted(duplicated),
                 "Duplicate in-memory REQ-REPO-013 tag lines were accepted");
 
         String malformedBoundary = feature.substring(0, boundaryContentEnd)
                 + " malformed-boundary"
                 + feature.substring(boundaryContentEnd);
-        require(!canonicalRequirementBlockAccepted(malformedBoundary),
+        require(!authorizedRequirementBlockAccepted(malformedBoundary),
                 "A malformed in-memory next requirement boundary was accepted");
 
         String absentBoundary = feature.substring(0, boundaryStart)
                 + feature.substring(afterBoundaryLine);
-        require(!canonicalRequirementBlockAccepted(absentBoundary),
+        require(!authorizedRequirementBlockAccepted(absentBoundary),
                 "An absent in-memory next boundary before trailing feature content was accepted");
 
         String targetAtEndOfFile = feature.substring(0, boundaryStart);
-        require(canonicalRequirementBlockAccepted(targetAtEndOfFile),
+        require(authorizedRequirementBlockAccepted(targetAtEndOfFile),
                 "A valid in-memory REQ-REPO-013 block at EOF was rejected");
 
         String outsideChanges = "# unrelated in-memory prefix change\n"
@@ -2047,13 +2075,13 @@ final class SecondAuthorizationRevocationReconciliationHarness implements AutoCl
                 + "\n# unrelated in-memory suffix change\n";
         String blockAfterOutsideChanges = extractRequirementScenarioBlock(outsideChanges);
         require(scenarioBlock.equals(blockAfterOutsideChanges)
-                        && isCanonicalScenarioBlock(blockAfterOutsideChanges),
+                        && isAuthorizedScenarioBlock(blockAfterOutsideChanges),
                 "Changes outside REQ-REPO-013 affected its scoped block or hash");
     }
 
-    private static boolean canonicalRequirementBlockAccepted(String feature) {
+    private static boolean authorizedRequirementBlockAccepted(String feature) {
         String scenarioBlock = tryExtractRequirementScenarioBlock(feature);
-        return scenarioBlock != null && isCanonicalScenarioBlock(scenarioBlock);
+        return scenarioBlock != null && isAuthorizedScenarioBlock(scenarioBlock);
     }
 
     private static String extractRequirementScenarioBlock(String feature) {
@@ -2111,7 +2139,7 @@ final class SecondAuthorizationRevocationReconciliationHarness implements AutoCl
                 + source.substring(first + expected.length());
     }
 
-    static boolean isCanonicalScenarioBlock(String scenarioBlock) {
+    static boolean isAuthorizedScenarioBlock(String scenarioBlock) {
         if (scenarioBlock == null) {
             return false;
         }
@@ -2122,9 +2150,18 @@ final class SecondAuthorizationRevocationReconciliationHarness implements AutoCl
         String requirementTagLine = scenarioBlock.substring(0, tagLineEnd + 1);
         String scenarioBlockSha256 =
                 sha256(scenarioBlock.getBytes(StandardCharsets.UTF_8));
-        return REQUIREMENT_TAG_LINE.equals(requirementTagLine)
-                && SCENARIO_BLOCK_SHA256.equals(scenarioBlockSha256)
+        return isAuthorizedScenarioStatusHashPair(
+                        requirementTagLine, scenarioBlockSha256)
                 && countSourceSteps(scenarioBlock) == 59;
+    }
+
+    static boolean isAuthorizedScenarioStatusHashPair(
+            String requirementTagLine, String scenarioBlockSha256) {
+        return (HISTORICAL_REQUIREMENT_TAG_LINE.equals(requirementTagLine)
+                        && HISTORICAL_SCENARIO_BLOCK_SHA256.equals(scenarioBlockSha256))
+                || (AUTHORIZED_FUTURE_REQUIREMENT_TAG_LINE.equals(requirementTagLine)
+                        && AUTHORIZED_FUTURE_SCENARIO_BLOCK_SHA256.equals(
+                                scenarioBlockSha256));
     }
 
     private static long countSourceSteps(String block) {
