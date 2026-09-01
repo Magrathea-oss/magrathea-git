@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "requirementId": "REQ-REPO-015",
+  "result": "PASS_SANITIZATION",
+  "rawCapturesRetainedInBundle": false,
+  "rawCopyClaimed": false,
+  "transformations": [
+    {
+      "rawSourceReference": "ephemeral 01-canonical-nine-runner.raw.log",
+      "rawSha256": "f6300f5836e2e5f115f97ca17740030e29bac7d32ec4a02353503f917dacbdff",
+      "rawBytes": 350690,
+      "rawLfLines": 1514,
+      "sanitizedOutput": "01-canonical-nine-runner.sanitized.log",
+      "sanitizedSha256": "24df7b03b6d5dfab4018230f86cbec44d1407e16f46b5c4e32658f1eedd9652a",
+      "sanitizedBytes": 348659,
+      "sanitizedLfLines": 1515,
+      "projectRootReplacements": 56,
+      "homeRootReplacementsAfterProjectRoot": 2,
+      "carriageReturnsNormalized": 1,
+      "linesWithTrailingWhitespaceRemoved": 167,
+      "postSanitizationFindings": {
+        "privatePath": 0,
+        "jdbcUrl": 0,
+        "passwordHash": 0,
+        "authorizationValue": 0,
+        "credentialAssignment": 0,
+        "privateKey": 0,
+        "ansi": 0,
+        "carriageReturn": 0,
+        "nul": 0
+      }
+    },
+    {
+      "rawSourceReference": "ephemeral 02-full-reactor.raw.log",
+      "rawSha256": "858ea34eaa0eb59ea83ae2a857bd21b0234683bdf2896180a8bb4f4e97fb88ae",
+      "rawBytes": 1114139,
+      "rawLfLines": 5204,
+      "sanitizedOutput": "02-full-reactor.sanitized.log",
+      "sanitizedSha256": "ca20120d527cde38e0cb9cc3a46841724b5d5ed05ab3b6299d60870cb659197d",
+      "sanitizedBytes": 1112076,
+      "sanitizedLfLines": 5205,
+      "projectRootReplacements": 56,
+      "homeRootReplacementsAfterProjectRoot": 3,
+      "carriageReturnsNormalized": 1,
+      "linesWithTrailingWhitespaceRemoved": 191,
+      "postSanitizationFindings": {
+        "privatePath": 0,
+        "jdbcUrl": 0,
+        "passwordHash": 0,
+        "authorizationValue": 0,
+        "credentialAssignment": 0,
+        "privateKey": 0,
+        "ansi": 0,
+        "carriageReturn": 0,
+        "nul": 0
+      }
+    }
+  ],
+  "structuredEvidenceCopies": [
+    {
+      "source": "03-official-gherkin-inventory.raw.json",
+      "output": "03-official-gherkin-inventory.raw.json",
+      "byteIdentical": true
+    },
+    {
+      "source": "04-correction-bundle-validator.raw.json",
+      "output": "04-correction-bundle-validator.json",
+      "byteIdentical": true
+    },
+    {
+      "source": "05-exact-manifest-diff-source-checks.raw.json",
+      "output": "05-exact-manifest-diff-source-checks.json",
+      "byteIdentical": true
+    },
+    {
+      "source": "06-inventory-helper-failure-analysis.raw.json",
+      "output": "06-inventory-helper-failure-analysis.json",
+      "byteIdentical": true
+    }
+  ],
+  "datasetRecordingRequested": false,
+  "datasetWriterStatus": "NOT_APPLICABLE_STORY_DRIVEN"
+}

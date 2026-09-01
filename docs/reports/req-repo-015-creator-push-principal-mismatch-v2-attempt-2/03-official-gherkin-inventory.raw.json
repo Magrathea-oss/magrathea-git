@@ -1,0 +1,47 @@
+{
+  "schemaVersion" : 1,
+  "requirementId" : "REQ-REPO-015",
+  "result" : "FAIL",
+  "executionCommit" : "b2537f81bb025dc036dc5591a3417d4568e3993a",
+  "executionTree" : "849d27c6ddf2410d156d6df444ef2d19d6cff4a1",
+  "parser" : {
+    "artifact" : "io.cucumber:gherkin:36.1.0",
+    "sha256" : "6dc395ac9d8b1a0b1b86c26a8664626b3a50fd7464729029f6324b87f382b2b2"
+  },
+  "messages" : {
+    "artifact" : "io.cucumber:messages:30.1.0",
+    "sha256" : "287910c8ee20e4ffe832d4d321479ac56bc9ef4e945b34d5f8f07ea52d01b733"
+  },
+  "featureRoot" : "src/test/resources/features",
+  "featureSetSha256" : "df08e6f0d692c8b6eb3608d29e99b111912c170b6ffe1295f440f17bebd7a82b",
+  "featureSetHashAlgorithm" : "SHA-256 over each sorted relative path, NUL, exact bytes, NUL",
+  "inventoryMethod" : "Official Gherkin AST parse of every sorted direct .feature file; source steps count scenario and scenario-outline definitions once, concrete cases count emitted pickles, and effective tags inherit from Feature and Rule.",
+  "features" : 21,
+  "uniqueRequirements" : 131,
+  "sourceSteps" : 2123,
+  "concreteCases" : 224,
+  "functionalTaggedRequirements" : 118,
+  "nonFunctionalTaggedRequirements" : 112,
+  "parseErrors" : 0,
+  "inventoryViolations" : 23,
+  "statuses" : {
+    "implemented-and-validated" : 111,
+    "implemented-not-e2e-validated" : 5,
+    "partial" : 6,
+    "config-only" : 0,
+    "placeholder" : 0,
+    "absent" : 0,
+    "not-implemented" : 9,
+    "needs-review" : 0
+  },
+  "reqRepo015" : {
+    "requirementOccurrences" : 1,
+    "concreteCases" : 1,
+    "sourceSteps" : 64,
+    "executedStepsIncludingAfterHook" : 65,
+    "classification" : [ "functional-requirement", "non-functional-requirement" ],
+    "declaredStatus" : "not-implemented",
+    "title" : "Contain a scheduled creator PUSH principal mismatch and complete only after delayed repair"
+  },
+  "violations" : [ "cross-repository-integration.feature:5: expected one effective requirement tag but found 0", "cross-repository-integration.feature:17: expected one effective requirement tag but found 0", "cross-repository-integration.feature:26: expected one effective requirement tag but found 0", "full-git-flow-and-bounded-workflow-variants.feature:120: expected one effective requirement tag but found 0", "full-git-flow-and-bounded-workflow-variants.feature:131: expected one effective requirement tag but found 0", "full-git-flow-and-bounded-workflow-variants.feature:152: expected one effective requirement tag but found 0", "full-git-flow-and-bounded-workflow-variants.feature:162: expected one effective requirement tag but found 0", "full-git-flow-and-bounded-workflow-variants.feature:169: expected one effective requirement tag but found 0", "full-git-flow-and-bounded-workflow-variants.feature:176: expected one effective requirement tag but found 0", "full-git-flow-and-bounded-workflow-variants.feature:183: expected one effective requirement tag but found 0", "full-git-flow-and-bounded-workflow-variants.feature:190: expected one effective requirement tag but found 0", "full-git-flow-and-bounded-workflow-variants.feature:208: expected one effective requirement tag but found 0", "full-git-flow-and-bounded-workflow-variants.feature:216: expected one effective requirement tag but found 0", "full-git-flow-and-bounded-workflow-variants.feature:225: expected one effective requirement tag but found 0", "full-git-flow-and-bounded-workflow-variants.feature:234: expected one effective requirement tag but found 0", "full-git-flow-and-bounded-workflow-variants.feature:243: expected one effective requirement tag but found 0", "full-git-flow-and-bounded-workflow-variants.feature:259: expected one effective requirement tag but found 0", "full-git-flow-and-bounded-workflow-variants.feature:273: expected one effective requirement tag but found 0", "full-git-flow-and-bounded-workflow-variants.feature:283: expected one effective requirement tag but found 0", "expected 150 unique requirements", "expected 137 functional-tagged requirements", "expected 128 non-functional-tagged requirements", "effective status totals differ from the pinned inventory" ]
+}

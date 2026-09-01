@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "requirementId": "REQ-REPO-015",
+  "technicalAttempt": "V2_ATTEMPT_2",
+  "result": "PASS",
+  "verificationStatus": "REVIEW_REQUIRED",
+  "manifestSha256": "33e4acd98095173270df9cad039ed01bafa59e764ed850e7da364ae23af8b7de",
+  "payloadEntries": 12,
+  "baseCommit": "b2537f81bb025dc036dc5591a3417d4568e3993a",
+  "baseTree": "849d27c6ddf2410d156d6df444ef2d19d6cff4a1",
+  "checks": {
+    "payloadIntegrity": "PASS",
+    "freshCanonicalSingleRun": "PASS",
+    "freshFullSingleRun": "PASS",
+    "officialInventoryFailurePreservation": "PASS",
+    "immutableHistoricalBundles": "PASS",
+    "sourceAndDiffBoundary": "PASS",
+    "sanitization": "PASS",
+    "writeScope": "PASS",
+    "datasetBoundary": "PASS",
+    "reviewRequiredDisposition": "PASS"
+  },
+  "findingCount": 0,
+  "findings": []
+}

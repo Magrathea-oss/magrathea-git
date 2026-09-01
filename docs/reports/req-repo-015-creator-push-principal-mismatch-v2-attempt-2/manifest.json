@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 1,
+  "requirementId": "REQ-REPO-015",
+  "technicalAttempt": "V2_ATTEMPT_2",
+  "classification": "ALREADY_IMPLEMENTED_VALIDATION_ONLY_WITH_INVENTORY_HELPER_FAILURE",
+  "result": "PASS_EVIDENCE_INTEGRITY",
+  "verificationStatus": "REVIEW_REQUIRED",
+  "baseCommit": "b2537f81bb025dc036dc5591a3417d4568e3993a",
+  "baseTree": "849d27c6ddf2410d156d6df444ef2d19d6cff4a1",
+  "commitStatus": "NOT_COMMITTED_COMPLETE_PASS_NOT_REACHED",
+  "conditionalStop": {
+    "canonicalNineRunner": {
+      "result": "PASS",
+      "attempts": 1,
+      "retries": 0
+    },
+    "fullReactorTest": {
+      "result": "PASS",
+      "attempts": 1,
+      "retries": 0
+    },
+    "officialGherkinInventory": {
+      "result": "INVENTORY_HELPER_CLASSIFIER_FAILURE",
+      "attempts": 1,
+      "retries": 0,
+      "officialParseErrors": 0
+    },
+    "coverage": "PENDING_NOT_RUN",
+    "clean": "NOT_RUN",
+    "authoritativeV2Bundle": "NOT_CREATED",
+    "evidenceCommit": "NOT_CREATED"
+  },
+  "immutableHistoricalEvidence": {
+    "attempt1ManifestSha256": "3a54b899777176415a1bb61225eb3a752083ee27f587089d4522200428cd0240",
+    "reqRepo014CorrectionManifestSha256": "1b613e1fd9e013e3ee866db5aebee3b23da15576a6fd7f5a81f99154eda1f2ba",
+    "modified": false
+  },
+  "sourceBoundary": {
+    "baselineSha256": "a7406c3279f36a1924e4a1b9e95d7da31f182cd2f1c59c989252f9ae8c520ea2",
+    "featureSha256": "a7d197834171ffaf947da85315ceceeb68cc9e77ec35a58baa24a5a8c0128bd7",
+    "scenarioBlockSha256": "98e50255f40793a2e29b20f9d33016f47b0416bea8819053e31bf69361d18a7e",
+    "sourceSteps": 64,
+    "productionModified": false,
+    "pomModified": false,
+    "schemaModified": false,
+    "configurationModified": false,
+    "gherkinModified": false,
+    "statusPromoted": false
+  },
+  "freshEvidence": {
+    "canonicalRawSha256": "f6300f5836e2e5f115f97ca17740030e29bac7d32ec4a02353503f917dacbdff",
+    "canonicalSanitizedSha256": "24df7b03b6d5dfab4018230f86cbec44d1407e16f46b5c4e32658f1eedd9652a",
+    "fullRawSha256": "858ea34eaa0eb59ea83ae2a857bd21b0234683bdf2896180a8bb4f4e97fb88ae",
+    "fullSanitizedSha256": "ca20120d527cde38e0cb9cc3a46841724b5d5ed05ab3b6299d60870cb659197d",
+    "inventoryRawSha256": "af48105c080245be9d44f3e55e822a29c4b99c49eef5856e4832e202bcd332f2"
+  },
+  "algorithms": {
+    "digest": "SHA-256",
+    "bytes": "exact file length",
+    "lines": "count of LF bytes"
+  },
+  "excludedSelfReferentialFiles": [
+    "manifest.json",
+    "manifest-validation.json"
+  ],
+  "entries": [
+    {
+      "path": "01-canonical-nine-runner.sanitized.log",
+      "sha256": "24df7b03b6d5dfab4018230f86cbec44d1407e16f46b5c4e32658f1eedd9652a",
+      "bytes": 348659,
+      "lfLines": 1515
+    },
+    {
+      "path": "02-full-reactor.sanitized.log",
+      "sha256": "ca20120d527cde38e0cb9cc3a46841724b5d5ed05ab3b6299d60870cb659197d",
+      "bytes": 1112076,
+      "lfLines": 5205
+    },
+    {
+      "path": "03-official-gherkin-inventory.raw.json",
+      "sha256": "af48105c080245be9d44f3e55e822a29c4b99c49eef5856e4832e202bcd332f2",
+      "bytes": 4118,
+      "lfLines": 46
+    },
+    {
+      "path": "04-correction-bundle-validator.json",
+      "sha256": "3f848988313fcd9bcfbf6650b0b5bee530ffa8c207b3ee88e5ccb1c26506264f",
+      "bytes": 1113,
+      "lfLines": 27
+    },
+    {
+      "path": "05-exact-manifest-diff-source-checks.json",
+      "sha256": "5bfab0ae79f54670e50afa10f4cfa5798076298faec0465af0a9dfb3506735cf",
+      "bytes": 3859,
+      "lfLines": 88
+    },
+    {
+      "path": "06-inventory-helper-failure-analysis.json",
+      "sha256": "080c452777bb5e393e33e146cd0beb806e03b1d99975ce863cb68d0eefea59d1",
+      "bytes": 6403,
+      "lfLines": 217
+    },
+    {
+      "path": "README.md",
+      "sha256": "d0b63eb72aed4b2e75ff12dc99e83be710c3ef8b53e729bbf090247532bba1bb",
+      "bytes": 6807,
+      "lfLines": 64
+    },
+    {
+      "path": "chronology.json",
+      "sha256": "a00ddff94cd5e4650310b02bac76ca35b70d2d3240edd9c247862afd8c1243dd",
+      "bytes": 3282,
+      "lfLines": 102
+    },
+    {
+      "path": "sanitization-report.json",
+      "sha256": "a890152f31b3b824582fd3db7d70e593e104eb265a7ab04e034fe7076f69e181",
+      "bytes": 2747,
+      "lfLines": 83
+    },
+    {
+      "path": "story-driven-handoff.md",
+      "sha256": "d720709402b8d13b3657b094cdd439659188b4e0f0f25f2a549617e2903a50d0",
+      "bytes": 4680,
+      "lfLines": 69
+    },
+    {
+      "path": "technical-runtime-receipt.json",
+      "sha256": "f8664a976f9546a22b2b6cf6a437962ab8d93a749ae726ce4ece4217ec42ae81",
+      "bytes": 14185,
+      "lfLines": 283
+    },
+    {
+      "path": "validate-manifest.py",
+      "sha256": "726406dcf298373398a6a8590832dd6cf2d0fc499f45ae50dd75a31503cabec7",
+      "bytes": 29327,
+      "lfLines": 601
+    }
+  ],
+  "datasetRecordingRequested": false,
+  "datasetWriterStatus": "NOT_APPLICABLE_STORY_DRIVEN"
+}

@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "requirementId": "REQ-REPO-015",
+  "technicalAttempt": "V2_ATTEMPT_2",
+  "result": "REVIEW_REQUIRED",
+  "historicalAttempt1Causality": "UNKNOWN_UNCHANGED",
+  "retroactiveRewritePerformed": false,
+  "semanticRetryPerformed": false,
+  "events": [
+    {
+      "sequence": 1,
+      "id": "first-fully-bound-authoring-attempt",
+      "result": "HARNESS_AUTHORING_FAILURE_NOT_SEMANTIC_RED",
+      "evidenceBundle": "../req-repo-015-creator-push-principal-mismatch/",
+      "detail": "Source step 30 failed on a stale acceptance-only F1 matrix label after production had already emitted the expected mismatch containment behavior."
+    },
+    {
+      "sequence": 2,
+      "id": "first-completed-semantic-green",
+      "result": "PASS",
+      "scenarios": 1,
+      "executions": 65,
+      "productionModified": false
+    },
+    {
+      "sequence": 3,
+      "id": "attempt1-canonical-nine-runner",
+      "result": "FAIL_REQ_REPO_014",
+      "invocations": 1,
+      "retries": 0,
+      "causality": "UNKNOWN",
+      "reqRepo015": "PASS_65_OF_65"
+    },
+    {
+      "sequence": 4,
+      "id": "attempt1-evidence-sealed",
+      "result": "REVIEW_REQUIRED",
+      "manifestSha256": "3a54b899777176415a1bb61225eb3a752083ee27f587089d4522200428cd0240"
+    },
+    {
+      "sequence": 5,
+      "id": "req-repo-014-publication-correction",
+      "result": "PASS",
+      "classification": "TEST_ORACLE_PUBLICATION_ORDERING_CORRECTION_NOT_PRODUCTION_RED",
+      "manifestSha256": "1b613e1fd9e013e3ee866db5aebee3b23da15576a6fd7f5a81f99154eda1f2ba",
+      "historicalUnknownCausalityPreserved": true
+    },
+    {
+      "sequence": 6,
+      "id": "fresh-canonical-nine-runner",
+      "startedAt": "2026-09-01T15:39:04Z",
+      "finishedAt": "2026-09-01T15:40:20Z",
+      "result": "PASS",
+      "invocations": 1,
+      "retries": 0,
+      "scenarios": 9,
+      "executions": 423,
+      "rawSha256": "f6300f5836e2e5f115f97ca17740030e29bac7d32ec4a02353503f917dacbdff"
+    },
+    {
+      "sequence": 7,
+      "id": "fresh-full-reactor",
+      "startedAt": "2026-09-01T15:40:33Z",
+      "finishedAt": "2026-09-01T15:43:10Z",
+      "result": "PASS",
+      "invocations": 1,
+      "retries": 0,
+      "cucumberScenarios": 178,
+      "cucumberExecutions": 2555,
+      "javaspecExamples": 179,
+      "rawSha256": "858ea34eaa0eb59ea83ae2a857bd21b0234683bdf2896180a8bb4f4e97fb88ae"
+    },
+    {
+      "sequence": 8,
+      "id": "official-gherkin-36.1-inventory",
+      "startedAt": "2026-09-01T15:46:07Z",
+      "finishedAt": "2026-09-01T15:46:07Z",
+      "result": "INVENTORY_HELPER_CLASSIFIER_FAILURE",
+      "invocations": 1,
+      "retries": 0,
+      "parseErrors": 0,
+      "rootCause": "The helper requirement-ID Pattern omitted dot-suffixed stable IDs."
+    },
+    {
+      "sequence": 9,
+      "id": "exact-manifest-diff-source-checks",
+      "result": "PASS",
+      "attempt1ManifestUnchanged": true,
+      "correctionManifestUnchanged": true,
+      "productionPomSchemaConfigurationGherkinChanges": 0
+    },
+    {
+      "sequence": 10,
+      "id": "v2-attempt-disposition",
+      "result": "REVIEW_REQUIRED",
+      "commitCreated": false,
+      "coverage": "PENDING_NOT_RUN"
+    }
+  ],
+  "datasetRecordingRequested": false,
+  "datasetWriterStatus": "NOT_APPLICABLE_STORY_DRIVEN"
+}

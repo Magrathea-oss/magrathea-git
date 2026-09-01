@@ -1,0 +1,217 @@
+{
+  "schemaVersion": 1,
+  "requirementId": "REQ-REPO-015",
+  "classification": "INVENTORY_HELPER_CLASSIFIER_FAILURE_NOT_GHERKIN_PARSE_FAILURE",
+  "result": "ESTABLISHED",
+  "officialParserInvocationCount": 1,
+  "officialParserRetryCount": 0,
+  "officialParserParseErrors": 0,
+  "rootCause": "The one-shot helper requirement-tag Pattern disallowed dot-suffixed stable IDs such as @REQ-GOV-036.1.",
+  "incorrectPattern": "@REQ-[A-Z0-9]+(?:-[A-Z0-9]+)+",
+  "omittedUniqueRequirementCount": 19,
+  "omittedFunctionalCount": 19,
+  "omittedNonFunctionalCount": 16,
+  "omittedStatusDelta": {
+    "implemented-and-validated": 8,
+    "implemented-not-e2e-validated": 0,
+    "partial": 2,
+    "config-only": 0,
+    "placeholder": 1,
+    "absent": 0,
+    "not-implemented": 8,
+    "needs-review": 0
+  },
+  "rawIncorrectTotals": {
+    "uniqueRequirements": 131,
+    "functionalTaggedRequirements": 118,
+    "nonFunctionalTaggedRequirements": 112,
+    "statuses": {
+      "implemented-and-validated": 111,
+      "implemented-not-e2e-validated": 5,
+      "partial": 6,
+      "config-only": 0,
+      "placeholder": 0,
+      "absent": 0,
+      "not-implemented": 9,
+      "needs-review": 0
+    }
+  },
+  "arithmeticallyCorrectedTotals": {
+    "uniqueRequirements": 150,
+    "functionalTaggedRequirements": 137,
+    "nonFunctionalTaggedRequirements": 128,
+    "statuses": {
+      "implemented-and-validated": 119,
+      "implemented-not-e2e-validated": 5,
+      "partial": 8,
+      "config-only": 0,
+      "placeholder": 1,
+      "absent": 0,
+      "not-implemented": 17,
+      "needs-review": 0
+    }
+  },
+  "unchangedCorrectOfficialParserTotals": {
+    "features": 21,
+    "sourceSteps": 2123,
+    "concreteCases": 224,
+    "parseErrors": 0
+  },
+  "omittedRequirements": [
+    {
+      "requirementId": "@REQ-GOV-036.1",
+      "feature": "cross-repository-integration.feature",
+      "line": 4,
+      "functional": true,
+      "nonFunctional": false,
+      "status": "placeholder"
+    },
+    {
+      "requirementId": "@REQ-GOV-036.2",
+      "feature": "cross-repository-integration.feature",
+      "line": 16,
+      "functional": true,
+      "nonFunctional": false,
+      "status": "partial"
+    },
+    {
+      "requirementId": "@REQ-GOV-036.3",
+      "feature": "cross-repository-integration.feature",
+      "line": 25,
+      "functional": true,
+      "nonFunctional": false,
+      "status": "partial"
+    },
+    {
+      "requirementId": "@REQ-GOV-032.1",
+      "feature": "full-git-flow-and-bounded-workflow-variants.feature",
+      "line": 119,
+      "functional": true,
+      "nonFunctional": true,
+      "status": "implemented-and-validated"
+    },
+    {
+      "requirementId": "@REQ-GOV-032.2",
+      "feature": "full-git-flow-and-bounded-workflow-variants.feature",
+      "line": 130,
+      "functional": true,
+      "nonFunctional": true,
+      "status": "implemented-and-validated"
+    },
+    {
+      "requirementId": "@REQ-GOV-033.1",
+      "feature": "full-git-flow-and-bounded-workflow-variants.feature",
+      "line": 151,
+      "functional": true,
+      "nonFunctional": true,
+      "status": "implemented-and-validated"
+    },
+    {
+      "requirementId": "@REQ-GOV-033.2",
+      "feature": "full-git-flow-and-bounded-workflow-variants.feature",
+      "line": 161,
+      "functional": true,
+      "nonFunctional": true,
+      "status": "implemented-and-validated"
+    },
+    {
+      "requirementId": "@REQ-GOV-033.3",
+      "feature": "full-git-flow-and-bounded-workflow-variants.feature",
+      "line": 168,
+      "functional": true,
+      "nonFunctional": true,
+      "status": "implemented-and-validated"
+    },
+    {
+      "requirementId": "@REQ-GOV-033.4",
+      "feature": "full-git-flow-and-bounded-workflow-variants.feature",
+      "line": 175,
+      "functional": true,
+      "nonFunctional": true,
+      "status": "implemented-and-validated"
+    },
+    {
+      "requirementId": "@REQ-GOV-033.5",
+      "feature": "full-git-flow-and-bounded-workflow-variants.feature",
+      "line": 182,
+      "functional": true,
+      "nonFunctional": true,
+      "status": "implemented-and-validated"
+    },
+    {
+      "requirementId": "@REQ-GOV-033.6",
+      "feature": "full-git-flow-and-bounded-workflow-variants.feature",
+      "line": 189,
+      "functional": true,
+      "nonFunctional": true,
+      "status": "implemented-and-validated"
+    },
+    {
+      "requirementId": "@REQ-GOV-034.1",
+      "feature": "full-git-flow-and-bounded-workflow-variants.feature",
+      "line": 207,
+      "functional": true,
+      "nonFunctional": true,
+      "status": "not-implemented"
+    },
+    {
+      "requirementId": "@REQ-GOV-034.2",
+      "feature": "full-git-flow-and-bounded-workflow-variants.feature",
+      "line": 215,
+      "functional": true,
+      "nonFunctional": true,
+      "status": "not-implemented"
+    },
+    {
+      "requirementId": "@REQ-GOV-034.3",
+      "feature": "full-git-flow-and-bounded-workflow-variants.feature",
+      "line": 224,
+      "functional": true,
+      "nonFunctional": true,
+      "status": "not-implemented"
+    },
+    {
+      "requirementId": "@REQ-GOV-034.4",
+      "feature": "full-git-flow-and-bounded-workflow-variants.feature",
+      "line": 233,
+      "functional": true,
+      "nonFunctional": true,
+      "status": "not-implemented"
+    },
+    {
+      "requirementId": "@REQ-GOV-034.5",
+      "feature": "full-git-flow-and-bounded-workflow-variants.feature",
+      "line": 242,
+      "functional": true,
+      "nonFunctional": true,
+      "status": "not-implemented"
+    },
+    {
+      "requirementId": "@REQ-GOV-034.6",
+      "feature": "full-git-flow-and-bounded-workflow-variants.feature",
+      "line": 258,
+      "functional": true,
+      "nonFunctional": true,
+      "status": "not-implemented"
+    },
+    {
+      "requirementId": "@REQ-GOV-034.7",
+      "feature": "full-git-flow-and-bounded-workflow-variants.feature",
+      "line": 272,
+      "functional": true,
+      "nonFunctional": true,
+      "status": "not-implemented"
+    },
+    {
+      "requirementId": "@REQ-GOV-034.8",
+      "feature": "full-git-flow-and-bounded-workflow-variants.feature",
+      "line": 282,
+      "functional": true,
+      "nonFunctional": true,
+      "status": "not-implemented"
+    }
+  ],
+  "gateDisposition": "REVIEW_REQUIRED_NO_PARSER_RETRY_NO_AUTHORITATIVE_INVENTORY_PASS",
+  "datasetRecordingRequested": false,
+  "datasetWriterStatus": "NOT_APPLICABLE_STORY_DRIVEN"
+}
