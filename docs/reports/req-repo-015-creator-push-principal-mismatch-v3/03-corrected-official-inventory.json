@@ -1,0 +1,170 @@
+{
+  "schemaVersion": 1,
+  "requirementId": "REQ-REPO-015",
+  "result": "PASS",
+  "classification": "CORRECTED_INVENTORY_HELPER_PASS_NOT_PRODUCT_CHANGE",
+  "executionCommit": "c4f2eae1872d5ff88bc75a6e782637325e421b58",
+  "executionTree": "d7a434bdbd78183646bf637a18544ffed17519ab",
+  "worktreeCleanBefore": true,
+  "worktreeCleanAfter": true,
+  "projectModified": false,
+  "officialInventoryInvocationCount": 1,
+  "officialInventoryRetryCount": 0,
+  "priorAttempt": {
+    "manifestSha256": "33e4acd98095173270df9cad039ed01bafa59e764ed850e7da364ae23af8b7de",
+    "classification": "INVENTORY_HELPER_CLASSIFIER_FAILURE_NOT_GHERKIN_PARSE_FAILURE",
+    "officialParseErrors": 0,
+    "omittedValidDottedIds": 19
+  },
+  "idGrammar": {
+    "pattern": "@REQ-[A-Z0-9]+(?:[-.][A-Z0-9]+)*",
+    "provenance": "REQ-REPO-015 authoring/ARC42 official inventory",
+    "acceptsReqGov036Dot1": true,
+    "dottedRequirementCount": 19,
+    "dottedRequirementIds": [
+      "REQ-GOV-032.1",
+      "REQ-GOV-032.2",
+      "REQ-GOV-033.1",
+      "REQ-GOV-033.2",
+      "REQ-GOV-033.3",
+      "REQ-GOV-033.4",
+      "REQ-GOV-033.5",
+      "REQ-GOV-033.6",
+      "REQ-GOV-034.1",
+      "REQ-GOV-034.2",
+      "REQ-GOV-034.3",
+      "REQ-GOV-034.4",
+      "REQ-GOV-034.5",
+      "REQ-GOV-034.6",
+      "REQ-GOV-034.7",
+      "REQ-GOV-034.8",
+      "REQ-GOV-036.1",
+      "REQ-GOV-036.2",
+      "REQ-GOV-036.3"
+    ]
+  },
+  "dependencies": {
+    "parser": {
+      "artifact": "io.cucumber:gherkin:36.1.0",
+      "sha256": "6dc395ac9d8b1a0b1b86c26a8664626b3a50fd7464729029f6324b87f382b2b2",
+      "bytes": 222157,
+      "matchesPinnedHash": true
+    },
+    "messages": {
+      "artifact": "io.cucumber:messages:30.1.0",
+      "sha256": "287910c8ee20e4ffe832d4d321479ac56bc9ef4e945b34d5f8f07ea52d01b733",
+      "bytes": 102899,
+      "matchesPinnedHash": true
+    }
+  },
+  "helper": {
+    "sourceFile": "CorrectedOfficialInventory.java",
+    "sourceSha256": "2dd42bd61de12f287d043f5df7f0b22585057cdc4af6bc2444b439cc5c8ac0b3",
+    "sourceBytes": 38855,
+    "compiledClassAggregateSha256": "753d280d579b9bd98d85018daeab6688f858cba7178ffacd28dcf0a5eabd61af",
+    "compiledClassAggregateAlgorithm": "SHA-256 over each sorted class filename, NUL, exact bytes, NUL",
+    "compiledClassFiles": [
+      "CorrectedOfficialInventory$CaseObservation.class",
+      "CorrectedOfficialInventory$CommandResult.class",
+      "CorrectedOfficialInventory$FeatureSource.class",
+      "CorrectedOfficialInventory$Requirement.class",
+      "CorrectedOfficialInventory$SourceCounters.class",
+      "CorrectedOfficialInventory.class"
+    ],
+    "compiledClassFileCount": 6,
+    "compiledClassBytes": 45304,
+    "javaRuntime": "25.0.3+9-LTS-jvmci-b01"
+  },
+  "featureRoots": [
+    {
+      "path": "src/test/resources/features",
+      "features": 21
+    }
+  ],
+  "featureFiles": [
+    "src/test/resources/features/cross-repository-integration.feature",
+    "src/test/resources/features/declarative-policy-yaml-safety.feature",
+    "src/test/resources/features/full-git-flow-and-bounded-workflow-variants.feature",
+    "src/test/resources/features/git-flow-profile-lifecycle.feature",
+    "src/test/resources/features/github-familiar-original-web-navigation.feature",
+    "src/test/resources/features/governance-git-operational-boundaries.feature",
+    "src/test/resources/features/nested-groups-and-inherited-permissions.feature",
+    "src/test/resources/features/pragmatic-cqrs-metadata-behavior.feature",
+    "src/test/resources/features/pull-request-lifecycle-and-safe-merge.feature",
+    "src/test/resources/features/push-authorization-and-protected-default-branch.feature",
+    "src/test/resources/features/repository-creation-and-browsing.feature",
+    "src/test/resources/features/repository-governance-profile-lifecycle.feature",
+    "src/test/resources/features/repository-policy-bootstrap-and-protected-main.feature",
+    "src/test/resources/features/repository-policy-panel.feature",
+    "src/test/resources/features/rest-hal-api-and-safe-problems.feature",
+    "src/test/resources/features/restricted-ssh-git-services.feature",
+    "src/test/resources/features/sqlite-operational-boundaries.feature",
+    "src/test/resources/features/ssh-public-key-identity.feature",
+    "src/test/resources/features/stateless-local-and-oidc-security.feature",
+    "src/test/resources/features/vanilla-git-over-ssh.feature",
+    "src/test/resources/features/vanilla-graphical-web.feature"
+  ],
+  "featureSetSha256": "df08e6f0d692c8b6eb3608d29e99b111912c170b6ffe1295f440f17bebd7a82b",
+  "featureSetHashAlgorithm": "SHA-256 over each root's sorted relative path, NUL, exact bytes, NUL",
+  "inventoryMethod": "Official Gherkin AST parse of every sorted direct .feature source in every configured feature root; source steps count scenario and scenario-outline definitions once, concrete cases count emitted pickles, and effective tags inherit from Feature and Rule and are cross-checked on pickles.",
+  "totals": {
+    "features": 21,
+    "sourceScenarioDefinitions": 150,
+    "uniqueRequirements": 150,
+    "requirementDefinitions": 150,
+    "sourceSteps": 2123,
+    "concreteCases": 224,
+    "plainScenarios": 130,
+    "scenarioOutlines": 20,
+    "exampleRows": 94,
+    "functionalTaggedRequirements": 137,
+    "nonFunctionalTaggedRequirements": 128,
+    "parseErrors": 0,
+    "inventoryViolations": 0
+  },
+  "statuses": {
+    "implemented-and-validated": 119,
+    "implemented-not-e2e-validated": 5,
+    "partial": 8,
+    "config-only": 0,
+    "placeholder": 1,
+    "absent": 0,
+    "not-implemented": 17,
+    "needs-review": 0
+  },
+  "reqRepo015": {
+    "requirementOccurrences": 1,
+    "path": "repository-creation-and-browsing.feature",
+    "line": 872,
+    "title": "Contain a scheduled creator PUSH principal mismatch and complete only after delayed repair",
+    "sourceSteps": 64,
+    "scopedBlockSourceSteps": 64,
+    "concreteCases": 1,
+    "classification": [
+      "functional-requirement",
+      "non-functional-requirement"
+    ],
+    "declaredStatus": "not-implemented",
+    "scopedBlockSha256": "98e50255f40793a2e29b20f9d33016f47b0416bea8819053e31bf69361d18a7e",
+    "expectedScopedBlockSha256": null,
+    "validated": true
+  },
+  "reqRepo014": {
+    "requirementOccurrences": 1,
+    "path": "repository-creation-and-browsing.feature",
+    "line": 767,
+    "title": "Contain a scheduled corrupt reservation-owner plan and complete it only after delayed repair",
+    "sourceSteps": 64,
+    "scopedBlockSourceSteps": 64,
+    "concreteCases": 1,
+    "classification": [
+      "functional-requirement",
+      "non-functional-requirement"
+    ],
+    "declaredStatus": "implemented-and-validated",
+    "scopedBlockSha256": "7c8ec70286511d3fe0ea401b919a01c54c20cc91f300ce514a7cc3fcf43a959d",
+    "expectedScopedBlockSha256": "7c8ec70286511d3fe0ea401b919a01c54c20cc91f300ce514a7cc3fcf43a959d",
+    "validated": true
+  },
+  "violations": []
+}

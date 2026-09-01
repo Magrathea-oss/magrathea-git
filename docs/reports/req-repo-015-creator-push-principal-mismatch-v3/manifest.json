@@ -1,0 +1,171 @@
+{
+  "schemaVersion": 1,
+  "requirementId": "REQ-REPO-015",
+  "technicalVersion": "V3",
+  "classification": "ALREADY_IMPLEMENTED_VALIDATION_ONLY",
+  "result": "PASS_EVIDENCE_INTEGRITY",
+  "verificationStatus": "AUTHORITATIVE_TECHNICAL_EVIDENCE_PASS_COVERAGE_PENDING",
+  "baseCommit": "c4f2eae1872d5ff88bc75a6e782637325e421b58",
+  "baseTree": "d7a434bdbd78183646bf637a18544ffed17519ab",
+  "validatedSourceCommit": "b2537f81bb025dc036dc5591a3417d4568e3993a",
+  "validatedSourceTree": "849d27c6ddf2410d156d6df444ef2d19d6cff4a1",
+  "commitStatus": "AUTHORIZED_ONLY_AFTER_SELF_VALIDATOR_PASS",
+  "executionBoundary": {
+    "mavenEvidenceRerunByV3": false,
+    "inventoryRerunByV3": false,
+    "clean": "NOT_RUN",
+    "coverage": "PENDING_NOT_RUN",
+    "declaredGherkinStatus": "not-implemented",
+    "statusPromotionPerformed": false,
+    "singleRunNonStressNonIndependenceBoundary": true
+  },
+  "immutableHistoricalEvidence": {
+    "attempt1ManifestSha256": "3a54b899777176415a1bb61225eb3a752083ee27f587089d4522200428cd0240",
+    "reqRepo014CorrectionManifestSha256": "1b613e1fd9e013e3ee866db5aebee3b23da15576a6fd7f5a81f99154eda1f2ba",
+    "attempt2ManifestSha256": "33e4acd98095173270df9cad039ed01bafa59e764ed850e7da364ae23af8b7de",
+    "attempt2Disposition": "REVIEW_REQUIRED_HISTORICAL_EVIDENCE_UNCHANGED",
+    "modified": false
+  },
+  "authorityHashes": {
+    "baselineSha256": "a7406c3279f36a1924e4a1b9e95d7da31f182cd2f1c59c989252f9ae8c520ea2",
+    "featureSha256": "a7d197834171ffaf947da85315ceceeb68cc9e77ec35a58baa24a5a8c0128bd7",
+    "reqRepo015BlockSha256": "98e50255f40793a2e29b20f9d33016f47b0416bea8819053e31bf69361d18a7e",
+    "reqRepo014BlockSha256": "7c8ec70286511d3fe0ea401b919a01c54c20cc91f300ce514a7cc3fcf43a959d",
+    "canonicalRawSha256": "f6300f5836e2e5f115f97ca17740030e29bac7d32ec4a02353503f917dacbdff",
+    "canonicalSanitizedSha256": "24df7b03b6d5dfab4018230f86cbec44d1407e16f46b5c4e32658f1eedd9652a",
+    "fullRawSha256": "858ea34eaa0eb59ea83ae2a857bd21b0234683bdf2896180a8bb4f4e97fb88ae",
+    "fullSanitizedSha256": "ca20120d527cde38e0cb9cc3a46841724b5d5ed05ab3b6299d60870cb659197d",
+    "correctedInventorySha256": "7b4c2f177628a9bc7432c3fbc3f623bc4e40c62e4e7dfb7d006840c48908f393",
+    "correctedHelperSourceSha256": "2dd42bd61de12f287d043f5df7f0b22585057cdc4af6bc2444b439cc5c8ac0b3",
+    "correctedClassAggregateSha256": "753d280d579b9bd98d85018daeab6688f858cba7178ffacd28dcf0a5eabd61af",
+    "gherkinDependencySha256": "6dc395ac9d8b1a0b1b86c26a8664626b3a50fd7464729029f6324b87f382b2b2",
+    "messagesDependencySha256": "287910c8ee20e4ffe832d4d321479ac56bc9ef4e945b34d5f8f07ea52d01b733"
+  },
+  "evidenceTotals": {
+    "canonical": {
+      "result": "PASS",
+      "invocations": 1,
+      "retries": 0,
+      "scenarios": 9,
+      "executions": 423
+    },
+    "fullReactor": {
+      "result": "PASS",
+      "invocations": 1,
+      "retries": 0,
+      "cucumberScenarios": 178,
+      "cucumberExecutions": 2555,
+      "javaspecExamples": 179
+    },
+    "correctedOfficialInventory": {
+      "result": "PASS",
+      "classification": "CORRECTED_INVENTORY_HELPER_PASS_NOT_PRODUCT_CHANGE",
+      "invocations": 1,
+      "retries": 0,
+      "features": 21,
+      "uniqueRequirements": 150,
+      "sourceSteps": 2123,
+      "concreteCases": 224,
+      "functionalTaggedRequirements": 137,
+      "nonFunctionalTaggedRequirements": 128,
+      "parseErrors": 0,
+      "inventoryViolations": 0,
+      "statusVector": [
+        119,
+        5,
+        8,
+        0,
+        1,
+        0,
+        17,
+        0
+      ]
+    }
+  },
+  "priorHelperFailureClassification": "INVENTORY_HELPER_CLASSIFIER_FAILURE_NOT_PRODUCT_RED",
+  "algorithms": {
+    "digest": "SHA-256",
+    "bytes": "exact file length",
+    "lines": "count of LF bytes"
+  },
+  "excludedSelfReferentialFiles": [
+    "manifest.json",
+    "manifest-validation.json"
+  ],
+  "entries": [
+    {
+      "path": "01-canonical-nine-runner.sanitized.log",
+      "sha256": "24df7b03b6d5dfab4018230f86cbec44d1407e16f46b5c4e32658f1eedd9652a",
+      "bytes": 348659,
+      "lfLines": 1515
+    },
+    {
+      "path": "02-full-reactor.sanitized.log",
+      "sha256": "ca20120d527cde38e0cb9cc3a46841724b5d5ed05ab3b6299d60870cb659197d",
+      "bytes": 1112076,
+      "lfLines": 5205
+    },
+    {
+      "path": "03-corrected-official-inventory.json",
+      "sha256": "7b4c2f177628a9bc7432c3fbc3f623bc4e40c62e4e7dfb7d006840c48908f393",
+      "bytes": 6887,
+      "lfLines": 170
+    },
+    {
+      "path": "CorrectedOfficialInventory.java",
+      "sha256": "2dd42bd61de12f287d043f5df7f0b22585057cdc4af6bc2444b439cc5c8ac0b3",
+      "bytes": 38855,
+      "lfLines": 885
+    },
+    {
+      "path": "README.md",
+      "sha256": "eb52f9156728e31c05074438ba15657a2226d9ef9d3a273a2ab0708eb9d7b1eb",
+      "bytes": 8751,
+      "lfLines": 105
+    },
+    {
+      "path": "chronology.json",
+      "sha256": "9d8ee5d456a154eb526506b3baa2049af6db405cab4b48154533b01b6efb3704",
+      "bytes": 8374,
+      "lfLines": 223
+    },
+    {
+      "path": "inventory-provenance.json",
+      "sha256": "7022566dee46f8cedce400b171da37bdad4f45b407b1280adfec8c14e166d440",
+      "bytes": 5609,
+      "lfLines": 139
+    },
+    {
+      "path": "sanitization-report.json",
+      "sha256": "bd04846097c7dd3cbe56440256358fa0552e5fde156e32d940adbc6203c43bf2",
+      "bytes": 3253,
+      "lfLines": 90
+    },
+    {
+      "path": "source-boundary.json",
+      "sha256": "bde41aee0c92e540c53333e62cf69c4616e015cf7eec641515e406e956171c7e",
+      "bytes": 4868,
+      "lfLines": 117
+    },
+    {
+      "path": "story-driven-handoff.md",
+      "sha256": "5c96b8cb25d908c18a88dd5db4d0809aa39acc59f5d7dd532d9a1cd6bec9ae25",
+      "bytes": 6039,
+      "lfLines": 80
+    },
+    {
+      "path": "technical-runtime-receipt.json",
+      "sha256": "73dee6a98d2715a1b9fddbd49d1a36fb26fa84c1c2a598e617723d30f1397c6f",
+      "bytes": 15153,
+      "lfLines": 304
+    },
+    {
+      "path": "validate-manifest.py",
+      "sha256": "71abe9fa6a67874915816cbc9bd2cd4dcf9c0107af332e6603ad760f2af46e6a",
+      "bytes": 53913,
+      "lfLines": 1083
+    }
+  ],
+  "datasetRecordingRequested": false,
+  "datasetWriterStatus": "NOT_APPLICABLE_STORY_DRIVEN"
+}

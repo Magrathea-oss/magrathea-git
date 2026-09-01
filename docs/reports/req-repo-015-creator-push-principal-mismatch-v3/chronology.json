@@ -1,0 +1,223 @@
+{
+  "schemaVersion": 1,
+  "requirementId": "REQ-REPO-015",
+  "technicalVersion": "V3",
+  "result": "PASS_AUTHORITATIVE_TECHNICAL_EVIDENCE",
+  "classification": "ALREADY_IMPLEMENTED_VALIDATION_ONLY",
+  "historicalChronologySources": {
+    "attempt1": {
+      "path": "../req-repo-015-creator-push-principal-mismatch/chronology.json",
+      "sha256": "fe4c522c9c4a59b0e689be23ac2411b33f49f0c55bf60f190c0ef99e9d4f3ce0",
+      "eventCount": 14,
+      "causality": "UNKNOWN_UNCHANGED"
+    },
+    "attempt2": {
+      "path": "../req-repo-015-creator-push-principal-mismatch-v2-attempt-2/chronology.json",
+      "sha256": "a00ddff94cd5e4650310b02bac76ca35b70d2d3240edd9c247862afd8c1243dd",
+      "eventCount": 10,
+      "disposition": "REVIEW_REQUIRED_HISTORICAL_EVIDENCE_UNCHANGED"
+    }
+  },
+  "retroactiveRewritePerformed": false,
+  "semanticRetryPerformed": false,
+  "mavenRerunPerformedDuringV3Assembly": false,
+  "events": [
+    {
+      "sequence": 1,
+      "id": "acceptance-authoring-snapshots-and-test-compile",
+      "result": "PASS_ADMISSION_WITH_KNOWN_NOISY_DIAGNOSTICS",
+      "detail": "Attempt 1 recorded three acceptance/glue snapshots, RefactorKit diagnostics, and an affected-reactor test-compile PASS before semantic execution.",
+      "source": "attempt1 chronology events 1-5"
+    },
+    {
+      "sequence": 2,
+      "id": "first-fully-bound-authoring-attempt",
+      "observedAt": "2026-09-01T14:39:24Z",
+      "result": "HARNESS_AUTHORING_FAILURE_NOT_SEMANTIC_RED",
+      "sourceStepReached": 30,
+      "failure": "The declared F1 preservation matrix changed",
+      "productionAlreadyObserved": [
+        "COMPLETION_EVIDENCE_MISMATCH",
+        "rollback",
+        "zero READY",
+        "FAILED_SAFELY"
+      ],
+      "rawSha256": "9d985e71eb65ac30413a5d2430554d1113fa3b9a4dd1cffe1e222f8fee5f1cee"
+    },
+    {
+      "sequence": 3,
+      "id": "acceptance-harness-label-correction",
+      "observedAt": "2026-09-01T14:39:59Z",
+      "result": "NON_PRODUCTION_CORRECTION",
+      "changedLines": 1,
+      "detail": "A stale acceptance-only F1 matrix label was corrected; production was unchanged."
+    },
+    {
+      "sequence": 4,
+      "id": "first-completed-semantic-green",
+      "observedAt": "2026-09-01T14:41:46Z",
+      "result": "PASS_INITIAL_GREEN",
+      "scenarios": 1,
+      "executionsIncludingAfterHook": 65,
+      "passedExecutions": 65,
+      "productionModified": false,
+      "rawSha256": "6e7851f12df7b12f951236cc652b82f58bcbd2b9c64a0f541968f574236ac10d"
+    },
+    {
+      "sequence": 5,
+      "id": "nearest-req-repo-014-regression",
+      "observedAt": "2026-09-01T14:42:16Z",
+      "result": "PASS",
+      "scenarios": 1,
+      "executionsIncludingAfterHook": 65,
+      "passedExecutions": 65
+    },
+    {
+      "sequence": 6,
+      "id": "acceptance-binding-commit",
+      "observedAt": "2026-09-01T14:43:34Z",
+      "result": "PASS",
+      "commit": "5c1a9b1714da0fb7281b17039fe194c3480e06af",
+      "tree": "afbbd4210758b82be059966df4582a06065c7236",
+      "productionChanged": false
+    },
+    {
+      "sequence": 7,
+      "id": "attempt1-canonical-nine-runner",
+      "observedAt": "2026-09-01T14:54:59Z",
+      "result": "FAIL_REQ_REPO_014",
+      "invocations": 1,
+      "retries": 0,
+      "scenarios": 9,
+      "passedScenarios": 8,
+      "executions": 423,
+      "passedExecutions": 378,
+      "reqRepo015": "PASS_1_SCENARIO_65_EXECUTIONS",
+      "causality": "UNKNOWN",
+      "rawSha256": "ef779d793333f702a68c087e30e58dfa64edbf3bbd08ac1245493e1af315f9ab"
+    },
+    {
+      "sequence": 8,
+      "id": "attempt1-evidence-sealed",
+      "observedAt": "2026-09-01T15:16:59Z",
+      "result": "REVIEW_REQUIRED",
+      "commit": "1c5380605b28d736d81dd3247a440208b3600337",
+      "tree": "88489c544aa6b710186161f52e4b8534599241f8",
+      "manifestSha256": "3a54b899777176415a1bb61225eb3a752083ee27f587089d4522200428cd0240"
+    },
+    {
+      "sequence": 9,
+      "id": "req-repo-014-candidate-publication-correction",
+      "observedAt": "2026-09-01T15:34:43Z",
+      "result": "PASS",
+      "classification": "TEST_ORACLE_PUBLICATION_ORDERING_CORRECTION_NOT_PRODUCTION_RED",
+      "commit": "b2537f81bb025dc036dc5591a3417d4568e3993a",
+      "tree": "849d27c6ddf2410d156d6df444ef2d19d6cff4a1",
+      "manifestSha256": "1b613e1fd9e013e3ee866db5aebee3b23da15576a6fd7f5a81f99154eda1f2ba",
+      "historicalAttempt1CausalityRewritten": false
+    },
+    {
+      "sequence": 10,
+      "id": "fresh-canonical-nine-runner",
+      "startedAt": "2026-09-01T15:39:04Z",
+      "finishedAt": "2026-09-01T15:40:20Z",
+      "result": "PASS",
+      "invocations": 1,
+      "retries": 0,
+      "scenarios": 9,
+      "executionsIncludingAfterHooks": 423,
+      "rawSha256": "f6300f5836e2e5f115f97ca17740030e29bac7d32ec4a02353503f917dacbdff",
+      "sanitizedSha256": "24df7b03b6d5dfab4018230f86cbec44d1407e16f46b5c4e32658f1eedd9652a"
+    },
+    {
+      "sequence": 11,
+      "id": "fresh-full-reactor",
+      "startedAt": "2026-09-01T15:40:33Z",
+      "finishedAt": "2026-09-01T15:43:10Z",
+      "result": "PASS",
+      "invocations": 1,
+      "retries": 0,
+      "cucumberScenarios": 178,
+      "cucumberExecutionsIncludingAfterHooks": 2555,
+      "javaspecExamples": 179,
+      "rawSha256": "858ea34eaa0eb59ea83ae2a857bd21b0234683bdf2896180a8bb4f4e97fb88ae",
+      "sanitizedSha256": "ca20120d527cde38e0cb9cc3a46841724b5d5ed05ab3b6299d60870cb659197d"
+    },
+    {
+      "sequence": 12,
+      "id": "attempt2-official-inventory-helper-failure",
+      "observedAt": "2026-09-01T15:46:07Z",
+      "result": "INVENTORY_HELPER_CLASSIFIER_FAILURE_NOT_PRODUCT_RED",
+      "preservedHistoricalClassification": "INVENTORY_HELPER_CLASSIFIER_FAILURE_NOT_GHERKIN_PARSE_FAILURE",
+      "officialParserInvocations": 1,
+      "officialParserRetries": 0,
+      "officialParseErrors": 0,
+      "omittedValidDottedRequirementIds": 19
+    },
+    {
+      "sequence": 13,
+      "id": "attempt2-integrity-and-source-checks",
+      "result": "PASS",
+      "attempt1ManifestUnchanged": true,
+      "reqRepo014CorrectionManifestUnchanged": true,
+      "productionPomSchemaConfigurationGherkinChanges": 0
+    },
+    {
+      "sequence": 14,
+      "id": "attempt2-evidence-sealed",
+      "observedAt": "2026-09-01T16:03:44Z",
+      "result": "REVIEW_REQUIRED",
+      "commit": "c4f2eae1872d5ff88bc75a6e782637325e421b58",
+      "tree": "d7a434bdbd78183646bf637a18544ffed17519ab",
+      "manifestSha256": "33e4acd98095173270df9cad039ed01bafa59e764ed850e7da364ae23af8b7de",
+      "historicalDispositionPreservedByV3": true
+    },
+    {
+      "sequence": 15,
+      "id": "corrected-inventory-helper-compilation",
+      "observedAt": "NOT_RETAINED_IN_STRUCTURED_CAPTURE",
+      "result": "PASS",
+      "exitCode": 0,
+      "sourceSha256": "2dd42bd61de12f287d043f5df7f0b22585057cdc4af6bc2444b439cc5c8ac0b3",
+      "compiledClassAggregateSha256": "753d280d579b9bd98d85018daeab6688f858cba7178ffacd28dcf0a5eabd61af"
+    },
+    {
+      "sequence": 16,
+      "id": "corrected-official-inventory",
+      "observedAt": "NOT_RETAINED_IN_STRUCTURED_CAPTURE",
+      "result": "PASS",
+      "classification": "CORRECTED_INVENTORY_HELPER_PASS_NOT_PRODUCT_CHANGE",
+      "executionCommit": "c4f2eae1872d5ff88bc75a6e782637325e421b58",
+      "executionTree": "d7a434bdbd78183646bf637a18544ffed17519ab",
+      "invocations": 1,
+      "retries": 0,
+      "parseErrors": 0,
+      "inventoryViolations": 0,
+      "outputSha256": "7b4c2f177628a9bc7432c3fbc3f623bc4e40c62e4e7dfb7d006840c48908f393"
+    },
+    {
+      "sequence": 17,
+      "id": "v3-authoritative-bundle-assembly",
+      "result": "PASS_REQUIRED_BEFORE_COMMIT",
+      "mavenTestsRerun": false,
+      "cleanRunPerformed": false,
+      "coverageRunPerformed": false,
+      "changedScope": "V3_REPORT_BUNDLE_ONLY",
+      "commitRule": "COMMIT_ONLY_AFTER_SELF_VALIDATOR_PASS"
+    }
+  ],
+  "attempt2HistoricalDisposition": "REVIEW_REQUIRED_UNCHANGED_V3_RESOLVES_ONLY_HELPER_DEFECT",
+  "singleRunBoundary": {
+    "canonicalSuiteInvocations": 1,
+    "fullReactorInvocations": 1,
+    "attempt2OfficialInventoryInvocations": 1,
+    "correctedOfficialInventoryInvocations": 1,
+    "semanticRetries": 0,
+    "stressRunClaimed": false,
+    "repeatabilityClaimed": false,
+    "flakeExclusionClaimed": false,
+    "causalIndependenceClaimed": false
+  },
+  "datasetRecordingRequested": false,
+  "datasetWriterStatus": "NOT_APPLICABLE_STORY_DRIVEN"
+}

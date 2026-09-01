@@ -1,0 +1,304 @@
+{
+  "schemaVersion": 1,
+  "requirementId": "REQ-REPO-015",
+  "technicalVersion": "V3",
+  "classification": "ALREADY_IMPLEMENTED_VALIDATION_ONLY",
+  "result": "PASS_AUTHORITATIVE_TECHNICAL_EVIDENCE",
+  "verificationStatus": "AUTHORITATIVE_TECHNICAL_EVIDENCE_PASS_COVERAGE_PENDING",
+  "resultBoundary": "At validated source b2537f81bb025dc036dc5591a3417d4568e3993a/tree 849d27c6ddf2410d156d6df444ef2d19d6cff4a1, the immutable attempt-2 captures prove one canonical nine-runner PASS with 9 scenarios and 423 executions and one full-reactor PASS with 178 Cucumber scenarios, 2,555 executions, and 179 javaspec examples. At clean assembly base c4f2eae1872d5ff88bc75a6e782637325e421b58/tree d7a434bdbd78183646bf637a18544ffed17519ab, a separately captured corrected official inventory passed once with zero parser or inventory violations. V3 reran no Maven test, clean, coverage, or inventory command and changes only this evidence bundle.",
+  "declaredStatus": "not-implemented",
+  "statusPromotionPerformed": false,
+  "datasetRecordingRequested": false,
+  "datasetWriterStatus": "NOT_APPLICABLE_STORY_DRIVEN",
+  "implementationProvenance": {
+    "implementationPromptVersion": "bdd-java-story-driven-v6",
+    "workflowName": "bdd-java",
+    "toolRegistryStatus": "TOOL_REGISTRY_UNAVAILABLE",
+    "toolRegistryReason": "PI_TOOL_REGISTRY_FINGERPRINT was not supplied by the harness.",
+    "captureMode": "UNAVAILABLE",
+    "implementationTraceId": "UNAVAILABLE_STORY_DRIVEN_NO_HARNESS_TRACE",
+    "rawEventStreamLocation": "UNAVAILABLE_STORY_DRIVEN_NO_HARNESS_TRACE",
+    "baseCommit": "c4f2eae1872d5ff88bc75a6e782637325e421b58",
+    "baseTree": "d7a434bdbd78183646bf637a18544ffed17519ab",
+    "validatedSourceCommit": "b2537f81bb025dc036dc5591a3417d4568e3993a",
+    "validatedSourceTree": "849d27c6ddf2410d156d6df444ef2d19d6cff4a1",
+    "finalCommit": "UNAVAILABLE_INSIDE_SELF_HASHED_COMMIT",
+    "finalTree": "UNAVAILABLE_INSIDE_SELF_HASHED_COMMIT",
+    "finalBoundaryReason": "A commit identifier and tree cannot be embedded into the content that determines them. The story-driven return handoff supplies both after the bundle-only commit."
+  },
+  "immutableHistoricalEvidence": {
+    "attempt1": {
+      "path": "../req-repo-015-creator-push-principal-mismatch/",
+      "manifestSha256": "3a54b899777176415a1bb61225eb3a752083ee27f587089d4522200428cd0240",
+      "modified": false,
+      "causality": "UNKNOWN_UNCHANGED"
+    },
+    "reqRepo014Correction": {
+      "path": "../req-repo-014-candidate-publication-ordering-correction/",
+      "manifestSha256": "1b613e1fd9e013e3ee866db5aebee3b23da15576a6fd7f5a81f99154eda1f2ba",
+      "modified": false,
+      "classification": "TEST_ORACLE_PUBLICATION_ORDERING_CORRECTION_NOT_PRODUCTION_RED"
+    },
+    "attempt2": {
+      "path": "../req-repo-015-creator-push-principal-mismatch-v2-attempt-2/",
+      "manifestSha256": "33e4acd98095173270df9cad039ed01bafa59e764ed850e7da364ae23af8b7de",
+      "modified": false,
+      "historicalDisposition": "REVIEW_REQUIRED",
+      "v3Effect": "V3 resolves only the task-authored inventory helper classifier defect and does not rewrite attempt-2 evidence or disposition."
+    }
+  },
+  "evidenceReuse": [
+    {
+      "sequence": 1,
+      "id": "canonical-nine-runner",
+      "executionBoundary": {
+        "commit": "b2537f81bb025dc036dc5591a3417d4568e3993a",
+        "tree": "849d27c6ddf2410d156d6df444ef2d19d6cff4a1"
+      },
+      "command": "./mvnw -B -ntp -pl acceptance-tests -am -Dstyle.color=never -Dtest=ReqRepo005AcceptanceTest,ReqRepo010AcceptanceTest,ReqRepo012AcceptanceTest,ReqRepo013AcceptanceTest,ReqRepo014AcceptanceTest,ReqRepo015AcceptanceTest,ReqSqlite010AcceptanceTest,ReqSqlite011AcceptanceTest,ReqSqlite013AcceptanceTest -Dsurefire.failIfNoSpecifiedTests=false test",
+      "executionCount": 1,
+      "retryCount": 0,
+      "exitCode": 0,
+      "result": "PASS",
+      "startedAt": "2026-09-01T15:39:04Z",
+      "finishedAt": "2026-09-01T15:40:20Z",
+      "cucumberScenarios": 9,
+      "cucumberScenariosPassed": 9,
+      "cucumberExecutionsIncludingAfterHooks": 423,
+      "cucumberExecutionsPassed": 423,
+      "reqRepo014": "PASS_1_SCENARIO_65_EXECUTIONS",
+      "reqRepo015": "PASS_1_SCENARIO_65_EXECUTIONS",
+      "acceptanceModuleSurefire": {
+        "tests": 1278,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 1269
+      },
+      "reactorProjects": 26,
+      "rawSha256": "f6300f5836e2e5f115f97ca17740030e29bac7d32ec4a02353503f917dacbdff",
+      "immutableAttempt2Path": "../req-repo-015-creator-push-principal-mismatch-v2-attempt-2/01-canonical-nine-runner.sanitized.log",
+      "immutableAttempt2Sha256": "24df7b03b6d5dfab4018230f86cbec44d1407e16f46b5c4e32658f1eedd9652a",
+      "v3CopyPath": "01-canonical-nine-runner.sanitized.log",
+      "v3CopySha256": "24df7b03b6d5dfab4018230f86cbec44d1407e16f46b5c4e32658f1eedd9652a",
+      "byteIdenticalCopy": true,
+      "rerunByV3": false
+    },
+    {
+      "sequence": 2,
+      "id": "full-reactor-test",
+      "executionBoundary": {
+        "commit": "b2537f81bb025dc036dc5591a3417d4568e3993a",
+        "tree": "849d27c6ddf2410d156d6df444ef2d19d6cff4a1"
+      },
+      "command": "./mvnw -B -ntp -Dstyle.color=never test",
+      "executionCount": 1,
+      "retryCount": 0,
+      "exitCode": 0,
+      "result": "PASS",
+      "startedAt": "2026-09-01T15:40:33Z",
+      "finishedAt": "2026-09-01T15:43:10Z",
+      "cucumberRunnerSummaries": 118,
+      "cucumberScenarios": 178,
+      "cucumberScenariosPassed": 178,
+      "cucumberExecutionsIncludingAfterHooks": 2555,
+      "cucumberExecutionsPassed": 2555,
+      "javaspecSpecificationClassSummaries": 41,
+      "javaspecExamples": 179,
+      "javaspecExamplesPassed": 179,
+      "acceptanceModuleSurefire": {
+        "tests": 16761,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 16583
+      },
+      "reactorProjects": 26,
+      "rawSha256": "858ea34eaa0eb59ea83ae2a857bd21b0234683bdf2896180a8bb4f4e97fb88ae",
+      "immutableAttempt2Path": "../req-repo-015-creator-push-principal-mismatch-v2-attempt-2/02-full-reactor.sanitized.log",
+      "immutableAttempt2Sha256": "ca20120d527cde38e0cb9cc3a46841724b5d5ed05ab3b6299d60870cb659197d",
+      "v3CopyPath": "02-full-reactor.sanitized.log",
+      "v3CopySha256": "ca20120d527cde38e0cb9cc3a46841724b5d5ed05ab3b6299d60870cb659197d",
+      "byteIdenticalCopy": true,
+      "rerunByV3": false
+    }
+  ],
+  "inventoryEvidence": {
+    "classification": "CORRECTED_INVENTORY_HELPER_PASS_NOT_PRODUCT_CHANGE",
+    "executionBoundary": {
+      "commit": "c4f2eae1872d5ff88bc75a6e782637325e421b58",
+      "tree": "d7a434bdbd78183646bf637a18544ffed17519ab",
+      "cleanBefore": true,
+      "cleanAfter": true,
+      "projectModified": false
+    },
+    "copyPath": "03-corrected-official-inventory.json",
+    "copySha256": "7b4c2f177628a9bc7432c3fbc3f623bc4e40c62e4e7dfb7d006840c48908f393",
+    "executionCount": 1,
+    "retryCount": 0,
+    "result": "PASS",
+    "priorFailureClassification": "INVENTORY_HELPER_CLASSIFIER_FAILURE_NOT_PRODUCT_RED",
+    "priorHistoricalClassification": "INVENTORY_HELPER_CLASSIFIER_FAILURE_NOT_GHERKIN_PARSE_FAILURE",
+    "totals": {
+      "features": 21,
+      "sourceScenarioDefinitions": 150,
+      "uniqueRequirements": 150,
+      "sourceSteps": 2123,
+      "concreteCases": 224,
+      "functionalTaggedRequirements": 137,
+      "nonFunctionalTaggedRequirements": 128,
+      "parseErrors": 0,
+      "inventoryViolations": 0
+    },
+    "statuses": {
+      "implemented-and-validated": 119,
+      "implemented-not-e2e-validated": 5,
+      "partial": 8,
+      "config-only": 0,
+      "placeholder": 1,
+      "absent": 0,
+      "not-implemented": 17,
+      "needs-review": 0
+    },
+    "reqRepo015": {
+      "sourceSteps": 64,
+      "concreteCases": 1,
+      "declaredStatus": "not-implemented",
+      "scopedBlockSha256": "98e50255f40793a2e29b20f9d33016f47b0416bea8819053e31bf69361d18a7e"
+    },
+    "reqRepo014": {
+      "sourceSteps": 64,
+      "concreteCases": 1,
+      "declaredStatus": "implemented-and-validated",
+      "scopedBlockSha256": "7c8ec70286511d3fe0ea401b919a01c54c20cc91f300ce514a7cc3fcf43a959d"
+    },
+    "fingerprints": "inventory-provenance.json"
+  },
+  "sourceBoundary": {
+    "receipt": "source-boundary.json",
+    "baselineSha256": "a7406c3279f36a1924e4a1b9e95d7da31f182cd2f1c59c989252f9ae8c520ea2",
+    "featureSha256": "a7d197834171ffaf947da85315ceceeb68cc9e77ec35a58baa24a5a8c0128bd7",
+    "scenarioBlockSha256": "98e50255f40793a2e29b20f9d33016f47b0416bea8819053e31bf69361d18a7e",
+    "sourceSteps": 64,
+    "productionModified": false,
+    "pomModified": false,
+    "schemaModified": false,
+    "configurationModified": false,
+    "gherkinModified": false,
+    "baselineModified": false,
+    "statusPromotionPerformed": false
+  },
+  "exactRuntimeTotals": {
+    "freshIndexedLookupSubscriptions": 3,
+    "exactIntentLoads": 2,
+    "freshCurrentAuthorizationQueries": 4,
+    "currentAuthorizationSequence": [
+      "ALLOW",
+      "ALLOW",
+      "ALLOW",
+      "ALLOW"
+    ],
+    "realCompatibleUuidOnlyJgitVerifications": 2,
+    "realSqliteCompletionSubscriptions": 2,
+    "sqliteCompletionRollbacks": 1,
+    "sqliteCompletionCommits": 1,
+    "acceptanceOnlyPushPrincipalCorruptions": 1,
+    "acceptanceOnlyGuardedPushPrincipalRepairs": 1,
+    "productionDirectGrantWrites": 0,
+    "committedAndEmittedReadyResults": 1,
+    "scheduledOutcomes": [
+      "FAILED_SAFELY",
+      "READY",
+      "EMPTY"
+    ],
+    "outerRecurringSubscriptions": 1,
+    "maximumReconciliationsInFlight": 1,
+    "freshEvidenceBinding": "The unchanged 64-definition acceptance binding plus tagged After hook passed all 65 executions inside both immutable one-shot Maven captures."
+  },
+  "durableBoundaryClassification": {
+    "repositoryAggregate": "CURRENT_STATE_REPOSITORY",
+    "stableSiblingReservation": "CURRENT_STATE_UNIQUENESS_REPOSITORY",
+    "directRepositoryGrants": "CURRENT_STATE_REPOSITORY",
+    "currentExactParentAuthorization": "CURRENT_AUTHORIZATION_STATE",
+    "creationRecord": "WAL_IDEMPOTENCY_EXACT_RESULT_STORE",
+    "hostedObjectsAndRefs": "GIT_REPOSITORY_SERVICE_AUTHORITY",
+    "acceptanceCorruptionAndRepair": "GUARDED_FIXTURE_CONTROLS_NOT_PRODUCT_AUTHORITY",
+    "newDomainBehaviorIntroduced": false,
+    "newPersistencePatternIntroduced": false
+  },
+  "singleRunEvidence": {
+    "canonicalSuiteInvocations": 1,
+    "fullReactorInvocations": 1,
+    "attempt2OfficialInventoryInvocations": 1,
+    "correctedOfficialInventoryInvocations": 1,
+    "semanticRetries": 0,
+    "v3MavenInvocations": 0,
+    "v3InventoryInvocations": 0,
+    "statement": "The canonical, full-reactor, and corrected inventory results each establish only their single observed invocation. They are not stress, repeatability, flake-exclusion, or causal-independence evidence."
+  },
+  "coverage": {
+    "status": "PENDING_NOT_RUN",
+    "reason": "The delegation explicitly prohibited clean and coverage. No coverage claim is made."
+  },
+  "commitStatus": {
+    "result": "AUTHORIZED_ONLY_AFTER_SELF_VALIDATOR_PASS",
+    "scope": "V3_BUNDLE_ONLY",
+    "finalCommitRecorded": "EXTERNALLY_IN_STORY_DRIVEN_RETURN_HANDOFF"
+  },
+  "filesChanged": [
+    "docs/reports/req-repo-015-creator-push-principal-mismatch-v3/"
+  ],
+  "preEditHashes": {
+    "docs/reports/req-repo-015-creator-push-principal-mismatch-v3/": "ABSENT"
+  },
+  "postEditHashes": {
+    "docs/reports/req-repo-015-creator-push-principal-mismatch-v3/": "RECORDED_BY_MANIFEST_AFTER_PAYLOAD_FINALIZATION"
+  },
+  "redEvidence": [
+    "Historical attempt 1 preserves HARNESS_AUTHORING_FAILURE_NOT_SEMANTIC_RED after expected product containment had already been observed.",
+    "Historical attempt 1 preserves a one-shot canonical failure in REQ-REPO-014 while REQ-REPO-015 passed 65/65; causality remains UNKNOWN.",
+    "Attempt 2 preserves INVENTORY_HELPER_CLASSIFIER_FAILURE_NOT_PRODUCT_RED: the task-authored classifier omitted 19 valid dotted IDs after the official parser reported zero parse errors."
+  ],
+  "greenEvidence": [
+    "Historical first completed semantic REQ-REPO-015 execution passed 1 scenario and 65/65 executions against unchanged production.",
+    "Immutable attempt-2 canonical evidence passed 9/9 scenarios and 423/423 executions once with no retry.",
+    "Immutable attempt-2 full evidence passed 178/178 Cucumber scenarios and 2,555/2,555 executions plus 179/179 javaspec examples once with no retry.",
+    "The corrected official inventory passed once with 21 features, 150 unique requirements, 2,123 source steps, 224 concrete cases, zero parse errors, and zero inventory violations."
+  ],
+  "verificationCommands": [
+    {
+      "command": "./mvnw -B -ntp -pl acceptance-tests -am -Dstyle.color=never -Dtest=ReqRepo005AcceptanceTest,ReqRepo010AcceptanceTest,ReqRepo012AcceptanceTest,ReqRepo013AcceptanceTest,ReqRepo014AcceptanceTest,ReqRepo015AcceptanceTest,ReqSqlite010AcceptanceTest,ReqSqlite011AcceptanceTest,ReqSqlite013AcceptanceTest -Dsurefire.failIfNoSpecifiedTests=false test",
+      "disposition": "HISTORICAL_ONE_SHOT_PASS_REUSED_NOT_RERUN_BY_V3"
+    },
+    {
+      "command": "./mvnw -B -ntp -Dstyle.color=never test",
+      "disposition": "HISTORICAL_ONE_SHOT_PASS_REUSED_NOT_RERUN_BY_V3"
+    },
+    {
+      "commandProfile": "Corrected official io.cucumber:gherkin:36.1.0 inventory over every sorted direct canonical feature",
+      "disposition": "CAPTURED_ONE_SHOT_PASS_COPIED_NOT_RERUN_BY_V3"
+    },
+    {
+      "command": "python3 docs/reports/req-repo-015-creator-push-principal-mismatch-v3/validate-manifest.py",
+      "disposition": "V3_SELF_VALIDATION"
+    },
+    {
+      "commandProfile": "git diff --check, staged scope inspection, exact immutable hash checks, and post-commit bundle-only scope verification",
+      "disposition": "V3_NON_MAVEN_VALIDATION"
+    }
+  ],
+  "sanitization": {
+    "status": "PASS_REQUIRED_AND_RECORDED",
+    "receipt": "sanitization-report.json",
+    "privatePathFindings": 0,
+    "credentialFindings": 0,
+    "rawCapturesRetainedInV3Bundle": false
+  },
+  "residualRisksAndExclusions": [
+    "REQ-REPO-014 still releases its start latch before delegate invocation and before real subscription observation is published.",
+    "REQ-REPO-012 still releases candidate count before the associated candidate thread, key, pending-cycle, and CANDIDATE_EMITTED observations.",
+    "The REQ-REPO-014 correction explains the acceptance observer race at its source boundary, but the single fresh Maven passes establish no causal independence, stress behavior, repeatability, or flake exclusion.",
+    "Attempt 2 remains REVIEW_REQUIRED historical evidence; V3 resolves only its inventory helper classifier defect and does not rewrite that bundle.",
+    "Coverage and clean execution remain pending and were not run. The Gherkin status remains not-implemented and was not promoted.",
+    "ARC42/C4 reconciliation and the workflow's independent requirements-quality review remain pending outside this technical bundle.",
+    "No broader grant matrix, failure/storage, crash/restart/corruption, deployment, HA, public-interface, security, SLO, ADR-0017 completion, release, or project-completion claim is made."
+  ]
+}

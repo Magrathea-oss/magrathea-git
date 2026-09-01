@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "requirementId": "REQ-REPO-015",
+  "technicalVersion": "V3",
+  "result": "PASS_SANITIZATION",
+  "rawCapturesRetainedInBundle": false,
+  "privateStagingPathRetained": false,
+  "copyTransformations": [
+    {
+      "source": "immutable attempt-2 canonical sanitized log",
+      "sourceRawSha256": "f6300f5836e2e5f115f97ca17740030e29bac7d32ec4a02353503f917dacbdff",
+      "sourceSanitizedSha256": "24df7b03b6d5dfab4018230f86cbec44d1407e16f46b5c4e32658f1eedd9652a",
+      "output": "01-canonical-nine-runner.sanitized.log",
+      "outputSha256": "24df7b03b6d5dfab4018230f86cbec44d1407e16f46b5c4e32658f1eedd9652a",
+      "byteIdenticalToSanitizedSource": true,
+      "additionalTransformationByV3": false
+    },
+    {
+      "source": "immutable attempt-2 full-reactor sanitized log",
+      "sourceRawSha256": "858ea34eaa0eb59ea83ae2a857bd21b0234683bdf2896180a8bb4f4e97fb88ae",
+      "sourceSanitizedSha256": "ca20120d527cde38e0cb9cc3a46841724b5d5ed05ab3b6299d60870cb659197d",
+      "output": "02-full-reactor.sanitized.log",
+      "outputSha256": "ca20120d527cde38e0cb9cc3a46841724b5d5ed05ab3b6299d60870cb659197d",
+      "byteIdenticalToSanitizedSource": true,
+      "additionalTransformationByV3": false
+    },
+    {
+      "source": "delegation-supplied ephemeral corrected-inventory capture",
+      "sourceSha256": "7b4c2f177628a9bc7432c3fbc3f623bc4e40c62e4e7dfb7d006840c48908f393",
+      "output": "03-corrected-official-inventory.json",
+      "outputSha256": "7b4c2f177628a9bc7432c3fbc3f623bc4e40c62e4e7dfb7d006840c48908f393",
+      "byteIdentical": true,
+      "privateSourcePathOmitted": true
+    },
+    {
+      "source": "delegation-supplied corrected helper source",
+      "sourceSha256": "2dd42bd61de12f287d043f5df7f0b22585057cdc4af6bc2444b439cc5c8ac0b3",
+      "output": "CorrectedOfficialInventory.java",
+      "outputSha256": "2dd42bd61de12f287d043f5df7f0b22585057cdc4af6bc2444b439cc5c8ac0b3",
+      "byteIdentical": true,
+      "privateSourcePathOmitted": true
+    }
+  ],
+  "scanPolicy": {
+    "encoding": "strict UTF-8 for every scanned text payload",
+    "privatePathClasses": [
+      "user-home root",
+      "privileged-user root",
+      "temporary root",
+      "variable temporary root"
+    ],
+    "credentialClasses": [
+      "JDBC URL",
+      "PHC password hash",
+      "Authorization value",
+      "credential assignment",
+      "private key marker"
+    ],
+    "formatClasses": [
+      "ANSI escape",
+      "carriage return",
+      "NUL byte",
+      "trailing whitespace"
+    ],
+    "scannerSourceExcludedBecauseItContainsDetectionLiterals": "validate-manifest.py",
+    "selfReferentialOutputExcluded": "manifest-validation.json"
+  },
+  "scanScope": {
+    "allManifestPayloadsExceptScannerSource": true,
+    "manifestScanned": true,
+    "correctedHelperSourceScanned": true,
+    "copiedLogsScanned": true,
+    "correctedInventoryScanned": true
+  },
+  "findings": {
+    "privatePath": 0,
+    "jdbcUrl": 0,
+    "passwordHash": 0,
+    "authorizationValue": 0,
+    "credentialAssignment": 0,
+    "privateKey": 0,
+    "ansi": 0,
+    "carriageReturn": 0,
+    "nul": 0,
+    "invalidUtf8": 0,
+    "trailingWhitespace": 0
+  },
+  "datasetRecordingRequested": false,
+  "datasetWriterStatus": "NOT_APPLICABLE_STORY_DRIVEN"
+}

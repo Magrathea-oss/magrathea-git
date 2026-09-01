@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "requirementId": "REQ-REPO-015",
+  "result": "PASS",
+  "classification": "ALREADY_IMPLEMENTED_VALIDATION_ONLY",
+  "assemblyBase": {
+    "commit": "c4f2eae1872d5ff88bc75a6e782637325e421b58",
+    "tree": "d7a434bdbd78183646bf637a18544ffed17519ab",
+    "worktreeCleanBeforeV3Assembly": true,
+    "v3BundlePreEditState": "ABSENT"
+  },
+  "validatedSource": {
+    "commit": "b2537f81bb025dc036dc5591a3417d4568e3993a",
+    "tree": "849d27c6ddf2410d156d6df444ef2d19d6cff4a1",
+    "canonicalAndFullMavenEvidenceExecutedAtThisBoundary": true
+  },
+  "validatedSourceToAssemblyBase": {
+    "changedPathCount": 14,
+    "onlyPathPrefix": "docs/reports/req-repo-015-creator-push-principal-mismatch-v2-attempt-2/",
+    "onlyHistoricalEvidenceBundleAdded": true,
+    "productionChanges": 0,
+    "pomChanges": 0,
+    "schemaChanges": 0,
+    "configurationChanges": 0,
+    "gherkinChanges": 0,
+    "baselineChanges": 0
+  },
+  "immutableHistoricalBundles": {
+    "attempt1": {
+      "path": "docs/reports/req-repo-015-creator-push-principal-mismatch/manifest.json",
+      "sha256": "3a54b899777176415a1bb61225eb3a752083ee27f587089d4522200428cd0240",
+      "modified": false
+    },
+    "reqRepo014Correction": {
+      "path": "docs/reports/req-repo-014-candidate-publication-ordering-correction/manifest.json",
+      "sha256": "1b613e1fd9e013e3ee866db5aebee3b23da15576a6fd7f5a81f99154eda1f2ba",
+      "modified": false
+    },
+    "attempt2": {
+      "path": "docs/reports/req-repo-015-creator-push-principal-mismatch-v2-attempt-2/manifest.json",
+      "sha256": "33e4acd98095173270df9cad039ed01bafa59e764ed850e7da364ae23af8b7de",
+      "modified": false,
+      "disposition": "REVIEW_REQUIRED_HISTORICAL_EVIDENCE"
+    }
+  },
+  "authorityHashes": {
+    "baseline": {
+      "path": "docs/baseline-repository-reconciliation-creator-push-principal-mismatch-receipt.md",
+      "sha256": "a7406c3279f36a1924e4a1b9e95d7da31f182cd2f1c59c989252f9ae8c520ea2",
+      "gitBlob": "e8ce6a1ba874aafea3aa4e102811efa95e8ffe01"
+    },
+    "feature": {
+      "path": "src/test/resources/features/repository-creation-and-browsing.feature",
+      "sha256": "a7d197834171ffaf947da85315ceceeb68cc9e77ec35a58baa24a5a8c0128bd7",
+      "gitBlob": "a3c3bbf0888bd390df513779f013f273b2595a32"
+    },
+    "reqRepo015ScenarioBlock": {
+      "sha256": "98e50255f40793a2e29b20f9d33016f47b0416bea8819053e31bf69361d18a7e",
+      "bytes": 22604,
+      "lfLines": 112,
+      "sourceSteps": 64,
+      "requirementOccurrences": 1,
+      "declaredStatus": "not-implemented"
+    },
+    "reqRepo014ScenarioBlock": {
+      "sha256": "7c8ec70286511d3fe0ea401b919a01c54c20cc91f300ce514a7cc3fcf43a959d",
+      "bytes": 21576,
+      "lfLines": 105,
+      "sourceSteps": 64,
+      "requirementOccurrences": 1,
+      "declaredStatus": "implemented-and-validated"
+    }
+  },
+  "sourceInventory": [
+    {
+      "path": "acceptance-tests/src/test/java/works/magrathea/git/acceptance/ReqRepo015AcceptanceTest.java",
+      "sha256": "24239f2e2810174146cb084a18a81df196e926f2030d3d3bdde16cff0ffcbbdd",
+      "gitBlob": "204127896dd80c1ecf482b4c7feed9066a0f9abb"
+    },
+    {
+      "path": "acceptance-tests/src/test/java/works/magrathea/git/reqrepo015/acceptance/CreatorPushPrincipalMismatchReconciliationSteps.java",
+      "sha256": "bb7f010f63807fcb39dd0b7bff8267bfd3068aef248bb2a63e01977f598461f8",
+      "gitBlob": "b23bcaedf0c05cd19f37dba4858d8a884739e93e"
+    },
+    {
+      "path": "acceptance-tests/src/test/java/works/magrathea/git/reqrepo015/acceptance/CreatorPushPrincipalMismatchReconciliationHarness.java",
+      "sha256": "6fb08018fdf71e587cd8d8df4d003104b6c77453d73a7c1e66bd8aa8fd7e3955",
+      "gitBlob": "e0093460118ae2013fbbc59666b8212fb829842d"
+    },
+    {
+      "path": "acceptance-tests/src/test/java/works/magrathea/git/reqrepo014/acceptance/ReservationOwnerMismatchReconciliationHarness.java",
+      "sha256": "34f87accf4093f07343ed25db3f20c6eea423c29f5a44c9831e93ab8dd7ece62",
+      "gitBlob": "73615504406504edc6c26c370d409704cec2653c"
+    },
+    {
+      "path": "acceptance-tests/src/test/java/works/magrathea/git/reqrepo012/acceptance/CurrentGrantRevocationReconciliationHarness.java",
+      "sha256": "746c6b6e146b0e707704b241859aec59214009dd6b40c11d75a03c9a986bc12c",
+      "gitBlob": "1a8b74dc1522327abb17fd1b3f5fbd37aceac9af"
+    }
+  ],
+  "taskChangeScope": {
+    "allowedPathPrefix": "docs/reports/req-repo-015-creator-push-principal-mismatch-v3/",
+    "productionChanges": 0,
+    "pomChanges": 0,
+    "schemaChanges": 0,
+    "configurationChanges": 0,
+    "gherkinChanges": 0,
+    "baselineChanges": 0,
+    "documentationChangesOutsideV3Bundle": 0,
+    "mavenTestsRerun": false,
+    "cleanRunPerformed": false,
+    "coverageRunPerformed": false,
+    "statusPromotionPerformed": false
+  },
+  "datasetRecordingRequested": false,
+  "datasetWriterStatus": "NOT_APPLICABLE_STORY_DRIVEN"
+}
