@@ -1,0 +1,563 @@
+{
+  "aggregateReport": {
+    "boundedSelectionWarning": "Counters describe all 39 current domain javaspec specifications plus the named ten-runner Cucumber matrix. They are not a project-wide completion percentage or threshold.",
+    "bundles": [
+      {
+        "classes": 10,
+        "module": "identity-access-domain"
+      },
+      {
+        "classes": 11,
+        "module": "identity-access-reactive-repository-application"
+      },
+      {
+        "classes": 24,
+        "module": "identity-access-reactive-application"
+      },
+      {
+        "classes": 24,
+        "module": "identity-access-reactive-infrastructure"
+      },
+      {
+        "classes": 15,
+        "module": "namespace-catalog-domain"
+      },
+      {
+        "classes": 52,
+        "module": "namespace-catalog-reactive-repository-application"
+      },
+      {
+        "classes": 89,
+        "module": "namespace-catalog-reactive-application"
+      },
+      {
+        "classes": 37,
+        "module": "namespace-catalog-reactive-infrastructure"
+      },
+      {
+        "classes": 0,
+        "module": "git-repository-domain"
+      },
+      {
+        "classes": 0,
+        "module": "git-repository-reactive-repository-application"
+      },
+      {
+        "classes": 58,
+        "module": "git-repository-reactive-application"
+      },
+      {
+        "classes": 11,
+        "module": "git-repository-reactive-infrastructure"
+      },
+      {
+        "classes": 189,
+        "module": "repository-governance-domain"
+      },
+      {
+        "classes": 217,
+        "module": "repository-governance-reactive-repository-application"
+      },
+      {
+        "classes": 137,
+        "module": "repository-governance-reactive-application"
+      },
+      {
+        "classes": 84,
+        "module": "repository-governance-reactive-infrastructure"
+      },
+      {
+        "classes": 7,
+        "module": "code-review-domain"
+      },
+      {
+        "classes": 18,
+        "module": "code-review-reactive-repository-application"
+      },
+      {
+        "classes": 14,
+        "module": "code-review-reactive-application"
+      },
+      {
+        "classes": 6,
+        "module": "code-review-reactive-infrastructure"
+      },
+      {
+        "classes": 25,
+        "module": "ssh-transport-reactive-application"
+      },
+      {
+        "classes": 32,
+        "module": "ssh-transport-reactive-infrastructure"
+      },
+      {
+        "classes": 25,
+        "module": "web-experience-adapter"
+      },
+      {
+        "classes": 43,
+        "module": "bootstrap-application"
+      }
+    ],
+    "counters": {
+      "branch": {
+        "covered": 1422,
+        "missed": 7916,
+        "percent": 15.23,
+        "total": 9338
+      },
+      "class": {
+        "covered": 331,
+        "missed": 574,
+        "percent": 36.57,
+        "total": 905
+      },
+      "complexity": {
+        "covered": 1558,
+        "missed": 7742,
+        "percent": 16.75,
+        "total": 9300
+      },
+      "instruction": {
+        "covered": 26395,
+        "missed": 95259,
+        "percent": 21.7,
+        "total": 121654
+      },
+      "line": {
+        "covered": 5705,
+        "missed": 19858,
+        "percent": 22.32,
+        "total": 25563
+      },
+      "method": {
+        "covered": 1126,
+        "missed": 3478,
+        "percent": 24.46,
+        "total": 4604
+      }
+    },
+    "crossModuleCorrelation": {
+      "cucumberReportDataCorrelated": true,
+      "dependentModulesObservedWithoutModuleLocalExec": [
+        "namespace-catalog-reactive-application",
+        "namespace-catalog-reactive-infrastructure",
+        "git-repository-reactive-infrastructure",
+        "bootstrap-application"
+      ],
+      "javaspecReportDataCorrelated": true,
+      "knownChildJvmGap": "REQ-REPO-009 launches separate child JVMs without a JaCoCo javaagent and clears inherited environment; production work occurring only in those children is not represented in aggregate probes.",
+      "result": "PASS_WITH_KNOWN_CHILD_JVM_GAP",
+      "statement": "The aggregate loaded all four javaspec domain exec files and acceptance-tests exec data, then analyzed production classes from 24 dependent reactor bundles, including classes in modules without module-local exec data."
+    },
+    "executionData": [
+      {
+        "bytes": 57030,
+        "durable": false,
+        "lfLines": 61,
+        "observationOnly": true,
+        "path": "identity-access-domain/target/jacoco.exec",
+        "sha256": "33d3b1804a436638d590df1c95b18f3adc9dd0de8a24ec24d7f895902822aa57"
+      },
+      {
+        "bytes": 59974,
+        "durable": false,
+        "lfLines": 64,
+        "observationOnly": true,
+        "path": "namespace-catalog-domain/target/jacoco.exec",
+        "sha256": "568107ff2693f4cae6eac2c1070bfbab862df6050a89ec8f8b513b0693ddfc00"
+      },
+      {
+        "bytes": 80399,
+        "durable": false,
+        "lfLines": 83,
+        "observationOnly": true,
+        "path": "repository-governance-domain/target/jacoco.exec",
+        "sha256": "c9b2ea64d029cefc447e0a427b6819b11ab4eeeee48a9c7dadf2c9dd6afa30d0"
+      },
+      {
+        "bytes": 56463,
+        "durable": false,
+        "lfLines": 63,
+        "observationOnly": true,
+        "path": "code-review-domain/target/jacoco.exec",
+        "sha256": "e714d682f2e1dd9604fba15a2a24c9c2b922b013f0871bedaf497d3242624b60"
+      },
+      {
+        "bytes": 357301,
+        "durable": false,
+        "lfLines": 318,
+        "observationOnly": true,
+        "path": "acceptance-tests/target/jacoco.exec",
+        "sha256": "172c7fd79f6fe9772592aacb491c7e8525851711a8fdb32c3ddcb086297ef528"
+      }
+    ],
+    "reports": [
+      {
+        "bytes": 20084,
+        "durable": false,
+        "lfLines": 0,
+        "observationOnly": true,
+        "path": "coverage-report/target/site/jacoco-aggregate/index.html",
+        "sha256": "9af805df9cbcde936b396fef1b2a6204af0c5727b7c139d696e01a6e83d6e0c3"
+      },
+      {
+        "bytes": 3496616,
+        "durable": false,
+        "lfLines": 0,
+        "observationOnly": true,
+        "path": "coverage-report/target/site/jacoco-aggregate/jacoco.xml",
+        "sha256": "e6c353b0020a8a2d99fadd98f71f4b63c98119c6ed23eccf093bfa6289a5643a"
+      },
+      {
+        "bytes": 169564,
+        "durable": false,
+        "lfLines": 906,
+        "observationOnly": true,
+        "path": "coverage-report/target/site/jacoco-aggregate/jacoco.csv",
+        "sha256": "25f7d3d6cc3377703eb63b4351888cae41ef92ecb52094b430937ba88fd776d0"
+      }
+    ],
+    "result": "PASS",
+    "tool": "JaCoCo 0.8.13",
+    "xml": {
+      "bytes": 3496616,
+      "durable": false,
+      "lfLines": 0,
+      "observationOnly": true,
+      "path": "coverage-report/target/site/jacoco-aggregate/jacoco.xml",
+      "sha256": "e6c353b0020a8a2d99fadd98f71f4b63c98119c6ed23eccf093bfa6289a5643a"
+    }
+  },
+  "attempts": [
+    {
+      "aggregateReportGenerated": false,
+      "cleanGoalExecutions": 25,
+      "cleanInvocation": true,
+      "cucumber": {
+        "executionsFailed": 2,
+        "executionsPassed": 398,
+        "executionsSkipped": 59,
+        "executionsTotal": 459,
+        "failures": [
+          {
+            "executionsFailed": 1,
+            "executionsPassed": 29,
+            "executionsSkipped": 26,
+            "message": "Cycle 4 started before cycle 3 terminal plus the full fixed delay",
+            "runner": "ReqRepo010AcceptanceTest"
+          },
+          {
+            "executionsFailed": 1,
+            "executionsPassed": 16,
+            "executionsSkipped": 33,
+            "message": "Cycle 1 did not freshly emit only the canonical key",
+            "runner": "ReqRepo012AcceptanceTest"
+          }
+        ],
+        "reqRepo014": {
+          "executionsPassed": 65,
+          "scenariosPassed": 1
+        },
+        "scenarios": 10,
+        "scenariosFailed": 2,
+        "scenariosPassed": 8
+      },
+      "endUtc": "2026-09-01T05:46:44Z",
+      "javaspec": {
+        "examplesPassed": 169,
+        "specificationClassesPassed": 39
+      },
+      "mavenExit": 1,
+      "ordinal": 1,
+      "preInvocationGitClean": true,
+      "rawCaptureSha256": "7028e3f92805ea41dd56917f3778a6d1b38b04ccef937b9b6b66f8945ff82d62",
+      "reactor": {
+        "failure": 1,
+        "skipped": 1,
+        "success": 25,
+        "total": 27
+      },
+      "result": "BUILD_FAILURE_TIMED_HARNESSES",
+      "sanitizedLog": "00-clean-dual-bdd-aggregate-coverage-attempt-1-failed.log",
+      "sanitizedLogSha256": "397a68c45fbd46e9d98c41aebfee0a222c1b7f16515094505bb38bdbf09154e1",
+      "startUtc": "2026-09-01T05:45:17Z",
+      "surefireSelectedDiscovery": {
+        "errors": 0,
+        "failures": 2,
+        "skipped": 1400,
+        "tests": 1410
+      },
+      "totalTime": "01:25 min"
+    },
+    {
+      "aggregateReportGenerated": true,
+      "cleanGoalExecutions": 26,
+      "cleanInvocation": true,
+      "cucumber": {
+        "executionsFailed": 0,
+        "executionsPassed": 459,
+        "executionsSkipped": 0,
+        "executionsTotal": 459,
+        "reqRepo014": {
+          "executionsPassed": 65,
+          "scenariosPassed": 1
+        },
+        "scenarios": 10,
+        "scenariosFailed": 0,
+        "scenariosPassed": 10
+      },
+      "endUtc": "2026-09-01T05:48:48Z",
+      "javaspec": {
+        "examplesPassed": 169,
+        "specificationClassesPassed": 39
+      },
+      "mavenExit": 0,
+      "ordinal": 2,
+      "preInvocationGitClean": true,
+      "rawCaptureSha256": "563a34ff788b555c0280d9f50c2db881b83a623f894b4c66db4bb9bbc732aec4",
+      "reactor": {
+        "failure": 0,
+        "skipped": 0,
+        "success": 27,
+        "total": 27
+      },
+      "result": "BUILD_SUCCESS",
+      "sanitizedLog": "01-clean-dual-bdd-aggregate-coverage-attempt-2-passed.log",
+      "sanitizedLogSha256": "e06476bb221492ea3e33027953cfcd185aa8883031eaaa79ee2b2ca3530b38b7",
+      "startUtc": "2026-09-01T05:46:58Z",
+      "surefireSelectedDiscovery": {
+        "errors": 0,
+        "failures": 0,
+        "skipped": 1400,
+        "tests": 1410
+      },
+      "totalTime": "01:49 min"
+    }
+  ],
+  "authorityBoundary": {
+    "acceptanceTestsOrGherkinModified": false,
+    "baselineArc42C4ReadmeOrTechnicalEvidenceModified": false,
+    "baselineId": "BL-REPOSITORY-RECONCILIATION-RESERVATION-OWNER-MISMATCH-v1",
+    "baselineSha256": "4d5f102e6b810895b12f0b6049234176e0c92672a1b39411c3b41bf5123108c2",
+    "declaredRequirementStatus": "not-implemented",
+    "featureSha256": "adcd243c3333453c7e928139c1e258073b8327dc7c4c6705da5d5da34bb7d3de",
+    "pomOrCoverageConfigurationModified": false,
+    "productionModified": false,
+    "scenarioBlockSha256": "4d0e33effd5ea8514eec25da464d2b2a21f773b11f938b6bdbd0a9a0e2f0f5eb",
+    "sourceCommit": "c9969d60091f5ae88c3ccd55d6b91d522af56eec",
+    "sourceTree": "50dce4455b93733efaec75d12f718e76e82052e2",
+    "technicalManifestSha256": "97e1091b6b437aa3a8de0c99ce5c58e67eced131223bb0f68cbf6ed622493a36",
+    "technicalValidatorOutputSha256": "c986c4f7cae801c863c486cfe162e9823cf6d01b5cc8a97614fdbad0a7d88412",
+    "technicalValidatorOutputsByteIdentical": true
+  },
+  "boundStoryEvidence": {
+    "causality": "UNKNOWN",
+    "finalFullReactorPass": {
+      "cucumberExecutionsIncludingHooks": 2490,
+      "cucumberScenarios": 177,
+      "mavenErrors": 0,
+      "mavenFailures": 0,
+      "mavenSkipped": 16325,
+      "mavenTests": 16502
+    },
+    "firstFullyBoundGreen": {
+      "passingExecutionsIncludingHook": 65,
+      "scenarios": 1,
+      "sourceSteps": 64
+    },
+    "independenceClaimed": false,
+    "namedRecoveryMatrix": {
+      "passingExecutionsIncludingHooks": 459,
+      "scenarios": 10,
+      "sourceSteps": 449
+    },
+    "precedingFullSuiteFailures": [
+      {
+        "failures": [
+          "REQ-REPO-012 timed canonical-key harness",
+          "REQ-REPO-013 timed canonical-key harness"
+        ],
+        "ordinal": 1
+      },
+      {
+        "failures": [
+          "REQ-REPO-010 timed fixed-delay harness"
+        ],
+        "ordinal": 2
+      }
+    ],
+    "technicalManifestSha256": "97e1091b6b437aa3a8de0c99ce5c58e67eced131223bb0f68cbf6ed622493a36"
+  },
+  "classMethodMatrix": {
+    "classCount": 10,
+    "path": "class-method-coverage.json",
+    "result": "PASS_WITH_GAPS",
+    "sha256": "9dd5984ddae9290164fcbcfc9ff61ccd010072fa782d9fa351db222f6c511887"
+  },
+  "classification": "ALREADY_IMPLEMENTED_VALIDATION_ONLY",
+  "coverageCommand": "./mvnw -B -ntp clean verify -Pcoverage -Dtest=CanonicalExplanationEvidenceSpec,CanonicalExplanationHashSpec,CanonicalExplanationIdentifierSpec,CanonicalExplanationOrdinalSpec,CanonicalExplanationTextSpec,CanonicalExplanationValueSpec,CanonicalExplanationViewSpec,CompiledPolicySpec,DiffSpec,DirectRemoteIpAddressSpec,EvidenceSpec,ExternalSubjectKeySpec,GovernanceLimitSetSpec,GroupSpec,LocalLoginAttemptKeySpec,LocalLoginRollingLimiterSpec,NamespacePathSpec,NextSchemaCapabilityCompletenessSpec,ProfileFamilyContinuitySpec,ProfileSelectionSpec,PublicPrimitiveSpec,PullRequestCommentSpec,PullRequestIdSpec,PullRequestSpec,PullRequestStatusSpec,ReasonSpec,RepositoryIdSpec,RepositoryKindSpec,RepositoryNameSpec,RepositoryReadinessMismatchSpec,RepositoryReadinessVerificationSpec,RepositorySpec,RepositoryStateSpec,SemanticEquivalenceVerifierSpec,SemanticParityResultSpec,SemanticPolicyHashSpec,SemanticResultSpec,TransactionEffectSpec,TransactionGroupSpec,ReqRepo005AcceptanceTest,ReqRepo008AcceptanceTest,ReqRepo009AcceptanceTest,ReqRepo010AcceptanceTest,ReqRepo011AcceptanceTest,ReqRepo012AcceptanceTest,ReqRepo013AcceptanceTest,ReqRepo014AcceptanceTest,ReqSqlite011AcceptanceTest,ReqSqlite013AcceptanceTest -Dsurefire.failIfNoSpecifiedTests=false -Dstyle.color=never",
+  "datasetRecordingRequested": false,
+  "datasetWriterStatus": "NOT_APPLICABLE_COVERAGE",
+  "honestGaps": [
+    "Coverage attempt 1 failed pre-existing REQ-REPO-010 and REQ-REPO-012 timed harness assertions. Attempt 2 reran the unchanged exact clean command and passed; causality remains unknown and no independence claim is made.",
+    "requireExactReservation is complete for instructions and lines but remains 10/14 branches; duplicate/empty/resource defensive variants remain partial.",
+    "executeCompletion remains 2/4 branches and rollbackPreservingOriginalFailure remains 4/8 instructions; SQL-exception and rollback-failure suppression variants remain partial.",
+    "Lifecycle, pending discovery, reconciler admission, exact authorization blank-principal defense, SQLite query defenses, and JGit defensive storage paths remain partial.",
+    "REQ-REPO-009 child JVMs are not JaCoCo-instrumented, so their child-only production probes are absent even though parent Cucumber evidence passed.",
+    "Aggregate totals are bounded-selection counters and do not establish project-wide completeness, release readiness, or status promotion."
+  ],
+  "modifiedProductionMethodCoverage": {
+    "interpretation": "No production method was modified. The zero count is therefore a vacuous boundary check, not a claim that every production method is covered.",
+    "modifiedProductionMethodCount": 0,
+    "modifiedProductionMethodsAtZero": [],
+    "productionMethodsModifiedByThisCoverageSlice": [],
+    "zeroCoveredModifiedProductionMethodCount": 0
+  },
+  "provenance": {
+    "path": "provenance.json",
+    "sha256": "ad0fecc1fe52b0061bdd6becac7378260ba4439bb701ffa55b6914b2e1e70eb4"
+  },
+  "reqRepo014CoverageCorrelation": {
+    "coverageObserved": {
+      "complete": "10/10 instructions, 2/2 lines, 1/1 method",
+      "completionTransactionClass": "736/839 instructions, 48/88 branches, 195/230 lines, 24/25 methods",
+      "completionUseCaseClass": "153/153 instructions, 2/2 branches, 29/29 lines, 12/12 methods",
+      "exactAuthorizationAclClass": "43/46 instructions, 1/2 branches, 10/11 lines, 5/5 methods",
+      "executeCompletion": "75/91 instructions, 2/4 branches, 25/31 lines, 1/1 method",
+      "lifecycleClass": "297/341 instructions, 26/40 branches, 83/93 lines, 17/19 methods",
+      "pendingDiscoveryAdapterClass": "103/128 instructions, 9/16 branches, 26/35 lines, 6/6 methods",
+      "reconcilerClass": "76/81 instructions, 4/6 branches, 18/19 lines, 6/6 methods",
+      "requireExactRecoveryAggregate": "97/103 instructions, 9/16 branches, 26/28 lines, 1/1 method",
+      "requireExactReservation": "83/83 instructions, 10/14 branches, 20/20 lines, 1/1 method",
+      "rollbackPreservingOriginalFailure": "4/8 instructions, 3/5 lines, 1/1 method"
+    },
+    "limitation": "Coverage counters are correlated with, but do not replace, the Cucumber temporal and exact-state assertions. They cannot attribute a merged probe exclusively to REQ-REPO-014.",
+    "semanticPath": "Cycle 1 loaded the exact retained intent, passed both current authorization checks and real JGit readiness, detected the one composite reservation-owner mismatch inside requireExactReservation, raised COMPLETION_EVIDENCE_MISMATCH, and rolled back. Cycle 2 repeated fresh discovery/authorization/readiness after fixture repair and committed READY; cycle 3 completed empty."
+  },
+  "requirementId": "REQ-REPO-014",
+  "result": "PASS_WITH_GAPS",
+  "schemaVersion": 1,
+  "scopeExclusions": [
+    "Only one reservation mismatch is exercised: exact parent/name retained with owner_type GROUP and one distinct canonical owner UUID.",
+    "Crash, restart-during-transaction, and crash-recovery variants are not exercised or inferred.",
+    "SQLite unavailability, storage failure, contention, corruption-update/repair-CAS zero-row or multi-row, and rollback-failure variants are not exercised or inferred.",
+    "Git storage unavailable, failed, incompatible, absent, mutating, or post-verification race variants are not exercised or inferred.",
+    "Authorization denial, fallback, public API, browser, SSH, packaged runtime, deployment, release, and production repair authority are not claimed.",
+    "No threshold is defined or invented; no direct hand-written JUnit behavior test or percentage-only test was added."
+  ],
+  "successfulTestEvidence": {
+    "cucumber": {
+      "jacocoExecModule": "acceptance-tests",
+      "passingExecutions": 459,
+      "runners": [
+        {
+          "passingExecutionsIncludingHook": 24,
+          "requirement": "REQ-REPO-005",
+          "runner": "ReqRepo005AcceptanceTest",
+          "scenarios": 1,
+          "sourceSteps": 23
+        },
+        {
+          "passingExecutionsIncludingHook": 37,
+          "requirement": "REQ-REPO-008",
+          "runner": "ReqRepo008AcceptanceTest",
+          "scenarios": 1,
+          "sourceSteps": 36
+        },
+        {
+          "passingExecutionsIncludingHook": 40,
+          "requirement": "REQ-REPO-009",
+          "runner": "ReqRepo009AcceptanceTest",
+          "scenarios": 1,
+          "sourceSteps": 39
+        },
+        {
+          "passingExecutionsIncludingHook": 56,
+          "requirement": "REQ-REPO-010",
+          "runner": "ReqRepo010AcceptanceTest",
+          "scenarios": 1,
+          "sourceSteps": 55
+        },
+        {
+          "passingExecutionsIncludingHook": 40,
+          "requirement": "REQ-REPO-011",
+          "runner": "ReqRepo011AcceptanceTest",
+          "scenarios": 1,
+          "sourceSteps": 39
+        },
+        {
+          "passingExecutionsIncludingHook": 50,
+          "requirement": "REQ-REPO-012",
+          "runner": "ReqRepo012AcceptanceTest",
+          "scenarios": 1,
+          "sourceSteps": 49
+        },
+        {
+          "passingExecutionsIncludingHook": 60,
+          "requirement": "REQ-REPO-013",
+          "runner": "ReqRepo013AcceptanceTest",
+          "scenarios": 1,
+          "sourceSteps": 59
+        },
+        {
+          "passingExecutionsIncludingHook": 65,
+          "requirement": "REQ-REPO-014",
+          "runner": "ReqRepo014AcceptanceTest",
+          "scenarios": 1,
+          "sourceSteps": 64
+        },
+        {
+          "passingExecutionsIncludingHook": 26,
+          "requirement": "REQ-SQLITE-011",
+          "runner": "ReqSqlite011AcceptanceTest",
+          "scenarios": 1,
+          "sourceSteps": 25
+        },
+        {
+          "passingExecutionsIncludingHook": 61,
+          "requirement": "REQ-SQLITE-013",
+          "runner": "ReqSqlite013AcceptanceTest",
+          "scenarios": 1,
+          "sourceSteps": 60
+        }
+      ],
+      "scenarios": 10,
+      "sourceSteps": 449,
+      "surefireReportCount": 10
+    },
+    "javaspec": {
+      "examples": 169,
+      "jacocoExecModules": [
+        "identity-access-domain",
+        "namespace-catalog-domain",
+        "repository-governance-domain",
+        "code-review-domain"
+      ],
+      "moduleBreakdown": [
+        {
+          "classes": 4,
+          "examples": 6,
+          "module": "identity-access-domain"
+        },
+        {
+          "classes": 9,
+          "examples": 23,
+          "module": "namespace-catalog-domain"
+        },
+        {
+          "classes": 22,
+          "examples": 113,
+          "module": "repository-governance-domain"
+        },
+        {
+          "classes": 4,
+          "examples": 27,
+          "module": "code-review-domain"
+        }
+      ],
+      "specificationClasses": 39,
+      "surefireReportCount": 39
+    }
+  }
+}

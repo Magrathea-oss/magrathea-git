@@ -1,0 +1,96 @@
+{
+  "algorithms": {
+    "bytes": "exact file length",
+    "digest": "SHA-256",
+    "lines": "count of LF bytes"
+  },
+  "classification": "ALREADY_IMPLEMENTED_VALIDATION_ONLY",
+  "coverageAttempts": [
+    {
+      "aggregateReportGenerated": false,
+      "mavenExit": 1,
+      "ordinal": 1,
+      "result": "BUILD_FAILURE_TIMED_HARNESSES"
+    },
+    {
+      "aggregateReportGenerated": true,
+      "mavenExit": 0,
+      "ordinal": 2,
+      "result": "BUILD_SUCCESS"
+    }
+  ],
+  "entries": [
+    {
+      "bytes": 418996,
+      "lines": 2184,
+      "path": "00-clean-dual-bdd-aggregate-coverage-attempt-1-failed.log",
+      "sha256": "397a68c45fbd46e9d98c41aebfee0a222c1b7f16515094505bb38bdbf09154e1"
+    },
+    {
+      "bytes": 416323,
+      "lines": 2179,
+      "path": "01-clean-dual-bdd-aggregate-coverage-attempt-2-passed.log",
+      "sha256": "e06476bb221492ea3e33027953cfcd185aa8883031eaaa79ee2b2ca3530b38b7"
+    },
+    {
+      "bytes": 81370,
+      "lines": 2969,
+      "path": "class-method-coverage.json",
+      "sha256": "9dd5984ddae9290164fcbcfc9ff61ccd010072fa782d9fa351db222f6c511887"
+    },
+    {
+      "bytes": 21084,
+      "lines": 563,
+      "path": "coverage-receipt.json",
+      "sha256": "0363902df225202e925f857ae3ce3ff64a0987ce7d807115bb1e99dce12b0aed"
+    },
+    {
+      "bytes": 13468,
+      "lines": 165,
+      "path": "coverage-summary.md",
+      "sha256": "407033959f475a0c6f98ace7ebb753aef8f029ae320c45ff2e4a5ad0e2dfd35e"
+    },
+    {
+      "bytes": 33832,
+      "lines": 760,
+      "path": "provenance.json",
+      "sha256": "ad0fecc1fe52b0061bdd6becac7378260ba4439bb701ffa55b6914b2e1e70eb4"
+    },
+    {
+      "bytes": 3927,
+      "lines": 106,
+      "path": "sanitization-report.json",
+      "sha256": "7fe31c9c8d0c73cb281c93b3feccdea5faa6a076df1618b3d126093390fd885d"
+    },
+    {
+      "bytes": 38706,
+      "lines": 707,
+      "path": "validate-manifest.py",
+      "sha256": "01c36563bdfd8889dc2a85fcb3a7964ed863b46af2ad1f4ab071d80948111186"
+    }
+  ],
+  "excludedSelfReferentialFiles": [
+    "manifest.json",
+    "manifest-validation-1.json",
+    "manifest-validation-2.json"
+  ],
+  "manifestScope": "SHA-256, exact-byte, and LF-line inventory for bounded REQ-REPO-014 clean aggregate JaCoCo evidence",
+  "requirementId": "REQ-REPO-014",
+  "result": "PASS_WITH_GAPS",
+  "schemaVersion": 1,
+  "source": {
+    "acceptanceOrGherkinModified": false,
+    "aggregateReportSha256": "e6c353b0020a8a2d99fadd98f71f4b63c98119c6ed23eccf093bfa6289a5643a",
+    "baselineId": "BL-REPOSITORY-RECONCILIATION-RESERVATION-OWNER-MISMATCH-v1",
+    "baselineSha256": "4d5f102e6b810895b12f0b6049234176e0c92672a1b39411c3b41bf5123108c2",
+    "commit": "c9969d60091f5ae88c3ccd55d6b91d522af56eec",
+    "featureSha256": "adcd243c3333453c7e928139c1e258073b8327dc7c4c6705da5d5da34bb7d3de",
+    "pomOrConfigurationModified": false,
+    "productionModified": false,
+    "requirementStatus": "not-implemented",
+    "scenarioBlockSha256": "4d0e33effd5ea8514eec25da464d2b2a21f773b11f938b6bdbd0a9a0e2f0f5eb",
+    "technicalManifestSha256": "97e1091b6b437aa3a8de0c99ce5c58e67eced131223bb0f68cbf6ed622493a36",
+    "technicalValidationSha256": "c986c4f7cae801c863c486cfe162e9823cf6d01b5cc8a97614fdbad0a7d88412",
+    "tree": "50dce4455b93733efaec75d12f718e76e82052e2"
+  }
+}

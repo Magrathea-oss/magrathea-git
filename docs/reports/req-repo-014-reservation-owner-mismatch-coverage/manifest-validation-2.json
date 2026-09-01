@@ -1,0 +1,22 @@
+{
+  "aggregateReportSha256": "e6c353b0020a8a2d99fadd98f71f4b63c98119c6ed23eccf093bfa6289a5643a",
+  "classMethodMatrixSha256": "9dd5984ddae9290164fcbcfc9ff61ccd010072fa782d9fa351db222f6c511887",
+  "classification": "ALREADY_IMPLEMENTED_VALIDATION_ONLY",
+  "entriesDigest": "4dcbc7d84dde3619ead623f19faf902684276255b678b688394be885414c6733",
+  "entryCount": 8,
+  "manifestPath": "manifest.json",
+  "manifestSha256": "01ccb5ce2bd89b51d0f019aaf25a2c27bcd50a45330623ab8727247821f46171",
+  "provenanceSha256": "ad0fecc1fe52b0061bdd6becac7378260ba4439bb701ffa55b6914b2e1e70eb4",
+  "receiptSha256": "0363902df225202e925f857ae3ce3ff64a0987ce7d807115bb1e99dce12b0aed",
+  "requirementId": "REQ-REPO-014",
+  "result": "PASS",
+  "sanitizationScan": {
+    "filesScanned": 9,
+    "findingCount": 0,
+    "result": "PASS"
+  },
+  "schemaVersion": 1,
+  "sourceCommit": "c9969d60091f5ae88c3ccd55d6b91d522af56eec",
+  "sourceTree": "50dce4455b93733efaec75d12f718e76e82052e2",
+  "violations": []
+}
