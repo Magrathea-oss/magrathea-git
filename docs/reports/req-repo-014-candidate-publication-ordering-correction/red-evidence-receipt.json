@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "requirementId": "REQ-REPO-014",
+  "slice": "candidate-publication-ordering-correction-1",
+  "recordedAtUtc": "2026-09-01T15:25:12Z",
+  "result": "PRESERVED",
+  "classification": "TEST_ORACLE_PUBLICATION_ORDERING_CORRECTION_NOT_PRODUCTION_RED",
+  "productBehaviorRed": false,
+  "productBehaviorChangeAuthorized": false,
+  "admissionBoundary": {
+    "commit": "1c5380605b28d736d81dd3247a440208b3600337",
+    "tree": "88489c544aa6b710186161f52e4b8534599241f8",
+    "clean": true,
+    "targetReportDirectoryAbsent": true,
+    "harnessPath": "acceptance-tests/src/test/java/works/magrathea/git/reqrepo014/acceptance/ReservationOwnerMismatchReconciliationHarness.java",
+    "harnessSha256": "c8b9ce6f297319d36c8af4540576cf40dd44006d1452856e473c6a5b22fb06fc",
+    "harnessGitBlob": "26f97bf4f38fafa25a5a958cf296ef5471aa152d"
+  },
+  "boundRedEvidence": {
+    "sourceBundle": "docs/reports/req-repo-015-creator-push-principal-mismatch/",
+    "sourceBundleManifest": "docs/reports/req-repo-015-creator-push-principal-mismatch/manifest.json",
+    "sourceBundleManifestSha256": "3a54b899777176415a1bb61225eb3a752083ee27f587089d4522200428cd0240",
+    "sourceChronology": "docs/reports/req-repo-015-creator-push-principal-mismatch/chronology.json",
+    "sourceChronologySha256": "fe4c522c9c4a59b0e689be23ac2411b33f49f0c55bf60f190c0ef99e9d4f3ce0",
+    "sourceSanitizedDerivative": "docs/reports/req-repo-015-creator-push-principal-mismatch/13-canonical-named-combined-failure.log",
+    "canonicalNineRunnerRawSha256": "ef779d793333f702a68c087e30e58dfa64edbf3bbd08ac1245493e1af315f9ab",
+    "canonicalNineRunnerSanitizedSha256": "19613e55bd1f4773595dc5b964dd19dde23c4d5ed1725f3eed0e4dc87993d9fe",
+    "bundleCopy": "00-bound-canonical-nine-runner-red.sanitized.log",
+    "bundleCopySha256": "19613e55bd1f4773595dc5b964dd19dde23c4d5ed1725f3eed0e4dc87993d9fe",
+    "bundleCopyBytes": 352244,
+    "bundleCopyLfLines": 1551,
+    "outcome": "FAIL_REQ_REPO_014",
+    "attempts": 1,
+    "retryPerformed": false,
+    "scenarios": 9,
+    "passedScenarios": 8,
+    "failedScenarios": 1,
+    "observedFailure": "ReqRepo014AcceptanceTest: Cycle 1 did not freshly emit only the canonical key"
+  },
+  "historicalAttemptChronology": {
+    "requirementId": "REQ-REPO-015",
+    "causality": "UNKNOWN",
+    "interpretationPreservedVerbatimByHash": true,
+    "bundleModifiedByThisSlice": false,
+    "retroactiveRewritePerformed": false,
+    "note": "The immutable attempt-1 chronology remains UNKNOWN. This later correction bundle records a new source-level cause conclusion without rewriting the earlier run chronology."
+  },
+  "sourceCauseConclusion": {
+    "status": "ESTABLISHED_AT_CORRECTION_BOUNDARY",
+    "scope": "TEST_ORACLE_SOURCE_RACE",
+    "historicalExecutionChronologyStatus": "UNKNOWN_UNCHANGED",
+    "preCorrectionOrder": [
+      "candidates increment",
+      "candidate thread",
+      "captured candidate key",
+      "pending completion association",
+      "CANDIDATE_EMITTED event"
+    ],
+    "observerReadOrder": [
+      "await candidates == 1",
+      "assert candidateKeys equals the canonical singleton"
+    ],
+    "mechanism": "The acceptance observer could expose candidates == 1 before the later key publication had executed or become ordered for the waiting thread, producing the exact canonical-key oracle failure while production behavior remained unchanged.",
+    "requiredCorrection": "Publish candidate thread, captured key, pending completion association, and event first; increment candidates last as the release publication.",
+    "productionOrGherkinMayChange": false,
+    "timeoutsSleepsOrAssertionsMayChange": false
+  },
+  "implementationProvenance": {
+    "implementationPromptVersion": "bdd-java-story-driven-v6",
+    "workflowName": "bdd-java",
+    "toolRegistryStatus": "TOOL_REGISTRY_UNAVAILABLE",
+    "toolRegistryReason": "PI_TOOL_REGISTRY_FINGERPRINT was not supplied to this story-driven run.",
+    "captureMode": "UNAVAILABLE",
+    "implementationTraceId": "UNAVAILABLE_STORY_DRIVEN_NO_RAW_EVENT_STREAM",
+    "rawEventStreamLocation": "UNAVAILABLE_STORY_DRIVEN_NO_RAW_EVENT_STREAM",
+    "baseCommit": "1c5380605b28d736d81dd3247a440208b3600337",
+    "baseTree": "88489c544aa6b710186161f52e4b8534599241f8"
+  },
+  "datasetRecordingRequested": false,
+  "datasetWriterStatus": "NOT_APPLICABLE_STORY_DRIVEN"
+}

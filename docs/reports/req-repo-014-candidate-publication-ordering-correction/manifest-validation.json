@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "requirementId": "REQ-REPO-014",
+  "slice": "candidate-publication-ordering-correction-1",
+  "classification": "TEST_ORACLE_PUBLICATION_ORDERING_CORRECTION_NOT_PRODUCTION_RED",
+  "result": "PASS",
+  "manifestSha256": "1b613e1fd9e013e3ee866db5aebee3b23da15576a6fd7f5a81f99154eda1f2ba",
+  "payloadEntries": 9,
+  "baseCommit": "1c5380605b28d736d81dd3247a440208b3600337",
+  "baseTree": "88489c544aa6b710186161f52e4b8534599241f8",
+  "postEditHarnessSha256": "34f87accf4093f07343ed25db3f20c6eea423c29f5a44c9831e93ab8dd7ece62",
+  "boundRedRawSha256": "ef779d793333f702a68c087e30e58dfa64edbf3bbd08ac1245493e1af315f9ab",
+  "boundRedSanitizedSha256": "19613e55bd1f4773595dc5b964dd19dde23c4d5ed1725f3eed0e4dc87993d9fe",
+  "checks": {
+    "payloadIntegrity": "PASS",
+    "sourceAndExactDiffBoundary": "PASS",
+    "historicalUnknownChronologyPreserved": "PASS",
+    "sourceRaceCauseProof": "PASS",
+    "redAndGreenEvidence": "PASS",
+    "sanitization": "PASS",
+    "writeScope": "PASS",
+    "datasetBoundary": "PASS",
+    "residualRiskDisclosure": "PASS"
+  },
+  "findingCount": 0,
+  "findings": []
+}

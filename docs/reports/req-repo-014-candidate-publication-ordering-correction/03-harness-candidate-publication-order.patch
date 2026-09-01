@@ -1,0 +1,17 @@
+diff --git a/acceptance-tests/src/test/java/works/magrathea/git/reqrepo014/acceptance/ReservationOwnerMismatchReconciliationHarness.java b/acceptance-tests/src/test/java/works/magrathea/git/reqrepo014/acceptance/ReservationOwnerMismatchReconciliationHarness.java
+index 26f97bf4f38fafa25a5a958cf296ef5471aa152d..73615504406504edc6c26c370d409704cec2653c 100644
+--- a/acceptance-tests/src/test/java/works/magrathea/git/reqrepo014/acceptance/ReservationOwnerMismatchReconciliationHarness.java
++++ b/acceptance-tests/src/test/java/works/magrathea/git/reqrepo014/acceptance/ReservationOwnerMismatchReconciliationHarness.java
+@@ -2764,11 +2764,11 @@ final class ReservationOwnerMismatchReconciliationHarness implements AutoCloseab
+                 return source
+                         .doOnSubscribe(ignored -> realDiscoverySubscriptions.incrementAndGet())
+                         .doOnNext(candidate -> {
+-                            cycle.candidates.incrementAndGet();
+                             cycle.candidateThread = Thread.currentThread().getName();
+                             cycle.candidateKeys.add(captureCandidate(candidate));
+                             pendingCompletionCycles.add(number);
+                             cycle.add(Event.CANDIDATE_EMITTED);
++                            cycle.candidates.incrementAndGet();
+                         });
+             });
+         }

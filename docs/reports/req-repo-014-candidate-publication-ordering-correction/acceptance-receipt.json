@@ -1,0 +1,210 @@
+{
+  "schemaVersion": 1,
+  "requirementId": "REQ-REPO-014",
+  "slice": "candidate-publication-ordering-correction-1",
+  "result": "PASS",
+  "classification": "TEST_ORACLE_PUBLICATION_ORDERING_CORRECTION_NOT_PRODUCTION_RED",
+  "requirementStatusBeforeAndAfter": "implemented-and-validated",
+  "productBehaviorChanged": false,
+  "productRedClaimed": false,
+  "admission": {
+    "baseCommit": "1c5380605b28d736d81dd3247a440208b3600337",
+    "baseTree": "88489c544aa6b710186161f52e4b8534599241f8",
+    "cleanAtAdmission": true,
+    "scenario": "Contain a scheduled corrupt reservation-owner plan and complete it only after delayed repair",
+    "tags": [
+      "REQ-REPO-014",
+      "functional-requirement",
+      "non-functional-requirement",
+      "implemented-and-validated"
+    ],
+    "redEvidencePreservedBeforeEdit": true,
+    "redEvidenceReceipt": "red-evidence-receipt.json",
+    "redEvidenceReceiptSha256": "b2e8d4bde875c47393af26df6f8965f5c93f553955cf7969316e94176d294cbd"
+  },
+  "architectureAdmission": {
+    "owningBoundedContext": "namespace catalog",
+    "candidateType": "immutable key-only projection",
+    "mutableCycleType": "acceptance-only concurrent observation state",
+    "newDomainBehavior": false,
+    "missingDomainBehavior": false,
+    "applicationOrProductionPortChanged": false,
+    "aclChanged": false,
+    "durableBoundaryChanges": false,
+    "existingDurableMechanismsObservedOnly": [
+      "current-state repository",
+      "current-state uniqueness repository",
+      "WAL/idempotency/exact-result store",
+      "Git repository service authority"
+    ],
+    "reactiveProductionChainChanged": false,
+    "serializationSiteIntroduced": false
+  },
+  "redEvidence": [
+    {
+      "id": "req-repo-015-attempt-1-canonical-nine-runner-red",
+      "sourceBundleManifestSha256": "3a54b899777176415a1bb61225eb3a752083ee27f587089d4522200428cd0240",
+      "rawSha256": "ef779d793333f702a68c087e30e58dfa64edbf3bbd08ac1245493e1af315f9ab",
+      "sanitizedCopy": "00-bound-canonical-nine-runner-red.sanitized.log",
+      "sanitizedSha256": "19613e55bd1f4773595dc5b964dd19dde23c4d5ed1725f3eed0e4dc87993d9fe",
+      "outcome": "FAIL_REQ_REPO_014",
+      "observedFailure": "Cycle 1 did not freshly emit only the canonical key",
+      "classification": "TEST_ORACLE_PUBLICATION_ORDERING_CORRECTION_NOT_PRODUCTION_RED"
+    }
+  ],
+  "historicalChronologyPreservation": {
+    "sourceChronologySha256": "fe4c522c9c4a59b0e689be23ac2411b33f49f0c55bf60f190c0ef99e9d4f3ce0",
+    "causality": "UNKNOWN",
+    "modified": false,
+    "retroactiveRewritePerformed": false,
+    "newCorrectionBoundarySourceCause": "ESTABLISHED_TEST_ORACLE_SOURCE_RACE"
+  },
+  "correction": {
+    "path": "acceptance-tests/src/test/java/works/magrathea/git/reqrepo014/acceptance/ReservationOwnerMismatchReconciliationHarness.java",
+    "observer": "candidate observer",
+    "beforeFinalReleasePublication": [
+      "candidate thread",
+      "captured candidate key",
+      "pending completion association",
+      "CANDIDATE_EMITTED event"
+    ],
+    "finalReleasePublication": "candidates increment",
+    "exactMovedStatement": "cycle.candidates.incrementAndGet();",
+    "preEditSha256": "c8b9ce6f297319d36c8af4540576cf40dd44006d1452856e473c6a5b22fb06fc",
+    "postEditSha256": "34f87accf4093f07343ed25db3f20c6eea423c29f5a44c9831e93ab8dd7ece62",
+    "preEditGitBlob": "26f97bf4f38fafa25a5a958cf296ef5471aa152d",
+    "postEditGitBlob": "73615504406504edc6c26c370d409704cec2653c",
+    "insertions": 1,
+    "deletions": 1,
+    "canonicalPatch": "03-harness-candidate-publication-order.patch",
+    "canonicalPatchSha256": "77bf5642f863bf5bbdc80760847b0e6614ed528ccac00a810c636bdb18f52b3c",
+    "sourceDiffProof": "source-diff-proof.json",
+    "sourceDiffProofSha256": "738ecb291ed0f3f12077d20c51d6ae3f51141bcfff5d4b980ec17d600f848b09"
+  },
+  "greenEvidence": [
+    {
+      "sequence": 1,
+      "id": "focused-req-repo-014-after-edit",
+      "command": "./mvnw -B -ntp -pl acceptance-tests -am -Dstyle.color=never -Dtest=ReqRepo014AcceptanceTest -Dsurefire.failIfNoSpecifiedTests=false test",
+      "executionCountAfterEdit": 1,
+      "retryCount": 0,
+      "exitCode": 0,
+      "result": "PASS",
+      "cucumberScenarios": 1,
+      "cucumberScenariosPassed": 1,
+      "cucumberExecutedStepsIncludingAfterHook": 65,
+      "cucumberExecutedStepsPassed": 65,
+      "rawEphemeralCaptureSha256": "bc1c824fd8e99e70d24617bf2bd6a062459ec922b10201addbef9979aebf9f3f",
+      "rawEphemeralCaptureRetainedInRepository": false,
+      "sanitizedLog": "01-focused-req-repo-014-green.sanitized.log",
+      "sanitizedLogSha256": "039f783b6828579261eb2352e4bc5796556cb566bfca8c2080bdb5becd4fed9c"
+    },
+    {
+      "sequence": 2,
+      "id": "acceptance-reactor-test-compile",
+      "command": "./mvnw -B -ntp -pl acceptance-tests -am -Dstyle.color=never test-compile",
+      "executionCountAfterEdit": 1,
+      "retryCount": 0,
+      "exitCode": 0,
+      "result": "PASS",
+      "reactorProjects": 26,
+      "rawEphemeralCaptureSha256": "3ecfc7d01c6ce59dd6097bdad8308a5af9f6e453f5e1796c97cb8c6e7db39ac7",
+      "rawEphemeralCaptureRetainedInRepository": false,
+      "sanitizedLog": "02-acceptance-reactor-test-compile.sanitized.log",
+      "sanitizedLogSha256": "f99649fff44d5d390fc124d00d9247b8fa1166048ff486deab8230857510b759"
+    }
+  ],
+  "verificationCommands": [
+    {
+      "command": "git diff --check",
+      "result": "PASS"
+    },
+    {
+      "command": "./mvnw -B -ntp -pl acceptance-tests -am -Dstyle.color=never -Dtest=ReqRepo014AcceptanceTest -Dsurefire.failIfNoSpecifiedTests=false test",
+      "result": "PASS",
+      "runs": 1,
+      "retries": 0
+    },
+    {
+      "command": "./mvnw -B -ntp -pl acceptance-tests -am -Dstyle.color=never test-compile",
+      "result": "PASS",
+      "runs": 1,
+      "retries": 0
+    },
+    {
+      "command": "python3 docs/reports/req-repo-014-candidate-publication-ordering-correction/validate-manifest.py",
+      "result": "PENDING_AT_RECEIPT_CREATION"
+    }
+  ],
+  "scopeBoundary": {
+    "canonicalNineRunnerRunAfterEdit": false,
+    "canonicalNineRunnerReason": "Explicitly prohibited by the delegated task",
+    "fullReactorRun": false,
+    "coverageRun": false,
+    "otherRunnerRun": false,
+    "focusedRetryPerformed": false,
+    "testCompileRetryPerformed": false,
+    "cycleStartedMoved": false,
+    "sleepsAdded": false,
+    "timeoutsChanged": false,
+    "freshnessOrCardinalityAssertionsChanged": false,
+    "gherkinChanged": false,
+    "productionChanged": false,
+    "pomChanged": false,
+    "schemaOrConfigurationChanged": false,
+    "statusChanged": false,
+    "reqRepo015Changed": false,
+    "otherHarnessChanged": false
+  },
+  "residualRisks": [
+    {
+      "requirementId": "REQ-REPO-014",
+      "classification": "LATENT_START_BEFORE_REAL_SUBSCRIPTION_PUBLICATION_RISK",
+      "cause": "cycle.started.countDown() remains before delegate invocation and doOnSubscribe publishes realDiscoverySubscriptions.",
+      "changedByThisSlice": false
+    },
+    {
+      "requirementId": "REQ-REPO-012",
+      "classification": "LATENT_CANDIDATE_PUBLICATION_ORDERING_RISK",
+      "cause": "Its candidate observer still increments candidates before publishing candidateThread, candidateKeys, pendingCompletionCycles, and CANDIDATE_EMITTED.",
+      "changedByThisSlice": false
+    }
+  ],
+  "filesChanged": [
+    "acceptance-tests/src/test/java/works/magrathea/git/reqrepo014/acceptance/ReservationOwnerMismatchReconciliationHarness.java",
+    "docs/reports/req-repo-014-candidate-publication-ordering-correction/00-bound-canonical-nine-runner-red.sanitized.log",
+    "docs/reports/req-repo-014-candidate-publication-ordering-correction/01-focused-req-repo-014-green.sanitized.log",
+    "docs/reports/req-repo-014-candidate-publication-ordering-correction/02-acceptance-reactor-test-compile.sanitized.log",
+    "docs/reports/req-repo-014-candidate-publication-ordering-correction/03-harness-candidate-publication-order.patch",
+    "docs/reports/req-repo-014-candidate-publication-ordering-correction/acceptance-receipt.json",
+    "docs/reports/req-repo-014-candidate-publication-ordering-correction/manifest.json",
+    "docs/reports/req-repo-014-candidate-publication-ordering-correction/manifest-validation.json",
+    "docs/reports/req-repo-014-candidate-publication-ordering-correction/red-evidence-receipt.json",
+    "docs/reports/req-repo-014-candidate-publication-ordering-correction/sanitization-report.json",
+    "docs/reports/req-repo-014-candidate-publication-ordering-correction/source-diff-proof.json",
+    "docs/reports/req-repo-014-candidate-publication-ordering-correction/validate-manifest.py"
+  ],
+  "preEditHashes": {
+    "acceptance-tests/src/test/java/works/magrathea/git/reqrepo014/acceptance/ReservationOwnerMismatchReconciliationHarness.java": "c8b9ce6f297319d36c8af4540576cf40dd44006d1452856e473c6a5b22fb06fc",
+    "docs/reports/req-repo-014-candidate-publication-ordering-correction/": "ABSENT"
+  },
+  "postEditHashes": {
+    "acceptance-tests/src/test/java/works/magrathea/git/reqrepo014/acceptance/ReservationOwnerMismatchReconciliationHarness.java": "34f87accf4093f07343ed25db3f20c6eea423c29f5a44c9831e93ab8dd7ece62",
+    "docs/reports/req-repo-014-candidate-publication-ordering-correction/": "RECORDED_BY_MANIFEST_AFTER_PAYLOAD_FINALIZATION"
+  },
+  "implementationProvenance": {
+    "implementationPromptVersion": "bdd-java-story-driven-v6",
+    "workflowName": "bdd-java",
+    "toolRegistryStatus": "TOOL_REGISTRY_UNAVAILABLE",
+    "toolRegistryReason": "PI_TOOL_REGISTRY_FINGERPRINT was not supplied to this story-driven run.",
+    "captureMode": "UNAVAILABLE",
+    "implementationTraceId": "UNAVAILABLE_STORY_DRIVEN_NO_RAW_EVENT_STREAM",
+    "rawEventStreamLocation": "UNAVAILABLE_STORY_DRIVEN_NO_RAW_EVENT_STREAM",
+    "baseCommit": "1c5380605b28d736d81dd3247a440208b3600337",
+    "baseTree": "88489c544aa6b710186161f52e4b8534599241f8",
+    "finalCommit": "RECORDED_BY_POST_COMMIT_HANDOFF",
+    "finalTree": "RECORDED_BY_POST_COMMIT_HANDOFF"
+  },
+  "datasetRecordingRequested": false,
+  "datasetWriterStatus": "NOT_APPLICABLE_STORY_DRIVEN"
+}

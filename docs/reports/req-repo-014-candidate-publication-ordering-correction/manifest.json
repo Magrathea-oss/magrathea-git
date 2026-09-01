@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "requirementId": "REQ-REPO-014",
+  "slice": "candidate-publication-ordering-correction-1",
+  "classification": "TEST_ORACLE_PUBLICATION_ORDERING_CORRECTION_NOT_PRODUCTION_RED",
+  "result": "PASS",
+  "baseCommit": "1c5380605b28d736d81dd3247a440208b3600337",
+  "baseTree": "88489c544aa6b710186161f52e4b8534599241f8",
+  "postEditHarnessSha256": "34f87accf4093f07343ed25db3f20c6eea423c29f5a44c9831e93ab8dd7ece62",
+  "boundRedRawSha256": "ef779d793333f702a68c087e30e58dfa64edbf3bbd08ac1245493e1af315f9ab",
+  "boundRedSanitizedSha256": "19613e55bd1f4773595dc5b964dd19dde23c4d5ed1725f3eed0e4dc87993d9fe",
+  "redEvidenceReceiptSha256": "b2e8d4bde875c47393af26df6f8965f5c93f553955cf7969316e94176d294cbd",
+  "sourceDiffProofSha256": "738ecb291ed0f3f12077d20c51d6ae3f51141bcfff5d4b980ec17d600f848b09",
+  "historicalAttemptChronology": {
+    "sha256": "fe4c522c9c4a59b0e689be23ac2411b33f49f0c55bf60f190c0ef99e9d4f3ce0",
+    "causality": "UNKNOWN",
+    "modified": false
+  },
+  "excludedSelfReferentialFiles": [
+    "manifest.json",
+    "manifest-validation.json"
+  ],
+  "entries": [
+    {
+      "path": "00-bound-canonical-nine-runner-red.sanitized.log",
+      "sha256": "19613e55bd1f4773595dc5b964dd19dde23c4d5ed1725f3eed0e4dc87993d9fe",
+      "bytes": 352244,
+      "lfLines": 1551
+    },
+    {
+      "path": "01-focused-req-repo-014-green.sanitized.log",
+      "sha256": "039f783b6828579261eb2352e4bc5796556cb566bfca8c2080bdb5becd4fed9c",
+      "bytes": 86268,
+      "lfLines": 761
+    },
+    {
+      "path": "02-acceptance-reactor-test-compile.sanitized.log",
+      "sha256": "f99649fff44d5d390fc124d00d9247b8fa1166048ff486deab8230857510b759",
+      "bytes": 35385,
+      "lfLines": 558
+    },
+    {
+      "path": "03-harness-candidate-publication-order.patch",
+      "sha256": "77bf5642f863bf5bbdc80760847b0e6614ed528ccac00a810c636bdb18f52b3c",
+      "bytes": 1390,
+      "lfLines": 17
+    },
+    {
+      "path": "acceptance-receipt.json",
+      "sha256": "4f06736e179a69c0742a984408a2b31af00baa46ab503ef1c2a0321ad68c2d99",
+      "bytes": 10091,
+      "lfLines": 210
+    },
+    {
+      "path": "red-evidence-receipt.json",
+      "sha256": "b2e8d4bde875c47393af26df6f8965f5c93f553955cf7969316e94176d294cbd",
+      "bytes": 4342,
+      "lfLines": 81
+    },
+    {
+      "path": "sanitization-report.json",
+      "sha256": "bfd510e0dd549a74e29b57715fa604dfafa691d861dc1bef2792d3fe6acdf419",
+      "bytes": 3659,
+      "lfLines": 94
+    },
+    {
+      "path": "source-diff-proof.json",
+      "sha256": "738ecb291ed0f3f12077d20c51d6ae3f51141bcfff5d4b980ec17d600f848b09",
+      "bytes": 4770,
+      "lfLines": 93
+    },
+    {
+      "path": "validate-manifest.py",
+      "sha256": "e84b85c85e9f25f1edb782e7ed9476c88fcf0328bbd5e6abc0246356668cbd7e",
+      "bytes": 28402,
+      "lfLines": 551
+    }
+  ],
+  "datasetRecordingRequested": false,
+  "datasetWriterStatus": "NOT_APPLICABLE_STORY_DRIVEN"
+}

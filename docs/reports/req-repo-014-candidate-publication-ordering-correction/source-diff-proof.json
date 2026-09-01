@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "requirementId": "REQ-REPO-014",
+  "slice": "candidate-publication-ordering-correction-1",
+  "classification": "TEST_ORACLE_PUBLICATION_ORDERING_CORRECTION_NOT_PRODUCTION_RED",
+  "result": "PASS",
+  "baseCommit": "1c5380605b28d736d81dd3247a440208b3600337",
+  "baseTree": "88489c544aa6b710186161f52e4b8534599241f8",
+  "allowedImplementationPath": "acceptance-tests/src/test/java/works/magrathea/git/reqrepo014/acceptance/ReservationOwnerMismatchReconciliationHarness.java",
+  "changedTrackedImplementationPaths": [
+    "acceptance-tests/src/test/java/works/magrathea/git/reqrepo014/acceptance/ReservationOwnerMismatchReconciliationHarness.java"
+  ],
+  "changedTrackedImplementationPathCount": 1,
+  "insertions": 1,
+  "deletions": 1,
+  "preEditSha256": "c8b9ce6f297319d36c8af4540576cf40dd44006d1452856e473c6a5b22fb06fc",
+  "preEditGitBlob": "26f97bf4f38fafa25a5a958cf296ef5471aa152d",
+  "postEditSha256": "34f87accf4093f07343ed25db3f20c6eea423c29f5a44c9831e93ab8dd7ece62",
+  "postEditGitBlob": "73615504406504edc6c26c370d409704cec2653c",
+  "canonicalPatch": "03-harness-candidate-publication-order.patch",
+  "canonicalPatchSha256": "77bf5642f863bf5bbdc80760847b0e6614ed528ccac00a810c636bdb18f52b3c",
+  "exactOneLineReorder": {
+    "statement": "cycle.candidates.incrementAndGet();",
+    "oldPosition": "before candidateThread, candidateKeys, pendingCompletionCycles, and CANDIDATE_EMITTED publication",
+    "newPosition": "after candidateThread, candidateKeys, pendingCompletionCycles, and CANDIDATE_EMITTED publication",
+    "finalReleasePublication": true,
+    "otherStatementsChanged": false
+  },
+  "sourceRaceProof": {
+    "result": "ESTABLISHED",
+    "preEditProducerOrder": [
+      "cycle.candidates.incrementAndGet();",
+      "cycle.candidateThread = Thread.currentThread().getName();",
+      "cycle.candidateKeys.add(captureCandidate(candidate));",
+      "pendingCompletionCycles.add(number);",
+      "cycle.add(Event.CANDIDATE_EMITTED);"
+    ],
+    "consumerOrder": [
+      "awaitObservation(() -> probe.cycle(1).candidates.get() == 1, ...);",
+      "cycle.candidateKeys.equals(List.of(IDEMPOTENCY_KEY))"
+    ],
+    "javaMemoryOrdering": "An AtomicInteger increment cannot release writes that occur later in program order. Moving the increment after all associated publications makes a consumer that observes candidates == 1 acquire the preceding candidate observation writes.",
+    "exactFailureExplained": "The count could be observed as one while candidateKeys was still empty, satisfying the await and then failing the canonical singleton-key assertion.",
+    "productionBehaviorImplicated": false
+  },
+  "forbiddenChanges": {
+    "cycleStartedMoved": false,
+    "sleepAdded": false,
+    "timeoutChanged": false,
+    "freshnessAssertionChanged": false,
+    "cardinalityAssertionChanged": false,
+    "gherkinChanged": false,
+    "productionChanged": false,
+    "pomChanged": false,
+    "schemaChanged": false,
+    "configurationChanged": false,
+    "statusChanged": false,
+    "reqRepo015Changed": false,
+    "reqRepo012Changed": false,
+    "otherHarnessChanged": false
+  },
+  "featureBoundary": {
+    "path": "src/test/resources/features/repository-creation-and-browsing.feature",
+    "sha256BeforeAndAfter": "a7d197834171ffaf947da85315ceceeb68cc9e77ec35a58baa24a5a8c0128bd7",
+    "declaredStatus": "implemented-and-validated",
+    "modified": false
+  },
+  "historicalEvidenceBoundary": {
+    "reqRepo015ManifestSha256BeforeAndAfter": "3a54b899777176415a1bb61225eb3a752083ee27f587089d4522200428cd0240",
+    "reqRepo015ChronologySha256BeforeAndAfter": "fe4c522c9c4a59b0e689be23ac2411b33f49f0c55bf60f190c0ef99e9d4f3ce0",
+    "causalityField": "UNKNOWN",
+    "modified": false
+  },
+  "residualSourceBoundaries": [
+    {
+      "requirementId": "REQ-REPO-014",
+      "risk": "cycle-start-before-real-subscription-publication",
+      "status": "LATENT_UNCHANGED_OUT_OF_SLICE",
+      "proof": "cycle.started.countDown() remains before delegate invocation and the later doOnSubscribe realDiscoverySubscriptions increment.",
+      "changedByThisSlice": false
+    },
+    {
+      "requirementId": "REQ-REPO-012",
+      "path": "acceptance-tests/src/test/java/works/magrathea/git/reqrepo012/acceptance/CurrentGrantRevocationReconciliationHarness.java",
+      "sha256BeforeAndAfter": "746c6b6e146b0e707704b241859aec59214009dd6b40c11d75a03c9a986bc12c",
+      "gitBlobBeforeAndAfter": "1a8b74dc1522327abb17fd1b3f5fbd37aceac9af",
+      "risk": "candidate-count-before-associated-publications",
+      "status": "LATENT_UNCHANGED_OUT_OF_SLICE",
+      "proof": "cycle.candidates.incrementAndGet() still precedes candidateThread, candidateKeys, pendingCompletionCycles, and CANDIDATE_EMITTED publication.",
+      "changedByThisSlice": false
+    }
+  ]
+}

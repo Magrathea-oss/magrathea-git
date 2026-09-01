@@ -2764,11 +2764,11 @@ final class ReservationOwnerMismatchReconciliationHarness implements AutoCloseab
                 return source
                         .doOnSubscribe(ignored -> realDiscoverySubscriptions.incrementAndGet())
                         .doOnNext(candidate -> {
-                            cycle.candidates.incrementAndGet();
                             cycle.candidateThread = Thread.currentThread().getName();
                             cycle.candidateKeys.add(captureCandidate(candidate));
                             pendingCompletionCycles.add(number);
                             cycle.add(Event.CANDIDATE_EMITTED);
+                            cycle.candidates.incrementAndGet();
                         });
             });
         }

@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "requirementId": "REQ-REPO-014",
+  "slice": "candidate-publication-ordering-correction-1",
+  "result": "PASS",
+  "rawCapturesRetainedInBundle": false,
+  "rawCopyClaimed": false,
+  "transformations": [
+    {
+      "id": "bound-canonical-nine-runner-red",
+      "rawLocation": "EXTERNAL_EPHEMERAL_CAPTURE_PATH_WITHHELD",
+      "rawSha256": "ef779d793333f702a68c087e30e58dfa64edbf3bbd08ac1245493e1af315f9ab",
+      "sourceSanitizedDerivative": "docs/reports/req-repo-015-creator-push-principal-mismatch/13-canonical-named-combined-failure.log",
+      "sourceSanitizedSha256": "19613e55bd1f4773595dc5b964dd19dde23c4d5ed1725f3eed0e4dc87993d9fe",
+      "sanitizedOutput": "00-bound-canonical-nine-runner-red.sanitized.log",
+      "sanitizedSha256": "19613e55bd1f4773595dc5b964dd19dde23c4d5ed1725f3eed0e4dc87993d9fe",
+      "sanitizedBytes": 352244,
+      "sanitizedLfLines": 1551,
+      "byteIdenticalToSourceSanitizedDerivative": true,
+      "byteIdentityToRawClaimed": false,
+      "note": "The already-sanitized, manifest-validated derivative was copied byte-for-byte; the immutable source bundle was not modified."
+    },
+    {
+      "id": "focused-req-repo-014-green",
+      "rawLocation": "EXTERNAL_EPHEMERAL_CAPTURE_PATH_WITHHELD",
+      "rawSha256": "bc1c824fd8e99e70d24617bf2bd6a062459ec922b10201addbef9979aebf9f3f",
+      "rawBytes": 88421,
+      "rawLfLines": 760,
+      "sanitizedOutput": "01-focused-req-repo-014-green.sanitized.log",
+      "sanitizedSha256": "039f783b6828579261eb2352e4bc5796556cb566bfca8c2080bdb5becd4fed9c",
+      "sanitizedBytes": 86268,
+      "sanitizedLfLines": 761,
+      "byteIdentical": false,
+      "replacementCounts": {
+        "invalidUtf8Replacement": 0,
+        "ansiSequence": 0,
+        "carriageReturn": 1,
+        "projectRoot": 60,
+        "userHome": 2,
+        "temporaryRoot": 0,
+        "horizontalTab": 0
+      }
+    },
+    {
+      "id": "acceptance-reactor-test-compile",
+      "rawLocation": "EXTERNAL_EPHEMERAL_CAPTURE_PATH_WITHHELD",
+      "rawSha256": "3ecfc7d01c6ce59dd6097bdad8308a5af9f6e453f5e1796c97cb8c6e7db39ac7",
+      "rawBytes": 37374,
+      "rawLfLines": 557,
+      "sanitizedOutput": "02-acceptance-reactor-test-compile.sanitized.log",
+      "sanitizedSha256": "f99649fff44d5d390fc124d00d9247b8fa1166048ff486deab8230857510b759",
+      "sanitizedBytes": 35385,
+      "sanitizedLfLines": 558,
+      "byteIdentical": false,
+      "replacementCounts": {
+        "invalidUtf8Replacement": 0,
+        "ansiSequence": 0,
+        "carriageReturn": 1,
+        "projectRoot": 56,
+        "userHome": 1,
+        "temporaryRoot": 0,
+        "horizontalTab": 0
+      }
+    }
+  ],
+  "rules": {
+    "privateAbsolutePath": 0,
+    "jdbcUrl": 0,
+    "authorizationValue": 0,
+    "credentialAssignment": 0,
+    "phcValue": 0,
+    "privateKey": 0,
+    "ansiControl": 0,
+    "carriageReturn": 0,
+    "horizontalTab": 0,
+    "nul": 0,
+    "invalidUtf8": 0,
+    "trailingWhitespaceLine": 0
+  },
+  "transformationsAppliedToNewCaptures": [
+    "decode UTF-8 with replacement if required",
+    "remove ANSI control sequences",
+    "normalize line endings to LF",
+    "replace project-root, user-home, and temporary-root absolute path prefixes with stable tokens",
+    "expand horizontal tabs deterministically to spaces",
+    "remove trailing horizontal whitespace",
+    "canonicalize one terminal LF"
+  ],
+  "notes": [
+    "Original raw hashes are provenance only; raw captures are not repository payloads.",
+    "Sanitized hashes describe repository copies and do not claim raw byte identity.",
+    "The REQ-REPO-015 source manifest and chronology remain immutable and hash-identical."
+  ]
+}
