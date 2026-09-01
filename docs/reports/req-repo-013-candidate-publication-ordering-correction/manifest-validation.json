@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "requirementId": "REQ-REPO-013",
+  "slice": "candidate-publication-ordering-correction-1",
+  "classification": "TEST_ORACLE_PUBLICATION_ORDERING_CORRECTION",
+  "result": "PASS",
+  "manifestSha256": "2f19bab9ac105555041f6cdcee397e1373856d2e1d92b8334af920e193f5101c",
+  "payloadEntries": 10,
+  "baseCommit": "b107f5dfcd1cf816e620fc99e3f844f99f5adda5",
+  "baseTree": "0702d53793d1f3dbd6d82991ff317e9519ee9155",
+  "postEditHarnessSha256": "8ee85974a1af180835e9b3ef5003358e9040d5b91f65bb33f6300de344497fcd",
+  "checks": {
+    "payloadIntegrity": "PASS",
+    "sourceAndDiffBoundary": "PASS",
+    "redAndGreenEvidence": "PASS",
+    "sanitization": "PASS",
+    "writeScope": "PASS",
+    "datasetBoundary": "PASS"
+  },
+  "findingCount": 0,
+  "findings": []
+}

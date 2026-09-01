@@ -1,0 +1,17 @@
+diff --git a/acceptance-tests/src/test/java/works/magrathea/git/reqrepo013/acceptance/SecondAuthorizationRevocationReconciliationHarness.java b/acceptance-tests/src/test/java/works/magrathea/git/reqrepo013/acceptance/SecondAuthorizationRevocationReconciliationHarness.java
+index 8e741ebca979a0c5eb0ee73b9d9f55286ec98605..3e570187b60c303996a043b6dfde41dd6169bd84 100644
+--- a/acceptance-tests/src/test/java/works/magrathea/git/reqrepo013/acceptance/SecondAuthorizationRevocationReconciliationHarness.java
++++ b/acceptance-tests/src/test/java/works/magrathea/git/reqrepo013/acceptance/SecondAuthorizationRevocationReconciliationHarness.java
+@@ -2552,11 +2552,11 @@ final class SecondAuthorizationRevocationReconciliationHarness implements AutoCl
+                 return source
+                         .doOnSubscribe(ignored -> realDiscoverySubscriptions.incrementAndGet())
+                         .doOnNext(candidate -> {
+-                            cycle.candidates.incrementAndGet();
+                             cycle.candidateThread = Thread.currentThread().getName();
+                             cycle.candidateKeys.add(captureCandidate(candidate));
+                             pendingCompletionCycles.add(number);
+                             cycle.add(Event.CANDIDATE_EMITTED);
++                            cycle.candidates.incrementAndGet();
+                         });
+             });
+         }

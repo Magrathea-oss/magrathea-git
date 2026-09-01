@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "requirementId": "REQ-REPO-013",
+  "slice": "candidate-publication-ordering-correction-1",
+  "recordedAtUtc": "2026-09-01T10:31:44Z",
+  "result": "PRESERVED",
+  "classification": "TEST_ORACLE_CONCURRENCY_PUBLICATION_RACE",
+  "productBehaviorRed": false,
+  "productBehaviorChangeAuthorized": false,
+  "admissionBoundary": {
+    "commit": "b107f5dfcd1cf816e620fc99e3f844f99f5adda5",
+    "tree": "0702d53793d1f3dbd6d82991ff317e9519ee9155",
+    "clean": true,
+    "targetReportDirectoryAbsent": true,
+    "harnessPath": "acceptance-tests/src/test/java/works/magrathea/git/reqrepo013/acceptance/SecondAuthorizationRevocationReconciliationHarness.java",
+    "harnessSha256": "5a7871f8327482cd856ba5a8b546527431c6ccbf3325c116d7c9aee6ca19057c",
+    "harnessGitBlob": "8e741ebca979a0c5eb0ee73b9d9f55286ec98605"
+  },
+  "evidence": [
+    {
+      "id": "original-combined-baseline-red",
+      "sourceLocation": "EXTERNAL_EPHEMERAL_CAPTURE_PATH_WITHHELD",
+      "originalSha256": "24b03b39a8cc06c22e266376356fd67bd30cc24a18030254009b6a3154c47941",
+      "originalBytes": 304047,
+      "originalLfLines": 1427,
+      "sanitizedCopy": "00-combined-baseline-red.sanitized.log",
+      "sanitizedSha256": "88bd8bf160b445ed4caac44fe5541b6423d7c2443ed67b422268d6b44b999610",
+      "sanitizedBytes": 302043,
+      "sanitizedLfLines": 1428,
+      "byteIdenticalToOriginal": false,
+      "outcome": "FAIL",
+      "observedFailure": "REQ-REPO-013 asserted that cycle 1 had not freshly emitted only the canonical key",
+      "causalUse": "The combined baseline supplies the pre-correction acceptance failure; it is not a product-behavior RED."
+    },
+    {
+      "id": "deterministic-publication-race-diagnostic",
+      "sourceLocation": "EXTERNAL_EPHEMERAL_DIAGNOSTIC_PATH_WITHHELD",
+      "originalSha256": "6785a63c8e3eaf981f502ced8923c0703fb20eac54ec648355f933dccc2db9f7",
+      "originalBytes": 54175,
+      "originalLfLines": 160,
+      "sanitizedCopy": "01-publication-race-diagnostic.sanitized.log",
+      "sanitizedSha256": "570cc6a6369bd0f30c966f2529c4b6f0e5a6c6d5bd47b4010f11ff65c2974825",
+      "sanitizedBytes": 51638,
+      "sanitizedLfLines": 159,
+      "byteIdenticalToOriginal": false,
+      "outcome": "FAIL",
+      "observedFailure": "A temporary out-of-tree 100 ms widening between candidate-count publication and candidate-key publication reproduced the same REQ-REPO-013 assertion",
+      "causalUse": "The deterministic diagnostic isolates the existing acceptance observer publication race; the widening is not part of the repository correction."
+    }
+  ],
+  "sanitization": {
+    "rawBytesRetainedInRepository": false,
+    "rawCopyClaimed": false,
+    "utf8DecodeErrors": "REPLACED_IF_PRESENT",
+    "transformations": [
+      "normalize line endings to LF",
+      "remove ANSI control sequences",
+      "replace project-root, user-home, temporary-root, and root-home absolute path prefixes with stable tokens",
+      "redact JDBC URLs, authorization values, credential assignments, PHC values, and private-key blocks if present",
+      "expand horizontal tabs deterministically to spaces",
+      "remove trailing horizontal whitespace",
+      "canonicalize one terminal LF"
+    ],
+    "sensitiveContentScan": "PASS"
+  },
+  "causalConclusion": {
+    "status": "ADMITTED_TEST_ORACLE_CORRECTION",
+    "race": "The candidate observer published candidates before candidateThread, candidateKeys, pendingCompletionCycles, and CANDIDATE_EMITTED were fully visible.",
+    "requiredCorrection": "Publish candidateThread, candidateKeys, pendingCompletionCycles, and CANDIDATE_EMITTED before candidates; candidates is the final release publication.",
+    "timeoutsOrAssertionsMayChange": false,
+    "productionOrGherkinMayChange": false
+  },
+  "implementationProvenance": {
+    "implementationPromptVersion": "bdd-java-story-driven-v6",
+    "workflowName": "bdd-java",
+    "toolRegistryStatus": "TOOL_REGISTRY_UNAVAILABLE",
+    "toolRegistryReason": "No tool-registry fingerprint was supplied to this story-driven run.",
+    "captureMode": "UNAVAILABLE",
+    "implementationTraceId": "UNAVAILABLE_STORY_DRIVEN_NO_RAW_EVENT_STREAM",
+    "rawEventStreamLocation": "UNAVAILABLE_STORY_DRIVEN_NO_RAW_EVENT_STREAM",
+    "baseCommit": "b107f5dfcd1cf816e620fc99e3f844f99f5adda5",
+    "baseTree": "0702d53793d1f3dbd6d82991ff317e9519ee9155"
+  },
+  "datasetRecordingRequested": false,
+  "datasetWriterStatus": "NOT_APPLICABLE_STORY_DRIVEN"
+}

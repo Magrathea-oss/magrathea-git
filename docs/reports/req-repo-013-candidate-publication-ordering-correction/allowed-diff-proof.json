@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "requirementId": "REQ-REPO-013",
+  "slice": "candidate-publication-ordering-correction-1",
+  "result": "PASS",
+  "baseCommit": "b107f5dfcd1cf816e620fc99e3f844f99f5adda5",
+  "baseTree": "0702d53793d1f3dbd6d82991ff317e9519ee9155",
+  "allowedImplementationPath": "acceptance-tests/src/test/java/works/magrathea/git/reqrepo013/acceptance/SecondAuthorizationRevocationReconciliationHarness.java",
+  "changedTrackedImplementationPaths": [
+    "acceptance-tests/src/test/java/works/magrathea/git/reqrepo013/acceptance/SecondAuthorizationRevocationReconciliationHarness.java"
+  ],
+  "changedTrackedImplementationPathCount": 1,
+  "insertions": 1,
+  "deletions": 1,
+  "preEditSha256": "5a7871f8327482cd856ba5a8b546527431c6ccbf3325c116d7c9aee6ca19057c",
+  "preEditGitBlob": "8e741ebca979a0c5eb0ee73b9d9f55286ec98605",
+  "postEditSha256": "8ee85974a1af180835e9b3ef5003358e9040d5b91f65bb33f6300de344497fcd",
+  "postEditGitBlob": "3e570187b60c303996a043b6dfde41dd6169bd84",
+  "canonicalPatch": "04-harness-publication-order.patch",
+  "canonicalPatchSha256": "85bc50324673c41b861fb2867d05399c79365e485befe643aba7dddaac7d75bf",
+  "exactCorrection": {
+    "statement": "cycle.candidates.incrementAndGet();",
+    "oldPosition": "before candidateThread, candidateKeys, pendingCompletionCycles, and CANDIDATE_EMITTED publication",
+    "newPosition": "after candidateThread, candidateKeys, pendingCompletionCycles, and CANDIDATE_EMITTED publication",
+    "finalReleasePublication": true
+  },
+  "forbiddenChanges": {
+    "sleepAdded": false,
+    "timeoutChanged": false,
+    "freshnessAssertionChanged": false,
+    "cardinalityAssertionChanged": false,
+    "gherkinChanged": false,
+    "productionChanged": false,
+    "pomChanged": false,
+    "schemaOrConfigurationChanged": false,
+    "otherHarnessChanged": false
+  },
+  "featureBoundary": {
+    "path": "src/test/resources/features/repository-creation-and-browsing.feature",
+    "sha256BeforeAndAfter": "47e2028faf978038294bafd2b0e71e77a63f93826900f12fa6fde06c8ad4dea6",
+    "declaredStatus": "implemented-and-validated",
+    "modified": false
+  }
+}
