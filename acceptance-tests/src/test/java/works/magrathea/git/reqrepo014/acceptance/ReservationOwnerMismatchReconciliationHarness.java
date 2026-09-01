@@ -137,15 +137,17 @@ final class ReservationOwnerMismatchReconciliationHarness implements AutoCloseab
             "4d5f102e6b810895b12f0b6049234176e0c92672a1b39411c3b41bf5123108c2";
     private static final String INITIAL_FEATURE_SHA256 =
             "adcd243c3333453c7e928139c1e258073b8327dc7c4c6705da5d5da34bb7d3de";
-    private static final String INITIAL_SCENARIO_BLOCK_SHA256 =
+    private static final String HISTORICAL_SCENARIO_BLOCK_SHA256 =
             "4d0e33effd5ea8514eec25da464d2b2a21f773b11f938b6bdbd0a9a0e2f0f5eb";
+    private static final String AUTHORIZED_FUTURE_SCENARIO_BLOCK_SHA256 =
+            "7c8ec70286511d3fe0ea401b919a01c54c20cc91f300ce514a7cc3fcf43a959d";
     private static final String REQUIREMENT_TAG = "@REQ-REPO-014";
-    private static final String INITIAL_REQUIREMENT_TAG_LINE =
+    private static final String HISTORICAL_REQUIREMENT_TAG_LINE =
             "  @REQ-REPO-014 @functional-requirement @non-functional-requirement "
                     + "@not-implemented\n";
-    private static final String PROMOTED_REQUIREMENT_TAG_LINE =
-            INITIAL_REQUIREMENT_TAG_LINE.replace(
-                    "@not-implemented", "@implemented-and-validated");
+    private static final String AUTHORIZED_FUTURE_REQUIREMENT_TAG_LINE =
+            "  @REQ-REPO-014 @functional-requirement @non-functional-requirement "
+                    + "@implemented-and-validated\n";
     private static final String DISCOVERY_PORT_CLASS =
             "works.magrathea.git.namespace.catalog.repository.application."
                     + "PendingOnlineVanillaRepositoryReconciliationPort";
@@ -1187,12 +1189,12 @@ final class ReservationOwnerMismatchReconciliationHarness implements AutoCloseab
         require(BASELINE_SHA256.equals(sha256(baseline)),
                 "The immutable REQ-REPO-014 baseline changed");
         String scenarioBlock = extractRequirementScenarioBlock(feature);
-        require(isCanonicalScenarioBlock(scenarioBlock),
-                "The dynamic REQ-REPO-014 status/hash pair or 64-step block changed");
-        if (scenarioBlock.startsWith(INITIAL_REQUIREMENT_TAG_LINE)) {
+        require(isAuthorizedScenarioBlock(scenarioBlock),
+                "The closed REQ-REPO-014 status/content/hash gate or 64-step block changed");
+        if (scenarioBlock.startsWith(HISTORICAL_REQUIREMENT_TAG_LINE)) {
             require(INITIAL_FEATURE_SHA256.equals(
                             sha256(feature.getBytes(StandardCharsets.UTF_8))),
-                    "The initial fully bound feature boundary changed");
+                    "The historical fully bound feature boundary changed");
         }
         requireScopedBlockExtractionChecks(feature, scenarioBlock);
     }
@@ -2221,65 +2223,99 @@ final class ReservationOwnerMismatchReconciliationHarness implements AutoCloseab
         require(tagLineEnd >= 0,
                 "The canonical REQ-REPO-014 tag line has no content boundary");
         String currentTagLine = scenarioBlock.substring(0, tagLineEnd + 1);
-        String alternateTagLine = INITIAL_REQUIREMENT_TAG_LINE.equals(currentTagLine)
-                ? PROMOTED_REQUIREMENT_TAG_LINE
-                : INITIAL_REQUIREMENT_TAG_LINE;
-        String alternateStatus = replaceExactlyOnce(
-                feature, currentTagLine, alternateTagLine);
-        require(canonicalRequirementBlockAccepted(alternateStatus),
-                "The authorized dynamic REQ-REPO-014 status transition was rejected");
+        String scenarioContent = scenarioBlock.substring(tagLineEnd + 1);
+        String historicalScenarioBlock =
+                HISTORICAL_REQUIREMENT_TAG_LINE + scenarioContent;
+        String authorizedFutureScenarioBlock =
+                AUTHORIZED_FUTURE_REQUIREMENT_TAG_LINE + scenarioContent;
+        require(isAuthorizedScenarioBlock(historicalScenarioBlock)
+                        && isAuthorizedScenarioBlock(authorizedFutureScenarioBlock)
+                        && historicalScenarioBlock
+                                .substring(HISTORICAL_REQUIREMENT_TAG_LINE.length())
+                                .equals(authorizedFutureScenarioBlock.substring(
+                                        AUTHORIZED_FUTURE_REQUIREMENT_TAG_LINE.length())),
+                "The authorized REQ-REPO-014 variants changed bytes beyond the status tag");
+        require(!isAuthorizedScenarioStatusHashPair(
+                                HISTORICAL_REQUIREMENT_TAG_LINE,
+                                AUTHORIZED_FUTURE_SCENARIO_BLOCK_SHA256)
+                        && !isAuthorizedScenarioStatusHashPair(
+                                AUTHORIZED_FUTURE_REQUIREMENT_TAG_LINE,
+                                HISTORICAL_SCENARIO_BLOCK_SHA256),
+                "A mismatched REQ-REPO-014 status/hash pair was accepted");
 
         String insertedInside = feature.substring(0, blockStart + scenarioBlock.length() - 1)
                 + "    And in-memory inserted content\n"
                 + feature.substring(blockStart + scenarioBlock.length() - 1);
-        require(!canonicalRequirementBlockAccepted(insertedInside),
+        require(!authorizedRequirementBlockAccepted(insertedInside),
                 "Inserted in-memory REQ-REPO-014 content was accepted");
 
         String unauthorizedStatus = replaceExactlyOnce(
                 feature,
                 currentTagLine,
                 currentTagLine.replace(
-                        INITIAL_REQUIREMENT_TAG_LINE.equals(currentTagLine)
+                        HISTORICAL_REQUIREMENT_TAG_LINE.equals(currentTagLine)
                                 ? "@not-implemented"
                                 : "@implemented-and-validated",
                         "@partial"));
-        require(!canonicalRequirementBlockAccepted(unauthorizedStatus),
+        require(!authorizedRequirementBlockAccepted(unauthorizedStatus),
                 "An unauthorized in-memory REQ-REPO-014 status was accepted");
 
         String duplicated = feature.substring(0, blockStart)
                 + currentTagLine
                 + feature.substring(blockStart);
-        require(!canonicalRequirementBlockAccepted(duplicated),
+        require(!authorizedRequirementBlockAccepted(duplicated),
                 "Duplicate in-memory REQ-REPO-014 tag lines were accepted");
 
         String changedContent = feature.substring(0, blockStart + scenarioBlock.length() - 1)
                 + "# changed scoped byte\n"
                 + feature.substring(blockStart + scenarioBlock.length() - 1);
-        require(!canonicalRequirementBlockAccepted(changedContent),
+        require(!authorizedRequirementBlockAccepted(changedContent),
                 "A changed in-memory REQ-REPO-014 status/hash pair was accepted");
 
         String targetAtEndOfFile = feature.substring(
                 0, blockStart + scenarioBlock.length());
-        require(canonicalRequirementBlockAccepted(targetAtEndOfFile),
+        require(authorizedRequirementBlockAccepted(targetAtEndOfFile),
                 "A valid in-memory REQ-REPO-014 block at EOF was rejected");
 
+        String nextRequirementTagLine =
+                "  @REQ-IN-MEMORY-BOUNDARY @functional-requirement @not-implemented\n";
         String withNextBoundary = targetAtEndOfFile
-                + "  @REQ-IN-MEMORY-BOUNDARY @functional-requirement @not-implemented\n"
+                + nextRequirementTagLine
                 + "  Scenario: Outside scoped content\n"
                 + "    Given unrelated in-memory content\n";
-        require(scenarioBlock.equals(extractRequirementScenarioBlock(withNextBoundary)),
+        require(authorizedRequirementBlockAccepted(withNextBoundary)
+                        && scenarioBlock.equals(
+                                extractRequirementScenarioBlock(withNextBoundary)),
                 "A valid next requirement boundary changed the scoped block");
 
-        String outsideChanges = "# unrelated in-memory prefix change\n" + withNextBoundary;
+        String malformedBoundary = replaceExactlyOnce(
+                withNextBoundary,
+                nextRequirementTagLine,
+                nextRequirementTagLine.substring(0, nextRequirementTagLine.length() - 1)
+                        + " malformed-boundary\n");
+        require(!authorizedRequirementBlockAccepted(malformedBoundary),
+                "A malformed in-memory next requirement boundary was accepted");
+
+        String absentBoundary = replaceExactlyOnce(
+                withNextBoundary, nextRequirementTagLine, "");
+        require(!authorizedRequirementBlockAccepted(absentBoundary),
+                "An absent in-memory next boundary before trailing content was accepted");
+
+        String outsideChanges = "# unrelated in-memory prefix change\n"
+                + withNextBoundary.replace(
+                        "    Given unrelated in-memory content\n",
+                        "    Given changed unrelated in-memory content\n"
+                                + "    And another unrelated in-memory step\n")
+                + "# unrelated in-memory suffix change\n";
         String blockAfterOutsideChanges = extractRequirementScenarioBlock(outsideChanges);
         require(scenarioBlock.equals(blockAfterOutsideChanges)
-                        && isCanonicalScenarioBlock(blockAfterOutsideChanges),
+                        && isAuthorizedScenarioBlock(blockAfterOutsideChanges),
                 "Changes outside REQ-REPO-014 affected its scoped block or hash");
     }
 
-    private static boolean canonicalRequirementBlockAccepted(String feature) {
+    private static boolean authorizedRequirementBlockAccepted(String feature) {
         String scenarioBlock = tryExtractRequirementScenarioBlock(feature);
-        return scenarioBlock != null && isCanonicalScenarioBlock(scenarioBlock);
+        return scenarioBlock != null && isAuthorizedScenarioBlock(scenarioBlock);
     }
 
     private static String extractRequirementScenarioBlock(String feature) {
@@ -2337,7 +2373,7 @@ final class ReservationOwnerMismatchReconciliationHarness implements AutoCloseab
                 + source.substring(first + expected.length());
     }
 
-    static boolean isCanonicalScenarioBlock(String scenarioBlock) {
+    static boolean isAuthorizedScenarioBlock(String scenarioBlock) {
         if (scenarioBlock == null) {
             return false;
         }
@@ -2346,15 +2382,20 @@ final class ReservationOwnerMismatchReconciliationHarness implements AutoCloseab
             return false;
         }
         String requirementTagLine = scenarioBlock.substring(0, tagLineEnd + 1);
-        if (!INITIAL_REQUIREMENT_TAG_LINE.equals(requirementTagLine)
-                && !PROMOTED_REQUIREMENT_TAG_LINE.equals(requirementTagLine)) {
-            return false;
-        }
-        String normalized = INITIAL_REQUIREMENT_TAG_LINE
-                + scenarioBlock.substring(tagLineEnd + 1);
-        return INITIAL_SCENARIO_BLOCK_SHA256.equals(
-                        sha256(normalized.getBytes(StandardCharsets.UTF_8)))
+        String scenarioBlockSha256 =
+                sha256(scenarioBlock.getBytes(StandardCharsets.UTF_8));
+        return isAuthorizedScenarioStatusHashPair(
+                        requirementTagLine, scenarioBlockSha256)
                 && countSourceSteps(scenarioBlock) == 64;
+    }
+
+    static boolean isAuthorizedScenarioStatusHashPair(
+            String requirementTagLine, String scenarioBlockSha256) {
+        return (HISTORICAL_REQUIREMENT_TAG_LINE.equals(requirementTagLine)
+                        && HISTORICAL_SCENARIO_BLOCK_SHA256.equals(scenarioBlockSha256))
+                || (AUTHORIZED_FUTURE_REQUIREMENT_TAG_LINE.equals(requirementTagLine)
+                        && AUTHORIZED_FUTURE_SCENARIO_BLOCK_SHA256.equals(
+                                scenarioBlockSha256));
     }
 
     private static long countSourceSteps(String block) {
