@@ -1,0 +1,263 @@
+{
+  "schemaVersion": 1,
+  "slice": "recovery-parent-baseline-publication-ordering-corrections",
+  "classification": "REPOSITORY_ACCEPTANCE_PUBLICATION_ORDERING_CORRECTION_VALIDATION",
+  "result": "PASS",
+  "behaviorTestClassification": "STORY_BDD_CUCUMBER",
+  "requirementIds": [
+    "REQ-REPO-005",
+    "REQ-REPO-010",
+    "REQ-REPO-012",
+    "REQ-REPO-013",
+    "REQ-REPO-014",
+    "REQ-SQLITE-010",
+    "REQ-SQLITE-011",
+    "REQ-SQLITE-013"
+  ],
+  "requirementStatusAtValidation": "implemented-and-validated",
+  "sourceBoundary": {
+    "admissionCommit": "30027a182aca63be0aacf9a3476aca5891a0c8e3",
+    "admissionTree": "8be3ca35316afc84104e61f427e0b15bf486f0d3",
+    "cleanBeforeMandatedRuns": true,
+    "cleanAfterMandatedRuns": true,
+    "targetEvidenceDirectoryPreEditState": "ABSENT",
+    "allowedDiffBaseCommit": "b107f5dfcd1cf816e620fc99e3f844f99f5adda5",
+    "allowedDiffBaseTree": "0702d53793d1f3dbd6d82991ff317e9519ee9155"
+  },
+  "architectureAdmission": {
+    "owningBoundedContext": "namespace catalog with dependent repository acceptance boundaries",
+    "changeType": "evidence-only validation",
+    "newDomainBehavior": false,
+    "missingDomainBehavior": false,
+    "applicationOrProductionPortChanged": false,
+    "inboundOrOutboundAdapterChanged": false,
+    "durableBoundaryChanged": false,
+    "reactiveProductionChainChanged": false,
+    "serializationSiteIntroduced": false
+  },
+  "priorImmutableEvidence": [
+    {
+      "requirementId": "REQ-REPO-013",
+      "directory": "docs/reports/req-repo-013-candidate-publication-ordering-correction",
+      "manifestSha256": "2f19bab9ac105555041f6cdcee397e1373856d2e1d92b8334af920e193f5101c",
+      "manifestValidationSha256": "b431802ad8d93142cd2a2ec93f0b6fdd0eeba1be26adf8740180db6bb2c6c943",
+      "filesRead": 12,
+      "payloadEntriesVerified": 10,
+      "payloadBytesVerified": 518777,
+      "integrity": "PASS",
+      "focusedCorrectionEvidence": {
+        "command": "./mvnw -B -ntp -pl acceptance-tests -am -Dtest=ReqRepo013AcceptanceTest -Dsurefire.failIfNoSpecifiedTests=false test",
+        "executionCountAfterCorrection": 1,
+        "retryCount": 0,
+        "result": "PASS",
+        "scenariosPassed": 1,
+        "stepsPassed": 60,
+        "rawEphemeralCaptureSha256": "f940ec016cec231113f069a21baf1376050297ea0edc70701b834d70d3c18863"
+      }
+    },
+    {
+      "requirementId": "REQ-REPO-010",
+      "directory": "docs/reports/req-repo-010-cycle-start-publication-ordering-correction",
+      "manifestSha256": "e7145de0b0bc31c518a464fe664770f41d7cdf91da5f943356bbc29628d19fbb",
+      "manifestValidationSha256": "5a9fae0fd213cb91b27a0a0b3578a53bd99b78a473adbc31da42599d086605d6",
+      "filesRead": 13,
+      "payloadEntriesVerified": 11,
+      "payloadBytesVerified": 780467,
+      "integrity": "PASS",
+      "focusedCorrectionEvidence": {
+        "command": "./mvnw -B -ntp -pl acceptance-tests -am -Dtest=ReqRepo010AcceptanceTest -Dsurefire.failIfNoSpecifiedTests=false test",
+        "executionCountAfterCorrection": 1,
+        "retryCount": 0,
+        "result": "PASS",
+        "scenariosPassed": 1,
+        "stepsPassed": 56,
+        "rawEphemeralCaptureSha256": "f74fc155432cdee1fcfc03e4890ccd774bc6ffb9aa484116d8584110ae50e007"
+      }
+    }
+  ],
+  "causalClassification": {
+    "originalFailures": "DETERMINISTIC_ACCEPTANCE_PUBLICATION_RACES",
+    "originalFailuresWereProductionReds": false,
+    "productBehaviorChangeClaimed": false,
+    "reqRepo013Cause": "The acceptance observer published the candidate count before the candidate key and associated observations.",
+    "reqRepo010Cause": "The acceptance observer published cycle start before the delegated real-source subscription count.",
+    "focusedCorrectionsAlreadyPassedOnce": true,
+    "adversarialOutOfTreeRun": {
+      "rawEphemeralCaptureSha256": "45360ef8e8c57c1d9218881e6ef747643313366754a21975296a84ad5e93aaa6",
+      "sanitizedEvidenceSha256": "fc727a173f96ecc570199f2c47b61316f3bf1dcf3b620da24ba0206f6e772d61",
+      "runnerInvocations": 8,
+      "runnerInvocationsPassed": 8,
+      "diagnosticOnly": true,
+      "repositoryEvidence": false
+    },
+    "currentMandatedRuns": {
+      "repositoryEvidence": true,
+      "outOfTree": false,
+      "sourceRevisionPinned": true
+    }
+  },
+  "verificationRuns": [
+    {
+      "sequence": 1,
+      "id": "canonical-eight-runner-baseline",
+      "command": "./mvnw -B -ntp -pl acceptance-tests -am -Dstyle.color=never -Dtest=ReqRepo005AcceptanceTest,ReqRepo010AcceptanceTest,ReqRepo012AcceptanceTest,ReqRepo013AcceptanceTest,ReqRepo014AcceptanceTest,ReqSqlite010AcceptanceTest,ReqSqlite011AcceptanceTest,ReqSqlite013AcceptanceTest -Dsurefire.failIfNoSpecifiedTests=false test",
+      "executionCount": 1,
+      "retryCount": 0,
+      "startedAtUtc": "2026-09-01T11:09:09Z",
+      "finishedAtUtc": "2026-09-01T11:10:13Z",
+      "exitCode": 0,
+      "result": "PASS",
+      "rawEphemeralCaptureSha256": "28a7c37cd46ab0214d026b5bc72c0a7cbaab1f0e2fd2babfa7d6cf813bc21ca9",
+      "rawEphemeralCaptureBytes": 300441,
+      "rawEphemeralCaptureLfLines": 1392,
+      "rawEphemeralCaptureRetainedInRepository": false,
+      "sanitizedLog": "00-canonical-eight-runner.repository-evidence.sanitized.log",
+      "sanitizedLogSha256": "7d8e03ff953d842cfd9dd43106c96e664421be9c3d4592958abe175f6cc936a3",
+      "runnerResults": [
+        {"runner": "ReqRepo005AcceptanceTest", "scenariosPassed": 1, "stepsPassed": 24},
+        {"runner": "ReqRepo010AcceptanceTest", "scenariosPassed": 1, "stepsPassed": 56},
+        {"runner": "ReqRepo012AcceptanceTest", "scenariosPassed": 1, "stepsPassed": 50},
+        {"runner": "ReqRepo013AcceptanceTest", "scenariosPassed": 1, "stepsPassed": 60},
+        {"runner": "ReqRepo014AcceptanceTest", "scenariosPassed": 1, "stepsPassed": 65},
+        {"runner": "ReqSqlite010AcceptanceTest", "scenariosPassed": 1, "stepsPassed": 16},
+        {"runner": "ReqSqlite011AcceptanceTest", "scenariosPassed": 1, "stepsPassed": 26},
+        {"runner": "ReqSqlite013AcceptanceTest", "scenariosPassed": 1, "stepsPassed": 61}
+      ],
+      "totals": {
+        "runnerInvocations": 8,
+        "cucumberScenarios": 8,
+        "cucumberScenariosPassed": 8,
+        "cucumberSteps": 358,
+        "cucumberStepsPassed": 358,
+        "surefireDiscoveredTests": 1128,
+        "surefireFailures": 0,
+        "surefireErrors": 0,
+        "surefireSkippedTests": 1120,
+        "surefireExecutedTests": 8,
+        "reactorProjects": 26,
+        "reactorProjectsSuccessful": 26
+      }
+    },
+    {
+      "sequence": 2,
+      "id": "full-reactor",
+      "command": "./mvnw -B -ntp -Dstyle.color=never test",
+      "executionCount": 1,
+      "retryCount": 0,
+      "startedAtUtc": "2026-09-01T11:10:28Z",
+      "finishedAtUtc": "2026-09-01T11:12:51Z",
+      "exitCode": 0,
+      "result": "PASS",
+      "rawEphemeralCaptureSha256": "48113ce49dbaaeeb1a62a660e7ef2c1a2357aa8481f40f91367b9db61876868b",
+      "rawEphemeralCaptureBytes": 1063880,
+      "rawEphemeralCaptureLfLines": 5082,
+      "rawEphemeralCaptureRetainedInRepository": false,
+      "sanitizedLog": "01-full-reactor.repository-evidence.sanitized.log",
+      "sanitizedLogSha256": "1956ea58284d99daabe2a247deb70a00793f38945c5d5eacf2ee9a459d137ce8",
+      "totals": {
+        "cucumberRunnerSummaryBlocks": 118,
+        "cucumberNonEmptyRunnerSummaryBlocks": 117,
+        "cucumberEmptyRunnerSummaryBlocks": 1,
+        "cucumberScenarios": 177,
+        "cucumberScenariosPassed": 177,
+        "cucumberSteps": 2490,
+        "cucumberStepsPassed": 2490,
+        "acceptanceSurefireDiscoveredTests": 16502,
+        "acceptanceSurefireFailures": 0,
+        "acceptanceSurefireErrors": 0,
+        "acceptanceSurefireSkippedTests": 16325,
+        "acceptanceSurefireExecutedTests": 177,
+        "javaspecSpecificationClasses": 41,
+        "javaspecExamples": 179,
+        "javaspecExamplesPassed": 179,
+        "reactorProjects": 26,
+        "reactorProjectsSuccessful": 26
+      },
+      "javaspecModules": [
+        {"module": "identity-access-domain", "specifications": 4, "examplesPassed": 6},
+        {"module": "namespace-catalog-domain", "specifications": 9, "examplesPassed": 23},
+        {"module": "repository-governance-domain", "specifications": 22, "examplesPassed": 113},
+        {"module": "repository-governance-reactive-application", "specifications": 1, "examplesPassed": 7},
+        {"module": "repository-governance-reactive-infrastructure", "specifications": 1, "examplesPassed": 3},
+        {"module": "code-review-domain", "specifications": 4, "examplesPassed": 27}
+      ]
+    }
+  ],
+  "verificationCommands": [
+    {
+      "command": "./mvnw -B -ntp -pl acceptance-tests -am -Dstyle.color=never -Dtest=ReqRepo005AcceptanceTest,ReqRepo010AcceptanceTest,ReqRepo012AcceptanceTest,ReqRepo013AcceptanceTest,ReqRepo014AcceptanceTest,ReqSqlite010AcceptanceTest,ReqSqlite011AcceptanceTest,ReqSqlite013AcceptanceTest -Dsurefire.failIfNoSpecifiedTests=false test",
+      "runs": 1,
+      "retries": 0,
+      "result": "PASS"
+    },
+    {
+      "command": "./mvnw -B -ntp -Dstyle.color=never test",
+      "runs": 1,
+      "retries": 0,
+      "result": "PASS"
+    },
+    {
+      "command": "python3 docs/reports/recovery-parent-baseline-publication-ordering-corrections/validate-manifest.py",
+      "runs": 1,
+      "result": "PENDING_AT_RECEIPT_CREATION"
+    }
+  ],
+  "scopeBoundary": {
+    "productionChangedByThisValidation": false,
+    "gherkinChangedByThisValidation": false,
+    "pomChangedByThisValidation": false,
+    "schemaOrConfigurationChangedByThisValidation": false,
+    "acceptanceSourceChangedByThisValidation": false,
+    "priorEvidenceBundlesChangedByThisValidation": false,
+    "newEvidenceDirectoryOnly": true,
+    "timeoutsOrAssertionsChangedByThisValidation": false,
+    "retriesPerformed": false
+  },
+  "remainingRisks": [
+    {
+      "requirementId": "REQ-REPO-012",
+      "classification": "LATENT_ACCEPTANCE_OBSERVER_PUBLICATION_ORDERING_PATTERN",
+      "path": "acceptance-tests/src/test/java/works/magrathea/git/reqrepo012/acceptance/CurrentGrantRevocationReconciliationHarness.java",
+      "observation": "The candidate count is published before the candidate key, while cycle-one discovery waits on the count before asserting the key list.",
+      "observedFailureInThisValidation": false,
+      "correctedByThisValidation": false
+    },
+    {
+      "requirementId": "REQ-REPO-014",
+      "classification": "LATENT_ACCEPTANCE_OBSERVER_PUBLICATION_ORDERING_PATTERN",
+      "path": "acceptance-tests/src/test/java/works/magrathea/git/reqrepo014/acceptance/ReservationOwnerMismatchReconciliationHarness.java",
+      "observation": "The candidate count is published before the candidate key, while cycle-one discovery waits on the count before asserting the key list.",
+      "observedFailureInThisValidation": false,
+      "correctedByThisValidation": false
+    },
+    {
+      "classification": "SINGLE_RUN_EVIDENCE_BOUNDARY",
+      "observation": "The mandated canonical and full-reactor commands each ran exactly once; this evidence is not repeated stress or probabilistic flake-exclusion evidence."
+    }
+  ],
+  "filesChanged": [
+    "docs/reports/recovery-parent-baseline-publication-ordering-corrections/00-canonical-eight-runner.repository-evidence.sanitized.log",
+    "docs/reports/recovery-parent-baseline-publication-ordering-corrections/01-full-reactor.repository-evidence.sanitized.log",
+    "docs/reports/recovery-parent-baseline-publication-ordering-corrections/allowed-diff-proof.json",
+    "docs/reports/recovery-parent-baseline-publication-ordering-corrections/manifest-validation.json",
+    "docs/reports/recovery-parent-baseline-publication-ordering-corrections/manifest.json",
+    "docs/reports/recovery-parent-baseline-publication-ordering-corrections/sanitization-report.json",
+    "docs/reports/recovery-parent-baseline-publication-ordering-corrections/validate-manifest.py",
+    "docs/reports/recovery-parent-baseline-publication-ordering-corrections/verification-receipt.json"
+  ],
+  "implementationProvenance": {
+    "implementationPromptVersion": "bdd-java-story-driven-v6",
+    "workflowName": "bdd-java",
+    "toolRegistryStatus": "TOOL_REGISTRY_UNAVAILABLE",
+    "toolRegistryReason": "No tool-registry fingerprint was supplied to this story-driven run.",
+    "captureMode": "UNAVAILABLE",
+    "implementationTraceId": "UNAVAILABLE_STORY_DRIVEN_NO_RAW_EVENT_STREAM",
+    "rawEventStreamLocation": "UNAVAILABLE_STORY_DRIVEN_NO_RAW_EVENT_STREAM",
+    "baseCommit": "30027a182aca63be0aacf9a3476aca5891a0c8e3",
+    "baseTree": "8be3ca35316afc84104e61f427e0b15bf486f0d3",
+    "finalCommit": "RECORDED_BY_POST_COMMIT_HANDOFF",
+    "finalTree": "RECORDED_BY_POST_COMMIT_HANDOFF"
+  },
+  "datasetRecordingRequested": false,
+  "datasetWriterStatus": "NOT_APPLICABLE_STORY_DRIVEN"
+}

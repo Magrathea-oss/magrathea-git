@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "slice": "recovery-parent-baseline-publication-ordering-corrections",
+  "classification": "REPOSITORY_ACCEPTANCE_PUBLICATION_ORDERING_CORRECTION_VALIDATION",
+  "result": "PASS",
+  "baseCommit": "b107f5dfcd1cf816e620fc99e3f844f99f5adda5",
+  "baseTree": "0702d53793d1f3dbd6d82991ff317e9519ee9155",
+  "validatedSourceCommit": "30027a182aca63be0aacf9a3476aca5891a0c8e3",
+  "validatedSourceTree": "8be3ca35316afc84104e61f427e0b15bf486f0d3",
+  "canonicalRawSha256": "28a7c37cd46ab0214d026b5bc72c0a7cbaab1f0e2fd2babfa7d6cf813bc21ca9",
+  "fullReactorRawSha256": "48113ce49dbaaeeb1a62a660e7ef2c1a2357aa8481f40f91367b9db61876868b",
+  "verificationReceiptSha256": "8111f02a45b9fe001702208e282e7ab258baddcf52dac6c97443df7c59e00acb",
+  "allowedDiffProofSha256": "2d3f0b340133ae08899cef06f772ef1e65cc8b79a43fb1f297adab1136d51ead",
+  "sanitizationReportSha256": "78e987fae599a2696a86c4b4379a370e4cfcba622079fc1c3a01a2765aeb8eba",
+  "excludedSelfReferentialFiles": [
+    "manifest.json",
+    "manifest-validation.json"
+  ],
+  "entries": [
+    {
+      "path": "00-canonical-eight-runner.repository-evidence.sanitized.log",
+      "sha256": "7d8e03ff953d842cfd9dd43106c96e664421be9c3d4592958abe175f6cc936a3",
+      "bytes": 298420,
+      "lfLines": 1393
+    },
+    {
+      "path": "01-full-reactor.repository-evidence.sanitized.log",
+      "sha256": "1956ea58284d99daabe2a247deb70a00793f38945c5d5eacf2ee9a459d137ce8",
+      "bytes": 1061832,
+      "lfLines": 5083
+    },
+    {
+      "path": "allowed-diff-proof.json",
+      "sha256": "2d3f0b340133ae08899cef06f772ef1e65cc8b79a43fb1f297adab1136d51ead",
+      "bytes": 5305,
+      "lfLines": 113
+    },
+    {
+      "path": "sanitization-report.json",
+      "sha256": "78e987fae599a2696a86c4b4379a370e4cfcba622079fc1c3a01a2765aeb8eba",
+      "bytes": 3859,
+      "lfLines": 115
+    },
+    {
+      "path": "validate-manifest.py",
+      "sha256": "74ade05b6d0590ac90d3305c899338f516cad82aae3cf90c259a363141bfbb3b",
+      "bytes": 31820,
+      "lfLines": 684
+    },
+    {
+      "path": "verification-receipt.json",
+      "sha256": "8111f02a45b9fe001702208e282e7ab258baddcf52dac6c97443df7c59e00acb",
+      "bytes": 12798,
+      "lfLines": 263
+    }
+  ],
+  "datasetRecordingRequested": false,
+  "datasetWriterStatus": "NOT_APPLICABLE_STORY_DRIVEN"
+}
