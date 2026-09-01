@@ -1,0 +1,24 @@
+diff --git a/acceptance-tests/src/test/java/works/magrathea/git/reqrepo010/acceptance/ScheduledVanillaRepositoryReconciliationHarness.java b/acceptance-tests/src/test/java/works/magrathea/git/reqrepo010/acceptance/ScheduledVanillaRepositoryReconciliationHarness.java
+index aba4cee8f5cd616a1566c6d0e6487967e9253f40..be30d5f77d96695b48b3686db2728fb1a44c671a 100644
+--- a/acceptance-tests/src/test/java/works/magrathea/git/reqrepo010/acceptance/ScheduledVanillaRepositoryReconciliationHarness.java
++++ b/acceptance-tests/src/test/java/works/magrathea/git/reqrepo010/acceptance/ScheduledVanillaRepositoryReconciliationHarness.java
+@@ -2135,7 +2135,6 @@ final class ScheduledVanillaRepositoryReconciliationHarness implements AutoClose
+                         "A reconciliation cycle number was reused");
+                 discoverySubscriptions.incrementAndGet();
+                 cycle.add(Event.DISCOVERY_STARTED);
+-                cycle.started.countDown();
+                 Mono<Object> source;
+                 try {
+                     @SuppressWarnings("unchecked")
+@@ -2147,7 +2146,10 @@ final class ScheduledVanillaRepositoryReconciliationHarness implements AutoClose
+                     return Mono.error(failure);
+                 }
+                 Mono<Object> delegated = source
+-                        .doOnSubscribe(ignored -> realDiscoverySubscriptions.incrementAndGet())
++                        .doOnSubscribe(ignored -> {
++                            realDiscoverySubscriptions.incrementAndGet();
++                            cycle.started.countDown();
++                        })
+                         .doOnNext(candidate -> {
+                             cycle.candidates.incrementAndGet();
+                             cycle.candidateThread = Thread.currentThread().getName();

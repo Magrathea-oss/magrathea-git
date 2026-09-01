@@ -2135,7 +2135,6 @@ final class ScheduledVanillaRepositoryReconciliationHarness implements AutoClose
                         "A reconciliation cycle number was reused");
                 discoverySubscriptions.incrementAndGet();
                 cycle.add(Event.DISCOVERY_STARTED);
-                cycle.started.countDown();
                 Mono<Object> source;
                 try {
                     @SuppressWarnings("unchecked")
@@ -2147,7 +2146,10 @@ final class ScheduledVanillaRepositoryReconciliationHarness implements AutoClose
                     return Mono.error(failure);
                 }
                 Mono<Object> delegated = source
-                        .doOnSubscribe(ignored -> realDiscoverySubscriptions.incrementAndGet())
+                        .doOnSubscribe(ignored -> {
+                            realDiscoverySubscriptions.incrementAndGet();
+                            cycle.started.countDown();
+                        })
                         .doOnNext(candidate -> {
                             cycle.candidates.incrementAndGet();
                             cycle.candidateThread = Thread.currentThread().getName();

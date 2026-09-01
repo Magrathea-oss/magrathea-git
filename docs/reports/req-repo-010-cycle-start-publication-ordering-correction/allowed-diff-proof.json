@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "requirementId": "REQ-REPO-010",
+  "slice": "cycle-start-publication-ordering-correction-2",
+  "result": "PASS",
+  "baseCommit": "0ecbacde5ea446c3d20b941e617888cd55f9a198",
+  "baseTree": "4a450055ba3e1880968f029e1792a6d815de4174",
+  "allowedImplementationPath": "acceptance-tests/src/test/java/works/magrathea/git/reqrepo010/acceptance/ScheduledVanillaRepositoryReconciliationHarness.java",
+  "changedTrackedImplementationPaths": [
+    "acceptance-tests/src/test/java/works/magrathea/git/reqrepo010/acceptance/ScheduledVanillaRepositoryReconciliationHarness.java"
+  ],
+  "changedTrackedImplementationPathCount": 1,
+  "insertions": 4,
+  "deletions": 2,
+  "preEditSha256": "2a8848904ac308efdcd7cd00ac0eb373ea18ad01251a20e2e14a6f7ba67b3f6e",
+  "preEditGitBlob": "aba4cee8f5cd616a1566c6d0e6487967e9253f40",
+  "postEditSha256": "983114873c871c7cd546c0108ead5643b50d455b1f0d2886aff8f38e594e250d",
+  "postEditGitBlob": "be30d5f77d96695b48b3686db2728fb1a44c671a",
+  "canonicalPatch": "05-harness-publication-order.patch",
+  "canonicalPatchSha256": "3783de171bc6de90e065abcb79316cd90140f787cff6133de4008e4726547037",
+  "exactCorrection": {
+    "removedEarlyPublication": "cycle.started.countDown() before delegated real-source subscription",
+    "realSourceSubscriptionObserver": "source.doOnSubscribe",
+    "publicationOrder": [
+      "realDiscoverySubscriptions.incrementAndGet()",
+      "cycle.started.countDown()"
+    ],
+    "releasePublication": "cycle.started.countDown()",
+    "releasePublicationIsLast": true
+  },
+  "forbiddenChanges": {
+    "sleepAdded": false,
+    "timeoutChanged": false,
+    "freshnessAssertionChanged": false,
+    "cardinalityAssertionChanged": false,
+    "gherkinChanged": false,
+    "productionChanged": false,
+    "pomChanged": false,
+    "schemaOrConfigurationChanged": false,
+    "otherHarnessChanged": false
+  },
+  "featureBoundary": {
+    "path": "src/test/resources/features/repository-creation-and-browsing.feature",
+    "sha256BeforeAndAfter": "47e2028faf978038294bafd2b0e71e77a63f93826900f12fa6fde06c8ad4dea6",
+    "declaredStatus": "implemented-and-validated",
+    "modified": false
+  }
+}

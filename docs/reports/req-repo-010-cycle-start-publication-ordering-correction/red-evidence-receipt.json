@@ -1,0 +1,103 @@
+{
+  "schemaVersion": 1,
+  "requirementId": "REQ-REPO-010",
+  "slice": "cycle-start-publication-ordering-correction-2",
+  "recordedAtUtc": "2026-09-01T10:53:25Z",
+  "result": "PRESERVED",
+  "classification": "TEST_ORACLE_CONCURRENCY_PUBLICATION_RACE",
+  "productBehaviorRed": false,
+  "productBehaviorChangeAuthorized": false,
+  "admissionBoundary": {
+    "commit": "0ecbacde5ea446c3d20b941e617888cd55f9a198",
+    "tree": "4a450055ba3e1880968f029e1792a6d815de4174",
+    "clean": true,
+    "targetReportDirectoryAbsent": true,
+    "harnessPath": "acceptance-tests/src/test/java/works/magrathea/git/reqrepo010/acceptance/ScheduledVanillaRepositoryReconciliationHarness.java",
+    "harnessSha256": "2a8848904ac308efdcd7cd00ac0eb373ea18ad01251a20e2e14a6f7ba67b3f6e",
+    "harnessGitBlob": "aba4cee8f5cd616a1566c6d0e6487967e9253f40"
+  },
+  "evidence": [
+    {
+      "id": "original-combined-baseline-red-attempt-2",
+      "sourceLocation": "EXTERNAL_EPHEMERAL_CAPTURE_PATH_WITHHELD",
+      "originalSha256": "fe4abc2035463523c1324b40589f1235a1d3f1910820c270a129e837bf2d62b6",
+      "originalBytes": 304427,
+      "originalLfLines": 1429,
+      "sanitizedCopy": "00-combined-baseline-red.sanitized.log",
+      "sanitizedSha256": "8e0840e9ac5b3f36933fb00e7ebb1c8b7691f4e0552d202a917e3410928562cb",
+      "sanitizedBytes": 302391,
+      "sanitizedLfLines": 1430,
+      "byteIdenticalToOriginal": false,
+      "outcome": "FAIL",
+      "observedFailure": "REQ-REPO-010 asserted that cycle 4 started before cycle 3 terminal plus the full fixed delay",
+      "causalUse": "The combined baseline supplies the pre-correction acceptance failure; it is not a product-behavior RED."
+    },
+    {
+      "id": "deterministic-cycle-start-publication-race-diagnostic",
+      "sourceLocation": "EXTERNAL_EPHEMERAL_DIAGNOSTIC_PATH_WITHHELD",
+      "originalSha256": "5575251033d1a8c81472c95c6d3530324950e39892e3be7669a64da6885733c3",
+      "originalBytes": 49432,
+      "originalLfLines": 139,
+      "sanitizedCopy": "01-cycle-start-publication-race-diagnostic.sanitized.log",
+      "sanitizedSha256": "29964c2cec537bf47f876423a1e29c7b5384477a7f28e1faee6ffe0ed2777c48",
+      "sanitizedBytes": 46828,
+      "sanitizedLfLines": 138,
+      "byteIdenticalToOriginal": false,
+      "outcome": "FAIL",
+      "observedFailure": "A temporary out-of-tree 100 ms widening after early cycle-start publication reproduced the assertion while the real discovery subscription count remained one behind",
+      "causalUse": "The deterministic diagnostic isolates the existing acceptance observer publication race; the widening is not part of the repository correction."
+    },
+    {
+      "id": "bounded-out-of-tree-dual-correction-simulation",
+      "sourceLocation": "EXTERNAL_EPHEMERAL_DIAGNOSTIC_PATH_WITHHELD",
+      "originalSha256": "45360ef8e8c57c1d9218881e6ef747643313366754a21975296a84ad5e93aaa6",
+      "originalBytes": 277848,
+      "originalLfLines": 872,
+      "sanitizedCopy": "02-dual-correction-simulation.diagnostic.sanitized.log",
+      "sanitizedSha256": "fc727a173f96ecc570199f2c47b61316f3bf1dcf3b620da24ba0206f6e772d61",
+      "sanitizedBytes": 262613,
+      "sanitizedLfLines": 871,
+      "byteIdenticalToOriginal": false,
+      "outcome": "PASS",
+      "diagnosticOnly": true,
+      "repositoryGreen": false,
+      "observedResult": "Eight bounded runner invocations passed with temporary out-of-tree 100 ms adversarial gaps after both corrected release publications",
+      "causalUse": "This simulation supports the publication-order diagnosis only; it is neither a repository GREEN run nor the canonical eight-runner baseline."
+    }
+  ],
+  "sanitization": {
+    "rawBytesRetainedInRepository": false,
+    "rawCopyClaimed": false,
+    "utf8DecodeErrors": "REPLACED_IF_PRESENT",
+    "transformations": [
+      "normalize line endings to LF",
+      "remove ANSI control sequences",
+      "replace project-root, user-home, temporary-root, and root-home absolute path prefixes with stable tokens",
+      "redact JDBC URLs, authorization values, credential assignments, PHC values, and private-key blocks if present",
+      "expand horizontal tabs deterministically to spaces",
+      "remove trailing horizontal whitespace",
+      "canonicalize one terminal LF"
+    ],
+    "sensitiveContentScan": "PASS"
+  },
+  "causalConclusion": {
+    "status": "ADMITTED_TEST_ORACLE_CORRECTION",
+    "race": "The observer released cycle.started before the delegated real cold source doOnSubscribe published realDiscoverySubscriptions.",
+    "requiredCorrection": "Remove the early cycle.started release; inside the real source doOnSubscribe increment realDiscoverySubscriptions first, then count down cycle.started as the release publication.",
+    "timeoutsOrAssertionsMayChange": false,
+    "productionOrGherkinMayChange": false
+  },
+  "implementationProvenance": {
+    "implementationPromptVersion": "bdd-java-story-driven-v6",
+    "workflowName": "bdd-java",
+    "toolRegistryStatus": "TOOL_REGISTRY_UNAVAILABLE",
+    "toolRegistryReason": "No tool-registry fingerprint was supplied to this story-driven run.",
+    "captureMode": "UNAVAILABLE",
+    "implementationTraceId": "UNAVAILABLE_STORY_DRIVEN_NO_RAW_EVENT_STREAM",
+    "rawEventStreamLocation": "UNAVAILABLE_STORY_DRIVEN_NO_RAW_EVENT_STREAM",
+    "baseCommit": "0ecbacde5ea446c3d20b941e617888cd55f9a198",
+    "baseTree": "4a450055ba3e1880968f029e1792a6d815de4174"
+  },
+  "datasetRecordingRequested": false,
+  "datasetWriterStatus": "NOT_APPLICABLE_STORY_DRIVEN"
+}
