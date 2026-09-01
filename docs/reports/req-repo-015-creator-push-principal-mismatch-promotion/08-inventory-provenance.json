@@ -1,0 +1,145 @@
+{
+  "schemaVersion": 1,
+  "requirementId": "REQ-REPO-015",
+  "result": "PASS",
+  "classification": "PROMOTED_SOURCE_OFFICIAL_INVENTORY_PASS",
+  "sourceBoundary": {
+    "commit": "b4d6470acd0c2db41765736892e7c9ac2f780882",
+    "tree": "e86098dc2baf0b353af1e9b71ec8bc8f7ac8d615",
+    "cleanBefore": true,
+    "cleanAfter": true,
+    "projectModified": false
+  },
+  "execution": {
+    "helperCompilationExitCode": 0,
+    "helperCompilationCount": 1,
+    "helperCompilationRetryCount": 0,
+    "officialInventoryStartedAtUtc": "2026-09-01T20:15:57Z",
+    "officialInventoryFinishedAtUtc": "2026-09-01T20:15:57Z",
+    "officialInventoryExitCode": 0,
+    "officialInventoryInvocationCount": 1,
+    "officialInventoryRetryCount": 0,
+    "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderrBytes": 0
+  },
+  "output": {
+    "path": "02-official-gherkin-inventory.json",
+    "sha256": "d49bff66b42da559c0787cbc2415210490587eee3a890a03aec99039cadb424c",
+    "bytes": 7016,
+    "lfLines": 172,
+    "byteIdenticalToOfficialStdout": true
+  },
+  "helper": {
+    "path": "PromotedOfficialInventory.java",
+    "sourceSha256": "eddd9b7bb792c40d3e922d6bd827db025c1566aa23191793b2fd11a9a30f9ab4",
+    "sourceBytes": 39124,
+    "sourceLfLines": 889,
+    "authoritativeCorrectedHelperPath": "docs/reports/req-repo-015-creator-push-principal-mismatch-v3/CorrectedOfficialInventory.java",
+    "authoritativeCorrectedHelperSha256": "2dd42bd61de12f287d043f5df7f0b22585057cdc4af6bc2444b439cc5c8ac0b3",
+    "derivation": "The corrected dotted-ID grammar, official Gherkin AST traversal, inherited-tag checks, case/source reconciliation, and scoped-block extraction are retained. Only the class name, clean execution pins, promoted status vector, correction-manifest binding, and promoted REQ-REPO-015 hash/status expectations differ.",
+    "compiledClassAggregateSha256": "edc1b9ddb8d5b2b8772c097cd138c9a433bd9ffda494b980783860d9176391cb",
+    "compiledClassAggregateAlgorithm": "SHA-256 over each sorted class filename, NUL, exact bytes, NUL",
+    "compiledClassFileCount": 6,
+    "compiledClassBytes": 45449,
+    "compiledClassesRetainedInBundle": false,
+    "javaRuntime": "25.0.3+9-LTS-jvmci-b01",
+    "compiledClasses": [
+      {
+        "name": "PromotedOfficialInventory$CaseObservation.class",
+        "sha256": "cb13384ec732c35219eb4a9ed388f509c35f4f99f16ec7e77a2ab2df43290c99",
+        "bytes": 1941
+      },
+      {
+        "name": "PromotedOfficialInventory$CommandResult.class",
+        "sha256": "aafe765f2e574cf658abccd723fd8bbbd998006ffd255c35ff342e886cab2494",
+        "bytes": 1433
+      },
+      {
+        "name": "PromotedOfficialInventory$FeatureSource.class",
+        "sha256": "374889198c561130c85e4d3f726bbd549691bdd6a6a2510a318143fb8680c963",
+        "bytes": 1735
+      },
+      {
+        "name": "PromotedOfficialInventory$Requirement.class",
+        "sha256": "1e1d2f488defe746222eddb7dda803afe4d2c529d3a10d8e398d86365958a619",
+        "bytes": 2457
+      },
+      {
+        "name": "PromotedOfficialInventory$SourceCounters.class",
+        "sha256": "28db3df91343dc0912141c4bc000b8cdc8b331459e522f7ad562028e2681f31d",
+        "bytes": 459
+      },
+      {
+        "name": "PromotedOfficialInventory.class",
+        "sha256": "9be4e73e96bf446dd6b9316aceeec52479633ef7eb817bc4c5c16994618d39f6",
+        "bytes": 37424
+      }
+    ]
+  },
+  "dependencies": {
+    "gherkin": {
+      "artifact": "io.cucumber:gherkin:36.1.0",
+      "sha256": "6dc395ac9d8b1a0b1b86c26a8664626b3a50fd7464729029f6324b87f382b2b2",
+      "bytes": 222157,
+      "matchesPinnedHash": true
+    },
+    "messages": {
+      "artifact": "io.cucumber:messages:30.1.0",
+      "sha256": "287910c8ee20e4ffe832d4d321479ac56bc9ef4e945b34d5f8f07ea52d01b733",
+      "bytes": 102899,
+      "matchesPinnedHash": true
+    }
+  },
+  "inventoryMethod": {
+    "featureRoots": [
+      "src/test/resources/features"
+    ],
+    "featureSetSha256": "dcadf265a85107f50f4fdac11ce6ef4f1ad4dc5a6078ee95de169522ae4cc289",
+    "featureSetHashAlgorithm": "SHA-256 over each sorted relative path, NUL, exact bytes, NUL",
+    "requirementGrammar": "@REQ-[A-Z0-9]+(?:[-.][A-Z0-9]+)*",
+    "dottedRequirementIds": 19
+  },
+  "totals": {
+    "features": 21,
+    "sourceScenarioDefinitions": 150,
+    "uniqueRequirements": 150,
+    "requirementDefinitions": 150,
+    "sourceSteps": 2123,
+    "concreteCases": 224,
+    "plainScenarios": 130,
+    "scenarioOutlines": 20,
+    "exampleRows": 94,
+    "functionalTaggedRequirements": 137,
+    "nonFunctionalTaggedRequirements": 128,
+    "parseErrors": 0,
+    "inventoryViolations": 0
+  },
+  "statuses": {
+    "implemented-and-validated": 120,
+    "implemented-not-e2e-validated": 5,
+    "partial": 8,
+    "config-only": 0,
+    "placeholder": 1,
+    "absent": 0,
+    "not-implemented": 16,
+    "needs-review": 0
+  },
+  "targets": {
+    "REQ-REPO-015": {
+      "status": "implemented-and-validated",
+      "occurrences": 1,
+      "concreteCases": 1,
+      "sourceSteps": 64,
+      "scopedBlockSha256": "598b448f344e621a6af7f01ce60b264c19a1fffbb8e3f76005687775370648ad"
+    },
+    "REQ-REPO-014": {
+      "status": "implemented-and-validated",
+      "occurrences": 1,
+      "concreteCases": 1,
+      "sourceSteps": 64,
+      "scopedBlockSha256": "7c8ec70286511d3fe0ea401b919a01c54c20cc91f300ce514a7cc3fcf43a959d"
+    }
+  },
+  "datasetRecordingRequested": false,
+  "datasetWriterStatus": "NOT_APPLICABLE_STORY_DRIVEN"
+}

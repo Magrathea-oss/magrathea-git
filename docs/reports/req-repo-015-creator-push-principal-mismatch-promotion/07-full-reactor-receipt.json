@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "requirementId": "REQ-REPO-015",
+  "result": "PASS",
+  "classification": "FRESH_SINGLE_FULL_REACTOR_OBSERVATION",
+  "sourceBoundary": {
+    "commit": "b4d6470acd0c2db41765736892e7c9ac2f780882",
+    "tree": "e86098dc2baf0b353af1e9b71ec8bc8f7ac8d615",
+    "cleanBefore": true,
+    "cleanAfter": true
+  },
+  "execution": {
+    "command": "./mvnw -B -ntp test",
+    "startedAtUtc": "2026-09-01T20:11:28Z",
+    "finishedAtUtc": "2026-09-01T20:14:04Z",
+    "exitCode": 0,
+    "invocationCount": 1,
+    "retryCount": 0,
+    "mavenCleanGoalRun": false,
+    "coverageGoalRun": false
+  },
+  "capture": {
+    "rawSha256": "229bb3c398a450b0f7eb668defbace9e76467f97e71bd5540b1b9eec1ca6255f",
+    "rawBytes": 1114149,
+    "rawLfLines": 5204,
+    "rawRetainedInBundle": false,
+    "sanitizedLog": "01-full-reactor.sanitized.log",
+    "sanitizedLogSha256": "59c8e44765e598f73c949c158e1439ad1f52dabd8686c38668aed822bcc18b4d",
+    "sanitizedLogBytes": 1112086,
+    "sanitizedLogLfLines": 5205
+  },
+  "totals": {
+    "reactorProjects": 26,
+    "reactorProjectsSuccessful": 26,
+    "buildSuccessMarkers": 1,
+    "javaspecExamples": 179,
+    "javaspecPassed": 179,
+    "javaspecFailures": 0,
+    "javaspecErrors": 0,
+    "javaspecSkipped": 0,
+    "cucumberScenarioSummaryLines": 118,
+    "cucumberScenarios": 178,
+    "cucumberScenariosPassed": 178,
+    "cucumberExecutionSummaryLines": 118,
+    "cucumberExecutionsIncludingAfterHooks": 2555,
+    "cucumberExecutionsPassed": 2555,
+    "acceptanceSurefireTestsRun": 16761,
+    "acceptanceSurefireFailures": 0,
+    "acceptanceSurefireErrors": 0,
+    "acceptanceSurefireSkipped": 16583
+  },
+  "selectedRequirementTotals": {
+    "REQ-REPO-012": {
+      "scenarios": 1,
+      "executionsIncludingAfterHook": 50,
+      "passedExecutions": 50
+    },
+    "REQ-REPO-014": {
+      "scenarios": 1,
+      "executionsIncludingAfterHook": 65,
+      "passedExecutions": 65
+    },
+    "REQ-REPO-015": {
+      "scenarios": 1,
+      "sourceDefinitions": 64,
+      "executionsIncludingAfterHook": 65,
+      "passedExecutions": 65
+    }
+  },
+  "observationBoundary": {
+    "singleObservation": true,
+    "stressOrRepeatabilityCampaign": false,
+    "flakeExclusionClaimed": false,
+    "causalIndependenceClaimed": false,
+    "canonicalNineRerunAsPartOfThisTask": false,
+    "coverageRerunAsPartOfThisTask": false
+  },
+  "datasetRecordingRequested": false,
+  "datasetWriterStatus": "NOT_APPLICABLE_STORY_DRIVEN"
+}

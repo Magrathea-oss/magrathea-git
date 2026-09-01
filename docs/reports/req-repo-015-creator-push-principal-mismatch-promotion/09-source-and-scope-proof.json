@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "requirementId": "REQ-REPO-015",
+  "result": "PASS_BUNDLE_ONLY",
+  "admission": {
+    "baseCommit": "b4d6470acd0c2db41765736892e7c9ac2f780882",
+    "baseTree": "e86098dc2baf0b353af1e9b71ec8bc8f7ac8d615",
+    "worktreeClean": true,
+    "scenario": "Contain a scheduled creator PUSH principal mismatch and complete only after delayed repair",
+    "tags": [
+      "REQ-REPO-015",
+      "functional-requirement",
+      "non-functional-requirement",
+      "implemented-and-validated"
+    ],
+    "allowedWritePrefix": "docs/reports/req-repo-015-creator-push-principal-mismatch-promotion/",
+    "allowedWritePrefixPreEditState": "ABSENT"
+  },
+  "architectureAdmission": {
+    "owningBoundedContext": "namespace catalog",
+    "applicationBehavior": "scheduled startup reconciliation delegates current authorization, UUID-addressed JGit readiness verification, and exact SQLite completion",
+    "pureDomainBehaviorMissing": false,
+    "newDomainTypeIntroduced": false,
+    "applicationOrRepositoryPortChanged": false,
+    "inboundOrOutboundAdapterChanged": false,
+    "durableBoundariesObservedOnly": [
+      "SQLite current-state repository",
+      "SQLite WAL/idempotency/exact-result store",
+      "Git repository storage authority"
+    ],
+    "persistencePatternChanged": false,
+    "reactiveChainChanged": false,
+    "serializationSiteIntroduced": false,
+    "aclChanged": false
+  },
+  "currentSourcePins": {
+    "baselineSha256": "a7406c3279f36a1924e4a1b9e95d7da31f182cd2f1c59c989252f9ae8c520ea2",
+    "featureSha256": "caf83b79ab7af6c6e0affdcde213e9f54dc56028534c9855296b29257c146b76",
+    "featureGitBlob": "cdcedcae3dbe67293d55b582b7e9d7d5b6405021",
+    "reqRepo015HarnessSha256": "e5ed449ecd5455295e4b8a7b5f485016c907fc34c9279c5749fb032a1ff965ca",
+    "reqRepo015HarnessGitBlob": "75de69429756b20da25e5779b88f3a9bba84ba37",
+    "reqRepo012HarnessSha256": "3897843ccdf8423eca9a405c64f297209dc8c2bd6289be5627cbc8ad3652412a"
+  },
+  "taskChangeExclusions": {
+    "productionSourceChanged": false,
+    "testOrGlueSourceChanged": false,
+    "gherkinChanged": false,
+    "pomChanged": false,
+    "schemaChanged": false,
+    "configurationChanged": false,
+    "baselineChanged": false,
+    "existingReportChanged": false,
+    "datasetArtifactChanged": false,
+    "coverageRerun": false,
+    "canonicalNineRerun": false
+  },
+  "verificationSideEffects": {
+    "trackedSourceChangedByFullReactor": false,
+    "trackedSourceChangedByInventory": false,
+    "currentReqRepo012ValidatorRanInDisposableSharedClone": true,
+    "currentReqRepo012ValidatorChangedSourceWorktree": false,
+    "historicalValidatorExecuted": false
+  },
+  "postAssemblyRule": {
+    "onlyAllowedPrefixMayBeUntrackedBeforeCommit": true,
+    "commitOnlyAfterPromotionValidatorPass": true,
+    "bundleCommitRecordedByPostCommitHandoff": true
+  },
+  "datasetRecordingRequested": false,
+  "datasetWriterStatus": "NOT_APPLICABLE_STORY_DRIVEN"
+}

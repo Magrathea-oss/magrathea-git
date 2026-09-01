@@ -1,0 +1,8 @@
+PASS: REQ-REPO-012 candidate observer publication-order correction bundle (11 payload entries, 0 findings)
+manifestSha256=dcfa40886b825965024d40252a781300590a53301f39965b3eef6ceee3263e5a
+regeneratedReceiptSha256=b3f94da6769333f3fc9d17856e764fb87927dfc1921e054a08e66a73c6fc1101
+committedReceiptSha256=b3f94da6769333f3fc9d17856e764fb87927dfc1921e054a08e66a73c6fc1101
+byteEqual=true
+sourceCloneStatusLinesAfter=0
+executionCount=1
+retryCount=0

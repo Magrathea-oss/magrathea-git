@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "requirementId": "REQ-REPO-015",
+  "result": "PASS_REUSED_NOT_RERUN",
+  "classification": "IMMUTABLE_CORRECTED_SAME_SOURCE_ACCEPTANCE_EVIDENCE",
+  "sourceBoundary": {
+    "commit": "b4d6470acd0c2db41765736892e7c9ac2f780882",
+    "tree": "e86098dc2baf0b353af1e9b71ec8bc8f7ac8d615",
+    "featureSha256": "caf83b79ab7af6c6e0affdcde213e9f54dc56028534c9855296b29257c146b76",
+    "reqRepo012HarnessSha256": "3897843ccdf8423eca9a405c64f297209dc8c2bd6289be5627cbc8ad3652412a",
+    "reqRepo015HarnessSha256": "e5ed449ecd5455295e4b8a7b5f485016c907fc34c9279c5749fb032a1ff965ca"
+  },
+  "immutableAuthority": {
+    "reportPath": "docs/reports/req-repo-012-candidate-observer-publication-order-correction/",
+    "manifestPath": "docs/reports/req-repo-012-candidate-observer-publication-order-correction/manifest.json",
+    "manifestSha256": "dcfa40886b825965024d40252a781300590a53301f39965b3eef6ceee3263e5a",
+    "acceptanceReceiptPath": "docs/reports/req-repo-012-candidate-observer-publication-order-correction/acceptance-receipt.json",
+    "acceptanceReceiptSha256": "f7743bb54037e6e3c28426ef31c4156baebbf53b85cd3adf2d7d459d0c31fbf2",
+    "canonicalLogPath": "docs/reports/req-repo-012-candidate-observer-publication-order-correction/02-canonical-nine.sanitized.log",
+    "canonicalLogSha256": "c0a3ba1b8131af33f975dcaf37d1daf6114dd5b104d40d9192715e3273835fda",
+    "canonicalLogBytes": 348679,
+    "canonicalLogLfLines": 1515,
+    "correctedValidationReceiptPath": "docs/reports/req-repo-012-candidate-observer-publication-order-correction/manifest-validation.json",
+    "correctedValidationReceiptSha256": "b3f94da6769333f3fc9d17856e764fb87927dfc1921e054a08e66a73c6fc1101"
+  },
+  "canonicalNine": {
+    "command": "./mvnw -B -ntp -pl acceptance-tests -am -Dstyle.color=never -Dtest=ReqRepo005AcceptanceTest,ReqRepo010AcceptanceTest,ReqRepo012AcceptanceTest,ReqRepo013AcceptanceTest,ReqRepo014AcceptanceTest,ReqRepo015AcceptanceTest,ReqSqlite010AcceptanceTest,ReqSqlite011AcceptanceTest,ReqSqlite013AcceptanceTest -Dsurefire.failIfNoSpecifiedTests=false test",
+    "result": "PASS",
+    "scenarioTotal": 9,
+    "scenarioPassed": 9,
+    "executionTotal": 423,
+    "executionPassed": 423,
+    "surefireTestsRun": 1278,
+    "surefireFailures": 0,
+    "surefireErrors": 0,
+    "surefireSkipped": 1269,
+    "runnerExecutions": {
+      "ReqRepo005AcceptanceTest": 24,
+      "ReqRepo010AcceptanceTest": 56,
+      "ReqRepo012AcceptanceTest": 50,
+      "ReqRepo013AcceptanceTest": 60,
+      "ReqRepo014AcceptanceTest": 65,
+      "ReqRepo015AcceptanceTest": 65,
+      "ReqSqlite010AcceptanceTest": 16,
+      "ReqSqlite011AcceptanceTest": 26,
+      "ReqSqlite013AcceptanceTest": 61
+    }
+  },
+  "initialGateFailureLineage": {
+    "cleanCommit": "ff1183e77f15e43fc20cdc8f316b190df1edc63c",
+    "cleanTree": "615c5d4180479d5d9bdaedfbcdca24274fed28e3",
+    "result": "FAIL_REQ_REPO_012_WHILE_REQ_REPO_015_PASSED",
+    "scenarios": 9,
+    "passedScenarios": 8,
+    "failedScenarios": 1,
+    "executions": 423,
+    "passedExecutions": 389,
+    "skippedExecutions": 33,
+    "failedExecutions": 1,
+    "reqRepo015Executions": 65,
+    "reqRepo015PassedExecutions": 65,
+    "rawSha256Reference": "13114c4953396b0c84e76f3d5e187ae1c0e42ab5f5a64d2665d96467d334c3d4",
+    "sanitizedSha256Reference": "5b8ca86f8089560a46cc5ccc6151b6a30cc8fe5c6ad2fe65db57292c1cb5cc9c",
+    "childFailureManifestSha256Reference": "2564bbe74bebbf54c8b7012ee928b6695ce8f77bf0fcf021c02628207c4e5597",
+    "sourceBytesAvailableToThisBundle": false,
+    "reconstructionPerformed": false
+  },
+  "reuseBoundary": {
+    "canonicalNineRerunByPromotionBundle": false,
+    "sameSourceEvidence": true,
+    "currentCorrectionValidatorExecutionCount": 1,
+    "currentCorrectionValidatorRetryCount": 0,
+    "currentCorrectionValidatorResult": "PASS",
+    "flakeExclusionClaimed": false,
+    "causalIndependenceClaimed": false,
+    "stressOrRepeatabilityClaimed": false
+  },
+  "datasetRecordingRequested": false,
+  "datasetWriterStatus": "NOT_APPLICABLE_STORY_DRIVEN"
+}

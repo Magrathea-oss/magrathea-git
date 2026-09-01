@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 1,
+  "requirementId": "REQ-REPO-015",
+  "result": "PASS_PROMOTED_PAIR_ONLY_AND_HISTORICAL_DOWNGRADE_REJECTED",
+  "baseline": {
+    "id": "BL-REPOSITORY-RECONCILIATION-CREATOR-PUSH-PRINCIPAL-MISMATCH-v1",
+    "path": "docs/baseline-repository-reconciliation-creator-push-principal-mismatch-receipt.md",
+    "sha256": "a7406c3279f36a1924e4a1b9e95d7da31f182cd2f1c59c989252f9ae8c520ea2"
+  },
+  "transitionChronology": [
+    {
+      "boundary": "pre-promotion-pass",
+      "commit": "5f122c89742dbb0a381bb9d50091ced668ec57c3",
+      "tree": "6992ffdc26ab5c632b789e3ccf530066af4159ae"
+    },
+    {
+      "boundary": "closed-two-pair-transition-gate",
+      "commit": "edc7b6d204c20b90adc673fe9622ca1abe1339ad",
+      "tree": "a50ec16a8cef9996762e8151ece32812c7baeef4",
+      "commitPatchSha256": "32de5905827c6b881f6c274a267d53eca30a48cb304cbb57362246daef2ea865"
+    },
+    {
+      "boundary": "one-token-status-promotion",
+      "commit": "012fba8c18f3b71518c886e4019346dc611777a5",
+      "tree": "91f81c8de0bbe0df7007300afe3ece72f17eaa84",
+      "commitPatchSha256": "d9ba0fd270bd8612f89bc4acab94dce7ac8fa4ad04c4efe63f49a29db3cc5638",
+      "changedPaths": [
+        "src/test/resources/features/repository-creation-and-browsing.feature"
+      ],
+      "insertions": 1,
+      "deletions": 1,
+      "replacement": "@not-implemented -> @implemented-and-validated"
+    },
+    {
+      "boundary": "promoted-only-seal",
+      "commit": "ff1183e77f15e43fc20cdc8f316b190df1edc63c",
+      "tree": "615c5d4180479d5d9bdaedfbcdca24274fed28e3",
+      "commitPatchSha256": "dd871c58cec128ca184a41e58a9e0b3b41a66956b7f4e6e565950d79cb7239e3"
+    },
+    {
+      "boundary": "observer-correction-and-current-review",
+      "commit": "b4d6470acd0c2db41765736892e7c9ac2f780882",
+      "tree": "e86098dc2baf0b353af1e9b71ec8bc8f7ac8d615"
+    }
+  ],
+  "historicalPair": {
+    "featureSha256": "a7d197834171ffaf947da85315ceceeb68cc9e77ec35a58baa24a5a8c0128bd7",
+    "tagLine": "  @REQ-REPO-015 @functional-requirement @non-functional-requirement @not-implemented\n",
+    "scopedBlockSha256": "98e50255f40793a2e29b20f9d33016f47b0416bea8819053e31bf69361d18a7e",
+    "sourceSteps": 64,
+    "acceptedByTransitionGateAtEdc7b6d": true,
+    "acceptedByCurrentPromotedOnlyGate": false
+  },
+  "promotedPair": {
+    "featurePath": "src/test/resources/features/repository-creation-and-browsing.feature",
+    "featureSha256": "caf83b79ab7af6c6e0affdcde213e9f54dc56028534c9855296b29257c146b76",
+    "featureGitBlob": "cdcedcae3dbe67293d55b582b7e9d7d5b6405021",
+    "tagLine": "  @REQ-REPO-015 @functional-requirement @non-functional-requirement @implemented-and-validated\n",
+    "scopedBlockSha256": "598b448f344e621a6af7f01ce60b264c19a1fffbb8e3f76005687775370648ad",
+    "sourceSteps": 64,
+    "executionsIncludingAfterHook": 65,
+    "acceptedByTransitionGateAtEdc7b6d": true,
+    "acceptedByCurrentPromotedOnlyGate": true
+  },
+  "currentClosedGate": {
+    "harnessPath": "acceptance-tests/src/test/java/works/magrathea/git/reqrepo015/acceptance/CreatorPushPrincipalMismatchReconciliationHarness.java",
+    "harnessSha256": "e5ed449ecd5455295e4b8a7b5f485016c907fc34c9279c5749fb032a1ff965ca",
+    "harnessGitBlob": "75de69429756b20da25e5779b88f3a9bba84ba37",
+    "positivePredicate": "isPromotedFeatureScenarioPair requires the promoted whole-feature hash, promoted tag line, promoted scoped-block hash, and exactly 64 source steps",
+    "negativeProbe": "requireScopedBlockExtractionChecks constructs an exact in-memory @not-implemented downgrade with byte-identical scenario content and requires rejection of its tag, block, whole-feature, and cross-paired hashes",
+    "historicalConstantsRetainedInCurrentPositivePredicate": false,
+    "transitionTwoPairPredicateRetained": false
+  },
+  "freshSemanticObservation": {
+    "log": "01-full-reactor.sanitized.log",
+    "result": "PASS",
+    "reqRepo015Scenarios": 1,
+    "reqRepo015Executions": 65,
+    "reqRepo015PassedExecutions": 65,
+    "statusGateStepExecuted": true,
+    "statusGateStepDefinition": "CreatorPushPrincipalMismatchReconciliationSteps.requireStatusGates",
+    "inMemoryDowngradeProbeExecutedWithinStatusGate": true,
+    "singleObservation": true
+  },
+  "nearestPinnedBoundary": {
+    "requirementId": "REQ-REPO-014",
+    "scopedBlockSha256": "7c8ec70286511d3fe0ea401b919a01c54c20cc91f300ce514a7cc3fcf43a959d",
+    "sourceSteps": 64,
+    "declaredStatus": "implemented-and-validated"
+  },
+  "excludedClaims": {
+    "flakeExclusionClaimed": false,
+    "causalIndependenceClaimed": false,
+    "repeatabilityClaimed": false,
+    "stressClaimed": false,
+    "coverageRerunClaimed": false
+  },
+  "datasetRecordingRequested": false,
+  "datasetWriterStatus": "NOT_APPLICABLE_STORY_DRIVEN"
+}

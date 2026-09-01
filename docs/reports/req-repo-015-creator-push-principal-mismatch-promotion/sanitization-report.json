@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "requirementId": "REQ-REPO-015",
+  "result": "PASS_SANITIZATION",
+  "rawCapturesRetainedInBundle": false,
+  "rawCaptureLocationsPublished": false,
+  "transformations": [
+    {
+      "source": "one-shot full-reactor stdout and stderr",
+      "rawSha256": "229bb3c398a450b0f7eb668defbace9e76467f97e71bd5540b1b9eec1ca6255f",
+      "rawBytes": 1114149,
+      "rawLfLines": 5204,
+      "output": "01-full-reactor.sanitized.log",
+      "outputSha256": "59c8e44765e598f73c949c158e1439ad1f52dabd8686c38668aed822bcc18b4d",
+      "outputBytes": 1112086,
+      "outputLfLines": 5205,
+      "projectRootReplacements": 56,
+      "remainingHomeRootReplacements": 3,
+      "carriageReturnsNormalized": 1,
+      "linesWithTrailingWhitespaceNormalized": 191
+    },
+    {
+      "source": "one-shot official inventory stdout",
+      "sourceSha256": "d49bff66b42da559c0787cbc2415210490587eee3a890a03aec99039cadb424c",
+      "output": "02-official-gherkin-inventory.json",
+      "outputSha256": "d49bff66b42da559c0787cbc2415210490587eee3a890a03aec99039cadb424c",
+      "byteIdentical": true,
+      "privateSourcePathOmitted": true
+    },
+    {
+      "source": "current REQ-REPO-012 validator stdout and hash summary from a disposable shared clone",
+      "output": "03-req-repo-012-correction-validator.sanitized.log",
+      "outputSha256": "aa7de6de64daad126c6af00508c7d3f3860269660babd59adee903d1ce4c5d35",
+      "privateClonePathOmitted": true
+    },
+    {
+      "source": "promotion inventory helper source staged outside the project",
+      "output": "PromotedOfficialInventory.java",
+      "outputSha256": "eddd9b7bb792c40d3e922d6bd827db025c1566aa23191793b2fd11a9a30f9ab4",
+      "byteIdentical": true,
+      "privateStagingPathOmitted": true
+    }
+  ],
+  "scanPolicy": {
+    "encoding": "strict UTF-8 for every scanned text payload",
+    "privatePathClasses": [
+      "user-home root",
+      "privileged-user root",
+      "temporary root",
+      "variable temporary root"
+    ],
+    "credentialClasses": [
+      "JDBC URL",
+      "PHC password hash",
+      "Authorization value",
+      "credential assignment",
+      "private key marker"
+    ],
+    "formatClasses": [
+      "ANSI escape",
+      "carriage return",
+      "NUL byte",
+      "horizontal tab",
+      "trailing whitespace"
+    ],
+    "scannerSourceExcludedBecauseItContainsDetectionLiterals": "validate-manifest.py",
+    "selfReferentialOutputsExcluded": [
+      "manifest.json",
+      "manifest-validation.json"
+    ]
+  },
+  "findings": {
+    "privatePath": 0,
+    "jdbcUrl": 0,
+    "passwordHash": 0,
+    "authorizationValue": 0,
+    "credentialAssignment": 0,
+    "privateKey": 0,
+    "ansi": 0,
+    "carriageReturn": 0,
+    "nul": 0,
+    "horizontalTab": 0,
+    "invalidUtf8": 0,
+    "trailingWhitespace": 0
+  },
+  "datasetRecordingRequested": false,
+  "datasetWriterStatus": "NOT_APPLICABLE_STORY_DRIVEN"
+}
