@@ -1841,6 +1841,53 @@ workspace "Magrathea Git" "Designed self-hosted Git collaboration across identit
       autoLayout lr
     }
 
+    // The guarded PUSH-principal substitution and inverse repair are validation-fixture
+    // controls only; they are not runtime participants or production repair authority.
+    dynamic magrathea.namespaceCatalog "ScheduledVanillaReconciliationCreatorPushPrincipalMismatch" {
+      title "Runtime: Creator PUSH-Principal Mismatch and Delayed VANILLA Recovery"
+      description "Identity and Access owns current grants despite SQLite co-location. A guarded validation fixture changes only creator PUSH principal while READ stays exact; rollback, full delay, fixture repair, same-identity READY, then EMPTY."
+      properties {
+        "status" "planned"
+      }
+      magrathea.namespaceCatalog.bootstrapRecurringVanillaReconciliationLifecycleAdapter -> magrathea.namespaceCatalog.singleCandidateVanillaRepositoryReconciler "1. Start cycle 1 after validation-fixture control changed only PUSH principal"
+      magrathea.namespaceCatalog.singleCandidateVanillaRepositoryReconciler -> magrathea.namespaceCatalog.sqlitePendingVanillaReconciliationQueryAdapter "2. Subscribe to fresh cold key-only Mono 0..1 discovery"
+      magrathea.namespaceCatalog.sqlitePendingVanillaReconciliationQueryAdapter -> magrathea.metadataStore "3. Select the pending key by index order and LIMIT 1"
+      magrathea.namespaceCatalog.singleCandidateVanillaRepositoryReconciler -> magrathea.namespaceCatalog.onlineVanillaRepositoryCompletionUseCase "4. Delegate only the freshly discovered canonical key"
+      magrathea.namespaceCatalog.onlineVanillaRepositoryCompletionUseCase -> magrathea.namespaceCatalog.sqliteOnlineVanillaCreationStateAdapter "5. Reload the exact retained intent"
+      magrathea.namespaceCatalog.sqliteOnlineVanillaCreationStateAdapter -> magrathea.metadataStore "6. Read retained creator, parent, RepositoryId, grants, and recovery state"
+      magrathea.namespaceCatalog.onlineVanillaRepositoryCompletionUseCase -> magrathea.identityAccess "7. First fresh exact-parent CREATE authorization allows verification"
+      magrathea.namespaceCatalog.onlineVanillaRepositoryCompletionUseCase -> magrathea.namespaceCatalog.hostedRepositoryReadinessAcl "8. Request RepositoryId-only hosted readiness verification"
+      magrathea.namespaceCatalog.hostedRepositoryReadinessAcl -> magrathea.gitRepository.localBareHostedRepositoryProvisioningAdapter "9. Run real same-RepositoryId JGit compatibility verification"
+      magrathea.gitRepository.localBareHostedRepositoryProvisioningAdapter -> magrathea.bareRepositoryStore "10. Verify the same hosted repository is compatible and unchanged"
+      magrathea.namespaceCatalog.onlineVanillaRepositoryCompletionUseCase -> magrathea.identityAccess "11. Second fresh exact-parent CREATE authorization allows completion"
+      magrathea.namespaceCatalog.onlineVanillaRepositoryCompletionUseCase -> magrathea.namespaceCatalog.sqliteOnlineVanillaCreationStateAdapter "12. Subscribe once to the real SQLite completion transaction"
+      magrathea.namespaceCatalog.sqliteOnlineVanillaCreationStateAdapter -> magrathea.metadataStore "13. Reload exact intent, aggregate, reservation, WAL, and direct grants"
+      magrathea.namespaceCatalog.sqliteOnlineVanillaCreationStateAdapter -> magrathea.metadataStore "14. Find creator READ exact; PUSH principal is a distinct canonical UUID"
+      magrathea.namespaceCatalog.sqliteOnlineVanillaCreationStateAdapter -> magrathea.metadataStore "15. Raise generic COMPLETION_EVIDENCE_MISMATCH and roll back; no READY"
+      magrathea.namespaceCatalog.bootstrapRecurringVanillaReconciliationLifecycleAdapter -> magrathea.namespaceCatalog.singleCandidateVanillaRepositoryReconciler "16. Actual terminal exposes sanitized FAILED_SAFELY and preserves the plan"
+      magrathea.namespaceCatalog.bootstrapRecurringVanillaReconciliationLifecycleAdapter -> magrathea.namespaceCatalog.singleCandidateVanillaRepositoryReconciler "17. Quiescence starts the full ordinary delay; no immediate retry"
+      magrathea.namespaceCatalog.bootstrapRecurringVanillaReconciliationLifecycleAdapter -> magrathea.namespaceCatalog.singleCandidateVanillaRepositoryReconciler "18. Delay continues while guarded fixture restores only PUSH principal"
+      magrathea.namespaceCatalog.bootstrapRecurringVanillaReconciliationLifecycleAdapter -> magrathea.namespaceCatalog.singleCandidateVanillaRepositoryReconciler "19. Production receives no repair authority, candidate, or shortened delay"
+      magrathea.namespaceCatalog.bootstrapRecurringVanillaReconciliationLifecycleAdapter -> magrathea.namespaceCatalog.singleCandidateVanillaRepositoryReconciler "20. Start fresh cycle 2 only after the complete ordinary delay"
+      magrathea.namespaceCatalog.singleCandidateVanillaRepositoryReconciler -> magrathea.namespaceCatalog.sqlitePendingVanillaReconciliationQueryAdapter "21. Subscribe to a new cold key-only Mono 0..1 discovery"
+      magrathea.namespaceCatalog.sqlitePendingVanillaReconciliationQueryAdapter -> magrathea.metadataStore "22. Rediscover the same canonical key by index order and LIMIT 1"
+      magrathea.namespaceCatalog.singleCandidateVanillaRepositoryReconciler -> magrathea.namespaceCatalog.onlineVanillaRepositoryCompletionUseCase "23. Delegate only the freshly rediscovered canonical key"
+      magrathea.namespaceCatalog.onlineVanillaRepositoryCompletionUseCase -> magrathea.namespaceCatalog.sqliteOnlineVanillaCreationStateAdapter "24. Reload the same retained intent and RepositoryId"
+      magrathea.namespaceCatalog.sqliteOnlineVanillaCreationStateAdapter -> magrathea.metadataStore "25. Read the repaired exact creator READ and PUSH pair"
+      magrathea.namespaceCatalog.onlineVanillaRepositoryCompletionUseCase -> magrathea.identityAccess "26. First fresh exact-parent CREATE authorization allows verification"
+      magrathea.namespaceCatalog.onlineVanillaRepositoryCompletionUseCase -> magrathea.namespaceCatalog.hostedRepositoryReadinessAcl "27. Request RepositoryId-only hosted readiness verification"
+      magrathea.namespaceCatalog.hostedRepositoryReadinessAcl -> magrathea.gitRepository.localBareHostedRepositoryProvisioningAdapter "28. Run the second real same-RepositoryId JGit verification"
+      magrathea.gitRepository.localBareHostedRepositoryProvisioningAdapter -> magrathea.bareRepositoryStore "29. Verify the same hosted repository is compatible and unchanged"
+      magrathea.namespaceCatalog.onlineVanillaRepositoryCompletionUseCase -> magrathea.identityAccess "30. Second fresh exact-parent CREATE authorization allows completion"
+      magrathea.namespaceCatalog.onlineVanillaRepositoryCompletionUseCase -> magrathea.namespaceCatalog.sqliteOnlineVanillaCreationStateAdapter "31. Subscribe once to the same SQLite completion transaction"
+      magrathea.namespaceCatalog.sqliteOnlineVanillaCreationStateAdapter -> magrathea.metadataStore "32. Commit the same RepositoryId and WAL result as READY atomically"
+      magrathea.namespaceCatalog.bootstrapRecurringVanillaReconciliationLifecycleAdapter -> magrathea.namespaceCatalog.singleCandidateVanillaRepositoryReconciler "33. Actual terminal exposes READY, then starts the full ordinary delay"
+      magrathea.namespaceCatalog.singleCandidateVanillaRepositoryReconciler -> magrathea.namespaceCatalog.sqlitePendingVanillaReconciliationQueryAdapter "34. Subscribe to a later fresh cold key-only Mono 0..1 lookup"
+      magrathea.namespaceCatalog.sqlitePendingVanillaReconciliationQueryAdapter -> magrathea.metadataStore "35. Observe no eligible candidate after the same identity is READY"
+      magrathea.namespaceCatalog.bootstrapRecurringVanillaReconciliationLifecycleAdapter -> magrathea.namespaceCatalog.singleCandidateVanillaRepositoryReconciler "36. Empty terminal exposes EMPTY; close prevents a successor"
+      autoLayout lr
+    }
+
     dynamic magrathea.browserFrontend "VanillaSpaCreateFlow" {
       title "Runtime: Vanilla SPA Create-* Flow via Advertised HAL Affordances"
       description "The vanilla SPA discovers only advertised create-root-group, create-subgroup, and create-repository relations and posts to those exact affordances; after each create it reloads the live listing."
