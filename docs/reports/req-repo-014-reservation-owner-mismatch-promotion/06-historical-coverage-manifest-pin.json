@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "requirementId": "REQ-REPO-014",
+  "result": "PASS",
+  "historicalResult": "PASS_WITH_GAPS",
+  "path": "docs/reports/req-repo-014-reservation-owner-mismatch-coverage/manifest.json",
+  "sha256": "01ccb5ce2bd89b51d0f019aaf25a2c27bcd50a45330623ab8727247821f46171",
+  "bundleCommit": "64943ca097fb8693682e966bce3c4f0d345bbc99",
+  "bundleTree": "62713fe1aacee6c7a03b52c80a78a43c2ddf8be9",
+  "sourceCommit": "c9969d60091f5ae88c3ccd55d6b91d522af56eec",
+  "sourceTree": "50dce4455b93733efaec75d12f718e76e82052e2",
+  "historicalFeatureSha256": "adcd243c3333453c7e928139c1e258073b8327dc7c4c6705da5d5da34bb7d3de",
+  "historicalScenarioBlockSha256": "4d0e33effd5ea8514eec25da464d2b2a21f773b11f938b6bdbd0a9a0e2f0f5eb",
+  "historicalDeclaredStatus": "not-implemented",
+  "aggregateReportSha256": "e6c353b0020a8a2d99fadd98f71f4b63c98119c6ed23eccf093bfa6289a5643a",
+  "coverageRerunByPromotionTask": false,
+  "validatorRerunAgainstPromotedSource": false,
+  "rewrittenByPromotion": false,
+  "timedHarnessChronology": {
+    "attempt1": "The first clean attempt retained existing REQ-REPO-010 and REQ-REPO-012 timing failures while REQ-REPO-014 passed 1 scenario and 65 executions; no aggregate report was generated.",
+    "attempt2": "The unchanged second clean command passed all 39 javaspec classes and 169 examples plus all 10 selected Cucumber scenarios and 459 executions, then generated the aggregate report.",
+    "causality": "UNKNOWN",
+    "independenceClaimed": false,
+    "twiceGreenAggregateReproducibilityClaimed": false,
+    "projectWideCoverageClaimed": false
+  }
+}

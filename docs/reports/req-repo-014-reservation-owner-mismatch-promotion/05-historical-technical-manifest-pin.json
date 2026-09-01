@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "requirementId": "REQ-REPO-014",
+  "result": "PASS",
+  "classification": "ALREADY_IMPLEMENTED_VALIDATION_ONLY",
+  "path": "docs/reports/req-repo-014-reservation-owner-mismatch/manifest.json",
+  "sha256": "97e1091b6b437aa3a8de0c99ce5c58e67eced131223bb0f68cbf6ed622493a36",
+  "bundleCommit": "c9969d60091f5ae88c3ccd55d6b91d522af56eec",
+  "bundleTree": "50dce4455b93733efaec75d12f718e76e82052e2",
+  "acceptanceCommit": "2e40cb7303ad9c9271e217a007d6cff8b520e7f6",
+  "acceptanceTree": "f5f089a80500c293ca4dd61b4f1dfd65191a2a2e",
+  "historicalFeatureSha256": "adcd243c3333453c7e928139c1e258073b8327dc7c4c6705da5d5da34bb7d3de",
+  "historicalScenarioBlockSha256": "4d0e33effd5ea8514eec25da464d2b2a21f773b11f938b6bdbd0a9a0e2f0f5eb",
+  "historicalDeclaredStatus": "not-implemented",
+  "validatorRerunAgainstPromotedSource": false,
+  "rewrittenByPromotion": false,
+  "timedHarnessChronology": {
+    "admission": [
+      "The initial named baseline retained an existing REQ-REPO-013 freshness failure.",
+      "Without a tracked change, focused REQ-REPO-013 passed and the exact combined baseline then passed twice."
+    ],
+    "fullVerification": [
+      "Attempt 1 retained existing REQ-REPO-012 and REQ-REPO-013 timed-harness failures.",
+      "Attempt 2 retained an existing REQ-REPO-010 timed-harness failure.",
+      "The unchanged third attempt passed 177 Cucumber scenarios and 2,490 executions."
+    ],
+    "causality": "UNKNOWN",
+    "independenceClaimed": false,
+    "unqualifiedRepeatabilityClaimed": false
+  }
+}

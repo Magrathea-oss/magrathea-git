@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "requirementId": "REQ-REPO-014",
+  "result": "PASS",
+  "parser": {
+    "artifact": "io.cucumber:gherkin:36.1.0",
+    "sha256": "6dc395ac9d8b1a0b1b86c26a8664626b3a50fd7464729029f6324b87f382b2b2"
+  },
+  "messages": {
+    "artifact": "io.cucumber:messages:30.1.0",
+    "sha256": "287910c8ee20e4ffe832d4d321479ac56bc9ef4e945b34d5f8f07ea52d01b733"
+  },
+  "featureRoot": "src/test/resources/features",
+  "featureSetSha256": "64ec0af95233ad19cef8203374473451a26e5cdb36b6fae96139a0da5e6e47a1",
+  "inventoryMethod": "Official Gherkin AST parse of every sorted direct .feature file; source steps count scenario and scenario-outline definitions once, concrete cases count emitted pickles, and effective tags inherit from Feature and Rule.",
+  "features": 21,
+  "uniqueRequirements": 149,
+  "sourceSteps": 2059,
+  "concreteCases": 223,
+  "functionalTaggedRequirements": 136,
+  "nonFunctionalTaggedRequirements": 127,
+  "parseErrors": 0,
+  "inventoryViolations": 0,
+  "statuses": {
+    "implemented-and-validated": 119,
+    "implemented-not-e2e-validated": 5,
+    "partial": 8,
+    "config-only": 0,
+    "placeholder": 1,
+    "absent": 0,
+    "not-implemented": 16,
+    "needs-review": 0
+  },
+  "reqRepo014": {
+    "requirementOccurrences": 1,
+    "concreteCases": 1,
+    "sourceSteps": 64,
+    "executedStepsIncludingAfterHook": 65,
+    "classification": [
+      "functional-requirement",
+      "non-functional-requirement"
+    ],
+    "declaredStatus": "implemented-and-validated",
+    "title": "Contain a scheduled corrupt reservation-owner plan and complete it only after delayed repair"
+  },
+  "violations": []
+}

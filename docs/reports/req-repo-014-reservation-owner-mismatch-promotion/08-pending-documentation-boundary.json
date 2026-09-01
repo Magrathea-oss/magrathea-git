@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "requirementId": "REQ-REPO-014",
+  "result": "PENDING",
+  "modifiedByThisTask": false,
+  "sourceOfTruth": {
+    "featurePath": "src/test/resources/features/repository-creation-and-browsing.feature",
+    "featureSha256": "47e2028faf978038294bafd2b0e71e77a63f93826900f12fa6fde06c8ad4dea6",
+    "scopedBlockSha256": "7c8ec70286511d3fe0ea401b919a01c54c20cc91f300ce514a7cc3fcf43a959d",
+    "declaredStatus": "implemented-and-validated",
+    "officialStatusTotals": {
+      "implemented-and-validated": 119,
+      "implemented-not-e2e-validated": 5,
+      "partial": 8,
+      "config-only": 0,
+      "placeholder": 1,
+      "absent": 0,
+      "not-implemented": 16,
+      "needs-review": 0
+    }
+  },
+  "prePromotionDocumentationState": {
+    "declaredReqRepo014Status": "not-implemented",
+    "implementedAndValidatedTotal": 118,
+    "notImplementedTotal": 17,
+    "independentPrePromotionReview": "PASS supplied by delegated input at 1aeb93d4db1e0e371a140d1e206c72f11231fdcf"
+  },
+  "pendingArtifacts": [
+    {
+      "path": "src/test/resources/features/README.md",
+      "sha256": "e971549157675611681f05d6edb7c7ebac607090e7de5147cd7d05b3bc2fd2db",
+      "status": "PENDING_SOURCE_INVENTORY_RECONCILIATION"
+    },
+    {
+      "path": "docs/arc42/index.adoc",
+      "sha256": "b4f8a180fdc770aa44b8d3c79f3a26367bd26fe0861f86af35ce0ae552a05608",
+      "status": "PENDING_PROMOTION_RECONCILIATION"
+    },
+    {
+      "path": "docs/arc42/appendix-requirements.adoc",
+      "sha256": "8644ef021b6acb0f2d1cce74f40f6e8f1e5d0b0eb4b1a3f38cd1673975f9d257",
+      "status": "PENDING_PROMOTION_RECONCILIATION"
+    },
+    {
+      "path": "docs/arc42/02-architecture-constraints.adoc",
+      "sha256": "3bf3b633abe3c6841aaa83ac528307c72c07f5106b9c0439cecd9fdcf60db4ff",
+      "status": "PENDING_FINAL_ARC42_REVIEW"
+    },
+    {
+      "path": "docs/arc42/04-solution-strategy.adoc",
+      "sha256": "9d77841dd422869c70d1651980c4316854c0c4d52f5617f7de3716da90c8bee1",
+      "status": "PENDING_FINAL_ARC42_REVIEW"
+    },
+    {
+      "path": "docs/arc42/06-runtime-view.adoc",
+      "sha256": "d43a7a9f26c4a5200d4126de2e9414f35dba3bf6415da81d1c03d1f48ef78e47",
+      "status": "PENDING_FINAL_ARC42_REVIEW"
+    },
+    {
+      "path": "docs/arc42/08-crosscutting-concepts.adoc",
+      "sha256": "72dbbdc9761bc0d035bc9104269156ecee60c33008fcf220d6f408dd66c5f650",
+      "status": "PENDING_FINAL_ARC42_REVIEW"
+    },
+    {
+      "path": "docs/arc42/10-quality-requirements.adoc",
+      "sha256": "ec171ab6ac4fc4518e9e320f58cbf2813302e0329f7cc09470b44db5224b7d72",
+      "status": "PENDING_PROMOTION_RECONCILIATION"
+    },
+    {
+      "path": "docs/arc42/11-risks-and-technical-debt.adoc",
+      "sha256": "8ffb2623419301c4af55be4c7acf0959bf5836540762448f68ac3039227c0e18",
+      "status": "PENDING_PROMOTION_RECONCILIATION"
+    },
+    {
+      "path": "docs/c4/workspace.dsl",
+      "sha256": "f922bd9a4af334fb923370d1e8656446357002f6f49491859b1ce822e21cee52",
+      "status": "PENDING_FINAL_ARC42_C4_REVIEW"
+    },
+    {
+      "path": "README.md",
+      "sha256": "34d88950a11c27c44e9feba6dde7a72c76eae421894d6666d6057f97d71b8ea7",
+      "status": "PENDING_FINAL_DOCUMENTATION_REVIEW"
+    }
+  ],
+  "finalIndependentSameRevisionReview": "PENDING",
+  "completionClaimed": false,
+  "releaseClaimed": false,
+  "adr0017CompletionClaimed": false
+}

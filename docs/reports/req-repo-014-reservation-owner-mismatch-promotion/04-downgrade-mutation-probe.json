@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "requirementId": "REQ-REPO-014",
+  "result": "PASS",
+  "predicate": "isPromotedScenarioBlock",
+  "scopedExtraction": "existing dynamic requirement-scoped extraction invoked from the compiled harness",
+  "canonicalGateAccepted": true,
+  "canonicalScopedBlockSha256": "7c8ec70286511d3fe0ea401b919a01c54c20cc91f300ce514a7cc3fcf43a959d",
+  "canonicalSourceSteps": 64,
+  "downgradedGateAccepted": false,
+  "downgradedGateRejected": true,
+  "downgradedScopedBlockSha256": "4d0e33effd5ea8514eec25da464d2b2a21f773b11f938b6bdbd0a9a0e2f0f5eb",
+  "mutation": {
+    "from": "implemented-and-validated",
+    "to": "not-implemented",
+    "replacementCount": 1,
+    "allOtherCharactersRetained": true
+  },
+  "trackedFilesWritten": false
+}
