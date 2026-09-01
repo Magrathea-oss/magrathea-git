@@ -1,0 +1,24 @@
+{
+  "acceptanceCommit": "2e40cb7303ad9c9271e217a007d6cff8b520e7f6",
+  "acceptanceTree": "f5f089a80500c293ca4dd61b4f1dfd65191a2a2e",
+  "classification": "ALREADY_IMPLEMENTED_VALIDATION_ONLY",
+  "datasetRecordingRequested": false,
+  "datasetWriterStatus": "NOT_APPLICABLE_STORY_DRIVEN",
+  "findings": [],
+  "fullSuiteChronology": {
+    "attempt1": "PRESERVED_FAILURE_REQ_REPO_012_AND_013",
+    "attempt2": "PRESERVED_FAILURE_REQ_REPO_010",
+    "attempt3": "PASS",
+    "causality": "UNKNOWN",
+    "independenceClaimed": false
+  },
+  "manifestSha256": "97e1091b6b437aa3a8de0c99ce5c58e67eced131223bb0f68cbf6ed622493a36",
+  "productionPathsChanged": 0,
+  "requirementId": "REQ-REPO-014",
+  "result": "PASS",
+  "sanitizationScan": {
+    "result": "PASS"
+  },
+  "schemaVersion": 1,
+  "validatedPayloadCount": 20
+}

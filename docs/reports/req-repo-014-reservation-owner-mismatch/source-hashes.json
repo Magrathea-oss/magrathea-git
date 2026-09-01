@@ -1,0 +1,61 @@
+{
+  "authorityHashes": {
+    "baseline": {
+      "path": "docs/baseline-repository-reconciliation-reservation-owner-mismatch-receipt.md",
+      "sha256": "4d5f102e6b810895b12f0b6049234176e0c92672a1b39411c3b41bf5123108c2"
+    },
+    "feature": {
+      "path": "src/test/resources/features/repository-creation-and-browsing.feature",
+      "sha256": "adcd243c3333453c7e928139c1e258073b8327dc7c4c6705da5d5da34bb7d3de"
+    },
+    "scenarioBlock": {
+      "bytes": 21566,
+      "requirementTag": "@REQ-REPO-014",
+      "sha256": "4d0e33effd5ea8514eec25da464d2b2a21f773b11f938b6bdbd0a9a0e2f0f5eb",
+      "sourceSteps": 64
+    }
+  },
+  "datasetRecordingRequested": false,
+  "datasetWriterStatus": "NOT_APPLICABLE_STORY_DRIVEN",
+  "diffScope": {
+    "acceptanceDiffBytes": 191889,
+    "acceptanceDiffSha256": "83ad5835107a3a822e62aff1c4e024de4a495677ff6848d16ae656ad3b5f8698",
+    "baselinePathsChanged": 0,
+    "changedPathCount": 3,
+    "changedPaths": [
+      "acceptance-tests/src/test/java/works/magrathea/git/acceptance/ReqRepo014AcceptanceTest.java",
+      "acceptance-tests/src/test/java/works/magrathea/git/reqrepo014/acceptance/ReservationOwnerMismatchReconciliationHarness.java",
+      "acceptance-tests/src/test/java/works/magrathea/git/reqrepo014/acceptance/ReservationOwnerMismatchReconciliationSteps.java"
+    ],
+    "configurationPathsChanged": 0,
+    "gherkinPathsChanged": 0,
+    "nonAcceptancePathsChanged": 0,
+    "pomPathsChanged": 0,
+    "productionPathsChanged": 0
+  },
+  "postEditHashes": {
+    "acceptance-tests/src/test/java/works/magrathea/git/acceptance/ReqRepo014AcceptanceTest.java": "a6d4c832d1e4789a8579cc036ff1cd24a54d117f846817f60e74661c3e5ac5bf",
+    "acceptance-tests/src/test/java/works/magrathea/git/reqrepo014/acceptance/ReservationOwnerMismatchReconciliationHarness.java": "a3a3a54f9b760528ee3cc662ab7ca55fa2dc737cacc1d4aaf497e42ae84e720b",
+    "acceptance-tests/src/test/java/works/magrathea/git/reqrepo014/acceptance/ReservationOwnerMismatchReconciliationSteps.java": "e924237d9e62fb7b9035446ac0fa180153a3d45d93cd4a55995acefe83b2b3b1"
+  },
+  "preEditHashes": {
+    "acceptance-tests/src/test/java/works/magrathea/git/acceptance/ReqRepo014AcceptanceTest.java": "a6d4c832d1e4789a8579cc036ff1cd24a54d117f846817f60e74661c3e5ac5bf",
+    "acceptance-tests/src/test/java/works/magrathea/git/reqrepo014/acceptance/ReservationOwnerMismatchReconciliationHarness.java": "ABSENT_INTERRUPTED_WORKER_STRUCTURAL_FAILURE",
+    "acceptance-tests/src/test/java/works/magrathea/git/reqrepo014/acceptance/ReservationOwnerMismatchReconciliationSteps.java": "6fc5d54151ceb387dd42b0b49573e918baa96f1043a806cbe95352b7b0ebd0ba"
+  },
+  "refactorKit": {
+    "diagnostics": "KNOWN_NOISY_GENERATED_JAVASPEC_AND_CROSS_MODULE_JDT",
+    "finalScanSnapshot": "152dfd9552b0b6bd52e894a48469c98c73c83aaecb0655d2309c3990546f5ee8",
+    "initialScanSnapshot": "638ecc69916dcae121c4cb948631a9ee49f92f67dd9c0a1d28088cfdf78f3b67",
+    "mavenTestCompile": "PASS"
+  },
+  "requirementId": "REQ-REPO-014",
+  "result": "PASS",
+  "schemaVersion": 1,
+  "sourceBoundary": {
+    "acceptanceCommit": "2e40cb7303ad9c9271e217a007d6cff8b520e7f6",
+    "acceptanceTree": "f5f089a80500c293ca4dd61b4f1dfd65191a2a2e",
+    "baseCommit": "8514c36e341821ea2de27e5af358a3fe4da0369d",
+    "baseTree": "84450ca883a19d985dd67b77dbdf42e2ce503265"
+  }
+}

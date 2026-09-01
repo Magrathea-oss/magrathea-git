@@ -1,0 +1,463 @@
+{
+  "architectureBoundary": {
+    "acceptanceCorruptionAndRepair": "GUARDED_FIXTURE_CONTROLS_NOT_PRODUCT_AUTHORITY",
+    "auditStoreIntroduced": false,
+    "creationRecord": "WAL_IDEMPOTENCY_EXACT_RESULT_STORE",
+    "currentStableParentGrant": "CURRENT_AUTHORIZATION_STATE",
+    "directRepositoryGrants": "CURRENT_STATE_REPOSITORY",
+    "eventStoreIntroduced": false,
+    "hostedObjectsAndRefs": "GIT_REPOSITORY_SERVICE_AUTHORITY",
+    "newDomainBehaviorIntroduced": false,
+    "outboxOrQueueIntroduced": false,
+    "repositoryAggregate": "CURRENT_STATE_REPOSITORY",
+    "stableSiblingReservation": "CURRENT_STATE_UNIQUENESS_REPOSITORY"
+  },
+  "baselineChronology": {
+    "causality": "UNKNOWN",
+    "events": [
+      {
+        "order": 1,
+        "rawSha256": "5f14c81d89e72fbcca346fb9ab8eb2136ad886fd714fae36a4c8119d73a14cb6",
+        "result": "PASS",
+        "sanitizedLog": "00-pre-edit-test-compile.log",
+        "scope": "reactor test-compile, 26 projects"
+      },
+      {
+        "failed": 1,
+        "failure": "Existing REQ-REPO-013 assertion: Cycle 1 did not freshly emit only the canonical key",
+        "mavenExecutions": 846,
+        "mavenFailures": 1,
+        "mavenSkipped": 840,
+        "order": 2,
+        "passed": 5,
+        "rawSha256": "b863174711e3977a60e0651576494970e43278630908ca19a184c189d698a472",
+        "reportedExecutionsIncludingHooks": 277,
+        "result": "FAIL",
+        "sanitizedLog": "01-initial-named-baseline-failure.log",
+        "scenarios": 6,
+        "scope": "REQ-REPO-005/010/012/013 plus REQ-SQLITE-011/013",
+        "sourceSteps": 271
+      },
+      {
+        "order": 3,
+        "rawSha256": "3f9e97eca8ec739729cbc204b778f8132ab5569ac3dbd3afafa933aae23271f7",
+        "reportedExecutionsIncludingHook": 60,
+        "result": "PASS",
+        "sanitizedLog": "02-focused-req-repo-013-diagnostic-pass.log",
+        "scenarios": 1,
+        "scope": "focused REQ-REPO-013 diagnostic",
+        "sourceSteps": 59
+      },
+      {
+        "order": 4,
+        "rawSha256": "48028a9e120485e1015b3aad3b106702ffdb299a3e28479e4c154b297a44cca4",
+        "reportedExecutionsIncludingHooks": 277,
+        "result": "PASS",
+        "sanitizedLog": "03-combined-baseline-pass-1.log",
+        "scenarios": 6,
+        "scope": "exact combined baseline, diagnostic repetition 1",
+        "sourceSteps": 271
+      },
+      {
+        "order": 5,
+        "rawSha256": "ae626897fc5b0f8d2fa0fb8cfa490c40327a7e09468eca01b9ceb135d8c99210",
+        "reportedExecutionsIncludingHooks": 277,
+        "result": "PASS",
+        "sanitizedLog": "04-combined-baseline-pass-2.log",
+        "scenarios": 6,
+        "scope": "exact combined baseline, diagnostic repetition 2",
+        "sourceSteps": 271
+      }
+    ],
+    "independenceClaimed": false
+  },
+  "baselineId": "BL-REPOSITORY-RECONCILIATION-RESERVATION-OWNER-MISMATCH-v1",
+  "classification": "ALREADY_IMPLEMENTED_VALIDATION_ONLY",
+  "coverage": {
+    "recommendation": "Delegate aggregate JaCoCo correlation for Cucumber and javaspec to java-coverage-tool.",
+    "status": "NOT_RUN_BY_STORY_DRIVEN"
+  },
+  "cycleEvidence": [
+    {
+      "completionOutcome": "ROLLBACK_COMPLETION_EVIDENCE_MISMATCH",
+      "currentPointQueries": [
+        "ALLOW",
+        "ALLOW"
+      ],
+      "cycle": 1,
+      "intentLoads": 1,
+      "lookupSubscriptions": 1,
+      "readyResults": 0,
+      "realJgitVerifications": 1,
+      "scheduledOutcome": "FAILED_SAFELY",
+      "sourceTerminal": "onError",
+      "sqliteCompletionSubscriptions": 1
+    },
+    {
+      "completionOutcome": "ATOMIC_SAME_IDENTITY_COMMIT",
+      "currentPointQueries": [
+        "ALLOW",
+        "ALLOW"
+      ],
+      "cycle": 2,
+      "intentLoads": 1,
+      "lookupSubscriptions": 1,
+      "readyResults": 1,
+      "realJgitVerifications": 1,
+      "scheduledOutcome": "READY",
+      "sourceTerminal": "onComplete",
+      "sqliteCompletionSubscriptions": 1
+    },
+    {
+      "completionOutcome": "EMPTY",
+      "currentPointQueries": [],
+      "cycle": 3,
+      "intentLoads": 0,
+      "lookupSubscriptions": 1,
+      "readyResults": 0,
+      "realJgitVerifications": 0,
+      "scheduledOutcome": "EMPTY",
+      "sourceTerminal": "onComplete",
+      "sqliteCompletionSubscriptions": 0
+    }
+  ],
+  "datasetRecordingRequested": false,
+  "datasetWriterStatus": "NOT_APPLICABLE_STORY_DRIVEN",
+  "declaredStatus": "not-implemented",
+  "documentationStatus": {
+    "existingPlannedRuntimeView": "PRESENT_BEFORE_ACCEPTANCE_COMMIT",
+    "featureStatus": "not-implemented",
+    "lateDocumentation": "OUT_OF_SCOPE_FOR_THIS_DELEGATION",
+    "statusPromotion": "PENDING_INDEPENDENT_REVIEW"
+  },
+  "filesChanged": [
+    "acceptance-tests/src/test/java/works/magrathea/git/acceptance/ReqRepo014AcceptanceTest.java",
+    "acceptance-tests/src/test/java/works/magrathea/git/reqrepo014/acceptance/ReservationOwnerMismatchReconciliationHarness.java",
+    "acceptance-tests/src/test/java/works/magrathea/git/reqrepo014/acceptance/ReservationOwnerMismatchReconciliationSteps.java"
+  ],
+  "fullSuiteInstability": {
+    "attempts": [
+      {
+        "attempt": 1,
+        "failures": [
+          "REQ-REPO-012 canonical-key harness",
+          "REQ-REPO-013 canonical-key harness"
+        ]
+      },
+      {
+        "attempt": 2,
+        "failures": [
+          "REQ-REPO-010 fixed-delay harness"
+        ]
+      },
+      {
+        "attempt": 3,
+        "failures": []
+      }
+    ],
+    "causality": "UNKNOWN",
+    "independenceClaimed": false,
+    "interpretation": "The exact named matrix passed before these runs and the unchanged final full run passed. The evidence records instability without attributing or excluding causality.",
+    "observed": true
+  },
+  "globalCounts": {
+    "acceptanceReservationCorruptions": 1,
+    "acceptanceReservationRepairs": 1,
+    "currentPointQueries": 4,
+    "currentPointQuerySequence": [
+      "ALLOW",
+      "ALLOW",
+      "ALLOW",
+      "ALLOW"
+    ],
+    "cycle4Started": false,
+    "intentLoads": 2,
+    "lookupSubscriptions": 3,
+    "maximumReconciliationsInFlight": 1,
+    "outerRecurringSubscriptions": 1,
+    "readyResults": 1,
+    "realJgitVerifications": 2,
+    "sqliteCompletionCommits": 1,
+    "sqliteCompletionRollbacks": 1,
+    "sqliteCompletionSubscriptions": 2
+  },
+  "implementationProvenance": {
+    "acceptanceCommit": "2e40cb7303ad9c9271e217a007d6cff8b520e7f6",
+    "acceptanceTree": "f5f089a80500c293ca4dd61b4f1dfd65191a2a2e",
+    "baseCommit": "8514c36e341821ea2de27e5af358a3fe4da0369d",
+    "baseTree": "84450ca883a19d985dd67b77dbdf42e2ce503265",
+    "captureMode": "UNAVAILABLE",
+    "implementationPromptVersion": "bdd-java-story-driven-v6",
+    "implementationTraceId": "UNAVAILABLE_STORY_DRIVEN_NO_RAW_EVENT_STREAM",
+    "rawEventStreamLocation": "UNAVAILABLE_STORY_DRIVEN_NO_RAW_EVENT_STREAM",
+    "toolRegistryReason": "No tool-registry fingerprint was supplied to this story-driven run.",
+    "toolRegistryStatus": "TOOL_REGISTRY_UNAVAILABLE",
+    "workflowName": "bdd-java"
+  },
+  "initialSemanticResult": {
+    "classification": "INITIAL_GREEN",
+    "ephemeralProducerLogSha256": "b858409a129bde2f1ef0c55ad5141a4f44cc94c1910aaa0f5efa4fe08bebad50",
+    "firstFullyBoundSemanticExecution": true,
+    "fullyBound": true,
+    "productionBehaviorAlreadyImplemented": true,
+    "reAdmissionRequired": false,
+    "reportedExecutionsIncludingHook": 65,
+    "sanitizedLog": "07-initial-fully-bound-green.log",
+    "sanitizedLogSha256": "64a6b73a6aa3ceeba89187b2c7e3a8230914be424abe9a9115fe6cadc6a3bac1",
+    "scenariosPassed": 1,
+    "semanticRedObserved": false,
+    "sourceSteps": 64,
+    "undefined": 0
+  },
+  "postEditHashes": {
+    "acceptance-tests/src/test/java/works/magrathea/git/acceptance/ReqRepo014AcceptanceTest.java": "a6d4c832d1e4789a8579cc036ff1cd24a54d117f846817f60e74661c3e5ac5bf",
+    "acceptance-tests/src/test/java/works/magrathea/git/reqrepo014/acceptance/ReservationOwnerMismatchReconciliationHarness.java": "a3a3a54f9b760528ee3cc662ab7ca55fa2dc737cacc1d4aaf497e42ae84e720b",
+    "acceptance-tests/src/test/java/works/magrathea/git/reqrepo014/acceptance/ReservationOwnerMismatchReconciliationSteps.java": "e924237d9e62fb7b9035446ac0fa180153a3d45d93cd4a55995acefe83b2b3b1"
+  },
+  "preEditHashes": {
+    "acceptance-tests/src/test/java/works/magrathea/git/acceptance/ReqRepo014AcceptanceTest.java": "a6d4c832d1e4789a8579cc036ff1cd24a54d117f846817f60e74661c3e5ac5bf",
+    "acceptance-tests/src/test/java/works/magrathea/git/reqrepo014/acceptance/ReservationOwnerMismatchReconciliationHarness.java": "ABSENT_INTERRUPTED_WORKER_STRUCTURAL_FAILURE",
+    "acceptance-tests/src/test/java/works/magrathea/git/reqrepo014/acceptance/ReservationOwnerMismatchReconciliationSteps.java": "6fc5d54151ceb387dd42b0b49573e918baa96f1043a806cbe95352b7b0ebd0ba"
+  },
+  "preSemanticRecovery": [
+    {
+      "classification": "INTERRUPTED_WORKER_STRUCTURAL_FAILURE",
+      "detail": "The preserved runner and glue referenced the harness absent after the interrupted enormous write. Maven failed only with cannot-find-symbol for ReservationOwnerMismatchReconciliationHarness.",
+      "ephemeralProducerLogSha256": "2c976b69ec640b2fe116a6deb00c31f62dc0dbab4ef7f853083b7f8a4426c1cd",
+      "sanitizedLog": "05-interrupted-worker-structural-failure.log",
+      "semanticEvidence": false
+    },
+    {
+      "classification": "TEST_HARNESS_COMPATIBILITY_FAILURE_NOT_PRODUCTION_RED",
+      "detail": "The first execution attempt stopped at fixture root admission and retained one undefined escaped-slash expression; production reconciliation semantics were not reached.",
+      "ephemeralProducerLogSha256": "40e6c7694ef1af917c6792bc557f9e9aaa78d0c6441461f8de5936738472e043",
+      "fullyBound": false,
+      "sanitizedLog": "06-pre-semantic-harness-compatibility-failure.log",
+      "semanticEvidence": false,
+      "undefined": 1
+    }
+  ],
+  "refactorKit": {
+    "newReqRepo014MavenCompilation": "PASS",
+    "organizeImportsPreview": "REFUSED_DUE_TO_UNBOUNDED_REWRITE_PREVIEW_NOT_APPLIED",
+    "scanSnapshot": "152dfd9552b0b6bd52e894a48469c98c73c83aaecb0655d2309c3990546f5ee8",
+    "wholeProjectDiagnosticsResult": "KNOWN_NOISY"
+  },
+  "requirementId": "REQ-REPO-014",
+  "residualRisks": [
+    "The acceptance repair must complete inside the ordinary PT3S delay; all focused and named executions passed, but a heavily stalled host can produce harness timing failures.",
+    "Two unchanged full-reactor attempts failed different pre-existing timed recovery harnesses before the third passed. Causality is unknown and this bundle makes no independence claim.",
+    "The slice validates exactly one composite owner mismatch and excludes the broader mismatch, crash, storage-failure, deployment, security, and recovery matrix.",
+    "Aggregate coverage was not run by story-driven."
+  ],
+  "result": "PASS_WITH_PRESERVED_UNRELATED_FULL_SUITE_INSTABILITY",
+  "schemaVersion": 1,
+  "snapshotEvidence": {
+    "B0": "exact authorized RECOVERY_REQUIRED / INTENT revision-1 plan and compatible hosted tree",
+    "C0": "differs logically from B0 only by (GROUP, distinct UUID) reservation owner tuple; no SQLite byte-equality claim across corruption commit",
+    "C2": "differs logically from R1 only by aggregate READY and WAL COMPLETED/READY revision 2",
+    "E3": "logically and SQLite-main-file byte-identical to C2",
+    "F1": "logically and SQLite-main-file byte-identical to C0 after rollback; hosted tree identical to B0",
+    "R1": "differs logically from F1 only by restored (REPOSITORY, retained RepositoryId) tuple; no SQLite byte-equality claim across repair commit",
+    "hostedTreePathsTypesLengthsHashesAndMetadataIdentical": true
+  },
+  "sourceBoundary": {
+    "acceptanceCommit": "2e40cb7303ad9c9271e217a007d6cff8b520e7f6",
+    "acceptanceTree": "f5f089a80500c293ca4dd61b4f1dfd65191a2a2e",
+    "architectureDocumentationModified": false,
+    "baseCommit": "8514c36e341821ea2de27e5af358a3fe4da0369d",
+    "baseTree": "84450ca883a19d985dd67b77dbdf42e2ce503265",
+    "baselineModified": false,
+    "baselineSha256": "4d5f102e6b810895b12f0b6049234176e0c92672a1b39411c3b41bf5123108c2",
+    "featureModified": false,
+    "featureSha256": "adcd243c3333453c7e928139c1e258073b8327dc7c4c6705da5d5da34bb7d3de",
+    "pomOrConfigurationModified": false,
+    "productionModified": false,
+    "scenarioBlockSha256": "4d0e33effd5ea8514eec25da464d2b2a21f773b11f938b6bdbd0a9a0e2f0f5eb",
+    "schemaModified": false,
+    "sourceSteps": 64,
+    "statusPromotionPerformed": false
+  },
+  "timingEvidence": {
+    "contextClosePreventedCycle4BeyondFullDelay": true,
+    "cycle1OutcomeTimestamp": "2026-09-01T06:59:39.073+02:00",
+    "cycle2OutcomeTimestamp": "2026-09-01T06:59:42.088+02:00",
+    "cycle3OutcomeTimestamp": "2026-09-01T06:59:45.090+02:00",
+    "fixedDelay": "PT3S",
+    "observedCycle1ToCycle2OutcomeDeltaMillis": 3015,
+    "observedCycle2ToCycle3OutcomeDeltaMillis": 3002,
+    "repairOccurredDuringCycle1Delay": true,
+    "repairResetOrShortenedDelay": false
+  },
+  "verification": [
+    {
+      "command": "./mvnw -B -ntp test-compile",
+      "id": "pre-edit-reactor-test-compile",
+      "reactorProjects": 26,
+      "result": "PASS",
+      "sanitizedLog": "00-pre-edit-test-compile.log",
+      "sanitizedLogSha256": "109336e9f5552fcc3f803dad40cf833c844d23cd395c529eb29c84ce12351afc",
+      "sequence": 1
+    },
+    {
+      "command": "./mvnw -B -ntp -pl acceptance-tests -am -Dtest=ReqRepo005AcceptanceTest,ReqRepo010AcceptanceTest,ReqRepo012AcceptanceTest,ReqRepo013AcceptanceTest,ReqSqlite011AcceptanceTest,ReqSqlite013AcceptanceTest -Dsurefire.failIfNoSpecifiedTests=false test",
+      "id": "initial-named-baseline",
+      "reportedExecutionsIncludingHooks": 277,
+      "result": "FAIL_EXISTING_REQ_REPO_013",
+      "sanitizedLog": "01-initial-named-baseline-failure.log",
+      "sanitizedLogSha256": "7fa0468b032cbec8da0031e086fac021c11d8e9a01c299bd697c4cdbdd590231",
+      "scenarios": 6,
+      "sequence": 2,
+      "sourceSteps": 271
+    },
+    {
+      "command": "./mvnw -B -ntp -pl acceptance-tests -am -Dtest=ReqRepo013AcceptanceTest -Dsurefire.failIfNoSpecifiedTests=false test",
+      "id": "focused-req-repo-013-diagnostic",
+      "reportedExecutionsIncludingHook": 60,
+      "result": "PASS",
+      "sanitizedLog": "02-focused-req-repo-013-diagnostic-pass.log",
+      "sanitizedLogSha256": "7bf28cda8689a76eab3ae0615491662e991b07b4ea5a5ac7ed79b11555a80f1c",
+      "scenarios": 1,
+      "sequence": 3,
+      "sourceSteps": 59
+    },
+    {
+      "command": "same exact six-runner command as sequence 2",
+      "id": "combined-baseline-diagnostic-1",
+      "reportedExecutionsIncludingHooks": 277,
+      "result": "PASS",
+      "sanitizedLog": "03-combined-baseline-pass-1.log",
+      "sanitizedLogSha256": "7d9e304f468b6f7a32a255e39b2540932392b191cd8a99971d36fdf298fc0b92",
+      "scenarios": 6,
+      "sequence": 4,
+      "sourceSteps": 271
+    },
+    {
+      "command": "same exact six-runner command as sequence 2",
+      "id": "combined-baseline-diagnostic-2",
+      "reportedExecutionsIncludingHooks": 277,
+      "result": "PASS",
+      "sanitizedLog": "04-combined-baseline-pass-2.log",
+      "sanitizedLogSha256": "37a78e79a6d4df07c91f82ee780dfeb72335d88ab9f205de2b3d495ff492325f",
+      "scenarios": 6,
+      "sequence": 5,
+      "sourceSteps": 271
+    },
+    {
+      "command": "./mvnw -pl acceptance-tests -am test-compile",
+      "id": "interrupted-worker-structural-compile",
+      "result": "EXPECTED_STRUCTURAL_FAILURE_NOT_SEMANTIC_RED",
+      "sanitizedLog": "05-interrupted-worker-structural-failure.log",
+      "sanitizedLogSha256": "7f5167a329f5a5f121e041066c314b6b855718c9b7e440b9e1de23b4ae3e5673",
+      "sequence": 6
+    },
+    {
+      "command": "./mvnw -pl acceptance-tests -am test -Dtest=ReqRepo014AcceptanceTest -Dsurefire.failIfNoSpecifiedTests=false",
+      "fullyBound": false,
+      "id": "pre-semantic-harness-compatibility",
+      "result": "EXPECTED_HARNESS_CORRECTION_NOT_SEMANTIC_RED",
+      "sanitizedLog": "06-pre-semantic-harness-compatibility-failure.log",
+      "sanitizedLogSha256": "1da606f7cbce82d16639c8cad7d25b6b7a5c3cdb93cb83a7c5fda6b7fdbceb28",
+      "sequence": 7,
+      "undefined": 1
+    },
+    {
+      "command": "./mvnw -pl acceptance-tests -am test -Dtest=ReqRepo014AcceptanceTest -Dsurefire.failIfNoSpecifiedTests=false",
+      "id": "initial-fully-bound-green",
+      "reportedExecutionsIncludingHook": 65,
+      "result": "PASS_INITIAL_GREEN",
+      "sanitizedLog": "07-initial-fully-bound-green.log",
+      "sanitizedLogSha256": "64a6b73a6aa3ceeba89187b2c7e3a8230914be424abe9a9115fe6cadc6a3bac1",
+      "scenarios": 1,
+      "sequence": 8,
+      "sourceSteps": 64
+    },
+    {
+      "command": "./mvnw -pl acceptance-tests -am test -Dtest=ReqRepo014AcceptanceTest -Dsurefire.failIfNoSpecifiedTests=false",
+      "id": "postcommit-focused",
+      "reportedExecutionsIncludingHook": 65,
+      "result": "PASS",
+      "sanitizedLog": "08-postcommit-focused.log",
+      "sanitizedLogSha256": "5537e4ff36d7270dad56b23b272d10e69c82c0568587bf06e8bf751f18b71cd1",
+      "scenarios": 1,
+      "sequence": 9,
+      "sourceSteps": 64
+    },
+    {
+      "command": "./mvnw -pl acceptance-tests -am test -Dtest=ReqRepo005AcceptanceTest,ReqRepo008AcceptanceTest,ReqRepo009AcceptanceTest,ReqRepo010AcceptanceTest,ReqRepo011AcceptanceTest,ReqRepo012AcceptanceTest,ReqRepo013AcceptanceTest,ReqRepo014AcceptanceTest,ReqSqlite011AcceptanceTest,ReqSqlite013AcceptanceTest -Dsurefire.failIfNoSpecifiedTests=false",
+      "id": "named-recovery-regressions",
+      "reportedExecutionsIncludingHooks": 459,
+      "result": "PASS",
+      "sanitizedLog": "09-named-recovery-regressions.log",
+      "sanitizedLogSha256": "b23b0e9e975d0896a78b472faf48c8a82b31a8d0d3b50674f0ead315e7c367f8",
+      "scenarios": 10,
+      "sequence": 10,
+      "sourceSteps": 449
+    },
+    {
+      "command": "./mvnw -pl acceptance-tests -am test-compile",
+      "id": "reactor-test-compile",
+      "reactorProjects": 26,
+      "result": "PASS",
+      "sanitizedLog": "10-reactor-test-compile.log",
+      "sanitizedLogSha256": "74bcf033635282ea7387d5ea5bde6074e2a1b4b73286e4bf5ac1f728bf9e4282",
+      "sequence": 11
+    },
+    {
+      "command": "./mvnw -B -ntp -pl namespace-catalog-reactive-infrastructure,bootstrap-application,acceptance-tests -am -Dtest=ReqRepo005AcceptanceTest,ReqRepo008AcceptanceTest,ReqRepo009AcceptanceTest,ReqRepo010AcceptanceTest,ReqRepo011AcceptanceTest,ReqRepo012AcceptanceTest,ReqRepo013AcceptanceTest,ReqRepo014AcceptanceTest,ReqSqlite011AcceptanceTest,ReqSqlite013AcceptanceTest -Dsurefire.failIfNoSpecifiedTests=false verify",
+      "id": "affected-reactor-verify",
+      "reportedExecutionsIncludingHooks": 459,
+      "result": "PASS",
+      "sanitizedLog": "11-affected-reactor-verify.log",
+      "sanitizedLogSha256": "2bcd1940482669a4800d9db783c778ab3856413644454b5d98b7b9eab63ecc25",
+      "scenarios": 10,
+      "sequence": 12,
+      "sourceSteps": 449
+    },
+    {
+      "command": "./mvnw -B -ntp verify",
+      "cucumberFailed": 2,
+      "cucumberPassed": 175,
+      "cucumberReportedExecutions": 2490,
+      "cucumberScenarios": 177,
+      "id": "full-reactor-verify-attempt-1",
+      "mavenExecutions": 16502,
+      "mavenFailures": 2,
+      "mavenSkipped": 16325,
+      "result": "FAIL_EXISTING_REQ_REPO_012_AND_013_TIMING_HARNESSES",
+      "sanitizedLog": "12-full-reactor-failure-1.log",
+      "sanitizedLogSha256": "c3005f8e0468d41e2785ad3dd9c7d28b34a917df44151f69740a5a87c57cd711",
+      "sequence": 13
+    },
+    {
+      "command": "./mvnw -B -ntp verify",
+      "cucumberFailed": 1,
+      "cucumberPassed": 176,
+      "cucumberReportedExecutions": 2490,
+      "cucumberScenarios": 177,
+      "id": "full-reactor-verify-attempt-2",
+      "mavenExecutions": 16502,
+      "mavenFailures": 1,
+      "mavenSkipped": 16325,
+      "result": "FAIL_EXISTING_REQ_REPO_010_TIMING_HARNESS",
+      "sanitizedLog": "13-full-reactor-failure-2.log",
+      "sanitizedLogSha256": "54448e88806c9746f5919d0a3f6789b2267efe71a1fad8bebe97dc867724980c",
+      "sequence": 14
+    },
+    {
+      "command": "./mvnw -B -ntp verify",
+      "cucumberReportedExecutions": 2490,
+      "cucumberScenarios": 177,
+      "id": "full-reactor-verify-final",
+      "mavenErrors": 0,
+      "mavenExecutions": 16502,
+      "mavenFailures": 0,
+      "mavenSkipped": 16325,
+      "result": "PASS",
+      "sanitizedLog": "14-full-reactor-pass.log",
+      "sanitizedLogSha256": "8de1c2d3af70944aa000889011ae1b1b24872b859da3387e02421dab248d25ef",
+      "sequence": 15,
+      "sourceSteps": 2313
+    }
+  ]
+}

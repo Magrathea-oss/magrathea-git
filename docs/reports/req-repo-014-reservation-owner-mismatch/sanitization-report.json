@@ -1,0 +1,187 @@
+{
+  "datasetRecordingRequested": false,
+  "datasetWriterStatus": "NOT_APPLICABLE_STORY_DRIVEN",
+  "policy": "UTF-8 LF; private machine paths replaced; ANSI removed; tabs expanded; trailing whitespace removed; semantic build and test output retained",
+  "requirementId": "REQ-REPO-014",
+  "result": "PASS",
+  "scan": {
+    "ansiFound": false,
+    "authorizationHeaderValuesFound": false,
+    "carriageReturnsFound": false,
+    "credentialAssignmentsFound": false,
+    "jdbcUrlsFound": false,
+    "passwordHashValuesFound": false,
+    "privateAbsolutePathsFound": false,
+    "privateKeysFound": false,
+    "tabsFound": false,
+    "trailingWhitespaceFound": false
+  },
+  "schemaVersion": 1,
+  "transforms": [
+    {
+      "output": "00-pre-edit-test-compile.log",
+      "rawBytes": 37374,
+      "rawLines": 557,
+      "rawSha256": "5f14c81d89e72fbcca346fb9ab8eb2136ad886fd714fae36a4c8119d73a14cb6",
+      "sanitizedBytes": 35388,
+      "sanitizedLines": 558,
+      "sanitizedSha256": "109336e9f5552fcc3f803dad40cf833c844d23cd395c529eb29c84ce12351afc",
+      "sequence": 1,
+      "sourceId": "ephemeral-producer-log-01"
+    },
+    {
+      "output": "01-initial-named-baseline-failure.log",
+      "rawBytes": 250761,
+      "rawLines": 1278,
+      "rawSha256": "b863174711e3977a60e0651576494970e43278630908ca19a184c189d698a472",
+      "sanitizedBytes": 248743,
+      "sanitizedLines": 1279,
+      "sanitizedSha256": "7fa0468b032cbec8da0031e086fac021c11d8e9a01c299bd697c4cdbdd590231",
+      "sequence": 2,
+      "sourceId": "ephemeral-producer-log-02"
+    },
+    {
+      "output": "02-focused-req-repo-013-diagnostic-pass.log",
+      "rawBytes": 89177,
+      "rawLines": 761,
+      "rawSha256": "3f9e97eca8ec739729cbc204b778f8132ab5569ac3dbd3afafa933aae23271f7",
+      "sanitizedBytes": 87162,
+      "sanitizedLines": 762,
+      "sanitizedSha256": "7bf28cda8689a76eab3ae0615491662e991b07b4ea5a5ac7ed79b11555a80f1c",
+      "sequence": 3,
+      "sourceId": "ephemeral-producer-log-03"
+    },
+    {
+      "output": "03-combined-baseline-pass-1.log",
+      "rawBytes": 247154,
+      "rawLines": 1243,
+      "rawSha256": "48028a9e120485e1015b3aad3b106702ffdb299a3e28479e4c154b297a44cca4",
+      "sanitizedBytes": 245139,
+      "sanitizedLines": 1244,
+      "sanitizedSha256": "7d9e304f468b6f7a32a255e39b2540932392b191cd8a99971d36fdf298fc0b92",
+      "sequence": 4,
+      "sourceId": "ephemeral-producer-log-04"
+    },
+    {
+      "output": "04-combined-baseline-pass-2.log",
+      "rawBytes": 247154,
+      "rawLines": 1243,
+      "rawSha256": "ae626897fc5b0f8d2fa0fb8cfa490c40327a7e09468eca01b9ceb135d8c99210",
+      "sanitizedBytes": 245139,
+      "sanitizedLines": 1244,
+      "sanitizedSha256": "37a78e79a6d4df07c91f82ee780dfeb72335d88ab9f205de2b3d495ff492325f",
+      "sequence": 5,
+      "sourceId": "ephemeral-producer-log-05"
+    },
+    {
+      "output": "05-interrupted-worker-structural-failure.log",
+      "rawBytes": 40817,
+      "rawLines": 590,
+      "rawSha256": "2c976b69ec640b2fe116a6deb00c31f62dc0dbab4ef7f853083b7f8a4426c1cd",
+      "sanitizedBytes": 38561,
+      "sanitizedLines": 591,
+      "sanitizedSha256": "7f5167a329f5a5f121e041066c314b6b855718c9b7e440b9e1de23b4ae3e5673",
+      "sequence": 6,
+      "sourceId": "ephemeral-producer-log-06"
+    },
+    {
+      "output": "06-pre-semantic-harness-compatibility-failure.log",
+      "rawBytes": 91540,
+      "rawLines": 800,
+      "rawSha256": "40e6c7694ef1af917c6792bc557f9e9aaa78d0c6441461f8de5936738472e043",
+      "sanitizedBytes": 89522,
+      "sanitizedLines": 801,
+      "sanitizedSha256": "1da606f7cbce82d16639c8cad7d25b6b7a5c3cdb93cb83a7c5fda6b7fdbceb28",
+      "sequence": 7,
+      "sourceId": "ephemeral-producer-log-07"
+    },
+    {
+      "output": "07-initial-fully-bound-green.log",
+      "rawBytes": 88411,
+      "rawLines": 760,
+      "rawSha256": "b858409a129bde2f1ef0c55ad5141a4f44cc94c1910aaa0f5efa4fe08bebad50",
+      "sanitizedBytes": 86264,
+      "sanitizedLines": 761,
+      "sanitizedSha256": "64a6b73a6aa3ceeba89187b2c7e3a8230914be424abe9a9115fe6cadc6a3bac1",
+      "sequence": 8,
+      "sourceId": "ephemeral-producer-log-08"
+    },
+    {
+      "output": "08-postcommit-focused.log",
+      "rawBytes": 87455,
+      "rawLines": 755,
+      "rawSha256": "862b70e8ae1629c8ccfdc750f76405f777fb9c192393931160a43c1c30bfe522",
+      "sanitizedBytes": 85440,
+      "sanitizedLines": 756,
+      "sanitizedSha256": "5537e4ff36d7270dad56b23b272d10e69c82c0568587bf06e8bf751f18b71cd1",
+      "sequence": 9,
+      "sourceId": "ephemeral-producer-log-09"
+    },
+    {
+      "output": "09-named-recovery-regressions.log",
+      "rawBytes": 367091,
+      "rawLines": 1613,
+      "rawSha256": "cf110985808440e0026c1bcb348daf43652ff3a58ee2645b0d80a10ddf4fe3fd",
+      "sanitizedBytes": 365076,
+      "sanitizedLines": 1614,
+      "sanitizedSha256": "b23b0e9e975d0896a78b472faf48c8a82b31a8d0d3b50674f0ead315e7c367f8",
+      "sequence": 10,
+      "sourceId": "ephemeral-producer-log-10"
+    },
+    {
+      "output": "10-reactor-test-compile.log",
+      "rawBytes": 37374,
+      "rawLines": 557,
+      "rawSha256": "01b18c0c137a09af7eab9a177056cf160dc2758cce2745f49c714bf4bc4a3ab0",
+      "sanitizedBytes": 35388,
+      "sanitizedLines": 558,
+      "sanitizedSha256": "74bcf033635282ea7387d5ea5bde6074e2a1b4b73286e4bf5ac1f728bf9e4282",
+      "sequence": 11,
+      "sourceId": "ephemeral-producer-log-11"
+    },
+    {
+      "output": "11-affected-reactor-verify.log",
+      "rawBytes": 370979,
+      "rawLines": 1675,
+      "rawSha256": "91e9cc563f339a4e4375e5c94ae505aa85173c01e65d4b7bf52afc0eccde6d0b",
+      "sanitizedBytes": 368707,
+      "sanitizedLines": 1676,
+      "sanitizedSha256": "2bcd1940482669a4800d9db783c778ab3856413644454b5d98b7b9eab63ecc25",
+      "sequence": 12,
+      "sourceId": "ephemeral-producer-log-12"
+    },
+    {
+      "output": "12-full-reactor-failure-1.log",
+      "rawBytes": 1073951,
+      "rawLines": 5196,
+      "rawSha256": "bbb81a7443216f9856988cbf1d7253473dd32017a69866dec489269ba777df8f",
+      "sanitizedBytes": 1071686,
+      "sanitizedLines": 5197,
+      "sanitizedSha256": "c3005f8e0468d41e2785ad3dd9c7d28b34a917df44151f69740a5a87c57cd711",
+      "sequence": 13,
+      "sourceId": "ephemeral-producer-log-13"
+    },
+    {
+      "output": "13-full-reactor-failure-2.log",
+      "rawBytes": 1071613,
+      "rawLines": 5178,
+      "rawSha256": "83f01c929a0509290a58eabf3ca382aa575e1d8075bac52e5a943797e965ef15",
+      "sanitizedBytes": 1069312,
+      "sanitizedLines": 5179,
+      "sanitizedSha256": "54448e88806c9746f5919d0a3f6789b2267efe71a1fad8bebe97dc867724980c",
+      "sequence": 14,
+      "sourceId": "ephemeral-producer-log-14"
+    },
+    {
+      "output": "14-full-reactor-pass.log",
+      "rawBytes": 1067747,
+      "rawLines": 5144,
+      "rawSha256": "05183e03f7c7a5b040ccec6315a439d576b526adea134a62cd570847fa27f82b",
+      "sanitizedBytes": 1065448,
+      "sanitizedLines": 5145,
+      "sanitizedSha256": "8de1c2d3af70944aa000889011ae1b1b24872b859da3387e02421dab248d25ef",
+      "sequence": 15,
+      "sourceId": "ephemeral-producer-log-15"
+    }
+  ]
+}

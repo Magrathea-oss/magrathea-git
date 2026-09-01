@@ -1,0 +1,152 @@
+{
+  "algorithms": {
+    "bytes": "exact file length",
+    "digest": "SHA-256",
+    "lines": "count of LF bytes"
+  },
+  "classification": "ALREADY_IMPLEMENTED_VALIDATION_ONLY",
+  "datasetRecordingRequested": false,
+  "datasetWriterStatus": "NOT_APPLICABLE_STORY_DRIVEN",
+  "entries": [
+    {
+      "bytes": 35388,
+      "lines": 558,
+      "path": "00-pre-edit-test-compile.log",
+      "sha256": "109336e9f5552fcc3f803dad40cf833c844d23cd395c529eb29c84ce12351afc"
+    },
+    {
+      "bytes": 248743,
+      "lines": 1279,
+      "path": "01-initial-named-baseline-failure.log",
+      "sha256": "7fa0468b032cbec8da0031e086fac021c11d8e9a01c299bd697c4cdbdd590231"
+    },
+    {
+      "bytes": 87162,
+      "lines": 762,
+      "path": "02-focused-req-repo-013-diagnostic-pass.log",
+      "sha256": "7bf28cda8689a76eab3ae0615491662e991b07b4ea5a5ac7ed79b11555a80f1c"
+    },
+    {
+      "bytes": 245139,
+      "lines": 1244,
+      "path": "03-combined-baseline-pass-1.log",
+      "sha256": "7d9e304f468b6f7a32a255e39b2540932392b191cd8a99971d36fdf298fc0b92"
+    },
+    {
+      "bytes": 245139,
+      "lines": 1244,
+      "path": "04-combined-baseline-pass-2.log",
+      "sha256": "37a78e79a6d4df07c91f82ee780dfeb72335d88ab9f205de2b3d495ff492325f"
+    },
+    {
+      "bytes": 38561,
+      "lines": 591,
+      "path": "05-interrupted-worker-structural-failure.log",
+      "sha256": "7f5167a329f5a5f121e041066c314b6b855718c9b7e440b9e1de23b4ae3e5673"
+    },
+    {
+      "bytes": 89522,
+      "lines": 801,
+      "path": "06-pre-semantic-harness-compatibility-failure.log",
+      "sha256": "1da606f7cbce82d16639c8cad7d25b6b7a5c3cdb93cb83a7c5fda6b7fdbceb28"
+    },
+    {
+      "bytes": 86264,
+      "lines": 761,
+      "path": "07-initial-fully-bound-green.log",
+      "sha256": "64a6b73a6aa3ceeba89187b2c7e3a8230914be424abe9a9115fe6cadc6a3bac1"
+    },
+    {
+      "bytes": 85440,
+      "lines": 756,
+      "path": "08-postcommit-focused.log",
+      "sha256": "5537e4ff36d7270dad56b23b272d10e69c82c0568587bf06e8bf751f18b71cd1"
+    },
+    {
+      "bytes": 365076,
+      "lines": 1614,
+      "path": "09-named-recovery-regressions.log",
+      "sha256": "b23b0e9e975d0896a78b472faf48c8a82b31a8d0d3b50674f0ead315e7c367f8"
+    },
+    {
+      "bytes": 35388,
+      "lines": 558,
+      "path": "10-reactor-test-compile.log",
+      "sha256": "74bcf033635282ea7387d5ea5bde6074e2a1b4b73286e4bf5ac1f728bf9e4282"
+    },
+    {
+      "bytes": 368707,
+      "lines": 1676,
+      "path": "11-affected-reactor-verify.log",
+      "sha256": "2bcd1940482669a4800d9db783c778ab3856413644454b5d98b7b9eab63ecc25"
+    },
+    {
+      "bytes": 1071686,
+      "lines": 5197,
+      "path": "12-full-reactor-failure-1.log",
+      "sha256": "c3005f8e0468d41e2785ad3dd9c7d28b34a917df44151f69740a5a87c57cd711"
+    },
+    {
+      "bytes": 1069312,
+      "lines": 5179,
+      "path": "13-full-reactor-failure-2.log",
+      "sha256": "54448e88806c9746f5919d0a3f6789b2267efe71a1fad8bebe97dc867724980c"
+    },
+    {
+      "bytes": 1065448,
+      "lines": 5145,
+      "path": "14-full-reactor-pass.log",
+      "sha256": "8de1c2d3af70944aa000889011ae1b1b24872b859da3387e02421dab248d25ef"
+    },
+    {
+      "bytes": 20514,
+      "lines": 463,
+      "path": "acceptance-receipt.json",
+      "sha256": "b0d7587a6caafc15b3b511c9cf692683b9b84bc3858f847307bc176b9b883141"
+    },
+    {
+      "bytes": 6739,
+      "lines": 60,
+      "path": "evidence-summary.md",
+      "sha256": "12c6ebc174820860124d77d8d899b3e4200d3a6628dd3f53f068a7d913abedd0"
+    },
+    {
+      "bytes": 7067,
+      "lines": 187,
+      "path": "sanitization-report.json",
+      "sha256": "eafc6780cf4e5ba531ed3d233e7c41af3f396228cf99cda7f726e2cc93109509"
+    },
+    {
+      "bytes": 3318,
+      "lines": 61,
+      "path": "source-hashes.json",
+      "sha256": "661eac91303cae8c3f659db1620dfb0ad193f1e4919c50f5b592ec6e74019a3c"
+    },
+    {
+      "bytes": 22659,
+      "lines": 476,
+      "path": "validate-manifest.py",
+      "sha256": "f032208b97d26b0f8340c7856b5172516fedf1e33280f0ec74b97d93ccea3291"
+    }
+  ],
+  "excludedSelfReferentialFiles": [
+    "manifest.json",
+    "manifest-validation-1.json",
+    "manifest-validation-2.json"
+  ],
+  "requirementId": "REQ-REPO-014",
+  "result": "PASS",
+  "schemaVersion": 1,
+  "sourceBoundary": {
+    "acceptanceCommit": "2e40cb7303ad9c9271e217a007d6cff8b520e7f6",
+    "acceptanceTree": "f5f089a80500c293ca4dd61b4f1dfd65191a2a2e",
+    "baseCommit": "8514c36e341821ea2de27e5af358a3fe4da0369d",
+    "baseTree": "84450ca883a19d985dd67b77dbdf42e2ce503265",
+    "baselineSha256": "4d5f102e6b810895b12f0b6049234176e0c92672a1b39411c3b41bf5123108c2",
+    "declaredFeatureStatus": "not-implemented",
+    "featureSha256": "adcd243c3333453c7e928139c1e258073b8327dc7c4c6705da5d5da34bb7d3de",
+    "pomOrConfigurationModified": false,
+    "productionModified": false,
+    "scenarioBlockSha256": "4d0e33effd5ea8514eec25da464d2b2a21f773b11f938b6bdbd0a9a0e2f0f5eb"
+  }
+}
