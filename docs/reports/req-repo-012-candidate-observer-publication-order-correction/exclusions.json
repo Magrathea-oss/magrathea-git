@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "requirementId": "REQ-REPO-012",
+  "slice": "candidate-observer-publication-order-correction",
+  "result": "PASS",
+  "changeExclusions": {
+    "assertionChangedOrWeakened": false,
+    "scenarioPurposeChangedOrWeakened": false,
+    "freshnessOrCardinalityChangedOrWeakened": false,
+    "timeoutChanged": false,
+    "sleepAdded": false,
+    "latchChanged": false,
+    "productionCodeChanged": false,
+    "applicationPortChanged": false,
+    "domainBehaviorChanged": false,
+    "gherkinChanged": false,
+    "pomChanged": false,
+    "schemaChanged": false,
+    "configurationChanged": false,
+    "statusTagChanged": false,
+    "otherAcceptanceHarnessChanged": false,
+    "flakeExclusionAdded": false,
+    "causalIndependenceClaimAdded": false
+  },
+  "verificationExclusions": {
+    "retryPerformed": false,
+    "fullReactorRun": false,
+    "coverageRun": false,
+    "inventoryRun": false,
+    "documentationStatusUpgrade": false,
+    "releaseClaim": false
+  },
+  "scope": {
+    "allowedExistingFile": "acceptance-tests/src/test/java/works/magrathea/git/reqrepo012/acceptance/CurrentGrantRevocationReconciliationHarness.java",
+    "allowedNewDirectory": "docs/reports/req-repo-012-candidate-observer-publication-order-correction/",
+    "exactSourceChange": "Move cycle.candidates.incrementAndGet() after candidateThread, candidateKeys, pendingCompletionCycles, and CANDIDATE_EMITTED publication in the single discovery doOnNext observer.",
+    "datasetRecordingRequested": false,
+    "datasetWriterStatus": "NOT_APPLICABLE_STORY_DRIVEN"
+  }
+}

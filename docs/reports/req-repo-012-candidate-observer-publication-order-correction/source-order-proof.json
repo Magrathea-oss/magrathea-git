@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "requirementId": "REQ-REPO-012",
+  "slice": "candidate-observer-publication-order-correction",
+  "classification": "TEST_HARNESS_OBSERVER_PUBLICATION_RACE_NOT_PRODUCTION_RED",
+  "result": "ESTABLISHED",
+  "baseCommit": "ff1183e77f15e43fc20cdc8f316b190df1edc63c",
+  "baseTree": "615c5d4180479d5d9bdaedfbcdca24274fed28e3",
+  "harness": {
+    "path": "acceptance-tests/src/test/java/works/magrathea/git/reqrepo012/acceptance/CurrentGrantRevocationReconciliationHarness.java",
+    "preEditSha256": "746c6b6e146b0e707704b241859aec59214009dd6b40c11d75a03c9a986bc12c",
+    "preEditGitBlob": "1a8b74dc1522327abb17fd1b3f5fbd37aceac9af",
+    "postEditSha256": "3897843ccdf8423eca9a405c64f297209dc8c2bd6289be5627cbc8ad3652412a",
+    "postEditGitBlob": "75c08357d507aeb15688eefacc10b4c429115ee8",
+    "insertions": 1,
+    "deletions": 1,
+    "canonicalPatch": "03-harness-candidate-publication-order.patch",
+    "canonicalPatchSha256": "5cbc34f3a10621646571e6d7ef3dcafde62a74c1f9f28bad7518b7b666939721"
+  },
+  "preEditProducerOrder": [
+    "cycle.candidates.incrementAndGet();",
+    "cycle.candidateThread = Thread.currentThread().getName();",
+    "cycle.candidateKeys.add(captureCandidate(candidate));",
+    "pendingCompletionCycles.add(number);",
+    "cycle.add(Event.CANDIDATE_EMITTED);"
+  ],
+  "consumerReadinessOrder": [
+    "wait while cycle.candidates.get() == 0",
+    "require cycle.candidates.get() == 1",
+    "require cycle.candidateKeys equals the canonical singleton"
+  ],
+  "postEditProducerOrder": [
+    "cycle.candidateThread = Thread.currentThread().getName();",
+    "cycle.candidateKeys.add(captureCandidate(candidate));",
+    "pendingCompletionCycles.add(number);",
+    "cycle.add(Event.CANDIDATE_EMITTED);",
+    "cycle.candidates.incrementAndGet();"
+  ],
+  "finalReadinessSignal": "cycle.candidates.incrementAndGet();",
+  "mechanism": "Before correction, the AtomicInteger candidate count could become observable as one before the associated candidate key and other observer facts were published in program order. The waiting acceptance thread could therefore leave its count wait and immediately observe an empty candidateKeys list. After correction, candidateThread, the captured key, the pending-cycle association, and CANDIDATE_EMITTED are all sequenced before the AtomicInteger increment. A later get that observes the increment acquires those preceding observer publications.",
+  "exactFailureExplained": "The pre-edit order permits the count assertion to pass while the canonical singleton-key assertion fails with 'Cycle 1 did not freshly emit only the canonical key'.",
+  "correctedPatternMatches": [
+    {
+      "requirementId": "REQ-REPO-013",
+      "path": "acceptance-tests/src/test/java/works/magrathea/git/reqrepo013/acceptance/SecondAuthorizationRevocationReconciliationHarness.java",
+      "sha256": "8ee85974a1af180835e9b3ef5003358e9040d5b91f65bb33f6300de344497fcd"
+    },
+    {
+      "requirementId": "REQ-REPO-014",
+      "path": "acceptance-tests/src/test/java/works/magrathea/git/reqrepo014/acceptance/ReservationOwnerMismatchReconciliationHarness.java",
+      "sha256": "34f87accf4093f07343ed25db3f20c6eea423c29f5a44c9831e93ab8dd7ece62"
+    },
+    {
+      "requirementId": "REQ-REPO-015",
+      "path": "acceptance-tests/src/test/java/works/magrathea/git/reqrepo015/acceptance/CreatorPushPrincipalMismatchReconciliationHarness.java",
+      "sha256": "e5ed449ecd5455295e4b8a7b5f485016c907fc34c9279c5749fb032a1ff965ca"
+    }
+  ],
+  "boundary": {
+    "oneDiscoveryDoOnNextChanged": true,
+    "otherStatementsChanged": false,
+    "productionBehaviorChanged": false,
+    "gherkinChanged": false,
+    "assertionChanged": false,
+    "timeoutChanged": false,
+    "latchChanged": false,
+    "flakeExclusionClaimed": false,
+    "causalIndependenceClaimed": false
+  }
+}

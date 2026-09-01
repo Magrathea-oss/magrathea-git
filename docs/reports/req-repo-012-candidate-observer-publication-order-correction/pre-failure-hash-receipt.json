@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "requirementId": "REQ-REPO-012",
+  "slice": "candidate-observer-publication-order-correction",
+  "recordedAtUtc": "2026-09-01T19:37:13Z",
+  "result": "PRESERVED_HASH_ONLY",
+  "classification": "TEST_HARNESS_OBSERVER_PUBLICATION_RACE_NOT_PRODUCTION_RED",
+  "productBehaviorRed": false,
+  "evidenceAvailability": {
+    "mode": "SUPPLIED_HASH_ONLY",
+    "sourceBytesAvailableToThisRun": false,
+    "rawBytesCopied": false,
+    "sanitizedBytesCopied": false,
+    "failureManifestBytesCopied": false,
+    "reconstructionPerformed": false,
+    "hashVerificationPerformedByThisRun": false
+  },
+  "cleanFailureBoundary": {
+    "commit": "ff1183e77f15e43fc20cdc8f316b190df1edc63c",
+    "tree": "615c5d4180479d5d9bdaedfbcdca24274fed28e3",
+    "clean": true,
+    "context": "REQ-REPO-015 promotion Gate1",
+    "invocationCount": 1,
+    "retryCount": 0
+  },
+  "canonicalNineRunner": {
+    "command": "./mvnw -B -ntp -pl acceptance-tests -am -Dstyle.color=never -Dtest=ReqRepo005AcceptanceTest,ReqRepo010AcceptanceTest,ReqRepo012AcceptanceTest,ReqRepo013AcceptanceTest,ReqRepo014AcceptanceTest,ReqRepo015AcceptanceTest,ReqSqlite010AcceptanceTest,ReqSqlite011AcceptanceTest,ReqSqlite013AcceptanceTest -Dsurefire.failIfNoSpecifiedTests=false test",
+    "outcome": "FAIL_REQ_REPO_012",
+    "scenarios": 9,
+    "passedScenarios": 8,
+    "failedScenarios": 1,
+    "executions": 423,
+    "passedExecutions": 389,
+    "skippedExecutions": 33,
+    "failedExecutions": 1,
+    "surefireTestsRun": 1278,
+    "surefireFailures": 1,
+    "surefireErrors": 0,
+    "surefireSkipped": 1269,
+    "reqRepo015Scenarios": 1,
+    "reqRepo015Executions": 65,
+    "reqRepo015PassedExecutions": 65,
+    "observedFailure": "ReqRepo012AcceptanceTest: Cycle 1 did not freshly emit only the canonical key"
+  },
+  "suppliedHashReferences": {
+    "rawSha256": "13114c4953396b0c84e76f3d5e187ae1c0e42ab5f5a64d2665d96467d334c3d4",
+    "sanitizedSha256": "5b8ca86f8089560a46cc5ccc6151b6a30cc8fe5c6ad2fe65db57292c1cb5cc9c",
+    "childFailureManifestSha256": "2564bbe74bebbf54c8b7012ee928b6695ce8f77bf0fcf021c02628207c4e5597"
+  },
+  "claimBoundary": {
+    "flakeExclusionClaimed": false,
+    "causalIndependenceFromReqRepo015Claimed": false,
+    "broaderCausalIndependenceClaimed": false,
+    "retryEvidenceClaimed": false,
+    "note": "The supplied failure is classified at this correction boundary by the demonstrated acceptance-observer source order. This receipt does not reconstruct unavailable bytes, exclude all flakiness, or claim causal independence from the surrounding promotion run."
+  },
+  "datasetRecordingRequested": false,
+  "datasetWriterStatus": "NOT_APPLICABLE_STORY_DRIVEN"
+}

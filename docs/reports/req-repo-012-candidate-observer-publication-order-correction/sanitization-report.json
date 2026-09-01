@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "requirementId": "REQ-REPO-012",
+  "slice": "candidate-observer-publication-order-correction",
+  "result": "PASS",
+  "rawCapturesRetainedInRepository": false,
+  "rawCaptureLocationsPublished": false,
+  "transformations": [
+    {
+      "id": "test-compile",
+      "rawLocation": "EXTERNAL_EPHEMERAL_CAPTURE_PATH_WITHHELD",
+      "rawSha256": "0ba73b2214d28a25248ced223c6e178fcac31c4cb715ddadb849ba6ee9669632",
+      "rawBytes": 38331,
+      "rawLfLines": 562,
+      "sanitizedOutput": "00-test-compile.sanitized.log",
+      "sanitizedSha256": "b122f79bc859f692286419f0e0ca167483f5ba9384f388b674dce138c7ffdd23",
+      "sanitizedBytes": 36210,
+      "sanitizedLfLines": 563,
+      "replacementCounts": {
+        "invalidUtf8Replacement": 0,
+        "ansiSequence": 0,
+        "carriageReturn": 1,
+        "projectRoot": 60,
+        "userHomeAfterProjectRootReplacement": 1,
+        "temporaryCaptureRoot": 0,
+        "horizontalTab": 0,
+        "trailingWhitespaceLine": 138
+      }
+    },
+    {
+      "id": "focused-req-repo-012",
+      "rawLocation": "EXTERNAL_EPHEMERAL_CAPTURE_PATH_WITHHELD",
+      "rawSha256": "f8f1da3e8965876fa0a596bc9d388871b5073283c35c2ec9b7d8773a1e3c6f34",
+      "rawBytes": 74172,
+      "rawLfLines": 750,
+      "sanitizedOutput": "01-focused-req-repo-012.sanitized.log",
+      "sanitizedSha256": "91d97aebb7d2706e6b8eacf591f07864c936a386f811cccbbae19d9f838df0d7",
+      "sanitizedBytes": 72151,
+      "sanitizedLfLines": 751,
+      "replacementCounts": {
+        "invalidUtf8Replacement": 0,
+        "ansiSequence": 0,
+        "carriageReturn": 1,
+        "projectRoot": 56,
+        "userHomeAfterProjectRootReplacement": 2,
+        "temporaryCaptureRoot": 0,
+        "horizontalTab": 0,
+        "trailingWhitespaceLine": 167
+      }
+    },
+    {
+      "id": "canonical-nine",
+      "rawLocation": "EXTERNAL_EPHEMERAL_CAPTURE_PATH_WITHHELD",
+      "rawSha256": "2898425d7a869621d3fdb924f42466f9822ac284dc21369652174a35a1d47200",
+      "rawBytes": 350700,
+      "rawLfLines": 1514,
+      "sanitizedOutput": "02-canonical-nine.sanitized.log",
+      "sanitizedSha256": "c0a3ba1b8131af33f975dcaf37d1daf6114dd5b104d40d9192715e3273835fda",
+      "sanitizedBytes": 348679,
+      "sanitizedLfLines": 1515,
+      "replacementCounts": {
+        "invalidUtf8Replacement": 0,
+        "ansiSequence": 0,
+        "carriageReturn": 1,
+        "projectRoot": 56,
+        "userHomeAfterProjectRootReplacement": 2,
+        "temporaryCaptureRoot": 0,
+        "horizontalTab": 0,
+        "trailingWhitespaceLine": 167
+      }
+    }
+  ],
+  "rules": {
+    "privateHomePath": 0,
+    "privateTemporaryPath": 0,
+    "jdbcUrl": 0,
+    "ansiControl": 0,
+    "carriageReturn": 0,
+    "horizontalTab": 0,
+    "nul": 0,
+    "invalidUtf8": 0,
+    "trailingWhitespaceLine": 0
+  },
+  "transformationsApplied": [
+    "decode UTF-8 with replacement if required",
+    "remove ANSI control sequences",
+    "normalize line endings to LF",
+    "replace project-root, user-home, and ephemeral-capture absolute path prefixes with stable tokens",
+    "expand horizontal tabs deterministically",
+    "remove trailing horizontal whitespace",
+    "canonicalize one terminal LF"
+  ],
+  "notes": [
+    "Raw hashes bind the external ephemeral captures; no raw log is a repository payload.",
+    "The unavailable pre-correction failure bytes were not reconstructed or copied; only their supplied hashes are recorded in pre-failure-hash-receipt.json.",
+    "Sanitized hashes describe the committed derivatives and do not claim raw byte identity."
+  ]
+}

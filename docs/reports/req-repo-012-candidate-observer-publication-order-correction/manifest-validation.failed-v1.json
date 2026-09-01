@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "requirementId": "REQ-REPO-012",
+  "slice": "candidate-observer-publication-order-correction",
+  "classification": "TEST_HARNESS_OBSERVER_PUBLICATION_RACE_NOT_PRODUCTION_RED",
+  "result": "FAIL",
+  "manifestSha256": "4d68acee21173205e4367e66d342b7e97052ff8c32f550caf0001943caab93e4",
+  "payloadEntries": 10,
+  "baseCommit": "ff1183e77f15e43fc20cdc8f316b190df1edc63c",
+  "baseTree": "615c5d4180479d5d9bdaedfbcdca24274fed28e3",
+  "postEditHarnessSha256": "3897843ccdf8423eca9a405c64f297209dc8c2bd6289be5627cbc8ad3652412a",
+  "baselineSha256": "89fa44b1cad86b4cbbb203d5d7c211804828a650e70df955f3b827f0a885f72a",
+  "preFailureHashReferences": {
+    "rawSha256": "13114c4953396b0c84e76f3d5e187ae1c0e42ab5f5a64d2665d96467d334c3d4",
+    "sanitizedSha256": "5b8ca86f8089560a46cc5ccc6151b6a30cc8fe5c6ad2fe65db57292c1cb5cc9c",
+    "childFailureManifestSha256": "2564bbe74bebbf54c8b7012ee928b6695ce8f77bf0fcf021c02628207c4e5597"
+  },
+  "checks": {
+    "payloadIntegrity": "PASS",
+    "metadataBindings": "PASS",
+    "sourceOrderAndExactDiff": "PASS",
+    "preFailureHashOnlyBoundary": "PASS",
+    "greenEvidence": "PASS",
+    "sanitizationScopeAndDatasetBoundary": "FAIL"
+  },
+  "findingCount": 1,
+  "findings": [
+    "validate-manifest.py contains JDBC URL"
+  ],
+  "datasetRecordingRequested": false,
+  "datasetWriterStatus": "NOT_APPLICABLE_STORY_DRIVEN"
+}

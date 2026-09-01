@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 1,
+  "requirementId": "REQ-REPO-012",
+  "slice": "candidate-observer-publication-order-correction",
+  "classification": "TEST_HARNESS_OBSERVER_PUBLICATION_RACE_NOT_PRODUCTION_RED",
+  "result": "PASS",
+  "baseCommit": "ff1183e77f15e43fc20cdc8f316b190df1edc63c",
+  "baseTree": "615c5d4180479d5d9bdaedfbcdca24274fed28e3",
+  "baselineSha256": "89fa44b1cad86b4cbbb203d5d7c211804828a650e70df955f3b827f0a885f72a",
+  "featureSha256": "caf83b79ab7af6c6e0affdcde213e9f54dc56028534c9855296b29257c146b76",
+  "postEditHarnessSha256": "3897843ccdf8423eca9a405c64f297209dc8c2bd6289be5627cbc8ad3652412a",
+  "postEditHarnessGitBlob": "75c08357d507aeb15688eefacc10b4c429115ee8",
+  "preFailureHashReferences": {
+    "rawSha256": "13114c4953396b0c84e76f3d5e187ae1c0e42ab5f5a64d2665d96467d334c3d4",
+    "sanitizedSha256": "5b8ca86f8089560a46cc5ccc6151b6a30cc8fe5c6ad2fe65db57292c1cb5cc9c",
+    "childFailureManifestSha256": "2564bbe74bebbf54c8b7012ee928b6695ce8f77bf0fcf021c02628207c4e5597"
+  },
+  "validatorLineage": {
+    "classification": "EVIDENCE_VALIDATOR_SELF_SCAN_FALSE_POSITIVE",
+    "historicalFailedReceipt": "manifest-validation.failed-v1.json",
+    "historicalFailedReceiptSha256": "332152b41043a6f5951931f0636976886e0439aa29400637bad7145f0b925cc4",
+    "historicalFailedManifestSha256": "4d68acee21173205e4367e66d342b7e97052ff8c32f550caf0001943caab93e4",
+    "historicalFailedResult": "FAIL",
+    "historicalFailedFindingCount": 1,
+    "historicalFailedFinding": "validate-manifest.py contains JDBC URL",
+    "correctedValidationReceipt": "manifest-validation.json",
+    "correctedValidationExecutionCount": 1,
+    "correctedValidationRetryCount": 0,
+    "policyCorrection": "Construct the forbidden JDBC URL bytes from separated source literals while retaining the validator and every manifest payload in scan scope."
+  },
+  "greenLogSha256": {
+    "00-test-compile.sanitized.log": "b122f79bc859f692286419f0e0ca167483f5ba9384f388b674dce138c7ffdd23",
+    "01-focused-req-repo-012.sanitized.log": "91d97aebb7d2706e6b8eacf591f07864c936a386f811cccbbae19d9f838df0d7",
+    "02-canonical-nine.sanitized.log": "c0a3ba1b8131af33f975dcaf37d1daf6114dd5b104d40d9192715e3273835fda"
+  },
+  "receiptBindings": {
+    "acceptanceReceiptSha256": "f7743bb54037e6e3c28426ef31c4156baebbf53b85cd3adf2d7d459d0c31fbf2",
+    "historicalFailedValidationSha256": "332152b41043a6f5951931f0636976886e0439aa29400637bad7145f0b925cc4",
+    "preFailureHashReceiptSha256": "4c28740f9fa536b278019247c0afcbdfb72ae2163175f59a55a8176fcde4f678",
+    "sourceOrderProofSha256": "3587c06584e6e37a3232a0a1374d14ea8faf629ecc543c0f32fec33cd5ea4133",
+    "sanitizationReportSha256": "6bf3d0922af9e47a089c44c26da50a1de8636af7b69c2e4fb66397fa2c9787e3",
+    "exclusionsSha256": "037668b17854d7c3a0f80d1df68aa7c73960a66d433a5ac1f84f5bd066bfddc5",
+    "canonicalPatchSha256": "5cbc34f3a10621646571e6d7ef3dcafde62a74c1f9f28bad7518b7b666939721"
+  },
+  "excludedSelfReferentialFiles": [
+    "manifest.json",
+    "manifest-validation.json"
+  ],
+  "entries": [
+    {
+      "path": "00-test-compile.sanitized.log",
+      "sha256": "b122f79bc859f692286419f0e0ca167483f5ba9384f388b674dce138c7ffdd23",
+      "bytes": 36210,
+      "lfLines": 563
+    },
+    {
+      "path": "01-focused-req-repo-012.sanitized.log",
+      "sha256": "91d97aebb7d2706e6b8eacf591f07864c936a386f811cccbbae19d9f838df0d7",
+      "bytes": 72151,
+      "lfLines": 751
+    },
+    {
+      "path": "02-canonical-nine.sanitized.log",
+      "sha256": "c0a3ba1b8131af33f975dcaf37d1daf6114dd5b104d40d9192715e3273835fda",
+      "bytes": 348679,
+      "lfLines": 1515
+    },
+    {
+      "path": "03-harness-candidate-publication-order.patch",
+      "sha256": "5cbc34f3a10621646571e6d7ef3dcafde62a74c1f9f28bad7518b7b666939721",
+      "bytes": 1382,
+      "lfLines": 17
+    },
+    {
+      "path": "acceptance-receipt.json",
+      "sha256": "f7743bb54037e6e3c28426ef31c4156baebbf53b85cd3adf2d7d459d0c31fbf2",
+      "bytes": 13365,
+      "lfLines": 270
+    },
+    {
+      "path": "exclusions.json",
+      "sha256": "037668b17854d7c3a0f80d1df68aa7c73960a66d433a5ac1f84f5bd066bfddc5",
+      "bytes": 1564,
+      "lfLines": 40
+    },
+    {
+      "path": "manifest-validation.failed-v1.json",
+      "sha256": "332152b41043a6f5951931f0636976886e0439aa29400637bad7145f0b925cc4",
+      "bytes": 1374,
+      "lfLines": 32
+    },
+    {
+      "path": "pre-failure-hash-receipt.json",
+      "sha256": "4c28740f9fa536b278019247c0afcbdfb72ae2163175f59a55a8176fcde4f678",
+      "bytes": 2672,
+      "lfLines": 59
+    },
+    {
+      "path": "sanitization-report.json",
+      "sha256": "6bf3d0922af9e47a089c44c26da50a1de8636af7b69c2e4fb66397fa2c9787e3",
+      "bytes": 3555,
+      "lfLines": 98
+    },
+    {
+      "path": "source-order-proof.json",
+      "sha256": "3587c06584e6e37a3232a0a1374d14ea8faf629ecc543c0f32fec33cd5ea4133",
+      "bytes": 3815,
+      "lfLines": 70
+    },
+    {
+      "path": "validate-manifest.py",
+      "sha256": "2311a6b8cc608924217c637fdbd507d7c3a058d987fc8ccf4075e5680c535919",
+      "bytes": 24085,
+      "lfLines": 455
+    }
+  ],
+  "datasetRecordingRequested": false,
+  "datasetWriterStatus": "NOT_APPLICABLE_STORY_DRIVEN"
+}

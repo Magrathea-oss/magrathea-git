@@ -1,0 +1,17 @@
+diff --git a/acceptance-tests/src/test/java/works/magrathea/git/reqrepo012/acceptance/CurrentGrantRevocationReconciliationHarness.java b/acceptance-tests/src/test/java/works/magrathea/git/reqrepo012/acceptance/CurrentGrantRevocationReconciliationHarness.java
+index 1a8b74dc1522327abb17fd1b3f5fbd37aceac9af..75c08357d507aeb15688eefacc10b4c429115ee8 100644
+--- a/acceptance-tests/src/test/java/works/magrathea/git/reqrepo012/acceptance/CurrentGrantRevocationReconciliationHarness.java
++++ b/acceptance-tests/src/test/java/works/magrathea/git/reqrepo012/acceptance/CurrentGrantRevocationReconciliationHarness.java
+@@ -2217,11 +2217,11 @@ final class CurrentGrantRevocationReconciliationHarness implements AutoCloseable
+                 return source
+                         .doOnSubscribe(ignored -> realDiscoverySubscriptions.incrementAndGet())
+                         .doOnNext(candidate -> {
+-                            cycle.candidates.incrementAndGet();
+                             cycle.candidateThread = Thread.currentThread().getName();
+                             cycle.candidateKeys.add(captureCandidate(candidate));
+                             pendingCompletionCycles.add(number);
+                             cycle.add(Event.CANDIDATE_EMITTED);
++                            cycle.candidates.incrementAndGet();
+                         });
+             });
+         }
