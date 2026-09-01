@@ -1,0 +1,32 @@
+{
+  "acceptanceCommit": "5c1a9b1714da0fb7281b17039fe194c3480e06af",
+  "acceptanceTree": "afbbd4210758b82be059966df4582a06065c7236",
+  "canonicalNamedCombined": {
+    "attempts": 1,
+    "executions": 423,
+    "failedScenarios": 1,
+    "passedScenarios": 8,
+    "rawSha256": "ef779d793333f702a68c087e30e58dfa64edbf3bbd08ac1245493e1af315f9ab",
+    "result": "FAIL_REQ_REPO_014",
+    "retryPerformed": false,
+    "scenarios": 9
+  },
+  "classification": "ALREADY_IMPLEMENTED_VALIDATION_ONLY",
+  "coverage": "PENDING_NOT_RUN",
+  "datasetRecordingRequested": false,
+  "datasetWriterStatus": "NOT_APPLICABLE_STORY_DRIVEN",
+  "evidenceCommit": "NOT_CREATED_BY_COMPLETE_PASS_ONLY_POLICY",
+  "findings": [],
+  "fullReactorTest": "NOT_RUN_DUE_TO_CANONICAL_NAMED_SUITE_FAILURE",
+  "manifestSha256": "3a54b899777176415a1bb61225eb3a752083ee27f587089d4522200428cd0240",
+  "officialGherkinInventory": "NOT_RUN_DUE_TO_CANONICAL_NAMED_SUITE_FAILURE",
+  "productionPathsChanged": 0,
+  "requirementId": "REQ-REPO-015",
+  "result": "PASS_EVIDENCE_INTEGRITY",
+  "sanitizationScan": {
+    "result": "PASS"
+  },
+  "schemaVersion": 1,
+  "validatedPayloadCount": 20,
+  "verificationStatus": "REVIEW_REQUIRED"
+}

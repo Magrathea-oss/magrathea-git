@@ -1,0 +1,61 @@
+{
+  "admission": {
+    "commit": "5c1a9b1714da0fb7281b17039fe194c3480e06af",
+    "targetEvidenceSnapshottedBeforeVerification": true,
+    "tree": "afbbd4210758b82be059966df4582a06065c7236",
+    "worktreeCleanBeforeEvidenceWrite": true
+  },
+  "checks": [
+    {
+      "command": "git diff --check bb5d31ccc5ae52a971e5b1c6d2b41c39195fa6b9 5c1a9b1714da0fb7281b17039fe194c3480e06af",
+      "id": "base-to-acceptance-diff-check",
+      "result": "PASS"
+    },
+    {
+      "command": "git diff --check",
+      "id": "current-tracked-diff-check",
+      "result": "PASS"
+    },
+    {
+      "changedPaths": [
+        "acceptance-tests/src/test/java/works/magrathea/git/acceptance/ReqRepo015AcceptanceTest.java",
+        "acceptance-tests/src/test/java/works/magrathea/git/reqrepo015/acceptance/CreatorPushPrincipalMismatchReconciliationHarness.java",
+        "acceptance-tests/src/test/java/works/magrathea/git/reqrepo015/acceptance/CreatorPushPrincipalMismatchReconciliationSteps.java"
+      ],
+      "configurationPathsChanged": 0,
+      "documentationPathsChanged": 0,
+      "gherkinPathsChanged": 0,
+      "id": "allowed-source-diff",
+      "pomPathsChanged": 0,
+      "productionPathsChanged": 0,
+      "result": "PASS",
+      "schemaPathsChanged": 0
+    },
+    {
+      "fileCount": 12,
+      "id": "preserved-target-byte-comparison-after-canonical-suite",
+      "manifestSha256": "769bb2a1b6961d7c178a48bec40fa2a100997a95e63f8f4789f92c2851df957c",
+      "result": "PASS"
+    },
+    {
+      "allowedPrefix": "docs/reports/req-repo-015-creator-push-principal-mismatch/",
+      "documentationWritesOutsideAllowedPrefix": 0,
+      "id": "task-write-scope",
+      "result": "PASS",
+      "sourceOrGherkinWrites": 0
+    }
+  ],
+  "conditionalStops": {
+    "canonicalNamedCombined": "FAIL_REQ_REPO_014",
+    "commit": "NOT_CREATED",
+    "coverage": "PENDING",
+    "fullReactorTest": "NOT_RUN",
+    "officialGherkinInventory": "NOT_RUN",
+    "retry": "NOT_RUN"
+  },
+  "datasetRecordingRequested": false,
+  "datasetWriterStatus": "NOT_APPLICABLE_STORY_DRIVEN",
+  "requirementId": "REQ-REPO-015",
+  "result": "PASS_EVIDENCE_SCOPE_WITH_SEMANTIC_GATE_RED",
+  "schemaVersion": 1
+}

@@ -1,0 +1,298 @@
+{
+  "authoringFailure": {
+    "classification": "HARNESS_AUTHORING_FAILURE_NOT_SEMANTIC_RED",
+    "correction": "One acceptance-harness string changed from creator direct Repository grants to direct Repository grants",
+    "failure": "The declared F1 preservation matrix changed",
+    "preservedTargetSha256": "9d985e71eb65ac30413a5d2430554d1113fa3b9a4dd1cffe1e222f8fee5f1cee",
+    "producerPreSanitizationSha256": "85726855d099139b75f407509eb6ff4053cff5c60cf2ea141cd4c600547a855f",
+    "productionAlreadyObserved": [
+      "COMPLETION_EVIDENCE_MISMATCH",
+      "rollback",
+      "zero READY",
+      "FAILED_SAFELY"
+    ],
+    "rootCause": "One stale REQ-REPO-014 DataTable label in the acceptance harness",
+    "semanticRedObserved": false,
+    "sourceStepReached": 30
+  },
+  "baselineId": "BL-REPOSITORY-RECONCILIATION-CREATOR-PUSH-PRINCIPAL-MISMATCH-v1",
+  "classification": "ALREADY_IMPLEMENTED_VALIDATION_ONLY",
+  "commitStatus": {
+    "reason": "The user authorized a report-bundle commit only on complete PASS.",
+    "result": "NOT_COMMITTED"
+  },
+  "coverage": {
+    "reason": "Explicitly excluded from this non-coverage delegation; canonical named failure also stops later gates.",
+    "status": "PENDING_NOT_RUN"
+  },
+  "cycleEvidence": [
+    {
+      "completionOutcome": "ROLLBACK_COMPLETION_EVIDENCE_MISMATCH",
+      "currentAuthorizations": [
+        "ALLOW",
+        "ALLOW"
+      ],
+      "cycle": 1,
+      "intentLoads": 1,
+      "lookupSubscriptions": 1,
+      "preservation": "F1 logically and SQLite-main-file byte-identical to corrupt C0 after quiescence; hosted tree identical to B0",
+      "readyResults": 0,
+      "realJgitVerifications": 1,
+      "scheduledOutcome": "FAILED_SAFELY",
+      "sqliteCompletionSubscriptions": 1
+    },
+    {
+      "completionOutcome": "ATOMIC_SAME_IDENTITY_COMMIT",
+      "currentAuthorizations": [
+        "ALLOW",
+        "ALLOW"
+      ],
+      "cycle": 2,
+      "intentLoads": 1,
+      "lookupSubscriptions": 1,
+      "preservation": "Only same aggregate READY and same WAL COMPLETED/READY revision 2 transition",
+      "readyResults": 1,
+      "realJgitVerifications": 1,
+      "scheduledOutcome": "READY",
+      "sqliteCompletionSubscriptions": 1
+    },
+    {
+      "completionOutcome": "EMPTY",
+      "currentAuthorizations": [],
+      "cycle": 3,
+      "intentLoads": 0,
+      "lookupSubscriptions": 1,
+      "preservation": "E3 logically and SQLite-main-file byte-identical to C2; hosted tree identical",
+      "readyResults": 0,
+      "realJgitVerifications": 0,
+      "scheduledOutcome": "EMPTY",
+      "sqliteCompletionSubscriptions": 0
+    }
+  ],
+  "datasetRecordingRequested": false,
+  "datasetWriterStatus": "NOT_APPLICABLE_STORY_DRIVEN",
+  "declaredStatus": "not-implemented",
+  "durableBoundaryClassification": {
+    "acceptanceCorruptionAndRepair": "GUARDED_FIXTURE_CONTROLS_NOT_PRODUCT_AUTHORITY",
+    "creationRecord": "WAL_IDEMPOTENCY_EXACT_RESULT_STORE",
+    "currentExactParentAuthorization": "CURRENT_AUTHORIZATION_STATE",
+    "directRepositoryGrants": "CURRENT_STATE_REPOSITORY",
+    "hostedObjectsAndRefs": "GIT_REPOSITORY_SERVICE_AUTHORITY",
+    "newDomainBehaviorIntroduced": false,
+    "newPersistencePatternIntroduced": false,
+    "repositoryAggregate": "CURRENT_STATE_REPOSITORY",
+    "stableSiblingReservation": "CURRENT_STATE_UNIQUENESS_REPOSITORY"
+  },
+  "exactProductionBinding": {
+    "applicationContext": "Production Spring MagratheaGitApplication context",
+    "catalog": "Private real file-backed SQLite with foreign-key, schema, and integrity enforcement enabled",
+    "completion": "Two subscriptions to the real SQLite completion publisher; cycle 1 rollback without DML, cycle 2 atomic aggregate/WAL commit",
+    "currentExactParentAcl": "Four fresh exact-principal, stable-parent GroupId, REPOSITORY_CREATE point queries through the current authorization boundary; ALLOW, ALLOW, ALLOW, ALLOW",
+    "discovery": "Real indexed deterministic key-only LIMIT 1 SQLite lookup with Mono 0..1 cardinality",
+    "fixtureControls": "Exactly one guarded acceptance-only creator PUSH principal substitution and exactly one guarded inverse repair; production direct-grant writes zero",
+    "hostedReadiness": "Two real bounded compatible read-only JGit verifications using only retained RepositoryId; hosted bytes, refs, objects, sizes, and metadata preserved",
+    "intent": "Exact retained contract-version-1 INTENT loaded freshly in cycles 1 and 2",
+    "mismatchProvenance": "Production emitted typed OnlineVanillaRepositoryCompletionIntegrityException with generic reason COMPLETION_EVIDENCE_MISMATCH; acceptance independently proved the sole principal_id substitution and did not reinterpret the generic reason as field provenance"
+  },
+  "exactTotals": {
+    "acceptanceOnlyGuardedPushPrincipalRepairs": 1,
+    "acceptanceOnlyPushPrincipalCorruptions": 1,
+    "committedAndEmittedReadyResults": 1,
+    "currentAuthorizationSequence": [
+      "ALLOW",
+      "ALLOW",
+      "ALLOW",
+      "ALLOW"
+    ],
+    "exactIntentLoads": 2,
+    "freshCurrentAuthorizationQueries": 4,
+    "freshIndexedLookupSubscriptions": 3,
+    "maximumReconciliationsInFlight": 1,
+    "outerRecurringSubscriptions": 1,
+    "productionDirectGrantWrites": 0,
+    "realCompatibleUuidOnlyJgitVerifications": 2,
+    "realSqliteCompletionSubscriptions": 2,
+    "scheduledOutcomes": [
+      "FAILED_SAFELY",
+      "READY",
+      "EMPTY"
+    ],
+    "sqliteCompletionCommits": 1,
+    "sqliteCompletionRollbacks": 1
+  },
+  "filesChanged": [
+    "docs/reports/req-repo-015-creator-push-principal-mismatch/"
+  ],
+  "firstCompletedSemanticGreen": {
+    "derivedLog": "09-corrected-first-semantic-green.log",
+    "executionsIncludingAfterHook": 65,
+    "passedExecutions": 65,
+    "passedScenarios": 1,
+    "productionBehaviorAlreadyImplemented": true,
+    "rawSha256": "6e7851f12df7b12f951236cc652b82f58bcbd2b9c64a0f541968f574236ac10d",
+    "reactorProjects": 26,
+    "result": "PASS_INITIAL_GREEN",
+    "scenarios": 1,
+    "surefireDiscovered": 142,
+    "surefireExecuted": 1,
+    "surefireSkipped": 141
+  },
+  "greenEvidence": [
+    "The corrected first completed REQ-REPO-015 semantic execution passed 1 scenario and 65/65 executions against unchanged production; the current combined run again passed REQ-REPO-015 at 65/65 before the suite ended red because REQ-REPO-014 failed."
+  ],
+  "implementationProvenance": {
+    "baseCommit": "5c1a9b1714da0fb7281b17039fe194c3480e06af",
+    "baseTree": "afbbd4210758b82be059966df4582a06065c7236",
+    "captureMode": "UNAVAILABLE",
+    "finalCommit": "5c1a9b1714da0fb7281b17039fe194c3480e06af",
+    "finalTree": "afbbd4210758b82be059966df4582a06065c7236",
+    "implementationAcceptanceBaseCommit": "bb5d31ccc5ae52a971e5b1c6d2b41c39195fa6b9",
+    "implementationAcceptanceBaseTree": "f159382ba3a21d14eed7c2cf920ef76dba0b027a",
+    "implementationAcceptanceCommit": "5c1a9b1714da0fb7281b17039fe194c3480e06af",
+    "implementationAcceptanceTree": "afbbd4210758b82be059966df4582a06065c7236",
+    "implementationPromptVersion": "bdd-java-story-driven-v6",
+    "implementationTraceId": "UNAVAILABLE_STORY_DRIVEN_NO_HARNESS_TRACE",
+    "rawEventStreamLocation": "UNAVAILABLE_STORY_DRIVEN_NO_HARNESS_TRACE",
+    "toolRegistryReason": "PI_TOOL_REGISTRY_FINGERPRINT was not supplied by the harness.",
+    "toolRegistryStatus": "TOOL_REGISTRY_UNAVAILABLE",
+    "workflowName": "bdd-java"
+  },
+  "postEditHashes": {
+    "status": "RECORDED_BY_MANIFEST_AFTER_PAYLOAD_FINALIZATION"
+  },
+  "preEditHashes": {
+    "docs/reports/req-repo-015-creator-push-principal-mismatch/": "ABSENT"
+  },
+  "redEvidence": [
+    "The canonical named combined suite ran exactly once and failed in ReqRepo014AcceptanceTest with Cycle 1 did not freshly emit only the canonical key; 8 of 9 scenarios passed, including REQ-REPO-015 at 65/65."
+  ],
+  "refactorKit": {
+    "diagnosticLines": 771,
+    "mavenTestCompile": "PASS",
+    "preservedDiagnosticsRawSha256": "ab89adbc917d21b42d37b6e1c4367f9042fb81077ddd0a4abb3cd7be0a11694e",
+    "reqRepo015TypesNamedInDiagnostics": 0,
+    "result": "KNOWN_NOISY_REPOSITORY_WIDE_JDT_CLASSPATH_FINDINGS"
+  },
+  "requirementId": "REQ-REPO-015",
+  "residualRisksAndExclusions": [
+    "Causality of the current REQ-REPO-014 combined-suite failure is unknown; no independence, flakiness, or unrelatedness claim is made.",
+    "Full reactor test, official Gherkin inventory, aggregate coverage, status promotion, documentation reconciliation, and independent requirements-quality review remain pending.",
+    "The slice does not establish missing, extra, duplicate, READ, permission, RepositoryId, both-grant, principal-lifecycle, authorization-denial, Git-failure, SQLite-failure, crash, corruption, deployment, HA, public-interface, broader-security, SLO, ADR-0017 completion, release, or project-completion behavior."
+  ],
+  "result": "REVIEW_REQUIRED",
+  "resultBoundary": "The exactly-once canonical named combined suite failed in REQ-REPO-014. No retry, full reactor test, official Gherkin inventory, coverage, or evidence commit followed. The bundle preserves evidence integrity but does not establish complete technical acceptance.",
+  "schemaVersion": 1,
+  "sourceBoundary": {
+    "baselineSha256": "a7406c3279f36a1924e4a1b9e95d7da31f182cd2f1c59c989252f9ae8c520ea2",
+    "configurationModified": false,
+    "featureSha256": "a7d197834171ffaf947da85315ceceeb68cc9e77ec35a58baa24a5a8c0128bd7",
+    "gherkinModified": false,
+    "pomModified": false,
+    "productionModified": false,
+    "scenarioBlockSha256": "98e50255f40793a2e29b20f9d33016f47b0416bea8819053e31bf69361d18a7e",
+    "schemaModified": false,
+    "sourceSteps": 64,
+    "statusPromotionPerformed": false,
+    "taskDocumentationOutsideReportBundleChanged": 0,
+    "taskSourceFilesChanged": 0
+  },
+  "timingEvidence": {
+    "currentCombinedReqRepo015CycleOutcomes": [
+      "2026-09-01T16:54:47.223+02:00",
+      "2026-09-01T16:54:50.232+02:00",
+      "2026-09-01T16:54:53.234+02:00"
+    ],
+    "currentCombinedReqRepo015OutcomeDeltasMillis": [
+      3009,
+      3002
+    ],
+    "firstCompletedSemanticCycleOutcomes": [
+      "2026-09-01T16:41:34.868+02:00",
+      "2026-09-01T16:41:37.881+02:00",
+      "2026-09-01T16:41:40.883+02:00"
+    ],
+    "firstCompletedSemanticOutcomeDeltasMillis": [
+      3013,
+      3002
+    ],
+    "fixedDelay": "PT3S",
+    "fullTerminalRelativeDelayPreserved": true,
+    "repairOccurredDuringCycle1Delay": true
+  },
+  "verification": [
+    {
+      "command": "./mvnw -B -ntp -pl acceptance-tests -am test-compile -Dstyle.color=never",
+      "derivedLog": "05-test-compile-pass.log",
+      "id": "preserved-affected-test-compile",
+      "rawSha256": "920c5dd6283ae1dab2ffda928a857772796da830ad103950f5ed1fa317330d63",
+      "reactorProjects": 26,
+      "result": "PASS",
+      "sequence": 1
+    },
+    {
+      "derivedLog": "06-focused-authoring-failure.log",
+      "id": "focused-authoring-attempt",
+      "rawSha256": "9d985e71eb65ac30413a5d2430554d1113fa3b9a4dd1cffe1e222f8fee5f1cee",
+      "result": "HARNESS_AUTHORING_FAILURE_NOT_SEMANTIC_RED",
+      "sequence": 2
+    },
+    {
+      "derivedLog": "09-corrected-first-semantic-green.log",
+      "executions": 65,
+      "id": "corrected-first-completed-semantic-green",
+      "rawSha256": "6e7851f12df7b12f951236cc652b82f58bcbd2b9c64a0f541968f574236ac10d",
+      "result": "PASS",
+      "scenarios": 1,
+      "sequence": 3
+    },
+    {
+      "derivedLog": "10-req-repo-014-nearest-regression.log",
+      "executions": 65,
+      "id": "preserved-nearest-req-repo-014-regression",
+      "rawSha256": "4ea766bfbe470f4d2e7e3c072112d1930f0d25f4989012c4ff93545ef4f1eac8",
+      "result": "PASS",
+      "scenarios": 1,
+      "sequence": 4
+    },
+    {
+      "attempts": 1,
+      "command": "./mvnw -B -ntp -pl acceptance-tests -am -Dstyle.color=never -Dtest=ReqRepo005AcceptanceTest,ReqRepo010AcceptanceTest,ReqRepo012AcceptanceTest,ReqRepo013AcceptanceTest,ReqRepo014AcceptanceTest,ReqRepo015AcceptanceTest,ReqSqlite010AcceptanceTest,ReqSqlite011AcceptanceTest,ReqSqlite013AcceptanceTest -Dsurefire.failIfNoSpecifiedTests=false test",
+      "derivedLog": "13-canonical-named-combined-failure.log",
+      "executions": 423,
+      "failedExecutions": 1,
+      "failedScenarios": 1,
+      "failure": "ReqRepo014AcceptanceTest: Cycle 1 did not freshly emit only the canonical key",
+      "id": "canonical-named-combined",
+      "mavenErrors": 0,
+      "mavenFailures": 1,
+      "mavenSkipped": 1269,
+      "mavenTests": 1278,
+      "passedExecutions": 378,
+      "passedScenarios": 8,
+      "rawSha256": "ef779d793333f702a68c087e30e58dfa64edbf3bbd08ac1245493e1af315f9ab",
+      "reqRepo015Result": "PASS_1_SCENARIO_65_EXECUTIONS",
+      "result": "FAIL_REQ_REPO_014",
+      "retryPerformed": false,
+      "scenarios": 9,
+      "sequence": 5,
+      "skippedExecutions": 44
+    },
+    {
+      "command": "./mvnw -B -ntp -Dstyle.color=never test",
+      "id": "full-reactor-test",
+      "result": "NOT_RUN_DUE_TO_CANONICAL_NAMED_SUITE_FAILURE",
+      "sequence": 6
+    },
+    {
+      "id": "official-gherkin-inventory",
+      "result": "NOT_RUN_DUE_TO_CANONICAL_NAMED_SUITE_FAILURE",
+      "sequence": 7
+    }
+  ],
+  "verificationCommands": [
+    "./mvnw -B -ntp -pl acceptance-tests -am -Dstyle.color=never -Dtest=ReqRepo005AcceptanceTest,ReqRepo010AcceptanceTest,ReqRepo012AcceptanceTest,ReqRepo013AcceptanceTest,ReqRepo014AcceptanceTest,ReqRepo015AcceptanceTest,ReqSqlite010AcceptanceTest,ReqSqlite011AcceptanceTest,ReqSqlite013AcceptanceTest -Dsurefire.failIfNoSpecifiedTests=false test",
+    "python3 docs/reports/req-repo-015-creator-push-principal-mismatch/validate-manifest.py",
+    "git diff --check bb5d31ccc5ae52a971e5b1c6d2b41c39195fa6b9 5c1a9b1714da0fb7281b17039fe194c3480e06af",
+    "git diff --check"
+  ]
+}

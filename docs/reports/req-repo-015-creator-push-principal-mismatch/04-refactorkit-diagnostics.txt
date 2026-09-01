@@ -1,0 +1,771 @@
+ERROR [java.jdt.typeResolution]: The import org.sqlite cannot be resolved
+ERROR [java.jdt.typeResolution]: The import org.sqlite cannot be resolved
+ERROR [java.jdt.typeResolution]: SQLiteConnection cannot be resolved to a type
+ERROR [java.jdt.typeResolution]: SQLiteConnection cannot be resolved to a type
+ERROR [java.jdt.typeResolution]: SQLiteConnection cannot be resolved to a type
+ERROR [java.jdt.typeResolution]: Type mismatch: cannot convert from SqliteReactiveIsolationSteps.RecordingSqlitePreparedStatement to PreparedStatement
+ERROR [java.jdt.typeResolution]: SQLiteConnection cannot be resolved to a type
+ERROR [java.jdt.typeResolution]: JDBC4PreparedStatement cannot be resolved to a type
+ERROR [java.jdt.typeResolution]: SQLiteConnection cannot be resolved to a type
+ERROR [java.jdt.typeResolution]: The method executeQuery() of type SqliteReactiveIsolationSteps.RecordingSqlitePreparedStatement must override or implement a supertype method
+ERROR [java.jdt.typeResolution]: JDBC4PreparedStatement cannot be resolved to a type
+ERROR [java.jdt.typeResolution]: The hierarchy of the type PullRequestCommentSpec is inconsistent
+ERROR [java.jdt.typeResolution]: The method shouldBeARecord() is undefined for the type PullRequestCommentSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(PullRequestId, PullRequestId) is undefined for the type PullRequestCommentSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(String, String) is undefined for the type PullRequestCommentSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(String, String) is undefined for the type PullRequestCommentSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(String, String) is undefined for the type PullRequestCommentSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(Instant, Instant) is undefined for the type PullRequestCommentSpec
+ERROR [java.jdt.typeResolution]: The method shouldThrow(Class<InvalidPullRequest>) is undefined for the type PullRequestCommentSpec
+ERROR [java.jdt.typeResolution]: The method shouldThrow(Class<InvalidPullRequest>) is undefined for the type PullRequestCommentSpec
+ERROR [java.jdt.typeResolution]: The method shouldThrow(Class<InvalidPullRequest>) is undefined for the type PullRequestCommentSpec
+ERROR [java.jdt.typeResolution]: The method shouldThrow(Class<InvalidPullRequest>) is undefined for the type PullRequestCommentSpec
+ERROR [java.jdt.typeResolution]: The method shouldThrow(Class<InvalidPullRequest>) is undefined for the type PullRequestCommentSpec
+ERROR [java.jdt.typeResolution]: The hierarchy of the type PullRequestIdSpec is inconsistent
+ERROR [java.jdt.typeResolution]: The method shouldBeAClass() is undefined for the type PullRequestIdSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(UUID, UUID) is undefined for the type PullRequestIdSpec
+ERROR [java.jdt.typeResolution]: The method shouldThrow(Class<InvalidPullRequestId>) is undefined for the type PullRequestIdSpec
+ERROR [java.jdt.typeResolution]: The method shouldNotEqual(UUID, null) is undefined for the type PullRequestIdSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(PullRequestId, PullRequestId) is undefined for the type PullRequestIdSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(int, int) is undefined for the type PullRequestIdSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(int, int) is undefined for the type PullRequestIdSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(int, int) is undefined for the type PullRequestIdSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(int, int) is undefined for the type PullRequestIdSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(String, String) is undefined for the type PullRequestIdSpec
+ERROR [java.jdt.typeResolution]: The hierarchy of the type PullRequestSpec is inconsistent
+ERROR [java.jdt.typeResolution]: The method shouldBeARecord() is undefined for the type PullRequestSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(PullRequestId, PullRequestId) is undefined for the type PullRequestSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(String, String) is undefined for the type PullRequestSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(String, String) is undefined for the type PullRequestSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(String, String) is undefined for the type PullRequestSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(String, String) is undefined for the type PullRequestSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(String, String) is undefined for the type PullRequestSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(String, String) is undefined for the type PullRequestSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(PullRequestStatus, PullRequestStatus) is undefined for the type PullRequestSpec
+ERROR [java.jdt.typeResolution]: The method shouldNotEqual(Instant, null) is undefined for the type PullRequestSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(PullRequestId, PullRequestId) is undefined for the type PullRequestSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(PullRequestStatus, PullRequestStatus) is undefined for the type PullRequestSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(PullRequestId, PullRequestId) is undefined for the type PullRequestSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(PullRequestStatus, PullRequestStatus) is undefined for the type PullRequestSpec
+ERROR [java.jdt.typeResolution]: The method shouldThrow(Class<InvalidPullRequest>) is undefined for the type PullRequestSpec
+ERROR [java.jdt.typeResolution]: The method shouldThrow(Class<InvalidPullRequest>) is undefined for the type PullRequestSpec
+ERROR [java.jdt.typeResolution]: The method shouldThrow(Class<InvalidPullRequest>) is undefined for the type PullRequestSpec
+ERROR [java.jdt.typeResolution]: The method shouldThrow(Class<InvalidPullRequest>) is undefined for the type PullRequestSpec
+ERROR [java.jdt.typeResolution]: The method shouldThrow(Class<InvalidPullRequest>) is undefined for the type PullRequestSpec
+ERROR [java.jdt.typeResolution]: The hierarchy of the type PullRequestStatusSpec is inconsistent
+ERROR [java.jdt.typeResolution]: The method shouldBeAnEnum() is undefined for the type PullRequestStatusSpec
+ERROR [java.jdt.typeResolution]: The method shouldHaveConstant(String) is undefined for the type PullRequestStatusSpec
+ERROR [java.jdt.typeResolution]: The method shouldHaveConstant(String) is undefined for the type PullRequestStatusSpec
+ERROR [java.jdt.typeResolution]: The method shouldHaveConstant(String) is undefined for the type PullRequestStatusSpec
+ERROR [java.jdt.typeResolution]: io.github.jvmspec.api cannot be resolved to a type
+ERROR [java.jdt.typeResolution]: io.github.jvmspec.api cannot be resolved to a type
+ERROR [java.jdt.typeResolution]: io.github.jvmspec.api cannot be resolved to a type
+ERROR [java.jdt.typeResolution]: io.github.jvmspec.api cannot be resolved to a type
+ERROR [java.jdt.typeResolution]: The hierarchy of the type DirectRemoteIpAddressSpec is inconsistent
+ERROR [java.jdt.typeResolution]: The method shouldBeARecord() is undefined for the type DirectRemoteIpAddressSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(String, String) is undefined for the type DirectRemoteIpAddressSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(String, String) is undefined for the type DirectRemoteIpAddressSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(DirectRemoteIpAddress, DirectRemoteIpAddress) is undefined for the type DirectRemoteIpAddressSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(String, String) is undefined for the type DirectRemoteIpAddressSpec
+ERROR [java.jdt.typeResolution]: The hierarchy of the type ExternalSubjectKeySpec is inconsistent
+ERROR [java.jdt.typeResolution]: The method shouldBeARecord() is undefined for the type ExternalSubjectKeySpec
+ERROR [java.jdt.typeResolution]: The method beConstructedWith(String, String) is undefined for the type ExternalSubjectKeySpec
+ERROR [java.jdt.typeResolution]: The method issuer() is undefined for the type ExternalSubjectKeySpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(String, String) is undefined for the type ExternalSubjectKeySpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(ExternalSubjectKey, ExternalSubjectKey) is undefined for the type ExternalSubjectKeySpec
+ERROR [java.jdt.typeResolution]: The method shouldNotEqual(ExternalSubjectKey, ExternalSubjectKey) is undefined for the type ExternalSubjectKeySpec
+ERROR [java.jdt.typeResolution]: The method shouldNotEqual(ExternalSubjectKey, ExternalSubjectKey) is undefined for the type ExternalSubjectKeySpec
+ERROR [java.jdt.typeResolution]: The method shouldNotEqual(ExternalSubjectKey, ExternalSubjectKey) is undefined for the type ExternalSubjectKeySpec
+ERROR [java.jdt.typeResolution]: The hierarchy of the type LocalLoginAttemptKeySpec is inconsistent
+ERROR [java.jdt.typeResolution]: The method shouldBeARecord() is undefined for the type LocalLoginAttemptKeySpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(LocalLoginAttemptKey, LocalLoginAttemptKey) is undefined for the type LocalLoginAttemptKeySpec
+ERROR [java.jdt.typeResolution]: The method shouldNotEqual(LocalLoginAttemptKey, LocalLoginAttemptKey) is undefined for the type LocalLoginAttemptKeySpec
+ERROR [java.jdt.typeResolution]: The hierarchy of the type LocalLoginRollingLimiterSpec is inconsistent
+ERROR [java.jdt.typeResolution]: The method shouldEqual(LocalLoginRollingLimiter.AttemptDecision, LocalLoginRollingLimiter.Limited) is undefined for the type LocalLoginRollingLimiterSpec
+ERROR [java.jdt.typeResolution]: The method shouldNotEqual(LocalLoginRollingLimiter, LocalLoginRollingLimiter) is undefined for the type LocalLoginRollingLimiterSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(LocalLoginRollingLimiter.AttemptDecision, LocalLoginRollingLimiter.Allowed) is undefined for the type LocalLoginRollingLimiterSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(LocalLoginRollingLimiter.AttemptDecision, LocalLoginRollingLimiter.Limited) is undefined for the type LocalLoginRollingLimiterSpec
+ERROR [java.jdt.typeResolution]: io.github.jvmspec.api cannot be resolved to a type
+ERROR [java.jdt.typeResolution]: io.github.jvmspec.api cannot be resolved to a type
+ERROR [java.jdt.typeResolution]: The method beConstructedWith(String, String) is undefined for the type ExternalSubjectKeySpecSupport
+ERROR [java.jdt.typeResolution]: io.github.jvmspec.matcher cannot be resolved to a type
+ERROR [java.jdt.typeResolution]: The method subject() is undefined for the type ExternalSubjectKeySpecSupport
+ERROR [java.jdt.typeResolution]: The method issuer() is undefined for the type ExternalSubjectKeySpecSupport
+ERROR [java.jdt.typeResolution]: The method issuer() is undefined for the type ExternalSubjectKeySpecSupport
+ERROR [java.jdt.typeResolution]: The method shouldThrow(Class<? extends Throwable>) of type ExternalSubjectKeySpecSupport must override or implement a supertype method
+ERROR [java.jdt.typeResolution]: io.github.jvmspec.api cannot be resolved to a type
+ERROR [java.jdt.typeResolution]: The method during(new ThrowingRunnable(){}) is undefined for the type ExternalSubjectKeySpecSupport.ExternalSubjectKeyThrowExpectation
+ERROR [java.jdt.typeResolution]: io.github.jvmspec.api cannot be resolved to a type
+ERROR [java.jdt.typeResolution]: The method run() of type new ThrowingRunnable(){} must override or implement a supertype method
+ERROR [java.jdt.typeResolution]: io.github.jvmspec.api cannot be resolved to a type
+ERROR [java.jdt.typeResolution]: io.github.jvmspec.api cannot be resolved to a type
+ERROR [java.jdt.typeResolution]: The hierarchy of the type GroupSpec is inconsistent
+ERROR [java.jdt.typeResolution]: The method beConstructedThrough(String, GroupId, GroupSlug) is undefined for the type GroupSpec
+ERROR [java.jdt.typeResolution]: The method shouldHaveType(Class<Group>) is undefined for the type GroupSpec
+ERROR [java.jdt.typeResolution]: The method id() is undefined for the type GroupSpec
+ERROR [java.jdt.typeResolution]: The method slug() is undefined for the type GroupSpec
+ERROR [java.jdt.typeResolution]: The method scope() is undefined for the type GroupSpec
+ERROR [java.jdt.typeResolution]: The method route() is undefined for the type GroupSpec
+ERROR [java.jdt.typeResolution]: The method beConstructedThrough(String, GroupId, GroupSlug, SubgroupScope, List<String>) is undefined for the type GroupSpec
+ERROR [java.jdt.typeResolution]: The method shouldHaveType(Class<Group>) is undefined for the type GroupSpec
+ERROR [java.jdt.typeResolution]: The method id() is undefined for the type GroupSpec
+ERROR [java.jdt.typeResolution]: The method slug() is undefined for the type GroupSpec
+ERROR [java.jdt.typeResolution]: The method scope() is undefined for the type GroupSpec
+ERROR [java.jdt.typeResolution]: The method route() is undefined for the type GroupSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(String, String) is undefined for the type GroupSpec
+ERROR [java.jdt.typeResolution]: The hierarchy of the type NamespacePathSpec is inconsistent
+ERROR [java.jdt.typeResolution]: The method shouldBeARecord() is undefined for the type NamespacePathSpec
+ERROR [java.jdt.typeResolution]: The method beConstructedWith(List<String>) is undefined for the type NamespacePathSpec
+ERROR [java.jdt.typeResolution]: The method segments() is undefined for the type NamespacePathSpec
+ERROR [java.jdt.typeResolution]: The method canonicalPath() is undefined for the type NamespacePathSpec
+ERROR [java.jdt.typeResolution]: The hierarchy of the type RepositoryIdSpec is inconsistent
+ERROR [java.jdt.typeResolution]: The method shouldBeARecord() is undefined for the type RepositoryIdSpec
+ERROR [java.jdt.typeResolution]: The method beConstructedWith(UUID) is undefined for the type RepositoryIdSpec
+ERROR [java.jdt.typeResolution]: The method value() is undefined for the type RepositoryIdSpec
+ERROR [java.jdt.typeResolution]: The method during(() -> {}) is undefined for the type RepositoryIdSpecSupport.RepositoryIdThrowExpectation
+ERROR [java.jdt.typeResolution]: The hierarchy of the type RepositoryKindSpec is inconsistent
+ERROR [java.jdt.typeResolution]: The method shouldBeAnEnum() is undefined for the type RepositoryKindSpec
+ERROR [java.jdt.typeResolution]: The method shouldHaveConstant(String) is undefined for the type RepositoryKindSpec
+ERROR [java.jdt.typeResolution]: The method shouldHaveConstant(String) is undefined for the type RepositoryKindSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(List.of(RepositoryKind.values()), List.of(RepositoryKind.VANILLA, RepositoryKind.GOVERNED)) is undefined for the type RepositoryKindSpec
+ERROR [java.jdt.typeResolution]: The hierarchy of the type RepositoryNameSpec is inconsistent
+ERROR [java.jdt.typeResolution]: The method shouldBeARecord() is undefined for the type RepositoryNameSpec
+ERROR [java.jdt.typeResolution]: The method beConstructedWith(String) is undefined for the type RepositoryNameSpec
+ERROR [java.jdt.typeResolution]: The method value() is undefined for the type RepositoryNameSpec
+ERROR [java.jdt.typeResolution]: The method during(() -> {}) is undefined for the type RepositoryNameSpecSupport.RepositoryNameThrowExpectation
+ERROR [java.jdt.typeResolution]: The hierarchy of the type RepositoryReadinessMismatchSpec is inconsistent
+ERROR [java.jdt.typeResolution]: The method shouldExtend(Class<RuntimeException>) is undefined for the type RepositoryReadinessMismatchSpec
+ERROR [java.jdt.typeResolution]: The method beConstructedWith() is undefined for the type RepositoryReadinessMismatchSpec
+ERROR [java.jdt.typeResolution]: The method shouldHaveType(Class<RepositoryReadinessMismatch>) is undefined for the type RepositoryReadinessMismatchSpec
+ERROR [java.jdt.typeResolution]: The method subject() is undefined for the type RepositoryReadinessMismatchSpec
+ERROR [java.jdt.typeResolution]: The hierarchy of the type RepositoryReadinessVerificationSpec is inconsistent
+ERROR [java.jdt.typeResolution]: The method shouldBeARecord() is undefined for the type RepositoryReadinessVerificationSpec
+ERROR [java.jdt.typeResolution]: The method beConstructedWith(RepositoryId, GroupId, RepositoryName, RepositoryKind) is undefined for the type RepositoryReadinessVerificationSpec
+ERROR [java.jdt.typeResolution]: The method repositoryId() is undefined for the type RepositoryReadinessVerificationSpec
+ERROR [java.jdt.typeResolution]: The method parentId() is undefined for the type RepositoryReadinessVerificationSpec
+ERROR [java.jdt.typeResolution]: The method name() is undefined for the type RepositoryReadinessVerificationSpec
+ERROR [java.jdt.typeResolution]: The method kind() is undefined for the type RepositoryReadinessVerificationSpec
+ERROR [java.jdt.typeResolution]: The method during(() -> {}) is undefined for the type RepositoryReadinessVerificationSpecSupport.RepositoryReadinessVerificationThrowExpectation
+ERROR [java.jdt.typeResolution]: The hierarchy of the type RepositorySpec is inconsistent
+ERROR [java.jdt.typeResolution]: The method beConstructedThrough(String, RepositoryId, GroupId, RepositoryName, RepositoryKind) is undefined for the type RepositorySpec
+ERROR [java.jdt.typeResolution]: The method shouldHaveType(Class<Repository>) is undefined for the type RepositorySpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(boolean, boolean) is undefined for the type RepositorySpec
+ERROR [java.jdt.typeResolution]: The method during(incompleteAdmission::run) is undefined for the type RepositorySpecSupport.RepositoryThrowExpectation
+ERROR [java.jdt.typeResolution]: The method beConstructedThrough(String, RepositoryId, GroupId, RepositoryName, RepositoryKind) is undefined for the type RepositorySpec
+ERROR [java.jdt.typeResolution]: The method id() is undefined for the type RepositorySpec
+ERROR [java.jdt.typeResolution]: The method beConstructedThrough(String, RepositoryId, GroupId, RepositoryName, RepositoryKind) is undefined for the type RepositorySpec
+ERROR [java.jdt.typeResolution]: The method parentId() is undefined for the type RepositorySpec
+ERROR [java.jdt.typeResolution]: The method beConstructedThrough(String, RepositoryId, GroupId, RepositoryName, RepositoryKind) is undefined for the type RepositorySpec
+ERROR [java.jdt.typeResolution]: The method name() is undefined for the type RepositorySpec
+ERROR [java.jdt.typeResolution]: The method beConstructedThrough(String, RepositoryId, GroupId, RepositoryName, RepositoryKind) is undefined for the type RepositorySpec
+ERROR [java.jdt.typeResolution]: The method kind() is undefined for the type RepositorySpec
+ERROR [java.jdt.typeResolution]: The method beConstructedThrough(String, RepositoryId, GroupId, RepositoryName, RepositoryKind) is undefined for the type RepositorySpec
+ERROR [java.jdt.typeResolution]: The method state() is undefined for the type RepositorySpec
+ERROR [java.jdt.typeResolution]: The method beConstructedThrough(String, RepositoryId, GroupId, RepositoryName, RepositoryKind) is undefined for the type RepositorySpec
+ERROR [java.jdt.typeResolution]: The method transitionToReady(RepositoryReadinessVerification) is undefined for the type RepositorySpec
+ERROR [java.jdt.typeResolution]: The method subject() is undefined for the type RepositorySpec
+ERROR [java.jdt.typeResolution]: The method match(RepositoryState) is undefined for the type RepositorySpec
+ERROR [java.jdt.typeResolution]: The method match(RepositoryId) is undefined for the type RepositorySpec
+ERROR [java.jdt.typeResolution]: The method match(GroupId) is undefined for the type RepositorySpec
+ERROR [java.jdt.typeResolution]: The method match(RepositoryName) is undefined for the type RepositorySpec
+ERROR [java.jdt.typeResolution]: The method match(RepositoryKind) is undefined for the type RepositorySpec
+ERROR [java.jdt.typeResolution]: The method state() is undefined for the type RepositorySpec
+ERROR [java.jdt.typeResolution]: The method beConstructedThrough(String, RepositoryId, GroupId, RepositoryName, RepositoryKind) is undefined for the type RepositorySpec
+ERROR [java.jdt.typeResolution]: The method during(() -> {}) is undefined for the type RepositorySpecSupport.RepositoryThrowExpectation
+ERROR [java.jdt.typeResolution]: The method state() is undefined for the type RepositorySpec
+ERROR [java.jdt.typeResolution]: The method id() is undefined for the type RepositorySpec
+ERROR [java.jdt.typeResolution]: The method parentId() is undefined for the type RepositorySpec
+ERROR [java.jdt.typeResolution]: The method name() is undefined for the type RepositorySpec
+ERROR [java.jdt.typeResolution]: The method kind() is undefined for the type RepositorySpec
+ERROR [java.jdt.typeResolution]: The method beConstructedThrough(String, RepositoryId, GroupId, RepositoryName, RepositoryKind) is undefined for the type RepositorySpec
+ERROR [java.jdt.typeResolution]: The method during(() -> {}) is undefined for the type RepositorySpecSupport.RepositoryThrowExpectation
+ERROR [java.jdt.typeResolution]: The method state() is undefined for the type RepositorySpec
+ERROR [java.jdt.typeResolution]: The method id() is undefined for the type RepositorySpec
+ERROR [java.jdt.typeResolution]: The method parentId() is undefined for the type RepositorySpec
+ERROR [java.jdt.typeResolution]: The method name() is undefined for the type RepositorySpec
+ERROR [java.jdt.typeResolution]: The method kind() is undefined for the type RepositorySpec
+ERROR [java.jdt.typeResolution]: The method beConstructedThrough(String, RepositoryId, GroupId, RepositoryName, RepositoryKind) is undefined for the type RepositorySpec
+ERROR [java.jdt.typeResolution]: The method subject() is undefined for the type RepositorySpec
+ERROR [java.jdt.typeResolution]: The method match(boolean) is undefined for the type RepositorySpec
+ERROR [java.jdt.typeResolution]: The method match(RepositoryState) is undefined for the type RepositorySpec
+ERROR [java.jdt.typeResolution]: The method match(RepositoryId) is undefined for the type RepositorySpec
+ERROR [java.jdt.typeResolution]: The method match(GroupId) is undefined for the type RepositorySpec
+ERROR [java.jdt.typeResolution]: The method match(RepositoryName) is undefined for the type RepositorySpec
+ERROR [java.jdt.typeResolution]: The method match(RepositoryKind) is undefined for the type RepositorySpec
+ERROR [java.jdt.typeResolution]: The hierarchy of the type RepositoryStateSpec is inconsistent
+ERROR [java.jdt.typeResolution]: The method shouldBeAnEnum() is undefined for the type RepositoryStateSpec
+ERROR [java.jdt.typeResolution]: The method shouldHaveConstant(String) is undefined for the type RepositoryStateSpec
+ERROR [java.jdt.typeResolution]: The method shouldHaveConstant(String) is undefined for the type RepositoryStateSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(List.of(RepositoryState.values()), List.of(RepositoryState.RECOVERY_REQUIRED, RepositoryState.READY)) is undefined for the type RepositoryStateSpec
+ERROR [java.jdt.typeResolution]: io.github.jvmspec.api cannot be resolved to a type
+ERROR [java.jdt.typeResolution]: io.github.jvmspec.matcher cannot be resolved to a type
+ERROR [java.jdt.typeResolution]: The method subject() is undefined for the type GroupSpecSupport
+ERROR [java.jdt.typeResolution]: io.github.jvmspec.matcher cannot be resolved to a type
+ERROR [java.jdt.typeResolution]: The method subject() is undefined for the type GroupSpecSupport
+ERROR [java.jdt.typeResolution]: io.github.jvmspec.matcher cannot be resolved to a type
+ERROR [java.jdt.typeResolution]: The method subject() is undefined for the type GroupSpecSupport
+ERROR [java.jdt.typeResolution]: io.github.jvmspec.matcher cannot be resolved to a type
+ERROR [java.jdt.typeResolution]: The method subject() is undefined for the type GroupSpecSupport
+ERROR [java.jdt.typeResolution]: The method id() is undefined for the type GroupSpecSupport
+ERROR [java.jdt.typeResolution]: The method id() is undefined for the type GroupSpecSupport
+ERROR [java.jdt.typeResolution]: The method slug() is undefined for the type GroupSpecSupport
+ERROR [java.jdt.typeResolution]: The method slug() is undefined for the type GroupSpecSupport
+ERROR [java.jdt.typeResolution]: The method scope() is undefined for the type GroupSpecSupport
+ERROR [java.jdt.typeResolution]: The method scope() is undefined for the type GroupSpecSupport
+ERROR [java.jdt.typeResolution]: The method route() is undefined for the type GroupSpecSupport
+ERROR [java.jdt.typeResolution]: The method route() is undefined for the type GroupSpecSupport
+ERROR [java.jdt.typeResolution]: The method shouldThrow(Class<? extends Throwable>) of type GroupSpecSupport must override or implement a supertype method
+ERROR [java.jdt.typeResolution]: io.github.jvmspec.api cannot be resolved to a type
+ERROR [java.jdt.typeResolution]: The method during(new ThrowingRunnable(){}) is undefined for the type GroupSpecSupport.GroupThrowExpectation
+ERROR [java.jdt.typeResolution]: io.github.jvmspec.api cannot be resolved to a type
+ERROR [java.jdt.typeResolution]: The method run() of type new ThrowingRunnable(){} must override or implement a supertype method
+ERROR [java.jdt.typeResolution]: The method during(new ThrowingRunnable(){}) is undefined for the type GroupSpecSupport.GroupThrowExpectation
+ERROR [java.jdt.typeResolution]: io.github.jvmspec.api cannot be resolved to a type
+ERROR [java.jdt.typeResolution]: The method run() of type new ThrowingRunnable(){} must override or implement a supertype method
+ERROR [java.jdt.typeResolution]: The method during(new ThrowingRunnable(){}) is undefined for the type GroupSpecSupport.GroupThrowExpectation
+ERROR [java.jdt.typeResolution]: io.github.jvmspec.api cannot be resolved to a type
+ERROR [java.jdt.typeResolution]: The method run() of type new ThrowingRunnable(){} must override or implement a supertype method
+ERROR [java.jdt.typeResolution]: The method during(new ThrowingRunnable(){}) is undefined for the type GroupSpecSupport.GroupThrowExpectation
+ERROR [java.jdt.typeResolution]: io.github.jvmspec.api cannot be resolved to a type
+ERROR [java.jdt.typeResolution]: The method run() of type new ThrowingRunnable(){} must override or implement a supertype method
+ERROR [java.jdt.typeResolution]: io.github.jvmspec.api cannot be resolved to a type
+ERROR [java.jdt.typeResolution]: The method beConstructedWith(List<String>) is undefined for the type NamespacePathSpecSupport
+ERROR [java.jdt.typeResolution]: io.github.jvmspec.matcher cannot be resolved to a type
+ERROR [java.jdt.typeResolution]: The method subject() is undefined for the type NamespacePathSpecSupport
+ERROR [java.jdt.typeResolution]: io.github.jvmspec.matcher cannot be resolved to a type
+ERROR [java.jdt.typeResolution]: The method subject() is undefined for the type NamespacePathSpecSupport
+ERROR [java.jdt.typeResolution]: The method segments() is undefined for the type NamespacePathSpecSupport
+ERROR [java.jdt.typeResolution]: The method segments() is undefined for the type NamespacePathSpecSupport
+ERROR [java.jdt.typeResolution]: The method canonicalPath() is undefined for the type NamespacePathSpecSupport
+ERROR [java.jdt.typeResolution]: The method canonicalPath() is undefined for the type NamespacePathSpecSupport
+ERROR [java.jdt.typeResolution]: The method shouldThrow(Class<? extends Throwable>) of type NamespacePathSpecSupport must override or implement a supertype method
+ERROR [java.jdt.typeResolution]: io.github.jvmspec.api cannot be resolved to a type
+ERROR [java.jdt.typeResolution]: The method during(new ThrowingRunnable(){}) is undefined for the type NamespacePathSpecSupport.NamespacePathThrowExpectation
+ERROR [java.jdt.typeResolution]: io.github.jvmspec.api cannot be resolved to a type
+ERROR [java.jdt.typeResolution]: The method run() of type new ThrowingRunnable(){} must override or implement a supertype method
+ERROR [java.jdt.typeResolution]: The method during(new ThrowingRunnable(){}) is undefined for the type NamespacePathSpecSupport.NamespacePathThrowExpectation
+ERROR [java.jdt.typeResolution]: io.github.jvmspec.api cannot be resolved to a type
+ERROR [java.jdt.typeResolution]: The method run() of type new ThrowingRunnable(){} must override or implement a supertype method
+ERROR [java.jdt.typeResolution]: io.github.jvmspec.api cannot be resolved to a type
+ERROR [java.jdt.typeResolution]: The method beConstructedWith(UUID) is undefined for the type RepositoryIdSpecSupport
+ERROR [java.jdt.typeResolution]: io.github.jvmspec.matcher cannot be resolved to a type
+ERROR [java.jdt.typeResolution]: The method subject() is undefined for the type RepositoryIdSpecSupport
+ERROR [java.jdt.typeResolution]: The method value() is undefined for the type RepositoryIdSpecSupport
+ERROR [java.jdt.typeResolution]: The method value() is undefined for the type RepositoryIdSpecSupport
+ERROR [java.jdt.typeResolution]: The method shouldThrow(Class<? extends Throwable>) of type RepositoryIdSpecSupport must override or implement a supertype method
+ERROR [java.jdt.typeResolution]: io.github.jvmspec.api cannot be resolved to a type
+ERROR [java.jdt.typeResolution]: The method during(new ThrowingRunnable(){}) is undefined for the type RepositoryIdSpecSupport.RepositoryIdThrowExpectation
+ERROR [java.jdt.typeResolution]: io.github.jvmspec.api cannot be resolved to a type
+ERROR [java.jdt.typeResolution]: The method run() of type new ThrowingRunnable(){} must override or implement a supertype method
+ERROR [java.jdt.typeResolution]: io.github.jvmspec.api cannot be resolved to a type
+ERROR [java.jdt.typeResolution]: io.github.jvmspec.api cannot be resolved to a type
+ERROR [java.jdt.typeResolution]: The method beConstructedWith(String) is undefined for the type RepositoryNameSpecSupport
+ERROR [java.jdt.typeResolution]: io.github.jvmspec.matcher cannot be resolved to a type
+ERROR [java.jdt.typeResolution]: The method subject() is undefined for the type RepositoryNameSpecSupport
+ERROR [java.jdt.typeResolution]: The method value() is undefined for the type RepositoryNameSpecSupport
+ERROR [java.jdt.typeResolution]: The method value() is undefined for the type RepositoryNameSpecSupport
+ERROR [java.jdt.typeResolution]: The method shouldThrow(Class<? extends Throwable>) of type RepositoryNameSpecSupport must override or implement a supertype method
+ERROR [java.jdt.typeResolution]: io.github.jvmspec.api cannot be resolved to a type
+ERROR [java.jdt.typeResolution]: The method during(new ThrowingRunnable(){}) is undefined for the type RepositoryNameSpecSupport.RepositoryNameThrowExpectation
+ERROR [java.jdt.typeResolution]: io.github.jvmspec.api cannot be resolved to a type
+ERROR [java.jdt.typeResolution]: The method run() of type new ThrowingRunnable(){} must override or implement a supertype method
+ERROR [java.jdt.typeResolution]: io.github.jvmspec.api cannot be resolved to a type
+ERROR [java.jdt.typeResolution]: io.github.jvmspec.api cannot be resolved to a type
+ERROR [java.jdt.typeResolution]: The method beConstructedWith(RepositoryId, GroupId, RepositoryName, RepositoryKind) is undefined for the type RepositoryReadinessVerificationSpecSupport
+ERROR [java.jdt.typeResolution]: io.github.jvmspec.matcher cannot be resolved to a type
+ERROR [java.jdt.typeResolution]: The method subject() is undefined for the type RepositoryReadinessVerificationSpecSupport
+ERROR [java.jdt.typeResolution]: io.github.jvmspec.matcher cannot be resolved to a type
+ERROR [java.jdt.typeResolution]: The method subject() is undefined for the type RepositoryReadinessVerificationSpecSupport
+ERROR [java.jdt.typeResolution]: io.github.jvmspec.matcher cannot be resolved to a type
+ERROR [java.jdt.typeResolution]: The method subject() is undefined for the type RepositoryReadinessVerificationSpecSupport
+ERROR [java.jdt.typeResolution]: io.github.jvmspec.matcher cannot be resolved to a type
+ERROR [java.jdt.typeResolution]: The method subject() is undefined for the type RepositoryReadinessVerificationSpecSupport
+ERROR [java.jdt.typeResolution]: The method repositoryId() is undefined for the type RepositoryReadinessVerificationSpecSupport
+ERROR [java.jdt.typeResolution]: The method repositoryId() is undefined for the type RepositoryReadinessVerificationSpecSupport
+ERROR [java.jdt.typeResolution]: The method parentId() is undefined for the type RepositoryReadinessVerificationSpecSupport
+ERROR [java.jdt.typeResolution]: The method parentId() is undefined for the type RepositoryReadinessVerificationSpecSupport
+ERROR [java.jdt.typeResolution]: The method name() is undefined for the type RepositoryReadinessVerificationSpecSupport
+ERROR [java.jdt.typeResolution]: The method name() is undefined for the type RepositoryReadinessVerificationSpecSupport
+ERROR [java.jdt.typeResolution]: The method kind() is undefined for the type RepositoryReadinessVerificationSpecSupport
+ERROR [java.jdt.typeResolution]: The method kind() is undefined for the type RepositoryReadinessVerificationSpecSupport
+ERROR [java.jdt.typeResolution]: The method shouldThrow(Class<? extends Throwable>) of type RepositoryReadinessVerificationSpecSupport must override or implement a supertype method
+ERROR [java.jdt.typeResolution]: io.github.jvmspec.api cannot be resolved to a type
+ERROR [java.jdt.typeResolution]: The method during(new ThrowingRunnable(){}) is undefined for the type RepositoryReadinessVerificationSpecSupport.RepositoryReadinessVerificationThrowExpectation
+ERROR [java.jdt.typeResolution]: io.github.jvmspec.api cannot be resolved to a type
+ERROR [java.jdt.typeResolution]: The method run() of type new ThrowingRunnable(){} must override or implement a supertype method
+ERROR [java.jdt.typeResolution]: The method during(new ThrowingRunnable(){}) is undefined for the type RepositoryReadinessVerificationSpecSupport.RepositoryReadinessVerificationThrowExpectation
+ERROR [java.jdt.typeResolution]: io.github.jvmspec.api cannot be resolved to a type
+ERROR [java.jdt.typeResolution]: The method run() of type new ThrowingRunnable(){} must override or implement a supertype method
+ERROR [java.jdt.typeResolution]: The method during(new ThrowingRunnable(){}) is undefined for the type RepositoryReadinessVerificationSpecSupport.RepositoryReadinessVerificationThrowExpectation
+ERROR [java.jdt.typeResolution]: io.github.jvmspec.api cannot be resolved to a type
+ERROR [java.jdt.typeResolution]: The method run() of type new ThrowingRunnable(){} must override or implement a supertype method
+ERROR [java.jdt.typeResolution]: The method during(new ThrowingRunnable(){}) is undefined for the type RepositoryReadinessVerificationSpecSupport.RepositoryReadinessVerificationThrowExpectation
+ERROR [java.jdt.typeResolution]: io.github.jvmspec.api cannot be resolved to a type
+ERROR [java.jdt.typeResolution]: The method run() of type new ThrowingRunnable(){} must override or implement a supertype method
+ERROR [java.jdt.typeResolution]: io.github.jvmspec.api cannot be resolved to a type
+ERROR [java.jdt.typeResolution]: io.github.jvmspec.matcher cannot be resolved to a type
+ERROR [java.jdt.typeResolution]: The method subject() is undefined for the type RepositorySpecSupport
+ERROR [java.jdt.typeResolution]: io.github.jvmspec.matcher cannot be resolved to a type
+ERROR [java.jdt.typeResolution]: The method subject() is undefined for the type RepositorySpecSupport
+ERROR [java.jdt.typeResolution]: io.github.jvmspec.matcher cannot be resolved to a type
+ERROR [java.jdt.typeResolution]: The method subject() is undefined for the type RepositorySpecSupport
+ERROR [java.jdt.typeResolution]: io.github.jvmspec.matcher cannot be resolved to a type
+ERROR [java.jdt.typeResolution]: The method subject() is undefined for the type RepositorySpecSupport
+ERROR [java.jdt.typeResolution]: io.github.jvmspec.matcher cannot be resolved to a type
+ERROR [java.jdt.typeResolution]: The method subject() is undefined for the type RepositorySpecSupport
+ERROR [java.jdt.typeResolution]: io.github.jvmspec.matcher cannot be resolved to a type
+ERROR [java.jdt.typeResolution]: The method subject() is undefined for the type RepositorySpecSupport
+ERROR [java.jdt.typeResolution]: The method id() is undefined for the type RepositorySpecSupport
+ERROR [java.jdt.typeResolution]: The method id() is undefined for the type RepositorySpecSupport
+ERROR [java.jdt.typeResolution]: The method parentId() is undefined for the type RepositorySpecSupport
+ERROR [java.jdt.typeResolution]: The method parentId() is undefined for the type RepositorySpecSupport
+ERROR [java.jdt.typeResolution]: The method name() is undefined for the type RepositorySpecSupport
+ERROR [java.jdt.typeResolution]: The method name() is undefined for the type RepositorySpecSupport
+ERROR [java.jdt.typeResolution]: The method kind() is undefined for the type RepositorySpecSupport
+ERROR [java.jdt.typeResolution]: The method kind() is undefined for the type RepositorySpecSupport
+ERROR [java.jdt.typeResolution]: The method state() is undefined for the type RepositorySpecSupport
+ERROR [java.jdt.typeResolution]: The method state() is undefined for the type RepositorySpecSupport
+ERROR [java.jdt.typeResolution]: The method shouldThrow(Class<? extends Throwable>) of type RepositorySpecSupport must override or implement a supertype method
+ERROR [java.jdt.typeResolution]: io.github.jvmspec.api cannot be resolved to a type
+ERROR [java.jdt.typeResolution]: The method during(new ThrowingRunnable(){}) is undefined for the type RepositorySpecSupport.RepositoryThrowExpectation
+ERROR [java.jdt.typeResolution]: io.github.jvmspec.api cannot be resolved to a type
+ERROR [java.jdt.typeResolution]: The method run() of type new ThrowingRunnable(){} must override or implement a supertype method
+ERROR [java.jdt.typeResolution]: The method during(new ThrowingRunnable(){}) is undefined for the type RepositorySpecSupport.RepositoryThrowExpectation
+ERROR [java.jdt.typeResolution]: io.github.jvmspec.api cannot be resolved to a type
+ERROR [java.jdt.typeResolution]: The method run() of type new ThrowingRunnable(){} must override or implement a supertype method
+ERROR [java.jdt.typeResolution]: The method during(new ThrowingRunnable(){}) is undefined for the type RepositorySpecSupport.RepositoryThrowExpectation
+ERROR [java.jdt.typeResolution]: io.github.jvmspec.api cannot be resolved to a type
+ERROR [java.jdt.typeResolution]: The method run() of type new ThrowingRunnable(){} must override or implement a supertype method
+ERROR [java.jdt.typeResolution]: The method during(new ThrowingRunnable(){}) is undefined for the type RepositorySpecSupport.RepositoryThrowExpectation
+ERROR [java.jdt.typeResolution]: io.github.jvmspec.api cannot be resolved to a type
+ERROR [java.jdt.typeResolution]: The method run() of type new ThrowingRunnable(){} must override or implement a supertype method
+ERROR [java.jdt.typeResolution]: The method during(new ThrowingRunnable(){}) is undefined for the type RepositorySpecSupport.RepositoryThrowExpectation
+ERROR [java.jdt.typeResolution]: io.github.jvmspec.api cannot be resolved to a type
+ERROR [java.jdt.typeResolution]: The method run() of type new ThrowingRunnable(){} must override or implement a supertype method
+ERROR [java.jdt.typeResolution]: The method during(new ThrowingRunnable(){}) is undefined for the type RepositorySpecSupport.RepositoryThrowExpectation
+ERROR [java.jdt.typeResolution]: io.github.jvmspec.api cannot be resolved to a type
+ERROR [java.jdt.typeResolution]: The method run() of type new ThrowingRunnable(){} must override or implement a supertype method
+ERROR [java.jdt.typeResolution]: io.github.jvmspec.api cannot be resolved to a type
+ERROR [java.jdt.typeResolution]: The hierarchy of the type CanonicalExplanationEvidenceSpec is inconsistent
+ERROR [java.jdt.typeResolution]: The method shouldEqual(boolean, boolean) is undefined for the type CanonicalExplanationEvidenceSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(boolean, boolean) is undefined for the type CanonicalExplanationEvidenceSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(Class<capture#1-of ? extends RuntimeException>, Class<CanonicalExplanationEvidence.InvalidEvidence>) is undefined for the type CanonicalExplanationEvidenceSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(String, String) is undefined for the type CanonicalExplanationEvidenceSpec
+ERROR [java.jdt.typeResolution]: The hierarchy of the type CanonicalExplanationHashSpec is inconsistent
+ERROR [java.jdt.typeResolution]: The method beConstructedWith(byte[]) is undefined for the type CanonicalExplanationHashSpec
+ERROR [java.jdt.typeResolution]: The method value() is undefined for the type CanonicalExplanationHashSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(String, String) is undefined for the type CanonicalExplanationHashSpec
+ERROR [java.jdt.typeResolution]: The method shouldNotEqual(String, String) is undefined for the type CanonicalExplanationHashSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(Class<capture#1-of ? extends RuntimeException>, Class<CanonicalExplanationHash.InvalidCanonicalBytes>) is undefined for the type CanonicalExplanationHashSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(String, String) is undefined for the type CanonicalExplanationHashSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(String, String) is undefined for the type CanonicalExplanationHashSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(boolean, boolean) is undefined for the type CanonicalExplanationHashSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(Class<capture#2-of ? extends RuntimeException>, Class<CanonicalExplanationHash.InvalidCanonicalHash>) is undefined for the type CanonicalExplanationHashSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(String, String) is undefined for the type CanonicalExplanationHashSpec
+ERROR [java.jdt.typeResolution]: The hierarchy of the type CanonicalExplanationIdentifierSpec is inconsistent
+ERROR [java.jdt.typeResolution]: The method shouldBeARecord() is undefined for the type CanonicalExplanationIdentifierSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(int, int) is undefined for the type CanonicalExplanationIdentifierSpec
+ERROR [java.jdt.typeResolution]: The method beConstructedWith(CanonicalExplanationText) is undefined for the type CanonicalExplanationIdentifierSpec
+ERROR [java.jdt.typeResolution]: The method text() is undefined for the type CanonicalExplanationIdentifierSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(String, String) is undefined for the type CanonicalExplanationIdentifierSpec
+ERROR [java.jdt.typeResolution]: The method shouldNotEqual(String, String) is undefined for the type CanonicalExplanationIdentifierSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(boolean, boolean) is undefined for the type CanonicalExplanationIdentifierSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(Class<capture#1-of ? extends RuntimeException>, Class<CanonicalExplanationIdentifier.InvalidIdentifier>) is undefined for the type CanonicalExplanationIdentifierSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(String, String) is undefined for the type CanonicalExplanationIdentifierSpec
+ERROR [java.jdt.typeResolution]: The hierarchy of the type CanonicalExplanationOrdinalSpec is inconsistent
+ERROR [java.jdt.typeResolution]: The method shouldBeARecord() is undefined for the type CanonicalExplanationOrdinalSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(String, String) is undefined for the type CanonicalExplanationOrdinalSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(Class<capture#1-of ? extends RuntimeException>, Class<CanonicalExplanationOrdinal.InvalidOrdinal>) is undefined for the type CanonicalExplanationOrdinalSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(String, String) is undefined for the type CanonicalExplanationOrdinalSpec
+ERROR [java.jdt.typeResolution]: The hierarchy of the type CanonicalExplanationTextSpec is inconsistent
+ERROR [java.jdt.typeResolution]: The method shouldBeARecord() is undefined for the type CanonicalExplanationTextSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(String, String) is undefined for the type CanonicalExplanationTextSpec
+ERROR [java.jdt.typeResolution]: The method shouldNotEqual(String, String) is undefined for the type CanonicalExplanationTextSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(Class<capture#1-of ? extends RuntimeException>, Class<CanonicalExplanationText.InvalidText>) is undefined for the type CanonicalExplanationTextSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(String, String) is undefined for the type CanonicalExplanationTextSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(boolean, boolean) is undefined for the type CanonicalExplanationTextSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(boolean, boolean) is undefined for the type CanonicalExplanationTextSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(int, int) is undefined for the type CanonicalExplanationTextSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(boolean, boolean) is undefined for the type CanonicalExplanationTextSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(boolean, boolean) is undefined for the type CanonicalExplanationTextSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(boolean, boolean) is undefined for the type CanonicalExplanationTextSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(boolean, boolean) is undefined for the type CanonicalExplanationTextSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(boolean, boolean) is undefined for the type CanonicalExplanationTextSpec
+ERROR [java.jdt.typeResolution]: The hierarchy of the type CanonicalExplanationValueSpec is inconsistent
+ERROR [java.jdt.typeResolution]: The method shouldEqual(boolean, boolean) is undefined for the type CanonicalExplanationValueSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(boolean, boolean) is undefined for the type CanonicalExplanationValueSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(Class<capture#1-of ? extends RuntimeException>, Class<CanonicalExplanationValue.InvalidTextValue>) is undefined for the type CanonicalExplanationValueSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(String, String) is undefined for the type CanonicalExplanationValueSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(boolean, boolean) is undefined for the type CanonicalExplanationValueSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(boolean, boolean) is undefined for the type CanonicalExplanationValueSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(boolean, boolean) is undefined for the type CanonicalExplanationValueSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(Class<capture#2-of ? extends RuntimeException>, Class<CanonicalExplanationValue.InvalidObjectValue>) is undefined for the type CanonicalExplanationValueSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(String, String) is undefined for the type CanonicalExplanationValueSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(boolean, boolean) is undefined for the type CanonicalExplanationValueSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(boolean, boolean) is undefined for the type CanonicalExplanationValueSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(boolean, boolean) is undefined for the type CanonicalExplanationValueSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(Class<capture#3-of ? extends RuntimeException>, Class<CanonicalExplanationValue.InvalidArrayValue>) is undefined for the type CanonicalExplanationValueSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(String, String) is undefined for the type CanonicalExplanationValueSpec
+ERROR [java.jdt.typeResolution]: The hierarchy of the type CanonicalExplanationViewSpec is inconsistent
+ERROR [java.jdt.typeResolution]: The method shouldBeARecord() is undefined for the type CanonicalExplanationViewSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(String, String) is undefined for the type CanonicalExplanationViewSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(Class<capture#1-of ? extends RuntimeException>, Class<CanonicalExplanationView.InvalidViewId>) is undefined for the type CanonicalExplanationViewSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(String, String) is undefined for the type CanonicalExplanationViewSpec
+ERROR [java.jdt.typeResolution]: The hierarchy of the type CompiledPolicySpec is inconsistent
+ERROR [java.jdt.typeResolution]: The method shouldEqual(Decision, Decision) is undefined for the type CompiledPolicySpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(boolean, boolean) is undefined for the type CompiledPolicySpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(List<Diagnostic>, List.of(new Diagnostic("GOV-POLICY-001", "No policy rule matched the complete input facts."))) is undefined for the type CompiledPolicySpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(List.of(diagnosticsAreAssignable, everyResultUsesCanonicalType, nestedShadowIsAbsent), List.of(true, true, true)) is undefined for the type CompiledPolicySpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(MergeStrategy, MergeStrategy) is undefined for the type CompiledPolicySpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(boolean, boolean) is undefined for the type CompiledPolicySpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(Optional<PullRequestMergeDeclaration>, Optional.of(declaration)) is undefined for the type CompiledPolicySpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(List.of(declaration.minimumApprovals(), currentFacts.currentApprovals()), List.of(2, 2)) is undefined for the type CompiledPolicySpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(List<String>, List.of("build", "security")) is undefined for the type CompiledPolicySpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(List<String>, List.of("build", "security")) is undefined for the type CompiledPolicySpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(String, String) is undefined for the type CompiledPolicySpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(MergeStrategy, MergeStrategy) is undefined for the type CompiledPolicySpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(PullRequestMergeAuthorization, PullRequestMergeAuthorization) is undefined for the type CompiledPolicySpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(List<MergeStrategy>, List.of(MergeStrategy.SQUASH)) is undefined for the type CompiledPolicySpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(List<String>, List.of()) is undefined for the type CompiledPolicySpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(List<CompatibleUpgradeDeclaration>, List.of(declaration)) is undefined for the type CompiledPolicySpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(String, String) is undefined for the type CompiledPolicySpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(List<RequiredRef>, List.of(develop, main)) is undefined for the type CompiledPolicySpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(CompatibleUpgradeAuthorization, CompatibleUpgradeAuthorization) is undefined for the type CompiledPolicySpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(CompatibleUpgradeAuthorization, CompatibleUpgradeAuthorization) is undefined for the type CompiledPolicySpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(CompatibleUpgradeAuthorization, CompatibleUpgradeAuthorization) is undefined for the type CompiledPolicySpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(CompatibleUpgradeAuthorization, CompatibleUpgradeAuthorization) is undefined for the type CompiledPolicySpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(CompatibleUpgradeAuthorization, CompatibleUpgradeAuthorization) is undefined for the type CompiledPolicySpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(CompatibleUpgradeAuthorization, CompatibleUpgradeAuthorization) is undefined for the type CompiledPolicySpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(List<String>, List.of()) is undefined for the type CompiledPolicySpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(List<LifecycleTransitionDeclaration>, List.of(declaration)) is undefined for the type CompiledPolicySpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(String, String) is undefined for the type CompiledPolicySpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(boolean, boolean) is undefined for the type CompiledPolicySpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(List.of(declaration.permittedOriginRef(), currentFacts.recordedOriginRef()), List.of("refs/heads/trunk", "refs/heads/trunk")) is undefined for the type CompiledPolicySpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(List.of(declaration.minimumApprovals(), currentFacts.currentApprovals()), List.of(2, 2)) is undefined for the type CompiledPolicySpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(List<String>, List.of("build", "security")) is undefined for the type CompiledPolicySpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(List<String>, List.of("build", "security")) is undefined for the type CompiledPolicySpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(List.of(declaration.mergeStrategy(), currentFacts.chosenStrategy()), List.of(MergeStrategy.SQUASH, MergeStrategy.SQUASH)) is undefined for the type CompiledPolicySpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(SourceDisposition, SourceDisposition) is undefined for the type CompiledPolicySpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(LifecycleAuthorization, LifecycleAuthorization) is undefined for the type CompiledPolicySpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(LifecycleEffectPlan, LifecycleEffectPlan) is undefined for the type CompiledPolicySpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(List<String>, List.of()) is undefined for the type CompiledPolicySpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(List<LifecycleStartDeclaration>, List.of(declaration)) is undefined for the type CompiledPolicySpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(String, String) is undefined for the type CompiledPolicySpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(LifecycleInstanceMapping, LifecycleInstanceMapping) is undefined for the type CompiledPolicySpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(LifecycleStartReviewGate, LifecycleStartReviewGate) is undefined for the type CompiledPolicySpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(LifecycleStartActiveInstanceMaximum, LifecycleStartActiveInstanceMaximum) is undefined for the type CompiledPolicySpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(String, String) is undefined for the type CompiledPolicySpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(String, String) is undefined for the type CompiledPolicySpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(LifecycleStartAuthorization, LifecycleStartAuthorization) is undefined for the type CompiledPolicySpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(LifecycleStartEffectPlan, LifecycleStartEffectPlan) is undefined for the type CompiledPolicySpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(List<String>, List.of()) is undefined for the type CompiledPolicySpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(List<LifecycleAbandonDeclaration>, List.of(declaration)) is undefined for the type CompiledPolicySpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(String, String) is undefined for the type CompiledPolicySpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(LifecycleAbandonAuthorization, LifecycleAbandonAuthorization) is undefined for the type CompiledPolicySpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(LifecycleAbandonAuthorization, LifecycleAbandonAuthorization) is undefined for the type CompiledPolicySpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(List<String>, List.of()) is undefined for the type CompiledPolicySpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(List<LifecycleCompletionDeclaration>, List.of(declaration)) is undefined for the type CompiledPolicySpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(String, String) is undefined for the type CompiledPolicySpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(List.of(declaration.minimumApprovals(), facts.currentApprovals(), declaration.requiredChecks(), facts.successfulChecks()), List.of(2, 2, List.of("build", "security"), List.of("build", "security"))) is undefined for the type CompiledPolicySpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(LifecycleCompletionAuthorization, LifecycleCompletionAuthorization) is undefined for the type CompiledPolicySpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(LifecycleCompletionEffectPlan, LifecycleCompletionEffectPlan) is undefined for the type CompiledPolicySpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(LifecycleCompletionExplanation, LifecycleCompletionExplanation) is undefined for the type CompiledPolicySpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(List<String>, List.of()) is undefined for the type CompiledPolicySpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(List<DisposableRefDeclaration>, List.of(declaration)) is undefined for the type CompiledPolicySpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(String, String) is undefined for the type CompiledPolicySpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(RebuildDisposableAuthorization, RebuildDisposableAuthorization) is undefined for the type CompiledPolicySpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(RebuildDisposableEffectPlan, RebuildDisposableEffectPlan) is undefined for the type CompiledPolicySpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(RebuildDisposableAuthorization, RebuildDisposableAuthorization) is undefined for the type CompiledPolicySpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(String, String) is undefined for the type CompiledPolicySpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(Evaluation, Evaluation) is undefined for the type CompiledPolicySpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(Optional<CrossRepositoryIntegrationDeclaration>, Optional.of(declaration)) is undefined for the type CompiledPolicySpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(List<DisposableRefDeclaration>, List.of(featureDisposable, hotfixDisposable)) is undefined for the type CompiledPolicySpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(CompiledPolicy.Snapshot, CompiledPolicy.Snapshot) is undefined for the type CompiledPolicySpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(Map<String,BootstrapRefTransition>, Map<String,BootstrapRefTransition>) is undefined for the type CompiledPolicySpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(CompiledPolicy.Snapshot, CompiledPolicy.Snapshot) is undefined for the type CompiledPolicySpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(CompiledPolicy.Snapshot, CompiledPolicy.Snapshot) is undefined for the type CompiledPolicySpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(CompiledPolicy.Snapshot, CompiledPolicy.Snapshot) is undefined for the type CompiledPolicySpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(CompiledPolicy.Snapshot, CompiledPolicy.Snapshot) is undefined for the type CompiledPolicySpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(CompiledPolicy.Snapshot, CompiledPolicy.Snapshot) is undefined for the type CompiledPolicySpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(CompiledPolicy.Snapshot, CompiledPolicy.Snapshot) is undefined for the type CompiledPolicySpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(CompiledPolicy.Snapshot, CompiledPolicy.Snapshot) is undefined for the type CompiledPolicySpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(CompiledPolicy.Snapshot, CompiledPolicy.Snapshot) is undefined for the type CompiledPolicySpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(List<Rule>, List.of(denyDevelop)) is undefined for the type CompiledPolicySpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(CompiledPolicy.Snapshot, CompiledPolicy.Snapshot) is undefined for the type CompiledPolicySpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(CompiledPolicy.SupportFinishAuthorization, CompiledPolicy.SupportFinishAuthorization) is undefined for the type CompiledPolicySpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(Class<capture#55-of ? extends RuntimeException>, Class<IllegalArgumentException>) is undefined for the type CompiledPolicySpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(CompiledPolicy.SupportFinishAuthorization, CompiledPolicy.SupportFinishAuthorization) is undefined for the type CompiledPolicySpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(CompiledPolicy.SupportFinishAuthorization, CompiledPolicy.SupportFinishAuthorization) is undefined for the type CompiledPolicySpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(Class<capture#56-of ? extends RuntimeException>, Class<IllegalArgumentException>) is undefined for the type CompiledPolicySpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(List<CompiledPolicy.SupportFinishDeclaration>, List<CompiledPolicy.SupportFinishDeclaration>) is undefined for the type CompiledPolicySpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(Decision, Decision) is undefined for the type CompiledPolicySpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(Class<capture#60-of ? extends RuntimeException>, Class<NullPointerException>) is undefined for the type CompiledPolicySpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(Decision, Decision) is undefined for the type CompiledPolicySpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(Decision, Decision) is undefined for the type CompiledPolicySpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(int, int) is undefined for the type CompiledPolicySpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(Class<capture#65-of ? extends RuntimeException>, Class<IllegalArgumentException>) is undefined for the type CompiledPolicySpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(Decision, Decision) is undefined for the type CompiledPolicySpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(LifecycleIntegrationId, LifecycleIntegrationId) is undefined for the type CompiledPolicySpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(boolean, boolean) is undefined for the type CompiledPolicySpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(Decision, Decision) is undefined for the type CompiledPolicySpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(int, int) is undefined for the type CompiledPolicySpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(List<Boolean>, List.of(false, false, false, false)) is undefined for the type CompiledPolicySpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(boolean, boolean) is undefined for the type CompiledPolicySpec
+ERROR [java.jdt.typeResolution]: The hierarchy of the type GovernanceLimitSetSpec is inconsistent
+ERROR [java.jdt.typeResolution]: The method shouldEqual(String, String) is undefined for the type GovernanceLimitSetSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(List<GovernanceLimitSet.Limit>, List<GovernanceLimitSet.Limit>) is undefined for the type GovernanceLimitSetSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(String, String) is undefined for the type GovernanceLimitSetSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(String, String) is undefined for the type GovernanceLimitSetSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(List<String>, List.of("limitSetId", "limitSetHash", "boundId", "configuredLimit", "observedCounter")) is undefined for the type GovernanceLimitSetSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(List.of(Outcome.values()), List.of(Outcome.ALLOWED, Outcome.REJECTED, Outcome.DENIED_RESOURCE_BOUND, Outcome.RETRYABLE_RESOURCE_UNAVAILABLE)) is undefined for the type GovernanceLimitSetSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(GovernanceLimitSet.Assessment, GovernanceLimitSet.Assessment) is undefined for the type GovernanceLimitSetSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(GovernanceLimitSet.Outcome, GovernanceLimitSet.Outcome) is undefined for the type GovernanceLimitSetSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(Optional<GovernanceLimitSet.Evidence>, Optional.of(evidence(limits, expectedLimits.getFirst(), ((256L * 1024L) + 1L)))) is undefined for the type GovernanceLimitSetSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(GovernanceLimitSet.Outcome, GovernanceLimitSet.Outcome) is undefined for the type GovernanceLimitSetSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(String, String) is undefined for the type GovernanceLimitSetSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(String, String) is undefined for the type GovernanceLimitSetSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(String, String) is undefined for the type GovernanceLimitSetSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(long, long) is undefined for the type GovernanceLimitSetSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(OptionalLong, OptionalLong) is undefined for the type GovernanceLimitSetSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(long, long) is undefined for the type GovernanceLimitSetSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(String, String) is undefined for the type GovernanceLimitSetSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(String, String) is undefined for the type GovernanceLimitSetSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(long, long) is undefined for the type GovernanceLimitSetSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(boolean, boolean) is undefined for the type GovernanceLimitSetSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(GovernanceLimitSet.Outcome, GovernanceLimitSet.Outcome) is undefined for the type GovernanceLimitSetSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(Optional<GovernanceLimitSet.Evidence>, Optional.of(evidence(limits, exceeded, usage.observedCounters().get(exceeded.bound())))) is undefined for the type GovernanceLimitSetSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(boolean, boolean) is undefined for the type GovernanceLimitSetSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(boolean, boolean) is undefined for the type GovernanceLimitSetSpec
+ERROR [java.jdt.typeResolution]: The hierarchy of the type NextSchemaCapabilityCompletenessSpec is inconsistent
+ERROR [java.jdt.typeResolution]: The method shouldEqual(boolean, boolean) is undefined for the type NextSchemaCapabilityCompletenessSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(List<NextSchemaCapabilityCompleteness.Diagnostic>, List.of()) is undefined for the type NextSchemaCapabilityCompletenessSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(boolean, boolean) is undefined for the type NextSchemaCapabilityCompletenessSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(List<String>, List<String>) is undefined for the type NextSchemaCapabilityCompletenessSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(int, int) is undefined for the type NextSchemaCapabilityCompletenessSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(List<String>, List.of("GOV-COMPLETE-002 lifecycles.feature.start.origin", "GOV-COMPLETE-002 lifecycles.feature.start.destination")) is undefined for the type NextSchemaCapabilityCompletenessSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(List<String>, List.of("GOV-COMPLETE-003 lifecycles.feature.start.origin")) is undefined for the type NextSchemaCapabilityCompletenessSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(List<String>, List.of("GOV-COMPLETE-004 lifecycles.feature", "GOV-COMPLETE-004 capabilities.signedTagTrust")) is undefined for the type NextSchemaCapabilityCompletenessSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(List<String>, List.of("GOV-COMPLETE-002 capabilities.migration.edge")) is undefined for the type NextSchemaCapabilityCompletenessSpec
+ERROR [java.jdt.typeResolution]: The hierarchy of the type ProfileFamilyContinuitySpec is inconsistent
+ERROR [java.jdt.typeResolution]: The method shouldBeARecord() is undefined for the type ProfileFamilyContinuitySpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(String, String) is undefined for the type ProfileFamilyContinuitySpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(ProfileSelection, ProfileSelection) is undefined for the type ProfileFamilyContinuitySpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(boolean, boolean) is undefined for the type ProfileFamilyContinuitySpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(String, String) is undefined for the type ProfileFamilyContinuitySpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(String, String) is undefined for the type ProfileFamilyContinuitySpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(boolean, boolean) is undefined for the type ProfileFamilyContinuitySpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(String, String) is undefined for the type ProfileFamilyContinuitySpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(String, String) is undefined for the type ProfileFamilyContinuitySpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(Class<capture#1-of ? extends RuntimeException>, Class<IllegalArgumentException>) is undefined for the type ProfileFamilyContinuitySpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(Class<capture#2-of ? extends RuntimeException>, Class<IllegalArgumentException>) is undefined for the type ProfileFamilyContinuitySpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(Class<capture#3-of ? extends RuntimeException>, Class<IllegalArgumentException>) is undefined for the type ProfileFamilyContinuitySpec
+ERROR [java.jdt.typeResolution]: The hierarchy of the type ProfileSelectionSpec is inconsistent
+ERROR [java.jdt.typeResolution]: The method shouldBeARecord() is undefined for the type ProfileSelectionSpec
+ERROR [java.jdt.typeResolution]: The method beConstructedWith(String, String, String) is undefined for the type ProfileSelectionSpec
+ERROR [java.jdt.typeResolution]: The method family() is undefined for the type ProfileSelectionSpec
+ERROR [java.jdt.typeResolution]: The method version() is undefined for the type ProfileSelectionSpec
+ERROR [java.jdt.typeResolution]: The method semanticHash() is undefined for the type ProfileSelectionSpec
+ERROR [java.jdt.typeResolution]: The hierarchy of the type SemanticPolicyHashSpec is inconsistent
+ERROR [java.jdt.typeResolution]: The method beConstructedWith(Map<String,String>) is undefined for the type SemanticPolicyHashSpec
+ERROR [java.jdt.typeResolution]: The method value() is undefined for the type SemanticPolicyHashSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(String, String) is undefined for the type SemanticPolicyHashSpec
+ERROR [java.jdt.typeResolution]: The hierarchy of the type DiffSpec is inconsistent
+ERROR [java.jdt.typeResolution]: The method shouldEqual(String, String) is undefined for the type DiffSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(int, int) is undefined for the type DiffSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(boolean, boolean) is undefined for the type DiffSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(boolean, boolean) is undefined for the type DiffSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(byte, byte) is undefined for the type DiffSpec
+ERROR [java.jdt.typeResolution]: The method shouldThrow(Class<NullPointerException>) is undefined for the type DiffSpec
+ERROR [java.jdt.typeResolution]: The method shouldThrow(Class<NullPointerException>) is undefined for the type DiffSpec
+ERROR [java.jdt.typeResolution]: The method shouldThrow(Class<NullPointerException>) is undefined for the type DiffSpec
+ERROR [java.jdt.typeResolution]: The method shouldThrow(Class<IllegalArgumentException>) is undefined for the type DiffSpec
+ERROR [java.jdt.typeResolution]: The hierarchy of the type EvidenceSpec is inconsistent
+ERROR [java.jdt.typeResolution]: The method shouldEqual(String, String) is undefined for the type EvidenceSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(String, String) is undefined for the type EvidenceSpec
+ERROR [java.jdt.typeResolution]: The method shouldNotEqual(byte[], null) is undefined for the type EvidenceSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(boolean, boolean) is undefined for the type EvidenceSpec
+ERROR [java.jdt.typeResolution]: The method shouldThrow(Class<NullPointerException>) is undefined for the type EvidenceSpec
+ERROR [java.jdt.typeResolution]: The method shouldThrow(Class<NullPointerException>) is undefined for the type EvidenceSpec
+ERROR [java.jdt.typeResolution]: The hierarchy of the type PublicPrimitiveSpec is inconsistent
+ERROR [java.jdt.typeResolution]: The method shouldEqual(boolean, boolean) is undefined for the type PublicPrimitiveSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(String, String) is undefined for the type PublicPrimitiveSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(String, String) is undefined for the type PublicPrimitiveSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(boolean, boolean) is undefined for the type PublicPrimitiveSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(String, String) is undefined for the type PublicPrimitiveSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(String, String) is undefined for the type PublicPrimitiveSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(boolean, boolean) is undefined for the type PublicPrimitiveSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(String, String) is undefined for the type PublicPrimitiveSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(String, String) is undefined for the type PublicPrimitiveSpec
+ERROR [java.jdt.typeResolution]: The method shouldThrow(Class<NullPointerException>) is undefined for the type PublicPrimitiveSpec
+ERROR [java.jdt.typeResolution]: The method shouldThrow(Class<NullPointerException>) is undefined for the type PublicPrimitiveSpec
+ERROR [java.jdt.typeResolution]: The hierarchy of the type ReasonSpec is inconsistent
+ERROR [java.jdt.typeResolution]: The method shouldEqual(String, String) is undefined for the type ReasonSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(String, String) is undefined for the type ReasonSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(String, String) is undefined for the type ReasonSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(String, String) is undefined for the type ReasonSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(String, String) is undefined for the type ReasonSpec
+ERROR [java.jdt.typeResolution]: The method shouldNotEqual(byte[], null) is undefined for the type ReasonSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(boolean, boolean) is undefined for the type ReasonSpec
+ERROR [java.jdt.typeResolution]: The method shouldThrow(Class<NullPointerException>) is undefined for the type ReasonSpec
+ERROR [java.jdt.typeResolution]: The method shouldThrow(Class<NullPointerException>) is undefined for the type ReasonSpec
+ERROR [java.jdt.typeResolution]: The method shouldThrow(Class<NullPointerException>) is undefined for the type ReasonSpec
+ERROR [java.jdt.typeResolution]: The method shouldThrow(Class<NullPointerException>) is undefined for the type ReasonSpec
+ERROR [java.jdt.typeResolution]: The method shouldThrow(Class<NullPointerException>) is undefined for the type ReasonSpec
+ERROR [java.jdt.typeResolution]: The hierarchy of the type SemanticEquivalenceVerifierSpec is inconsistent
+ERROR [java.jdt.typeResolution]: The method shouldHaveType(Class<SemanticEquivalenceVerifier>) is undefined for the type SemanticEquivalenceVerifierSpec
+ERROR [java.jdt.typeResolution]: The hierarchy of the type SemanticParityResultSpec is inconsistent
+ERROR [java.jdt.typeResolution]: The method shouldEqual(boolean, boolean) is undefined for the type SemanticParityResultSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(boolean, boolean) is undefined for the type SemanticParityResultSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(boolean, boolean) is undefined for the type SemanticParityResultSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(int, int) is undefined for the type SemanticParityResultSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(int, int) is undefined for the type SemanticParityResultSpec
+ERROR [java.jdt.typeResolution]: The method shouldThrow(Class<NullPointerException>) is undefined for the type SemanticParityResultSpec
+ERROR [java.jdt.typeResolution]: The method shouldThrow(Class<NullPointerException>) is undefined for the type SemanticParityResultSpec
+ERROR [java.jdt.typeResolution]: The hierarchy of the type SemanticResultSpec is inconsistent
+ERROR [java.jdt.typeResolution]: The method shouldEqual(Decision, Decision) is undefined for the type SemanticResultSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(int, int) is undefined for the type SemanticResultSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(int, int) is undefined for the type SemanticResultSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(int, int) is undefined for the type SemanticResultSpec
+ERROR [java.jdt.typeResolution]: The method shouldNotEqual(byte[], null) is undefined for the type SemanticResultSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(boolean, boolean) is undefined for the type SemanticResultSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(boolean, boolean) is undefined for the type SemanticResultSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(boolean, boolean) is undefined for the type SemanticResultSpec
+ERROR [java.jdt.typeResolution]: The method shouldThrow(Class<NullPointerException>) is undefined for the type SemanticResultSpec
+ERROR [java.jdt.typeResolution]: The method shouldThrow(Class<NullPointerException>) is undefined for the type SemanticResultSpec
+ERROR [java.jdt.typeResolution]: The method shouldThrow(Class<NullPointerException>) is undefined for the type SemanticResultSpec
+ERROR [java.jdt.typeResolution]: The method shouldThrow(Class<NullPointerException>) is undefined for the type SemanticResultSpec
+ERROR [java.jdt.typeResolution]: The method shouldThrow(Class<NullPointerException>) is undefined for the type SemanticResultSpec
+ERROR [java.jdt.typeResolution]: The method shouldThrow(Class<NullPointerException>) is undefined for the type SemanticResultSpec
+ERROR [java.jdt.typeResolution]: The hierarchy of the type TransactionEffectSpec is inconsistent
+ERROR [java.jdt.typeResolution]: The method shouldEqual(String, String) is undefined for the type TransactionEffectSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(List<String>, List.of("dep-1")) is undefined for the type TransactionEffectSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(String, String) is undefined for the type TransactionEffectSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(String, String) is undefined for the type TransactionEffectSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(int, int) is undefined for the type TransactionEffectSpec
+ERROR [java.jdt.typeResolution]: The method shouldNotEqual(byte[], null) is undefined for the type TransactionEffectSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(boolean, boolean) is undefined for the type TransactionEffectSpec
+ERROR [java.jdt.typeResolution]: The method shouldThrow(Class<NullPointerException>) is undefined for the type TransactionEffectSpec
+ERROR [java.jdt.typeResolution]: The method shouldThrow(Class<NullPointerException>) is undefined for the type TransactionEffectSpec
+ERROR [java.jdt.typeResolution]: The method shouldThrow(Class<NullPointerException>) is undefined for the type TransactionEffectSpec
+ERROR [java.jdt.typeResolution]: The method shouldThrow(Class<NullPointerException>) is undefined for the type TransactionEffectSpec
+ERROR [java.jdt.typeResolution]: The method shouldThrow(Class<NullPointerException>) is undefined for the type TransactionEffectSpec
+ERROR [java.jdt.typeResolution]: The method shouldThrow(Class<NullPointerException>) is undefined for the type TransactionEffectSpec
+ERROR [java.jdt.typeResolution]: The hierarchy of the type TransactionGroupSpec is inconsistent
+ERROR [java.jdt.typeResolution]: The method shouldEqual(String, String) is undefined for the type TransactionGroupSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(String, String) is undefined for the type TransactionGroupSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(int, int) is undefined for the type TransactionGroupSpec
+ERROR [java.jdt.typeResolution]: The method shouldNotEqual(byte[], null) is undefined for the type TransactionGroupSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(boolean, boolean) is undefined for the type TransactionGroupSpec
+ERROR [java.jdt.typeResolution]: The method shouldThrow(Class<NullPointerException>) is undefined for the type TransactionGroupSpec
+ERROR [java.jdt.typeResolution]: The method shouldThrow(Class<NullPointerException>) is undefined for the type TransactionGroupSpec
+ERROR [java.jdt.typeResolution]: The method shouldThrow(Class<NullPointerException>) is undefined for the type TransactionGroupSpec
+ERROR [java.jdt.typeResolution]: The method shouldThrow(Class<NullPointerException>) is undefined for the type TransactionGroupSpec
+ERROR [java.jdt.typeResolution]: io.github.jvmspec.api cannot be resolved to a type
+ERROR [java.jdt.typeResolution]: io.github.jvmspec.api cannot be resolved to a type
+ERROR [java.jdt.typeResolution]: io.github.jvmspec.matcher cannot be resolved to a type
+ERROR [java.jdt.typeResolution]: The method subject() is undefined for the type CanonicalExplanationHashSpecSupport
+ERROR [java.jdt.typeResolution]: The method value() is undefined for the type CanonicalExplanationHashSpecSupport
+ERROR [java.jdt.typeResolution]: The method value() is undefined for the type CanonicalExplanationHashSpecSupport
+ERROR [java.jdt.typeResolution]: The method shouldThrow(Class<? extends Throwable>) of type CanonicalExplanationHashSpecSupport must override or implement a supertype method
+ERROR [java.jdt.typeResolution]: io.github.jvmspec.api cannot be resolved to a type
+ERROR [java.jdt.typeResolution]: The method during(new ThrowingRunnable(){}) is undefined for the type CanonicalExplanationHashSpecSupport.CanonicalExplanationHashThrowExpectation
+ERROR [java.jdt.typeResolution]: io.github.jvmspec.api cannot be resolved to a type
+ERROR [java.jdt.typeResolution]: The method run() of type new ThrowingRunnable(){} must override or implement a supertype method
+ERROR [java.jdt.typeResolution]: io.github.jvmspec.api cannot be resolved to a type
+ERROR [java.jdt.typeResolution]: The method beConstructedWith(CanonicalExplanationText) is undefined for the type CanonicalExplanationIdentifierSpecSupport
+ERROR [java.jdt.typeResolution]: io.github.jvmspec.matcher cannot be resolved to a type
+ERROR [java.jdt.typeResolution]: The method subject() is undefined for the type CanonicalExplanationIdentifierSpecSupport
+ERROR [java.jdt.typeResolution]: The method text() is undefined for the type CanonicalExplanationIdentifierSpecSupport
+ERROR [java.jdt.typeResolution]: The method text() is undefined for the type CanonicalExplanationIdentifierSpecSupport
+ERROR [java.jdt.typeResolution]: The method shouldThrow(Class<? extends Throwable>) of type CanonicalExplanationIdentifierSpecSupport must override or implement a supertype method
+ERROR [java.jdt.typeResolution]: io.github.jvmspec.api cannot be resolved to a type
+ERROR [java.jdt.typeResolution]: The method during(new ThrowingRunnable(){}) is undefined for the type CanonicalExplanationIdentifierSpecSupport.CanonicalExplanationIdentifierThrowExpectation
+ERROR [java.jdt.typeResolution]: io.github.jvmspec.api cannot be resolved to a type
+ERROR [java.jdt.typeResolution]: The method run() of type new ThrowingRunnable(){} must override or implement a supertype method
+ERROR [java.jdt.typeResolution]: io.github.jvmspec.api cannot be resolved to a type
+ERROR [java.jdt.typeResolution]: io.github.jvmspec.api cannot be resolved to a type
+ERROR [java.jdt.typeResolution]: io.github.jvmspec.api cannot be resolved to a type
+ERROR [java.jdt.typeResolution]: io.github.jvmspec.api cannot be resolved to a type
+ERROR [java.jdt.typeResolution]: io.github.jvmspec.api cannot be resolved to a type
+ERROR [java.jdt.typeResolution]: io.github.jvmspec.api cannot be resolved to a type
+ERROR [java.jdt.typeResolution]: io.github.jvmspec.api cannot be resolved to a type
+ERROR [java.jdt.typeResolution]: io.github.jvmspec.api cannot be resolved to a type
+ERROR [java.jdt.typeResolution]: io.github.jvmspec.api cannot be resolved to a type
+ERROR [java.jdt.typeResolution]: The method beConstructedWith(String, String, String) is undefined for the type ProfileSelectionSpecSupport
+ERROR [java.jdt.typeResolution]: io.github.jvmspec.matcher cannot be resolved to a type
+ERROR [java.jdt.typeResolution]: The method subject() is undefined for the type ProfileSelectionSpecSupport
+ERROR [java.jdt.typeResolution]: io.github.jvmspec.matcher cannot be resolved to a type
+ERROR [java.jdt.typeResolution]: The method subject() is undefined for the type ProfileSelectionSpecSupport
+ERROR [java.jdt.typeResolution]: io.github.jvmspec.matcher cannot be resolved to a type
+ERROR [java.jdt.typeResolution]: The method subject() is undefined for the type ProfileSelectionSpecSupport
+ERROR [java.jdt.typeResolution]: The method family() is undefined for the type ProfileSelectionSpecSupport
+ERROR [java.jdt.typeResolution]: The method family() is undefined for the type ProfileSelectionSpecSupport
+ERROR [java.jdt.typeResolution]: The method version() is undefined for the type ProfileSelectionSpecSupport
+ERROR [java.jdt.typeResolution]: The method version() is undefined for the type ProfileSelectionSpecSupport
+ERROR [java.jdt.typeResolution]: The method semanticHash() is undefined for the type ProfileSelectionSpecSupport
+ERROR [java.jdt.typeResolution]: The method semanticHash() is undefined for the type ProfileSelectionSpecSupport
+ERROR [java.jdt.typeResolution]: The method shouldThrow(Class<? extends Throwable>) of type ProfileSelectionSpecSupport must override or implement a supertype method
+ERROR [java.jdt.typeResolution]: io.github.jvmspec.api cannot be resolved to a type
+ERROR [java.jdt.typeResolution]: The method during(new ThrowingRunnable(){}) is undefined for the type ProfileSelectionSpecSupport.ProfileSelectionThrowExpectation
+ERROR [java.jdt.typeResolution]: io.github.jvmspec.api cannot be resolved to a type
+ERROR [java.jdt.typeResolution]: The method run() of type new ThrowingRunnable(){} must override or implement a supertype method
+ERROR [java.jdt.typeResolution]: The method during(new ThrowingRunnable(){}) is undefined for the type ProfileSelectionSpecSupport.ProfileSelectionThrowExpectation
+ERROR [java.jdt.typeResolution]: io.github.jvmspec.api cannot be resolved to a type
+ERROR [java.jdt.typeResolution]: The method run() of type new ThrowingRunnable(){} must override or implement a supertype method
+ERROR [java.jdt.typeResolution]: The method during(new ThrowingRunnable(){}) is undefined for the type ProfileSelectionSpecSupport.ProfileSelectionThrowExpectation
+ERROR [java.jdt.typeResolution]: io.github.jvmspec.api cannot be resolved to a type
+ERROR [java.jdt.typeResolution]: The method run() of type new ThrowingRunnable(){} must override or implement a supertype method
+ERROR [java.jdt.typeResolution]: io.github.jvmspec.api cannot be resolved to a type
+ERROR [java.jdt.typeResolution]: io.github.jvmspec.matcher cannot be resolved to a type
+ERROR [java.jdt.typeResolution]: The method subject() is undefined for the type SemanticPolicyHashSpecSupport
+ERROR [java.jdt.typeResolution]: The method value() is undefined for the type SemanticPolicyHashSpecSupport
+ERROR [java.jdt.typeResolution]: The method value() is undefined for the type SemanticPolicyHashSpecSupport
+ERROR [java.jdt.typeResolution]: The method shouldThrow(Class<? extends Throwable>) of type SemanticPolicyHashSpecSupport must override or implement a supertype method
+ERROR [java.jdt.typeResolution]: io.github.jvmspec.api cannot be resolved to a type
+ERROR [java.jdt.typeResolution]: The method during(new ThrowingRunnable(){}) is undefined for the type SemanticPolicyHashSpecSupport.SemanticPolicyHashThrowExpectation
+ERROR [java.jdt.typeResolution]: io.github.jvmspec.api cannot be resolved to a type
+ERROR [java.jdt.typeResolution]: The method run() of type new ThrowingRunnable(){} must override or implement a supertype method
+ERROR [java.jdt.typeResolution]: io.github.jvmspec.api cannot be resolved to a type
+ERROR [java.jdt.typeResolution]: io.github.jvmspec.api cannot be resolved to a type
+ERROR [java.jdt.typeResolution]: io.github.jvmspec.api cannot be resolved to a type
+ERROR [java.jdt.typeResolution]: io.github.jvmspec.api cannot be resolved to a type
+ERROR [java.jdt.typeResolution]: io.github.jvmspec.api cannot be resolved to a type
+ERROR [java.jdt.typeResolution]: io.github.jvmspec.api cannot be resolved to a type
+ERROR [java.jdt.typeResolution]: io.github.jvmspec.api cannot be resolved to a type
+ERROR [java.jdt.typeResolution]: io.github.jvmspec.api cannot be resolved to a type
+ERROR [java.jdt.typeResolution]: io.github.jvmspec.api cannot be resolved to a type
+ERROR [java.jdt.typeResolution]: The hierarchy of the type CompiledPolicyPersistenceFieldsSpec is inconsistent
+ERROR [java.jdt.typeResolution]: The method shouldEqual(String, String) is undefined for the type CompiledPolicyPersistenceFieldsSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(String, String) is undefined for the type CompiledPolicyPersistenceFieldsSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(String, String) is undefined for the type CompiledPolicyPersistenceFieldsSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(boolean, boolean) is undefined for the type CompiledPolicyPersistenceFieldsSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(ReintegrationMode, ReintegrationMode) is undefined for the type CompiledPolicyPersistenceFieldsSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(String, String) is undefined for the type CompiledPolicyPersistenceFieldsSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(String, String) is undefined for the type CompiledPolicyPersistenceFieldsSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(String, String) is undefined for the type CompiledPolicyPersistenceFieldsSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(InteractionBehavior, InteractionBehavior) is undefined for the type CompiledPolicyPersistenceFieldsSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(List.of("production", "active-release"), List<String>) is undefined for the type CompiledPolicyPersistenceFieldsSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(String, String) is undefined for the type CompiledPolicyPersistenceFieldsSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(CompiledPolicy.Snapshot, CompiledPolicy.Snapshot) is undefined for the type CompiledPolicyPersistenceFieldsSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(String, String) is undefined for the type CompiledPolicyPersistenceFieldsSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(CompiledPolicy.Snapshot, CompiledPolicy.Snapshot) is undefined for the type CompiledPolicyPersistenceFieldsSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(Optional<CrossRepositoryIntegrationDeclaration>, Optional<CrossRepositoryIntegrationDeclaration>) is undefined for the type CompiledPolicyPersistenceFieldsSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(CompiledPolicy.Snapshot, CompiledPolicy.Snapshot) is undefined for the type CompiledPolicyPersistenceFieldsSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(String, String) is undefined for the type CompiledPolicyPersistenceFieldsSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(List.of(featureDisposable, hotfixDisposable), List<DisposableRefDeclaration>) is undefined for the type CompiledPolicyPersistenceFieldsSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(List<DisposableRefDeclaration>, List<DisposableRefDeclaration>) is undefined for the type CompiledPolicyPersistenceFieldsSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(CompiledPolicy.Snapshot, CompiledPolicy.Snapshot) is undefined for the type CompiledPolicyPersistenceFieldsSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(String, String) is undefined for the type CompiledPolicyPersistenceFieldsSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(boolean, boolean) is undefined for the type CompiledPolicyPersistenceFieldsSpec
+ERROR [java.jdt.typeResolution]: io.github.jvmspec.api cannot be resolved to a type
+ERROR [java.jdt.typeResolution]: The hierarchy of the type StrictPolicyYamlValidatorSpec is inconsistent
+ERROR [java.jdt.typeResolution]: The method subject() is undefined for the type StrictPolicyYamlValidatorSpec
+ERROR [java.jdt.typeResolution]: The method shouldBeAnInstanceOf(PolicyYamlValidation, Class<PolicyYamlValidation.Passed>) is undefined for the type StrictPolicyYamlValidatorSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(String, String) is undefined for the type StrictPolicyYamlValidatorSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(String, String) is undefined for the type StrictPolicyYamlValidatorSpec
+ERROR [java.jdt.typeResolution]: The method shouldEqual(String, String) is undefined for the type StrictPolicyYamlValidatorSpec
+ERROR [java.jdt.typeResolution]: The method subject() is undefined for the type StrictPolicyYamlValidatorSpec
+ERROR [java.jdt.typeResolution]: The method shouldBeAnInstanceOf(PolicyYamlValidation, Class<PolicyYamlValidation.Passed>) is undefined for the type StrictPolicyYamlValidatorSpec
+ERROR [java.jdt.typeResolution]: The method subject() is undefined for the type StrictPolicyYamlValidatorSpec
+ERROR [java.jdt.typeResolution]: The method shouldBeAnInstanceOf(PolicyYamlValidation, Class<PolicyYamlValidation.Rejected>) is undefined for the type StrictPolicyYamlValidatorSpec
+ERROR [java.jdt.typeResolution]: io.github.jvmspec.api cannot be resolved to a type

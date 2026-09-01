@@ -1,0 +1,162 @@
+{
+  "causality": "UNKNOWN",
+  "datasetRecordingRequested": false,
+  "datasetWriterStatus": "NOT_APPLICABLE_STORY_DRIVEN",
+  "events": [
+    {
+      "evidence": "01-harness-authoring.diff",
+      "kind": "ACCEPTANCE_AUTHORING_SNAPSHOT",
+      "observedAt": "2026-09-01T16:31:16.405806525+02:00",
+      "order": 1,
+      "rawSha256": "e3d8a11023ceb2242e0bc271d38e24ec9e8f349eab4c6e301c5b8c45cd00d6e6",
+      "result": "NON_SEMANTIC"
+    },
+    {
+      "evidence": "02-glue-authoring.diff",
+      "kind": "GLUE_AUTHORING_SNAPSHOT",
+      "observedAt": "2026-09-01T16:34:28.770124497+02:00",
+      "order": 2,
+      "rawSha256": "3e8d4135fa95308f4498d8af3df8310ad3d0deeb1d4ae1eab52959396025a57f",
+      "result": "NON_SEMANTIC"
+    },
+    {
+      "evidence": "03-acceptance-authoring.diff",
+      "kind": "ACCEPTANCE_AUTHORING_SNAPSHOT",
+      "observedAt": "2026-09-01T16:37:24.591219340+02:00",
+      "order": 3,
+      "rawSha256": "1bd04b251f8475e890c78f2e3b7ff2ef7aefa03d2fd4696b6f0125afb815c054",
+      "result": "NON_SEMANTIC"
+    },
+    {
+      "evidence": "04-refactorkit-diagnostics.txt",
+      "kind": "REFACTORKIT_DIAGNOSTICS",
+      "observedAt": "2026-09-01T16:38:16.874838973+02:00",
+      "order": 4,
+      "rawSha256": "ab89adbc917d21b42d37b6e1c4367f9042fb81077ddd0a4abb3cd7be0a11694e",
+      "result": "KNOWN_NOISY"
+    },
+    {
+      "evidence": "05-test-compile-pass.log",
+      "kind": "AFFECTED_REACTOR_TEST_COMPILE",
+      "observedAt": "2026-09-01T16:38:40+02:00",
+      "order": 5,
+      "rawSha256": "920c5dd6283ae1dab2ffda928a857772796da830ad103950f5ed1fa317330d63",
+      "reactorProjects": 26,
+      "result": "PASS"
+    },
+    {
+      "evidence": "06-focused-authoring-failure.log",
+      "executions": 65,
+      "failedExecutions": 1,
+      "failedScenarios": 1,
+      "failure": "The declared F1 preservation matrix changed",
+      "kind": "FOCUSED_AUTHORING_ATTEMPT",
+      "observedAt": "2026-09-01T16:39:24+02:00",
+      "order": 6,
+      "passedExecutions": 30,
+      "passedScenarios": 0,
+      "rawSha256": "9d985e71eb65ac30413a5d2430554d1113fa3b9a4dd1cffe1e222f8fee5f1cee",
+      "result": "HARNESS_AUTHORING_FAILURE_NOT_SEMANTIC_RED",
+      "scenarios": 1,
+      "skippedExecutions": 34
+    },
+    {
+      "changedLines": 1,
+      "evidence": "08-harness-after-authoring-failure.diff",
+      "kind": "ACCEPTANCE_HARNESS_ONE_LABEL_CORRECTION",
+      "observedAt": "2026-09-01T16:39:59.010045908+02:00",
+      "order": 7,
+      "rawSha256": "fe482ce083da095311b2580e7cb27352be39e65809bc53dd151ec8de78e60d40",
+      "result": "NON_PRODUCTION_CORRECTION"
+    },
+    {
+      "evidence": "09-corrected-first-semantic-green.log",
+      "executions": 65,
+      "kind": "FIRST_COMPLETED_SEMANTIC_EXECUTION",
+      "observedAt": "2026-09-01T16:41:46+02:00",
+      "order": 8,
+      "passedExecutions": 65,
+      "passedScenarios": 1,
+      "rawSha256": "6e7851f12df7b12f951236cc652b82f58bcbd2b9c64a0f541968f574236ac10d",
+      "result": "PASS_INITIAL_GREEN",
+      "scenarios": 1
+    },
+    {
+      "evidence": "10-req-repo-014-nearest-regression.log",
+      "executions": 65,
+      "kind": "NEAREST_REQ_REPO_014_REGRESSION",
+      "observedAt": "2026-09-01T16:42:16+02:00",
+      "order": 9,
+      "passedExecutions": 65,
+      "passedScenarios": 1,
+      "rawSha256": "4ea766bfbe470f4d2e7e3c072112d1930f0d25f4989012c4ff93545ef4f1eac8",
+      "result": "PASS",
+      "scenarios": 1
+    },
+    {
+      "commit": "5c1a9b1714da0fb7281b17039fe194c3480e06af",
+      "kind": "ACCEPTANCE_BINDING_COMMIT",
+      "observedAt": "2026-09-01T16:43:34+02:00",
+      "order": 10,
+      "productionChanged": false,
+      "result": "PASS",
+      "tree": "afbbd4210758b82be059966df4582a06065c7236"
+    },
+    {
+      "evidence": "12-story-driven-handoff.md",
+      "kind": "STORY_DRIVEN_HANDOFF",
+      "observedAt": "2026-09-01T16:44:52.959499869+02:00",
+      "order": 11,
+      "rawSha256": "287a08b302cf85695fb2f0f26dd84dd5e417e0cd56f94a9771af0fa5f9165bfe",
+      "result": "RECORDED"
+    },
+    {
+      "commit": "5c1a9b1714da0fb7281b17039fe194c3480e06af",
+      "kind": "FINAL_VERIFICATION_ADMISSION",
+      "observedAt": "SESSION_ORDER_BEFORE_CANONICAL_SUITE",
+      "order": 12,
+      "result": "PASS_CLEAN",
+      "targetBytesPreservedBeforeExecution": true,
+      "tree": "afbbd4210758b82be059966df4582a06065c7236"
+    },
+    {
+      "attempt": 1,
+      "command": "./mvnw -B -ntp -pl acceptance-tests -am -Dstyle.color=never -Dtest=ReqRepo005AcceptanceTest,ReqRepo010AcceptanceTest,ReqRepo012AcceptanceTest,ReqRepo013AcceptanceTest,ReqRepo014AcceptanceTest,ReqRepo015AcceptanceTest,ReqSqlite010AcceptanceTest,ReqSqlite011AcceptanceTest,ReqSqlite013AcceptanceTest -Dsurefire.failIfNoSpecifiedTests=false test",
+      "evidence": "13-canonical-named-combined-failure.log",
+      "executions": 423,
+      "failedExecutions": 1,
+      "failedScenarios": 1,
+      "failure": "ReqRepo014AcceptanceTest: Cycle 1 did not freshly emit only the canonical key",
+      "kind": "CANONICAL_NAMED_COMBINED_SUITE",
+      "mavenErrors": 0,
+      "mavenFailures": 1,
+      "mavenSkipped": 1269,
+      "mavenTests": 1278,
+      "observedAt": "2026-09-01T16:54:59+02:00",
+      "order": 13,
+      "passedExecutions": 378,
+      "passedScenarios": 8,
+      "rawSha256": "ef779d793333f702a68c087e30e58dfa64edbf3bbd08ac1245493e1af315f9ab",
+      "result": "FAIL_REQ_REPO_014",
+      "retryPerformed": false,
+      "scenarios": 9,
+      "skippedExecutions": 44
+    },
+    {
+      "commit": "NOT_CREATED",
+      "coverage": "PENDING",
+      "fullTest": "NOT_RUN",
+      "kind": "STOP_GATE",
+      "observedAt": "IMMEDIATELY_AFTER_EVENT_13",
+      "officialGherkinInventory": "NOT_RUN",
+      "order": 14,
+      "result": "REVIEW_REQUIRED"
+    }
+  ],
+  "independenceClaimed": false,
+  "interpretation": "The current canonical named suite executed exactly once and failed in REQ-REPO-014 after the same REQ-REPO-014 scenario had passed once in the preserved nearest regression. REQ-REPO-015 itself passed 65/65 in the failed combined invocation. Causality is unknown; no independence or flakiness conclusion is claimed, and the failure blocks the remaining gates.",
+  "requirementId": "REQ-REPO-015",
+  "result": "REVIEW_REQUIRED",
+  "retryPerformed": false,
+  "schemaVersion": 1
+}

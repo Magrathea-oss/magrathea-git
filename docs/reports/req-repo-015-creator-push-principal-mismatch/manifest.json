@@ -1,0 +1,173 @@
+{
+  "algorithms": {
+    "bytes": "exact file length",
+    "digest": "SHA-256",
+    "lines": "count of LF bytes"
+  },
+  "classification": "ALREADY_IMPLEMENTED_VALIDATION_ONLY",
+  "conditionalStop": {
+    "attempts": 1,
+    "canonicalNamedCombined": "FAIL_REQ_REPO_014",
+    "coverage": "PENDING_NOT_RUN",
+    "evidenceCommit": "NOT_CREATED",
+    "fullReactorTest": "NOT_RUN",
+    "officialGherkinInventory": "NOT_RUN",
+    "retryPerformed": false
+  },
+  "datasetRecordingRequested": false,
+  "datasetWriterStatus": "NOT_APPLICABLE_STORY_DRIVEN",
+  "entries": [
+    {
+      "bytes": 203758,
+      "lines": 3945,
+      "path": "01-harness-authoring.diff",
+      "sha256": "dcfc88f989f31c7582383e104208d9d01b5d3d1e67d3b83a0bee363951eaf2e6"
+    },
+    {
+      "bytes": 227494,
+      "lines": 4302,
+      "path": "02-glue-authoring.diff",
+      "sha256": "b07c4e0641b2fef8802b83c4bda3e20424c1c8c328ca7b563ff4f00616cd3afe"
+    },
+    {
+      "bytes": 229121,
+      "lines": 4336,
+      "path": "03-acceptance-authoring.diff",
+      "sha256": "c872480837583e2d8940878ff66964650b0655ed4891a44447b8f5e951205003"
+    },
+    {
+      "bytes": 96033,
+      "lines": 771,
+      "path": "04-refactorkit-diagnostics.txt",
+      "sha256": "ab89adbc917d21b42d37b6e1c4367f9042fb81077ddd0a4abb3cd7be0a11694e"
+    },
+    {
+      "bytes": 36204,
+      "lines": 563,
+      "path": "05-test-compile-pass.log",
+      "sha256": "8f008381ed77210417b76ab5728603c9f7bf65b8c5960debfe0753cdf38a53f7"
+    },
+    {
+      "bytes": 92661,
+      "lines": 799,
+      "path": "06-focused-authoring-failure.log",
+      "sha256": "47903fd8a609152eb4968cbffe1ae602b6fe7ba2f464a4d3914a2019b1aaceb7"
+    },
+    {
+      "bytes": 1417,
+      "lines": 15,
+      "path": "07-focused-authoring-failure-receipt.md",
+      "sha256": "b3b184fb2d8310bfa7e227144a7c9aa04489f80fd418805373f4bbd492e27f3b"
+    },
+    {
+      "bytes": 204466,
+      "lines": 3956,
+      "path": "08-harness-after-authoring-failure.diff",
+      "sha256": "af2db00386d77906ebefe084f2177ab8393f524f1fbb82bc31fa590a3f1a97a9"
+    },
+    {
+      "bytes": 90039,
+      "lines": 768,
+      "path": "09-corrected-first-semantic-green.log",
+      "sha256": "813edd756a6797d218a647904cc4e507c2667d5aaed9da4e43dc241ecb4f2f9c"
+    },
+    {
+      "bytes": 85434,
+      "lines": 756,
+      "path": "10-req-repo-014-nearest-regression.log",
+      "sha256": "9a90b1f115ad780a40b391325a010d058eb66c9603536ceacce3b34a0114c56a"
+    },
+    {
+      "bytes": 229113,
+      "lines": 4336,
+      "path": "11-final-acceptance.diff",
+      "sha256": "c8b369524f5da61aff1d3a48911ab13f9bb4b5d04b45bb1af6e331b6bc50d9c9"
+    },
+    {
+      "bytes": 7829,
+      "lines": 127,
+      "path": "12-story-driven-handoff.md",
+      "sha256": "287a08b302cf85695fb2f0f26dd84dd5e417e0cd56f94a9771af0fa5f9165bfe"
+    },
+    {
+      "bytes": 352244,
+      "lines": 1551,
+      "path": "13-canonical-named-combined-failure.log",
+      "sha256": "19613e55bd1f4773595dc5b964dd19dde23c4d5ed1725f3eed0e4dc87993d9fe"
+    },
+    {
+      "bytes": 6067,
+      "lines": 59,
+      "path": "README.md",
+      "sha256": "5a0b873b92eda1f2fe873daaaffb1b7cd8ef739545b7c4f6a0fa38f1264723b0"
+    },
+    {
+      "bytes": 6275,
+      "lines": 162,
+      "path": "chronology.json",
+      "sha256": "fe4c522c9c4a59b0e689be23ac2411b33f49f0c55bf60f190c0ef99e9d4f3ce0"
+    },
+    {
+      "bytes": 2163,
+      "lines": 61,
+      "path": "diff-checks.json",
+      "sha256": "e792c67ee7c116c4913f53fb2764b5c43f9dde547467bec85b7465b6919bda2f"
+    },
+    {
+      "bytes": 14869,
+      "lines": 384,
+      "path": "sanitization-report.json",
+      "sha256": "2fe2be34fc61c5d068ebfc49db4eb3304aa9e3409e29622375047a1ee27096da"
+    },
+    {
+      "bytes": 8794,
+      "lines": 194,
+      "path": "source-hashes.json",
+      "sha256": "1fb7510e9d3f1e9bab1fdfdbe8bc9b550797e093cfa2d37fed962438720be9c1"
+    },
+    {
+      "bytes": 13756,
+      "lines": 298,
+      "path": "technical-runtime-receipt.json",
+      "sha256": "14687200551c298861dd6bbfcf5652aacf9836f5572533e19c5082ffeba85083"
+    },
+    {
+      "bytes": 31811,
+      "lines": 743,
+      "path": "validate-manifest.py",
+      "sha256": "5567b6fd8eb05dedb5656acd26ffc707157727652f082c7427ee20d389e22c6d"
+    }
+  ],
+  "excludedSelfReferentialFiles": [
+    "manifest.json",
+    "manifest-validation-1.json",
+    "manifest-validation-2.json"
+  ],
+  "rawEvidence": {
+    "canonicalNamedCombinedDerivedSha256": "19613e55bd1f4773595dc5b964dd19dde23c4d5ed1725f3eed0e4dc87993d9fe",
+    "canonicalNamedCombinedRawSha256": "ef779d793333f702a68c087e30e58dfa64edbf3bbd08ac1245493e1af315f9ab",
+    "preservedTargetBytesUnchangedAfterCanonicalSuite": true,
+    "preservedTargetFileCount": 12,
+    "preservedTargetManifestSha256": "769bb2a1b6961d7c178a48bec40fa2a100997a95e63f8f4789f92c2851df957c",
+    "storyDrivenHandoffRawSha256": "287a08b302cf85695fb2f0f26dd84dd5e417e0cd56f94a9771af0fa5f9165bfe"
+  },
+  "requirementId": "REQ-REPO-015",
+  "result": "PASS_EVIDENCE_INTEGRITY",
+  "schemaVersion": 1,
+  "sourceBoundary": {
+    "acceptanceCommit": "5c1a9b1714da0fb7281b17039fe194c3480e06af",
+    "acceptanceTree": "afbbd4210758b82be059966df4582a06065c7236",
+    "baselineSha256": "a7406c3279f36a1924e4a1b9e95d7da31f182cd2f1c59c989252f9ae8c520ea2",
+    "configurationModified": false,
+    "declaredFeatureStatus": "not-implemented",
+    "featureSha256": "a7d197834171ffaf947da85315ceceeb68cc9e77ec35a58baa24a5a8c0128bd7",
+    "gherkinModified": false,
+    "implementationBaseCommit": "bb5d31ccc5ae52a971e5b1c6d2b41c39195fa6b9",
+    "implementationBaseTree": "f159382ba3a21d14eed7c2cf920ef76dba0b027a",
+    "pomModified": false,
+    "productionModified": false,
+    "scenarioBlockSha256": "98e50255f40793a2e29b20f9d33016f47b0416bea8819053e31bf69361d18a7e",
+    "schemaModified": false
+  },
+  "verificationStatus": "REVIEW_REQUIRED"
+}

@@ -1,0 +1,194 @@
+{
+  "allowedDiffProof": {
+    "acceptanceTestPathsChanged": 3,
+    "baseToAcceptanceDiffCheck": "PASS",
+    "baselinePathsChanged": 0,
+    "configurationPathsChanged": 0,
+    "currentTrackedDiffCheck": "PASS",
+    "documentationPathsChanged": 0,
+    "gherkinPathsChanged": 0,
+    "nonAcceptancePathsChanged": 0,
+    "pomPathsChanged": 0,
+    "productionPathsChanged": 0,
+    "schemaPathsChanged": 0,
+    "taskDocumentationOutsideReportBundleChanges": 0,
+    "taskSourceChanges": 0
+  },
+  "authoringCorrectionProof": {
+    "afterHarnessDiffRawSha256": "fe482ce083da095311b2580e7cb27352be39e65809bc53dd151ec8de78e60d40",
+    "beforeCompositeAcceptanceDiffRawSha256": "1bd04b251f8475e890c78f2e3b7ff2ef7aefa03d2fd4696b6f0125afb815c054",
+    "comparison": "Extract the harness section from the complete pre-failure acceptance diff and compare it with the post-failure harness diff.",
+    "extractedHarnessAddedSourceLinesAfter": 3950,
+    "extractedHarnessAddedSourceLinesBefore": 3950,
+    "changedAcceptanceHarnessLines": 1,
+    "classification": "HARNESS_AUTHORING_FAILURE_NOT_SEMANTIC_RED",
+    "configurationChanged": false,
+    "gherkinChanged": false,
+    "newLine": "\"direct Repository grants\",",
+    "oldLine": "\"creator direct Repository grants\",",
+    "pomChanged": false,
+    "productionChanged": false,
+    "schemaChanged": false
+  },
+  "authorityHashes": {
+    "baseline": {
+      "path": "docs/baseline-repository-reconciliation-creator-push-principal-mismatch-receipt.md",
+      "sha256": "a7406c3279f36a1924e4a1b9e95d7da31f182cd2f1c59c989252f9ae8c520ea2"
+    },
+    "feature": {
+      "path": "src/test/resources/features/repository-creation-and-browsing.feature",
+      "sha256": "a7d197834171ffaf947da85315ceceeb68cc9e77ec35a58baa24a5a8c0128bd7"
+    },
+    "scenarioBlock": {
+      "bytes": 22604,
+      "declaredStatus": "not-implemented",
+      "requirementTag": "@REQ-REPO-015",
+      "sha256": "98e50255f40793a2e29b20f9d33016f47b0416bea8819053e31bf69361d18a7e",
+      "sourceSteps": 64
+    }
+  },
+  "datasetRecordingRequested": false,
+  "datasetWriterStatus": "NOT_APPLICABLE_STORY_DRIVEN",
+  "handoff": {
+    "derivedOutput": "12-story-driven-handoff.md",
+    "derivedSha256": "287a08b302cf85695fb2f0f26dd84dd5e417e0cd56f94a9771af0fa5f9165bfe",
+    "rawSha256": "287a08b302cf85695fb2f0f26dd84dd5e417e0cd56f94a9771af0fa5f9165bfe"
+  },
+  "implementationBoundary": {
+    "acceptanceCommit": "5c1a9b1714da0fb7281b17039fe194c3480e06af",
+    "acceptanceTree": "afbbd4210758b82be059966df4582a06065c7236",
+    "baseCommit": "bb5d31ccc5ae52a971e5b1c6d2b41c39195fa6b9",
+    "baseTree": "f159382ba3a21d14eed7c2cf920ef76dba0b027a",
+    "canonicalGitDiffRawBytes": 229118,
+    "canonicalGitDiffRawSha256": "6e750d82f1af5f95066430d253cf929691f763a939cec8bdcab94656172f1340",
+    "changedPathCount": 3,
+    "changedPaths": [
+      "acceptance-tests/src/test/java/works/magrathea/git/acceptance/ReqRepo015AcceptanceTest.java",
+      "acceptance-tests/src/test/java/works/magrathea/git/reqrepo015/acceptance/CreatorPushPrincipalMismatchReconciliationHarness.java",
+      "acceptance-tests/src/test/java/works/magrathea/git/reqrepo015/acceptance/CreatorPushPrincipalMismatchReconciliationSteps.java"
+    ],
+    "deletions": 0,
+    "insertions": 4318,
+    "postEditHashes": {
+      "acceptance-tests/src/test/java/works/magrathea/git/acceptance/ReqRepo015AcceptanceTest.java": {
+        "gitBlob": "204127896dd80c1ecf482b4c7feed9066a0f9abb",
+        "sha256": "24239f2e2810174146cb084a18a81df196e926f2030d3d3bdde16cff0ffcbbdd"
+      },
+      "acceptance-tests/src/test/java/works/magrathea/git/reqrepo015/acceptance/CreatorPushPrincipalMismatchReconciliationHarness.java": {
+        "gitBlob": "e0093460118ae2013fbbc59666b8212fb829842d",
+        "sha256": "6fb08018fdf71e587cd8d8df4d003104b6c77453d73a7c1e66bd8aa8fd7e3955"
+      },
+      "acceptance-tests/src/test/java/works/magrathea/git/reqrepo015/acceptance/CreatorPushPrincipalMismatchReconciliationSteps.java": {
+        "gitBlob": "b23bcaedf0c05cd19f37dba4858d8a884739e93e",
+        "sha256": "bb7f010f63807fcb39dd0b7bff8267bfd3068aef248bb2a63e01977f598461f8"
+      }
+    },
+    "preEditHashes": {
+      "acceptance-tests/src/test/java/works/magrathea/git/acceptance/ReqRepo015AcceptanceTest.java": "ABSENT",
+      "acceptance-tests/src/test/java/works/magrathea/git/reqrepo015/acceptance/CreatorPushPrincipalMismatchReconciliationHarness.java": "ABSENT",
+      "acceptance-tests/src/test/java/works/magrathea/git/reqrepo015/acceptance/CreatorPushPrincipalMismatchReconciliationSteps.java": "ABSENT"
+    },
+    "preservedFinalDiffRawSha256": "6e750d82f1af5f95066430d253cf929691f763a939cec8bdcab94656172f1340"
+  },
+  "preservedOriginalSources": {
+    "acceptance-authoring.diff": {
+      "bytes": 229126,
+      "lfBytes": 4336,
+      "sha256": "1bd04b251f8475e890c78f2e3b7ff2ef7aefa03d2fd4696b6f0125afb815c054",
+      "sourceId": "preserved-target-03",
+      "sourceReference": "target/req-repo-015/acceptance-authoring.diff"
+    },
+    "final-acceptance.diff": {
+      "bytes": 229118,
+      "lfBytes": 4336,
+      "sha256": "6e750d82f1af5f95066430d253cf929691f763a939cec8bdcab94656172f1340",
+      "sourceId": "preserved-target-11",
+      "sourceReference": "target/req-repo-015/final-acceptance.diff"
+    },
+    "final-verification-01": {
+      "bytes": 354274,
+      "lfBytes": 1550,
+      "sha256": "ef779d793333f702a68c087e30e58dfa64edbf3bbd08ac1245493e1af315f9ab",
+      "sourceId": "final-verification-01",
+      "sourceReference": "ephemeral canonical named combined capture"
+    },
+    "focused-attempt-01-receipt.md": {
+      "bytes": 1417,
+      "lfBytes": 15,
+      "sha256": "b3b184fb2d8310bfa7e227144a7c9aa04489f80fd418805373f4bbd492e27f3b",
+      "sourceId": "preserved-target-07",
+      "sourceReference": "target/req-repo-015/focused-attempt-01-receipt.md"
+    },
+    "glue-authoring.diff": {
+      "bytes": 227499,
+      "lfBytes": 4302,
+      "sha256": "3e8d4135fa95308f4498d8af3df8310ad3d0deeb1d4ae1eab52959396025a57f",
+      "sourceId": "preserved-target-02",
+      "sourceReference": "target/req-repo-015/glue-authoring.diff"
+    },
+    "harness-after-authoring-failure.diff": {
+      "bytes": 204471,
+      "lfBytes": 3956,
+      "sha256": "fe482ce083da095311b2580e7cb27352be39e65809bc53dd151ec8de78e60d40",
+      "sourceId": "preserved-target-08",
+      "sourceReference": "target/req-repo-015/harness-after-authoring-failure.diff"
+    },
+    "harness-authoring.diff": {
+      "bytes": 203763,
+      "lfBytes": 3945,
+      "sha256": "e3d8a11023ceb2242e0bc271d38e24ec9e8f349eab4c6e301c5b8c45cd00d6e6",
+      "sourceId": "preserved-target-01",
+      "sourceReference": "target/req-repo-015/harness-authoring.diff"
+    },
+    "refactorkit-diagnostics.txt": {
+      "bytes": 96033,
+      "lfBytes": 771,
+      "sha256": "ab89adbc917d21b42d37b6e1c4367f9042fb81077ddd0a4abb3cd7be0a11694e",
+      "sourceId": "preserved-target-04",
+      "sourceReference": "target/req-repo-015/refactorkit-diagnostics.txt"
+    },
+    "req-repo-014-nearest-regression.log": {
+      "bytes": 85601,
+      "lfBytes": 755,
+      "sha256": "4ea766bfbe470f4d2e7e3c072112d1930f0d25f4989012c4ff93545ef4f1eac8",
+      "sourceId": "preserved-target-10",
+      "sourceReference": "target/req-repo-015/req-repo-014-nearest-regression.log"
+    },
+    "req-repo-015-corrected-attempt-02.log": {
+      "bytes": 90206,
+      "lfBytes": 767,
+      "sha256": "6e7851f12df7b12f951236cc652b82f58bcbd2b9c64a0f541968f574236ac10d",
+      "sourceId": "preserved-target-09",
+      "sourceReference": "target/req-repo-015/req-repo-015-corrected-attempt-02.log"
+    },
+    "req-repo-015-first-fully-bound.log": {
+      "bytes": 92810,
+      "lfBytes": 799,
+      "sha256": "9d985e71eb65ac30413a5d2430554d1113fa3b9a4dd1cffe1e222f8fee5f1cee",
+      "sourceId": "preserved-target-06",
+      "sourceReference": "target/req-repo-015/req-repo-015-first-fully-bound.log"
+    },
+    "story-driven-handoff.md": {
+      "bytes": 7829,
+      "lfBytes": 127,
+      "sha256": "287a08b302cf85695fb2f0f26dd84dd5e417e0cd56f94a9771af0fa5f9165bfe",
+      "sourceId": "preserved-target-12",
+      "sourceReference": "target/req-repo-015/story-driven-handoff.md"
+    },
+    "test-compile-attempt-01.log": {
+      "bytes": 36342,
+      "lfBytes": 563,
+      "sha256": "920c5dd6283ae1dab2ffda928a857772796da830ad103950f5ed1fa317330d63",
+      "sourceId": "preserved-target-05",
+      "sourceReference": "target/req-repo-015/test-compile-attempt-01.log"
+    }
+  },
+  "requirementId": "REQ-REPO-015",
+  "result": "PASS_ALLOWED_SOURCE_BOUNDARY",
+  "schemaVersion": 1,
+  "targetPreservation": {
+    "fileCount": 12,
+    "postCanonicalSuiteComparison": "PASS_BYTE_IDENTICAL",
+    "preVerificationManifestSha256": "769bb2a1b6961d7c178a48bec40fa2a100997a95e63f8f4789f92c2851df957c"
+  }
+}
