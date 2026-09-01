@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "requirementId": "REQ-REPO-015",
+  "findingId": "RQR-REQ-REPO-015-DOC-EVIDENCE-001",
+  "result": "PASS_ONE_FILE_DOCUMENTATION_ONLY",
+  "correctionBoundary": {
+    "baseCommit": "add56cdae828e07c0715a0eb50728a5c4aec4cdd",
+    "baseTree": "8118bb7b707a311c2a23d7827c38e0bf5d321b9b",
+    "correctionCommit": "5ed074bddb218ca8b90e79b3dcd33213d6bbe06c",
+    "correctionTree": "01a2646c06d79f75425928a513fdb8c2f79a7a93",
+    "parentCount": 1,
+    "changedPathCount": 1,
+    "changedPaths": [
+      "src/test/resources/features/README.md"
+    ],
+    "nameStatus": "M",
+    "insertions": 1,
+    "deletions": 1,
+    "gitDiffCheck": "PASS",
+    "canonicalBinaryDiffSha256": "eb1ea7b1fe89c6c1a9dbd1180eac720ab053e21e13505d1e0b171c3e8b66d0fc"
+  },
+  "documentProof": {
+    "path": "src/test/resources/features/README.md",
+    "preSha256": "7c8583c93598f82f1f69fbc4f2e557ba19e3df990999be312f465b015fc8b5f3",
+    "postSha256": "6983e619377e6dd644e4fde493d838d4017ac23f741810e164b428aba6f32334",
+    "preGitBlob": "236c0ff5af3794a2702649b2445994c9f623f293",
+    "postGitBlob": "9268bfe032159b728db61782ab7dba6cc934eb47",
+    "preBytes": 50179,
+    "postBytes": 50411,
+    "exactInsertion": "The historical bounded no-glue authoring disposition is `EXPECTED_AUTHORING_UNDEFINED_SKIPPED_NOT_SEMANTIC_RED`; it is authoring evidence only—not semantic RED or GREEN, implementation, promotion, completion, or release evidence. ",
+    "exactInsertionUtf8Bytes": 232,
+    "preExactInsertionCount": 0,
+    "postExactInsertionCount": 1,
+    "preMarkerCount": 0,
+    "postMarkerCount": 1,
+    "postAfterSingleExactInsertionRemovalEqualsPre": true,
+    "allOtherDocumentBytesRetained": true
+  },
+  "excludedChangeCounts": {
+    "production": 0,
+    "gherkinFeature": 0,
+    "pom": 0,
+    "schema": 0,
+    "configuration": 0,
+    "java": 0
+  }
+}

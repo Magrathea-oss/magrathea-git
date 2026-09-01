@@ -1,0 +1,18 @@
+{
+  "datasetRecordingRequested": false,
+  "datasetWriterStatus": "NOT_APPLICABLE_STORY_DRIVEN",
+  "findings": [],
+  "focusedAcceptance": {
+    "attempts": 1,
+    "passedSteps": 65,
+    "scenarios": 1
+  },
+  "manifestSha256": "d5035aca5b234465816fe0199641d7d0a086397ae60867a5864876e4dbf44396",
+  "payloadCount": 8,
+  "result": "PASS",
+  "reviewerRawLogSha256Reference": "b29ea8dff09d3f3d242a01e5956aef272de54c7e523417142d5454e3c5fd9606",
+  "schemaVersion": 1,
+  "sourceCommit": "5ed074bddb218ca8b90e79b3dcd33213d6bbe06c",
+  "sourceTree": "01a2646c06d79f75425928a513fdb8c2f79a7a93",
+  "validator": "req-repo-015-authoring-marker-correction-v1"
+}

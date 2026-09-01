@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "result": "PASS_PRIVATE_PATH_SAFE_DERIVATIVE",
+  "sourceCapture": {
+    "kind": "CURRENT_FOCUSED_ACCEPTANCE_RAW_LOG",
+    "sha256": "3ebbd47b99185e56e8f06517188c63c5c8c19718af74fc73029cdd373e77ae55",
+    "bytes": 91246,
+    "lfLines": 762,
+    "committed": false
+  },
+  "derivative": {
+    "path": "01-focused-req-repo-015.sanitized.log",
+    "sha256": "156ebfaf68f78314bfea1e1f42e98591eb8e49a0f358d9c3debef157e6819005",
+    "bytes": 89215,
+    "lfLines": 762,
+    "sourceLinesDropped": 0,
+    "nonWhitespaceContentDropped": false,
+    "privatePathLengthDeltaBytes": 1864,
+    "trailingWhitespaceRemovedBytes": 167,
+    "carriageReturnsPreserved": 1
+  },
+  "orderedTransformations": [
+    {
+      "kind": "EXACT_PRIVATE_PROJECT_ROOT_REPLACEMENT",
+      "replacement": "<PROJECT_ROOT>",
+      "count": 56
+    },
+    {
+      "kind": "EXACT_PRIVATE_HOME_REPLACEMENT_AFTER_PROJECT_ROOT",
+      "replacement": "<HOME>",
+      "count": 2
+    },
+    {
+      "kind": "TRAILING_HORIZONTAL_WHITESPACE_NORMALIZATION",
+      "replacement": "",
+      "count": 167,
+      "removedBytes": 167
+    }
+  ],
+  "postTransformScans": {
+    "privateAbsolutePathOccurrences": 0,
+    "jdbcUrlOccurrences": 0,
+    "authorizationCredentialOccurrences": 0,
+    "credentialAssignmentOccurrences": 0,
+    "privateKeyOccurrences": 0,
+    "ansiEscapeOccurrences": 0
+  },
+  "priorReviewerCapture": {
+    "rawLogSha256": "b29ea8dff09d3f3d242a01e5956aef272de54c7e523417142d5454e3c5fd9606",
+    "bytesSupplied": false,
+    "sanitizedDerivativeClaimed": false,
+    "reconstructed": false
+  }
+}

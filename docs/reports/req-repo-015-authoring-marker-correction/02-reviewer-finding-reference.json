@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "requirementId": "REQ-REPO-015",
+  "findingId": "RQR-REQ-REPO-015-DOC-EVIDENCE-001",
+  "source": "DELEGATED_TASK_INPUT",
+  "selfIssuedByThisAgent": false,
+  "priorFocusedFailure": {
+    "rawLogSha256": "b29ea8dff09d3f3d242a01e5956aef272de54c7e523417142d5454e3c5fd9606",
+    "artifactBytesSuppliedToThisAgent": false,
+    "localArtifactClaimed": false,
+    "bytesInventedOrReconstructed": false,
+    "use": "Reviewer evidence hash reference only"
+  },
+  "correctionUnderReview": {
+    "document": "src/test/resources/features/README.md",
+    "exactMarker": "EXPECTED_AUTHORING_UNDEFINED_SKIPPED_NOT_SEMANTIC_RED",
+    "meaning": "Historical bounded no-glue authoring disposition only; not semantic RED or GREEN, implementation, promotion, completion, or release evidence."
+  },
+  "result": "REFERENCE_BOUND_WITHOUT_LOCAL_BYTES"
+}

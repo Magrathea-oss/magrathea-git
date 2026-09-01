@@ -1,0 +1,4 @@
+command=./mvnw -B -ntp -pl acceptance-tests -am -Dstyle.color=never -Dtest=ReqRepo015AcceptanceTest -Dsurefire.failIfNoSpecifiedTests=false test
+attempts=1
+retryPerformed=false
+exitCode=0

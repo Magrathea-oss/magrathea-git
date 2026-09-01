@@ -1,0 +1,150 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "REQ-REPO-015-AUTHORING-MARKER-CORRECTION-5ED074B",
+  "requirementId": "REQ-REPO-015",
+  "findingId": "RQR-REQ-REPO-015-DOC-EVIDENCE-001",
+  "evidenceClass": "DOCUMENTATION_CORRECTION_ACCEPTANCE_EVIDENCE",
+  "classification": "ALREADY_IMPLEMENTED_VALIDATION_ONLY",
+  "declaredStatus": "not-implemented",
+  "result": "PASS_CORRECTION_VERIFIED",
+  "resultBoundary": "The exact historical-authoring marker is restored and the focused REQ-REPO-015 acceptance runner passed once at 1 scenario and 65/65 steps. This receipt does not promote REQ-REPO-015 or claim final independent review, completion, release, deployment, or broader repeatability.",
+  "taskAdmission": {
+    "commit": "5ed074bddb218ca8b90e79b3dcd33213d6bbe06c",
+    "tree": "01a2646c06d79f75425928a513fdb8c2f79a7a93",
+    "cleanAtAdmission": true,
+    "targetDirectoryAbsentAtAdmission": true
+  },
+  "storyScenario": {
+    "title": "Contain a scheduled creator PUSH principal mismatch and complete only after delayed repair",
+    "tag": "@REQ-REPO-015",
+    "classificationTags": [
+      "@functional-requirement",
+      "@non-functional-requirement"
+    ],
+    "statusTag": "@not-implemented",
+    "sourceSteps": 64,
+    "executedStepsIncludingAfterHook": 65,
+    "testStyle": "Story BDD with Cucumber"
+  },
+  "sourcePins": {
+    "baseline": {
+      "id": "BL-REPOSITORY-RECONCILIATION-CREATOR-PUSH-PRINCIPAL-MISMATCH-v1",
+      "path": "docs/baseline-repository-reconciliation-creator-push-principal-mismatch-receipt.md",
+      "sha256": "a7406c3279f36a1924e4a1b9e95d7da31f182cd2f1c59c989252f9ae8c520ea2"
+    },
+    "feature": {
+      "path": "src/test/resources/features/repository-creation-and-browsing.feature",
+      "sha256": "a7d197834171ffaf947da85315ceceeb68cc9e77ec35a58baa24a5a8c0128bd7"
+    },
+    "scenarioBlock": {
+      "requirementTag": "@REQ-REPO-015",
+      "sha256": "98e50255f40793a2e29b20f9d33016f47b0416bea8819053e31bf69361d18a7e",
+      "bytes": 22604,
+      "sourceSteps": 64
+    },
+    "featureReadme": {
+      "path": "src/test/resources/features/README.md",
+      "sha256": "6983e619377e6dd644e4fde493d838d4017ac23f741810e164b428aba6f32334",
+      "gitBlob": "9268bfe032159b728db61782ab7dba6cc934eb47",
+      "exactMarkerCount": 1
+    }
+  },
+  "reviewerEvidenceReference": {
+    "path": "02-reviewer-finding-reference.json",
+    "priorFocusedFailureRawLogSha256": "b29ea8dff09d3f3d242a01e5956aef272de54c7e523417142d5454e3c5fd9606",
+    "bytesAvailableToThisAgent": false,
+    "bytesInventedOrReconstructed": false
+  },
+  "correctionProof": {
+    "path": "03-one-file-docs-diff-proof.json",
+    "changedPathCount": 1,
+    "changedPath": "src/test/resources/features/README.md",
+    "preSha256": "7c8583c93598f82f1f69fbc4f2e557ba19e3df990999be312f465b015fc8b5f3",
+    "postSha256": "6983e619377e6dd644e4fde493d838d4017ac23f741810e164b428aba6f32334",
+    "allOtherDocumentBytesRetained": true
+  },
+  "verification": [
+    {
+      "sequence": 1,
+      "id": "focused-req-repo-015",
+      "command": "./mvnw -B -ntp -pl acceptance-tests -am -Dstyle.color=never -Dtest=ReqRepo015AcceptanceTest -Dsurefire.failIfNoSpecifiedTests=false test",
+      "executionCommit": "5ed074bddb218ca8b90e79b3dcd33213d6bbe06c",
+      "executionTree": "01a2646c06d79f75425928a513fdb8c2f79a7a93",
+      "attempts": 1,
+      "retryPerformed": false,
+      "exitCode": 0,
+      "result": "PASS",
+      "scenarios": 1,
+      "passedScenarios": 1,
+      "stepsIncludingAfterHook": 65,
+      "passedSteps": 65,
+      "failedSteps": 0,
+      "undefinedSteps": 0,
+      "rawCaptureSha256": "3ebbd47b99185e56e8f06517188c63c5c8c19718af74fc73029cdd373e77ae55",
+      "rawCaptureBytes": 91246,
+      "rawCaptureLfLines": 762,
+      "rawCaptureCommitted": false,
+      "derivedLog": "01-focused-req-repo-015.sanitized.log",
+      "derivedLogSha256": "156ebfaf68f78314bfea1e1f42e98591eb8e49a0f358d9c3debef157e6819005",
+      "derivedLogBytes": 89215,
+      "derivedLogLfLines": 762
+    }
+  ],
+  "noChangeProof": {
+    "correctionCommitChangedOnlyFeatureReadme": true,
+    "taskChangesRestrictedToNewReportDirectory": true,
+    "productionModified": false,
+    "gherkinModified": false,
+    "pomModified": false,
+    "schemaModified": false,
+    "configurationModified": false,
+    "javaModified": false,
+    "priorBundleModified": false,
+    "statusPromotionPerformed": false
+  },
+  "architectureAdmission": {
+    "owningBoundedContext": "Namespace Catalog recovery acceptance boundary",
+    "durableMechanismsReclassifiedOrChanged": false,
+    "newPersistencePatternIntroduced": false,
+    "newApplicationPortIntroduced": false,
+    "newAdapterIntroduced": false,
+    "newDomainBehaviorIntroduced": false,
+    "missingDomainBehavior": false,
+    "serializationIntroduced": false,
+    "productionReactiveChainChanged": false
+  },
+  "implementationProvenance": {
+    "implementationPromptVersion": "bdd-java-story-driven-v6",
+    "workflowName": "bdd-java",
+    "toolRegistryStatus": "TOOL_REGISTRY_UNAVAILABLE",
+    "toolRegistryReason": "The delegation environment supplied no tool-registry fingerprint.",
+    "captureMode": "UNAVAILABLE",
+    "implementationTraceId": "UNAVAILABLE_STORY_DRIVEN_NO_HARNESS_TRACE",
+    "rawEventStreamLocation": "UNAVAILABLE_STORY_DRIVEN_NO_HARNESS_TRACE",
+    "baseCommit": "5ed074bddb218ca8b90e79b3dcd33213d6bbe06c",
+    "baseTree": "01a2646c06d79f75425928a513fdb8c2f79a7a93",
+    "finalAcceptanceCommit": "5ed074bddb218ca8b90e79b3dcd33213d6bbe06c",
+    "finalAcceptanceTree": "01a2646c06d79f75425928a513fdb8c2f79a7a93"
+  },
+  "redEvidence": [
+    "The delegated reviewer-evidence reference identifies prior focused failure raw-log SHA-256 b29ea8dff09d3f3d242a01e5956aef272de54c7e523417142d5454e3c5fd9606. Its bytes were not supplied locally and were neither invented nor reconstructed."
+  ],
+  "greenEvidence": [
+    "At correction commit 5ed074bddb218ca8b90e79b3dcd33213d6bbe06c, ReqRepo015AcceptanceTest ran exactly once without retry and passed 1 scenario and 65/65 steps, including the acceptance check that consumes the restored marker."
+  ],
+  "verificationCommands": [
+    "./mvnw -B -ntp -pl acceptance-tests -am -Dstyle.color=never -Dtest=ReqRepo015AcceptanceTest -Dsurefire.failIfNoSpecifiedTests=false test",
+    "python3 docs/reports/req-repo-015-authoring-marker-correction/validate-manifest.py"
+  ],
+  "filesChanged": [
+    "docs/reports/req-repo-015-authoring-marker-correction/"
+  ],
+  "preEditHashes": {
+    "docs/reports/req-repo-015-authoring-marker-correction/": "ABSENT"
+  },
+  "postEditHashes": {
+    "status": "BOUND_BY_MANIFEST_JSON"
+  },
+  "datasetRecordingRequested": false,
+  "datasetWriterStatus": "NOT_APPLICABLE_STORY_DRIVEN"
+}

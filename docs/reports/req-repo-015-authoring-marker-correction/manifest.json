@@ -1,0 +1,69 @@
+{
+  "bundleId": "REQ-REPO-015-AUTHORING-MARKER-CORRECTION",
+  "currentFocusedDerivedLogSha256": "156ebfaf68f78314bfea1e1f42e98591eb8e49a0f358d9c3debef157e6819005",
+  "currentFocusedRawLogSha256": "3ebbd47b99185e56e8f06517188c63c5c8c19718af74fc73029cdd373e77ae55",
+  "datasetRecordingRequested": false,
+  "datasetWriterStatus": "NOT_APPLICABLE_STORY_DRIVEN",
+  "excludedFromPayloadHashInventory": [
+    "manifest.json",
+    "manifest-validation.json"
+  ],
+  "findingId": "RQR-REQ-REPO-015-DOC-EVIDENCE-001",
+  "payloads": [
+    {
+      "bytes": 188,
+      "lfLines": 4,
+      "path": "00-focused-command.txt",
+      "sha256": "fd7696fd255683c0d3774837f7ffd48aa71bcc3b652115a7589885429ef68b93"
+    },
+    {
+      "bytes": 89215,
+      "lfLines": 762,
+      "path": "01-focused-req-repo-015.sanitized.log",
+      "sha256": "156ebfaf68f78314bfea1e1f42e98591eb8e49a0f358d9c3debef157e6819005"
+    },
+    {
+      "bytes": 855,
+      "lfLines": 20,
+      "path": "02-reviewer-finding-reference.json",
+      "sha256": "4c161a27a08d0fd5cd88c997af01fe1f4e0325927462222f677727c4166c5dac"
+    },
+    {
+      "bytes": 1846,
+      "lfLines": 47,
+      "path": "03-one-file-docs-diff-proof.json",
+      "sha256": "b9b9f72e58db2b623c3edada4469f19fd09467cc7df5e176359cff451df00654"
+    },
+    {
+      "bytes": 6683,
+      "lfLines": 150,
+      "path": "04-correction-receipt.json",
+      "sha256": "63a6cf1da824733e08039326c1a9b7117f800aee0fd51c94f002c15add2a036f"
+    },
+    {
+      "bytes": 3022,
+      "lfLines": 37,
+      "path": "README.md",
+      "sha256": "de3b22458bed4efd96b1095efa6371e223bf7e0b76ae875714607094c08f4e86"
+    },
+    {
+      "bytes": 1584,
+      "lfLines": 54,
+      "path": "sanitization-report.json",
+      "sha256": "dd04c30e31d50beeeec9c682204c2dbf83476edaaf808ea9a20e101427add700"
+    },
+    {
+      "bytes": 16560,
+      "lfLines": 311,
+      "path": "validate-manifest.py",
+      "sha256": "f608314dcfe0913e500a9c6e4c07c9007210cf1a0132ba63e69c89463207105c"
+    }
+  ],
+  "priorReviewerRawBytesIncluded": false,
+  "priorReviewerRawLogSha256Reference": "b29ea8dff09d3f3d242a01e5956aef272de54c7e523417142d5454e3c5fd9606",
+  "requirementId": "REQ-REPO-015",
+  "result": "PASS_HASH_BOUND_EVIDENCE",
+  "schemaVersion": 1,
+  "sourceCommit": "5ed074bddb218ca8b90e79b3dcd33213d6bbe06c",
+  "sourceTree": "01a2646c06d79f75425928a513fdb8c2f79a7a93"
+}
