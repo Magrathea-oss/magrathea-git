@@ -763,7 +763,7 @@ Ability: Create and browse hosted repositories
     And the result does not exceed its configured bound and states whether it is complete or truncated
     And all repository refs and their targets are unchanged by the history read
 
-  @REQ-REPO-014 @functional-requirement @non-functional-requirement @not-implemented
+  @REQ-REPO-014 @functional-requirement @non-functional-requirement @implemented-and-validated
   Scenario: Contain a scheduled corrupt reservation-owner plan and complete it only after delayed repair
     Given one production-wired application context opens a private real file-backed SQLite catalog and a private real hosted-storage root with foreign-key and schema enforcement enabled
     And that catalog contains stable parent GroupId "f3a4b5c6-d7e8-49f0-81a2-b3c4d5e6f708" at canonical route "engineering/recovery"
