@@ -1,0 +1,530 @@
+{
+  "authority": {
+    "baseline": {
+      "path": "docs/baseline-repository-reconciliation-creator-push-principal-mismatch-receipt.md",
+      "sha256": "a7406c3279f36a1924e4a1b9e95d7da31f182cd2f1c59c989252f9ae8c520ea2"
+    },
+    "feature": {
+      "path": "src/test/resources/features/repository-creation-and-browsing.feature",
+      "sha256": "a7d197834171ffaf947da85315ceceeb68cc9e77ec35a58baa24a5a8c0128bd7"
+    },
+    "reqRepo015ScenarioBlock": {
+      "bytes": 22604,
+      "declaredStatus": "not-implemented",
+      "lfLines": 112,
+      "sha256": "98e50255f40793a2e29b20f9d33016f47b0416bea8819053e31bf69361d18a7e",
+      "sourceSteps": 64
+    }
+  },
+  "classification": "ALREADY_IMPLEMENTED_VALIDATION_ONLY",
+  "coverageExecutionBoundary": {
+    "branchObserved": "agent/repository-aggregate-remediation-retry",
+    "commit": "c22584a87c52b445d77a674025adb4d4dd61d522",
+    "tree": "2cd7fd92b0f2ae86af4f53f707d3f627dcda1e39",
+    "worktreeCleanImmediatelyAfterAttemptBeforeBundle": true,
+    "worktreeCleanImmediatelyBeforeAttempt": true
+  },
+  "datasetRecordingRequested": false,
+  "datasetWriterStatus": "NOT_APPLICABLE_COVERAGE",
+  "requirementId": "REQ-REPO-015",
+  "result": "PASS",
+  "schemaVersion": 1,
+  "sourceInventory": [
+    {
+      "bytes": 168,
+      "classification": "MAVEN_WRAPPER_CONFIGURATION",
+      "gitBlob": "c0bcafe984fe33005eacbcfabe8b188e0f75afcd",
+      "path": ".mvn/wrapper/maven-wrapper.properties",
+      "sha256": "8f2a4438810348270d9d98f8d6d530541ddb7271e373db207e8ac381e0e35b62"
+    },
+    {
+      "bytes": 2470,
+      "classification": "MAVEN_TEST_CONFIGURATION",
+      "gitBlob": "9d5cc07005af16f0d8ab6d4a4068823f0b948a7f",
+      "path": "acceptance-tests/pom.xml",
+      "sha256": "19eefb2ea16d16c51712d4c67402910909d979e653403ebcb126f4b2af3259c0"
+    },
+    {
+      "bytes": 1002,
+      "classification": "CUCUMBER_RUNNER",
+      "gitBlob": "43a4fd3b65d2cfac537f2425bfa57207aa951782",
+      "path": "acceptance-tests/src/test/java/works/magrathea/git/acceptance/ReqRepo005AcceptanceTest.java",
+      "sha256": "2c6ef75d811cb52b8b10b844c7e8aaa8efa4ef337fe8eba3735f5b20414db7a5"
+    },
+    {
+      "bytes": 1002,
+      "classification": "CUCUMBER_RUNNER",
+      "gitBlob": "061b565e39f2f58c88cb583f0c77ae92ba74c6cc",
+      "path": "acceptance-tests/src/test/java/works/magrathea/git/acceptance/ReqRepo010AcceptanceTest.java",
+      "sha256": "dd821fb6a7c20140ce0ded021a97ef55c2298535399bd8c42a2d053fc6cb5700"
+    },
+    {
+      "bytes": 1083,
+      "classification": "CUCUMBER_RUNNER",
+      "gitBlob": "2293f1a97051bf03d561ad6e4ea6463c04902afb",
+      "path": "acceptance-tests/src/test/java/works/magrathea/git/acceptance/ReqRepo012AcceptanceTest.java",
+      "sha256": "899112955efe5469d8b6ef3533111a5b84222b85586e349371531d833e8afc02"
+    },
+    {
+      "bytes": 1083,
+      "classification": "CUCUMBER_RUNNER",
+      "gitBlob": "edb728fc41e2b898181330863f63c99e32a62667",
+      "path": "acceptance-tests/src/test/java/works/magrathea/git/acceptance/ReqRepo013AcceptanceTest.java",
+      "sha256": "448ad0912249fbc025cda0fff5b8c40440328312d313818f513db4f9f37299aa"
+    },
+    {
+      "bytes": 1087,
+      "classification": "CUCUMBER_RUNNER",
+      "gitBlob": "9708d92e37a459ca1d5296f6c3bcab550c24b3a2",
+      "path": "acceptance-tests/src/test/java/works/magrathea/git/acceptance/ReqRepo014AcceptanceTest.java",
+      "sha256": "a6d4c832d1e4789a8579cc036ff1cd24a54d117f846817f60e74661c3e5ac5bf"
+    },
+    {
+      "bytes": 1087,
+      "classification": "CUCUMBER_RUNNER",
+      "gitBlob": "204127896dd80c1ecf482b4c7feed9066a0f9abb",
+      "path": "acceptance-tests/src/test/java/works/magrathea/git/acceptance/ReqRepo015AcceptanceTest.java",
+      "sha256": "24239f2e2810174146cb084a18a81df196e926f2030d3d3bdde16cff0ffcbbdd"
+    },
+    {
+      "bytes": 978,
+      "classification": "CUCUMBER_RUNNER",
+      "gitBlob": "d7061c6e8b3ff695bbfefcdd5675168a36746759",
+      "path": "acceptance-tests/src/test/java/works/magrathea/git/acceptance/ReqSqlite010AcceptanceTest.java",
+      "sha256": "fa6dee8c18f090b80a671bf59089fd5c18bb439ed98d566522c93f897b512616"
+    },
+    {
+      "bytes": 1008,
+      "classification": "CUCUMBER_RUNNER",
+      "gitBlob": "ca07d3451aa0737f77051a63db3c2068de54cc80",
+      "path": "acceptance-tests/src/test/java/works/magrathea/git/acceptance/ReqSqlite011AcceptanceTest.java",
+      "sha256": "a4435efc7fbfe0394129038c06a3953cb21a5cf8f9a022a27cd4079e0831b90b"
+    },
+    {
+      "bytes": 1104,
+      "classification": "CUCUMBER_RUNNER",
+      "gitBlob": "f69081b78144efe417de16be98a82595b26bc57e",
+      "path": "acceptance-tests/src/test/java/works/magrathea/git/reqsqlite013/acceptance/ReqSqlite013AcceptanceTest.java",
+      "sha256": "8e3b4c1974bac57d6305211ee98f7034943e27c714fcacf8133de4877c1925ac"
+    },
+    {
+      "bytes": 2545,
+      "classification": "PRODUCTION",
+      "gitBlob": "89e8cd72aaa65d30f8c93d6d72ab20f7b882fb92",
+      "path": "bootstrap-application/src/main/java/works/magrathea/git/bootstrap/CurrentStableGroupRepositoryCreationAuthorizationAcl.java",
+      "sha256": "1e41f02cc0b425122d1b35b31c420ce8c30e59201643ae990f3f3de04a008728"
+    },
+    {
+      "bytes": 2262,
+      "classification": "PRODUCTION",
+      "gitBlob": "cbc30c0c11316573ce5a04f5bbc4a860dc979a5c",
+      "path": "bootstrap-application/src/main/java/works/magrathea/git/bootstrap/LocalHostedRepositoryReadinessAcl.java",
+      "sha256": "68b606e63d3192f21302b33197ab246f8d95c155680c219da99ca380fe449989"
+    },
+    {
+      "bytes": 9305,
+      "classification": "PRODUCTION",
+      "gitBlob": "c954d4447959b8efb6069f91b05d65ab5606d09b",
+      "path": "bootstrap-application/src/main/java/works/magrathea/git/bootstrap/VanillaRepositoryStartupReconciliationLifecycle.java",
+      "sha256": "49e4498e61942d9c5676134ffc759ecb8ccc64313cb74280cf242a57ff3cdc41"
+    },
+    {
+      "bytes": 2332,
+      "classification": "JAVASPEC",
+      "gitBlob": "0d1bfa8f2a9e0c0a42df0d57076df929f46f0fad",
+      "path": "code-review-domain/src/test/java/spec/works/magrathea/git/code/review/domain/PullRequestCommentSpec.java",
+      "sha256": "9b9dbf7e1df0bfec83444a943bc2bd0031c7cae3398e9cab54e81624e859a8c5"
+    },
+    {
+      "bytes": 1665,
+      "classification": "JAVASPEC",
+      "gitBlob": "f69b26a8e6f8f2071e70c127c1c262d2ff1199f5",
+      "path": "code-review-domain/src/test/java/spec/works/magrathea/git/code/review/domain/PullRequestIdSpec.java",
+      "sha256": "048472b9f3cc387da0c7c4c8a87149c3cb87edb9c4de5dc043099991772ccc0e"
+    },
+    {
+      "bytes": 3883,
+      "classification": "JAVASPEC",
+      "gitBlob": "918d4de9d74a63bece6d345966bac2f229c6c75c",
+      "path": "code-review-domain/src/test/java/spec/works/magrathea/git/code/review/domain/PullRequestSpec.java",
+      "sha256": "47a2a9ae75b8e41013ea10bebc31ae802428d4c247d02e1ce02dd2795dfc298e"
+    },
+    {
+      "bytes": 523,
+      "classification": "JAVASPEC",
+      "gitBlob": "9c580913d0840d9c8f013c70a882c918c2887381",
+      "path": "code-review-domain/src/test/java/spec/works/magrathea/git/code/review/domain/PullRequestStatusSpec.java",
+      "sha256": "87882e13bf25df1e4801d9c98b91b4ff56fd5caffc17521133998885ba166cd6"
+    },
+    {
+      "bytes": 6405,
+      "classification": "MAVEN_COVERAGE_CONFIGURATION",
+      "gitBlob": "9a271a8633625aab8258ac0cda2484ee64989562",
+      "path": "coverage-report/pom.xml",
+      "sha256": "a2380d2ecbf15e1d84fad05151b1b8d1a55a29c2e4b8e73148ba9b9769f9c54a"
+    },
+    {
+      "bytes": 16030,
+      "classification": "BASELINE_AUTHORITY",
+      "gitBlob": "e8ce6a1ba874aafea3aa4e102811efa95e8ffe01",
+      "path": "docs/baseline-repository-reconciliation-creator-push-principal-mismatch-receipt.md",
+      "sha256": "a7406c3279f36a1924e4a1b9e95d7da31f182cd2f1c59c989252f9ae8c520ea2"
+    },
+    {
+      "bytes": 2659,
+      "classification": "TECHNICAL_V3_VALIDATION_RECEIPT",
+      "gitBlob": "c27e53cabfa160cb8601ef1a981b4fc8f7a6b109",
+      "path": "docs/reports/req-repo-015-creator-push-principal-mismatch-v3/manifest-validation.json",
+      "sha256": "f84220861394f187f365136d41930fd3d7b4a6563ea63f27f21156d7a59cf962"
+    },
+    {
+      "bytes": 6149,
+      "classification": "TECHNICAL_V3_AUTHORITY",
+      "gitBlob": "da3ec800eca51c3b06208dae3bc91d8e03cdab47",
+      "path": "docs/reports/req-repo-015-creator-push-principal-mismatch-v3/manifest.json",
+      "sha256": "a44fec539b58fbf6dcc38d0befb1d232cef4013c9c674e952430578625e20c93"
+    },
+    {
+      "bytes": 53913,
+      "classification": "TECHNICAL_V3_VALIDATOR",
+      "gitBlob": "4ad6d64d30c08a9f47a34cda0896dfc927aba369",
+      "path": "docs/reports/req-repo-015-creator-push-principal-mismatch-v3/validate-manifest.py",
+      "sha256": "71abe9fa6a67874915816cbc9bd2cd4dcf9c0107af332e6603ad760f2af46e6a"
+    },
+    {
+      "bytes": 10891,
+      "classification": "PRODUCTION",
+      "gitBlob": "fddff39effb9a7296cb73279fe4e012c60fadc5a",
+      "path": "git-repository-reactive-infrastructure/src/main/java/works/magrathea/git/git/repository/infrastructure/LocalBareHostedRepositoryProvisioningAdapter.java",
+      "sha256": "38412059b1c6d97176a0411260542422f2d53d88342eaf9c9431a6abbf164bec"
+    },
+    {
+      "bytes": 944,
+      "classification": "JAVASPEC",
+      "gitBlob": "4c57c2dc6a4cf4d2e2a444db3a77811c2f541312",
+      "path": "identity-access-domain/src/test/java/spec/works/magrathea/git/identity/access/domain/DirectRemoteIpAddressSpec.java",
+      "sha256": "2b7de23f3511432beedd3a634362882d1786269b27348161993aaae578acc548"
+    },
+    {
+      "bytes": 1269,
+      "classification": "JAVASPEC",
+      "gitBlob": "5b2ab2cabc2f41a6ad020a6dfea46bf7b53c26f6",
+      "path": "identity-access-domain/src/test/java/spec/works/magrathea/git/identity/access/domain/ExternalSubjectKeySpec.java",
+      "sha256": "a03677025ca7c4463e236d48a4ae1c98c8c9ffb5ac89a0c1237ef95135b83605"
+    },
+    {
+      "bytes": 1113,
+      "classification": "JAVASPEC",
+      "gitBlob": "62dc87b05602dfe5673e26034305adff450a8092",
+      "path": "identity-access-domain/src/test/java/spec/works/magrathea/git/identity/access/domain/LocalLoginAttemptKeySpec.java",
+      "sha256": "375c7bfe6f2f240199b759cc1b71cde7644f9a5e6832e872128e34d073869777"
+    },
+    {
+      "bytes": 2557,
+      "classification": "JAVASPEC",
+      "gitBlob": "5c173d96610809293dfe8ede0b60878f0467a8f7",
+      "path": "identity-access-domain/src/test/java/spec/works/magrathea/git/identity/access/domain/LocalLoginRollingLimiterSpec.java",
+      "sha256": "bf3a177523586ef66f4261fb9aeb911dfef228561ce7cc3f7a780cda85a2634d"
+    },
+    {
+      "bytes": 1939,
+      "classification": "JAVASPEC",
+      "gitBlob": "62334f518f83fab1ee9b768676d985d8af3c5ddf",
+      "path": "namespace-catalog-domain/src/test/java/spec/works/magrathea/git/namespace/catalog/domain/GroupSpec.java",
+      "sha256": "d83d237f158d8c8403ee588612c0a00fed8222c64efb58be6ac0e5ae171d107d"
+    },
+    {
+      "bytes": 493,
+      "classification": "JAVASPEC",
+      "gitBlob": "e041326e90865712dc14613996017b10c83bf9db",
+      "path": "namespace-catalog-domain/src/test/java/spec/works/magrathea/git/namespace/catalog/domain/NamespacePathSpec.java",
+      "sha256": "4859d290c81f3ce2ff236a7c4d643ad5f4e4b2985ffee2c8c9091bf127b9b666"
+    },
+    {
+      "bytes": 641,
+      "classification": "JAVASPEC",
+      "gitBlob": "5a96c6a7a8b8d45feeb749bbf50bffad7227e376",
+      "path": "namespace-catalog-domain/src/test/java/spec/works/magrathea/git/namespace/catalog/domain/RepositoryIdSpec.java",
+      "sha256": "5ba75dc14302a7f7571911066ad4345c5d66bc2a93246934a0fe8e7047237f7a"
+    },
+    {
+      "bytes": 566,
+      "classification": "JAVASPEC",
+      "gitBlob": "3fd4e5c0f727540f43cb0ba049450ee8686fbb98",
+      "path": "namespace-catalog-domain/src/test/java/spec/works/magrathea/git/namespace/catalog/domain/RepositoryKindSpec.java",
+      "sha256": "75776b8fae6895f9e267ec240899a853c66127092d8a8ad88685d5250848e137"
+    },
+    {
+      "bytes": 928,
+      "classification": "JAVASPEC",
+      "gitBlob": "ab3090e374527d98ffb172e42de2a8eccb30d3d4",
+      "path": "namespace-catalog-domain/src/test/java/spec/works/magrathea/git/namespace/catalog/domain/RepositoryNameSpec.java",
+      "sha256": "55871acd2ed1d8b0ee0580f28f79ca16be7ee4f9d31600b12c9cf02210ad98bf"
+    },
+    {
+      "bytes": 630,
+      "classification": "JAVASPEC",
+      "gitBlob": "31a505ca00a1b5ba7d8fd3560ff8bd023a63247b",
+      "path": "namespace-catalog-domain/src/test/java/spec/works/magrathea/git/namespace/catalog/domain/RepositoryReadinessMismatchSpec.java",
+      "sha256": "4d3cbce9ac1e20bc266b2b520479aeb9716d9f8f77dee692215353ac2b746b1e"
+    },
+    {
+      "bytes": 2568,
+      "classification": "JAVASPEC",
+      "gitBlob": "54ad578c2c01e03c067ddcd9050ac8b649c42a76",
+      "path": "namespace-catalog-domain/src/test/java/spec/works/magrathea/git/namespace/catalog/domain/RepositoryReadinessVerificationSpec.java",
+      "sha256": "fddacfa2fb651dbfe436ef3e9268815a130f30de48264f9abb1be9a4d3214030"
+    },
+    {
+      "bytes": 9700,
+      "classification": "JAVASPEC",
+      "gitBlob": "792d98f7b244e18c9406fa93a857c2dc558fa3f2",
+      "path": "namespace-catalog-domain/src/test/java/spec/works/magrathea/git/namespace/catalog/domain/RepositorySpec.java",
+      "sha256": "1bb1ae031fc47b72b700d1dfecba3559ea431f10c8eec623995532a13b6d0213"
+    },
+    {
+      "bytes": 570,
+      "classification": "JAVASPEC",
+      "gitBlob": "3f8b0c4406b3107b34dc193d926d24f0715fed80",
+      "path": "namespace-catalog-domain/src/test/java/spec/works/magrathea/git/namespace/catalog/domain/RepositoryStateSpec.java",
+      "sha256": "f3fac4569aa6d8cb5d2f7e4b9eecc8fd6f6fbcda71c0927883d0103734f3d3ce"
+    },
+    {
+      "bytes": 6124,
+      "classification": "PRODUCTION",
+      "gitBlob": "cedafd1fe9fad643571eb7600831749a945e5716",
+      "path": "namespace-catalog-reactive-application/src/main/java/works/magrathea/git/namespace/catalog/application/OnlineVanillaRepositoryCompletionUseCase.java",
+      "sha256": "d403c71940fff9bd303f4e70d642a8c946cc1676e3f02f5d25fbc6ea93a63284"
+    },
+    {
+      "bytes": 3503,
+      "classification": "PRODUCTION",
+      "gitBlob": "7fd94fdf3e2e6f4da953efa814b7be583fdc65fe",
+      "path": "namespace-catalog-reactive-application/src/main/java/works/magrathea/git/namespace/catalog/application/VanillaRepositoryStartupReconciler.java",
+      "sha256": "5ce42ac9d3ecd0d3004e428bc73069e824b340a67a2d5ba1fb00bea8094fcce5"
+    },
+    {
+      "bytes": 6640,
+      "classification": "PRODUCTION",
+      "gitBlob": "73113b6416ff347679b732b4a8f01aa9e0c1a0a2",
+      "path": "namespace-catalog-reactive-infrastructure/src/main/java/works/magrathea/git/namespace/catalog/infrastructure/SqliteCurrentGroupPermissionAccess.java",
+      "sha256": "7f63baa673ac783e9fc01c865e60680f2c25197509d501985342a2cb259e8ed9"
+    },
+    {
+      "bytes": 92709,
+      "classification": "PRODUCTION",
+      "gitBlob": "473a495b093d6786648410b09a32126ef9a9fe04",
+      "path": "namespace-catalog-reactive-infrastructure/src/main/java/works/magrathea/git/namespace/catalog/infrastructure/SqliteNamespaceCatalogAdapter.java",
+      "sha256": "2d9333ea4cd8e5b4f884d1ad1c3307de342e79789b9795c0004d399574c53472"
+    },
+    {
+      "bytes": 22235,
+      "classification": "PRODUCTION",
+      "gitBlob": "08965d8c07917e7123dd368c9215b925b1259632",
+      "path": "namespace-catalog-reactive-infrastructure/src/main/java/works/magrathea/git/namespace/catalog/infrastructure/SqliteOnlineVanillaRepositoryCompletionTransaction.java",
+      "sha256": "307754b3e26f5df06329fadc8aa19a4c21fe272cea8f916189e05559db3075ce"
+    },
+    {
+      "bytes": 4155,
+      "classification": "PRODUCTION",
+      "gitBlob": "b700d594448a26edffdc69b09fb9a48d81e5ec4e",
+      "path": "namespace-catalog-reactive-infrastructure/src/main/java/works/magrathea/git/namespace/catalog/infrastructure/SqlitePendingOnlineVanillaRepositoryReconciliationAdapter.java",
+      "sha256": "2f5baa1818bb43ba308ce1e5710bace8c8fbe196644ef0379f688ee6b26b6f36"
+    },
+    {
+      "bytes": 9257,
+      "classification": "MAVEN_CONFIGURATION",
+      "gitBlob": "9ca79adf4dbc85cb0d10a10cf98d1d20cd0cb916",
+      "path": "pom.xml",
+      "sha256": "6bd16f797bb767aea0a1679b337b91dcada2ff355e97e398ece53bc7ea7a3206"
+    },
+    {
+      "bytes": 3898,
+      "classification": "JAVASPEC",
+      "gitBlob": "78773522d334cc128ecc8e23cbf28c6f729481d9",
+      "path": "repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationEvidenceSpec.java",
+      "sha256": "66ae1ebc201878969f14b6e29d0c2945798497ce8830897eacc4aa336ff9dcd7"
+    },
+    {
+      "bytes": 3825,
+      "classification": "JAVASPEC",
+      "gitBlob": "0b02793844d10b8b00b9d9c2faffe2d2f8f182e5",
+      "path": "repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationHashSpec.java",
+      "sha256": "dd46972c83e3d04da5cd902bfc87d97d531cd7dfb289e0382280ea690cf37f78"
+    },
+    {
+      "bytes": 2175,
+      "classification": "JAVASPEC",
+      "gitBlob": "69ca4f85c62a8f94fb95631d21170cc0e12fef17",
+      "path": "repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationIdentifierSpec.java",
+      "sha256": "4e38d7b2f6323823fa5e834c6dc81c0452356047da0a8e75eeb4bbdd91305b15"
+    },
+    {
+      "bytes": 1477,
+      "classification": "JAVASPEC",
+      "gitBlob": "943680fa0db53a067816df0216752ce1a803dc20",
+      "path": "repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationOrdinalSpec.java",
+      "sha256": "c3ce41df8810c9d65aed1b7e7546b1809ee83842133798890f9990fca3a69563"
+    },
+    {
+      "bytes": 3792,
+      "classification": "JAVASPEC",
+      "gitBlob": "84848cd4a1d79189740902bf6090f4c3f4b09a6b",
+      "path": "repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationTextSpec.java",
+      "sha256": "22d1481dc1662faf650c9e19d2b223af17bc1661e47efa8b41631f405cc40b99"
+    },
+    {
+      "bytes": 9090,
+      "classification": "JAVASPEC",
+      "gitBlob": "f2e01752716fe3dea258e72e2d42702d95834ade",
+      "path": "repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationValueSpec.java",
+      "sha256": "a7eaa8d46c08dc4deb833fecce0e4f47abb616e8f9460e24a48aebf73bd00587"
+    },
+    {
+      "bytes": 1176,
+      "classification": "JAVASPEC",
+      "gitBlob": "a50d1161863c3579ae1e70d3fa6cda0afd4c05f1",
+      "path": "repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationViewSpec.java",
+      "sha256": "a25f2aaf68fddf43c9683ba26cbc34a025c6682a328f979b70aa20179d94057b"
+    },
+    {
+      "bytes": 263159,
+      "classification": "JAVASPEC",
+      "gitBlob": "3dfdc7d4a5f96c3006beaf3a7d54d4da262979a2",
+      "path": "repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java",
+      "sha256": "aa792aa7c1761c7683e361d43eabd4d54926947f07dbde8e53e2673d5a999e6e"
+    },
+    {
+      "bytes": 11464,
+      "classification": "JAVASPEC",
+      "gitBlob": "769b442109196ef25ae63fa50d11138a170b8337",
+      "path": "repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/GovernanceLimitSetSpec.java",
+      "sha256": "42c30435f372f289beaccf966debb2c6fa35b22667d3e8bacfc51937feeffc75"
+    },
+    {
+      "bytes": 11072,
+      "classification": "JAVASPEC",
+      "gitBlob": "3a1e32f2dd22eae9506fc688926dff6ad0bdc893",
+      "path": "repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/NextSchemaCapabilityCompletenessSpec.java",
+      "sha256": "30ca34177015117e7a53cf7781b068110afefd96ae6e125a4da85e6d8595941f"
+    },
+    {
+      "bytes": 2376,
+      "classification": "JAVASPEC",
+      "gitBlob": "cd00307e6c37373e71c810f4943c9258a5e5d6d4",
+      "path": "repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/ProfileFamilyContinuitySpec.java",
+      "sha256": "c1d607dacd4e328e9eb66536f845cf1a654202cf56ed865c6ef16bd027bb1291"
+    },
+    {
+      "bytes": 595,
+      "classification": "JAVASPEC",
+      "gitBlob": "132639578489f9da7a08db73022478409af37086",
+      "path": "repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/ProfileSelectionSpec.java",
+      "sha256": "de35792d03486045da14dd3a1ac3ba3e7124bb88f2af8ae9b26bf64730ad99d0"
+    },
+    {
+      "bytes": 957,
+      "classification": "JAVASPEC",
+      "gitBlob": "73bcedac37cc6d729c73fd56f8812d350220e031",
+      "path": "repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/SemanticPolicyHashSpec.java",
+      "sha256": "bce6985a63852a4f00f788160266925f092edcb057f0c448596df12be37e20bf"
+    },
+    {
+      "bytes": 1606,
+      "classification": "JAVASPEC",
+      "gitBlob": "27556a104ce30b915bfcc157119029eb5edd6ed4",
+      "path": "repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/parity/DiffSpec.java",
+      "sha256": "518f8692e29b652e94fa0a6aa12a6c847859c80014655020f196cd92cfe9dfd2"
+    },
+    {
+      "bytes": 968,
+      "classification": "JAVASPEC",
+      "gitBlob": "8cf6fcfe9c0c73a14472c2b03b7891dc13d35dca",
+      "path": "repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/parity/EvidenceSpec.java",
+      "sha256": "b2281ee168855acee35da446ca174201042962a3a2350443278108882cd7d9d8"
+    },
+    {
+      "bytes": 1906,
+      "classification": "JAVASPEC",
+      "gitBlob": "dcc37b0c5a69f18628c9afadfb337d3bc8d555ee",
+      "path": "repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/parity/PublicPrimitiveSpec.java",
+      "sha256": "24eddcc6bfd908798ec60a9bcb0f0a8482244a74487b9c8e7dbfa9fcc66ef6b4"
+    },
+    {
+      "bytes": 1653,
+      "classification": "JAVASPEC",
+      "gitBlob": "549b820a3570839410cb225a5022bf0d45ef82d8",
+      "path": "repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/parity/ReasonSpec.java",
+      "sha256": "e67c9ac810ce8bf8b85d2adaf4486ef9c4f61b610c6655df18a2f9efd6ba8f72"
+    },
+    {
+      "bytes": 365,
+      "classification": "JAVASPEC",
+      "gitBlob": "3c593a5c4c8ab2c4f3e5dcb58b8b8781e5890777",
+      "path": "repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/parity/SemanticEquivalenceVerifierSpec.java",
+      "sha256": "ff8912e0604b101fc3053c21a7eedab21de8e2ad8838573f6e8a1715d44ebb48"
+    },
+    {
+      "bytes": 1672,
+      "classification": "JAVASPEC",
+      "gitBlob": "92a1496b5148052cd9bfdb06ad8f12131c2f2f4f",
+      "path": "repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/parity/SemanticParityResultSpec.java",
+      "sha256": "36ec7df53414688db9082cf5231fa21560b99b0def2d9f3f8385397321985c0e"
+    },
+    {
+      "bytes": 3155,
+      "classification": "JAVASPEC",
+      "gitBlob": "fee30624ba98f3c2f3a378d6400ff06a9984a320",
+      "path": "repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/parity/SemanticResultSpec.java",
+      "sha256": "12840b6f18bdc19af5568b8d9ca4dce474e7c682b51841ef4be8e4f2602d3659"
+    },
+    {
+      "bytes": 2349,
+      "classification": "JAVASPEC",
+      "gitBlob": "1613b41513c7a21b9530af743e534599bb52230c",
+      "path": "repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/parity/TransactionEffectSpec.java",
+      "sha256": "6c0401b5e0982fb8bb227281bc3a2bdb66a9d3a526cb527a65124445bcec0216"
+    },
+    {
+      "bytes": 1755,
+      "classification": "JAVASPEC",
+      "gitBlob": "b5b8c91ff4c9b8a1715ec487cfc521302aed107b",
+      "path": "repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/parity/TransactionGroupSpec.java",
+      "sha256": "4e0f608178d08e0984e55b7b75cf7af97685a2d03feecc3629ac51c9c266d1ae"
+    },
+    {
+      "bytes": 13441,
+      "classification": "JAVASPEC",
+      "gitBlob": "c0dd3e85e3ac56738f415fa2c6ac20ea10ce20aa",
+      "path": "repository-governance-reactive-application/src/test/java/spec/works/magrathea/git/governance/application/CompiledPolicyPersistenceFieldsSpec.java",
+      "sha256": "b3f13e4ffedb67104c8024c70df564489aa7209ec64bd250bbb4f2e2c202d2fc"
+    },
+    {
+      "bytes": 6869,
+      "classification": "JAVASPEC",
+      "gitBlob": "a9fd5faff2bc66719a3d9937cb9f0f06ab152f60",
+      "path": "repository-governance-reactive-infrastructure/src/test/java/spec/works/magrathea/git/governance/infrastructure/StrictPolicyYamlValidatorSpec.java",
+      "sha256": "9dbdfcce70c544b32ac8c30682040aba892c61758da8cbcf17914e129a9ec7ef"
+    },
+    {
+      "bytes": 167865,
+      "classification": "GHERKIN_AUTHORITY",
+      "gitBlob": "a3c3bbf0888bd390df513779f013f273b2595a32",
+      "path": "src/test/resources/features/repository-creation-and-browsing.feature",
+      "sha256": "a7d197834171ffaf947da85315ceceeb68cc9e77ec35a58baa24a5a8c0128bd7"
+    }
+  ],
+  "sourceInventoryCount": 69,
+  "technicalV3": {
+    "immutable": true,
+    "manifestPath": "docs/reports/req-repo-015-creator-push-principal-mismatch-v3/manifest.json",
+    "manifestSha256": "a44fec539b58fbf6dcc38d0befb1d232cef4013c9c674e952430578625e20c93",
+    "observedOutputByteIdenticalToCommittedReceipt": true,
+    "observedPreCoverageValidatorOutputSha256": "f84220861394f187f365136d41930fd3d7b4a6563ea63f27f21156d7a59cf962",
+    "validationReceiptPath": "docs/reports/req-repo-015-creator-push-principal-mismatch-v3/manifest-validation.json",
+    "validationReceiptSha256": "f84220861394f187f365136d41930fd3d7b4a6563ea63f27f21156d7a59cf962",
+    "validatorPath": "docs/reports/req-repo-015-creator-push-principal-mismatch-v3/validate-manifest.py",
+    "validatorSha256": "71abe9fa6a67874915816cbc9bd2cd4dcf9c0107af332e6603ad760f2af46e6a",
+    "verificationStatusBeforeCoverage": "AUTHORITATIVE_TECHNICAL_EVIDENCE_PASS_COVERAGE_PENDING"
+  }
+}

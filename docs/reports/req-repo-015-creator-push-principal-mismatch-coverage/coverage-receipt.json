@@ -1,0 +1,555 @@
+{
+  "aggregateReport": {
+    "counters": {
+      "branch": {
+        "covered": 1713,
+        "missed": 7625,
+        "percent": 18.34,
+        "total": 9338
+      },
+      "class": {
+        "covered": 342,
+        "missed": 563,
+        "percent": 37.79,
+        "total": 905
+      },
+      "complexity": {
+        "covered": 1678,
+        "missed": 7622,
+        "percent": 18.04,
+        "total": 9300
+      },
+      "instruction": {
+        "covered": 30809,
+        "missed": 90845,
+        "percent": 25.33,
+        "total": 121654
+      },
+      "line": {
+        "covered": 6545,
+        "missed": 19018,
+        "percent": 25.6,
+        "total": 25563
+      },
+      "method": {
+        "covered": 1200,
+        "missed": 3404,
+        "percent": 26.06,
+        "total": 4604
+      }
+    },
+    "crossModuleCorrelation": {
+      "analyzedProductionBundles": 24,
+      "attributionLimit": "Merged JaCoCo probes cannot identify which selected scenario or specification alone executed a production instruction.",
+      "cucumberReportDataCorrelated": true,
+      "dependentModulesObservedWithoutModuleLocalExec": [
+        "namespace-catalog-reactive-application",
+        "namespace-catalog-reactive-infrastructure",
+        "git-repository-reactive-infrastructure",
+        "bootstrap-application"
+      ],
+      "javaspecReportDataCorrelated": true,
+      "loadedExecutionDataFiles": 7,
+      "result": "PASS",
+      "statement": "The successful clean invocation emitted all 41 javaspec and nine Cucumber Surefire XML reports, produced seven JaCoCo exec files, loaded those exact files, and analyzed 24 dependent production bundles in one aggregate report."
+    },
+    "csv": {
+      "bytes": 169584,
+      "durable": false,
+      "lfLines": 906,
+      "observationOnly": true,
+      "path": "coverage-report/target/site/jacoco-aggregate/jacoco.csv",
+      "sha256": "7f36c84cdb948465f26b5e42a5a3327a5af640f3efdd2a75c2960a72e4684b67"
+    },
+    "executionDataFilesLoaded": 7,
+    "productionBundles": 24,
+    "tool": "JaCoCo 0.8.13",
+    "xml": {
+      "bytes": 3496854,
+      "durable": false,
+      "lfLines": 0,
+      "observationOnly": true,
+      "path": "coverage-report/target/site/jacoco-aggregate/jacoco.xml",
+      "sha256": "23729317c1bb05eb8c1789680efe050532e60a85495844162416ac8acb3103b6"
+    }
+  },
+  "attempts": [
+    {
+      "aggregateReportGenerated": true,
+      "cleanGoalExecutions": 26,
+      "cleanInvocation": true,
+      "endUtc": "2026-09-01T16:48:14Z",
+      "mavenExit": 0,
+      "onlyAttempt": true,
+      "ordinal": 1,
+      "preInvocationGitClean": true,
+      "rawCapture": {
+        "bytes": 415330,
+        "durable": false,
+        "lfLines": 2110,
+        "observationOnly": true,
+        "sha256": "99f3f96cb2495ebb4eeb21b131ed906e4171abe271f3c45442c44e44c9739dc0"
+      },
+      "reactor": {
+        "failure": 0,
+        "skipped": 0,
+        "success": 27,
+        "total": 27
+      },
+      "result": "BUILD_SUCCESS",
+      "retryCount": 0,
+      "sanitizedLog": {
+        "bytes": 401666,
+        "completeLineOrderPreserved": true,
+        "lfLines": 2110,
+        "path": "00-clean-dual-bdd-aggregate-coverage-attempt-1-passed.log",
+        "sha256": "c496ce39b72acd8249f48fa23239f72e9dbcfb61dfc8465ad3f937bb196b2b4e"
+      },
+      "startUtc": "2026-09-01T16:46:14Z",
+      "totalTime": "01:59 min"
+    }
+  ],
+  "authorityBoundary": {
+    "baselineSha256": "a7406c3279f36a1924e4a1b9e95d7da31f182cd2f1c59c989252f9ae8c520ea2",
+    "configurationModified": false,
+    "declaredRequirementStatus": "not-implemented",
+    "featureSha256": "a7d197834171ffaf947da85315ceceeb68cc9e77ec35a58baa24a5a8c0128bd7",
+    "gherkinModified": false,
+    "pomModified": false,
+    "productionModified": false,
+    "scenarioBlockSha256": "98e50255f40793a2e29b20f9d33016f47b0416bea8819053e31bf69361d18a7e",
+    "schemaModified": false,
+    "sourceCommit": "c22584a87c52b445d77a674025adb4d4dd61d522",
+    "sourceTree": "2cd7fd92b0f2ae86af4f53f707d3f627dcda1e39",
+    "statusPromotionPerformed": false,
+    "technicalManifestSha256": "a44fec539b58fbf6dcc38d0befb1d232cef4013c9c674e952430578625e20c93",
+    "technicalV3Modified": false,
+    "technicalValidationSha256": "f84220861394f187f365136d41930fd3d7b4a6563ea63f27f21156d7a59cf962"
+  },
+  "classification": "ALREADY_IMPLEMENTED_VALIDATION_ONLY",
+  "coverageCommand": "./mvnw -B -ntp clean verify -Pcoverage -Dtest=CanonicalExplanationEvidenceSpec,CanonicalExplanationHashSpec,CanonicalExplanationIdentifierSpec,CanonicalExplanationOrdinalSpec,CanonicalExplanationTextSpec,CanonicalExplanationValueSpec,CanonicalExplanationViewSpec,CompiledPolicyPersistenceFieldsSpec,CompiledPolicySpec,DiffSpec,DirectRemoteIpAddressSpec,EvidenceSpec,ExternalSubjectKeySpec,GovernanceLimitSetSpec,GroupSpec,LocalLoginAttemptKeySpec,LocalLoginRollingLimiterSpec,NamespacePathSpec,NextSchemaCapabilityCompletenessSpec,ProfileFamilyContinuitySpec,ProfileSelectionSpec,PublicPrimitiveSpec,PullRequestCommentSpec,PullRequestIdSpec,PullRequestSpec,PullRequestStatusSpec,ReasonSpec,RepositoryIdSpec,RepositoryKindSpec,RepositoryNameSpec,RepositoryReadinessMismatchSpec,RepositoryReadinessVerificationSpec,RepositorySpec,RepositoryStateSpec,SemanticEquivalenceVerifierSpec,SemanticParityResultSpec,SemanticPolicyHashSpec,SemanticResultSpec,StrictPolicyYamlValidatorSpec,TransactionEffectSpec,TransactionGroupSpec,ReqRepo005AcceptanceTest,ReqRepo010AcceptanceTest,ReqRepo012AcceptanceTest,ReqRepo013AcceptanceTest,ReqRepo014AcceptanceTest,ReqRepo015AcceptanceTest,ReqSqlite010AcceptanceTest,ReqSqlite011AcceptanceTest,ReqSqlite013AcceptanceTest -Dsurefire.failIfNoSpecifiedTests=false -Dstyle.color=never",
+  "datasetRecordingRequested": false,
+  "datasetWriterStatus": "NOT_APPLICABLE_COVERAGE",
+  "focusCoverage": {
+    "authorizationAcl": {
+      "branch": {
+        "covered": 1,
+        "missed": 1,
+        "percent": 50.0,
+        "total": 2
+      },
+      "class": {
+        "covered": 1,
+        "missed": 0,
+        "percent": 100.0,
+        "total": 1
+      },
+      "complexity": {
+        "covered": 5,
+        "missed": 1,
+        "percent": 83.33,
+        "total": 6
+      },
+      "instruction": {
+        "covered": 43,
+        "missed": 3,
+        "percent": 93.48,
+        "total": 46
+      },
+      "line": {
+        "covered": 10,
+        "missed": 1,
+        "percent": 90.91,
+        "total": 11
+      },
+      "method": {
+        "covered": 5,
+        "missed": 0,
+        "percent": 100.0,
+        "total": 5
+      }
+    },
+    "completionTransaction": {
+      "branch": {
+        "covered": 49,
+        "missed": 39,
+        "percent": 55.68,
+        "total": 88
+      },
+      "class": {
+        "covered": 1,
+        "missed": 0,
+        "percent": 100.0,
+        "total": 1
+      },
+      "complexity": {
+        "covered": 31,
+        "missed": 38,
+        "percent": 44.93,
+        "total": 69
+      },
+      "instruction": {
+        "covered": 741,
+        "missed": 98,
+        "percent": 88.32,
+        "total": 839
+      },
+      "line": {
+        "covered": 197,
+        "missed": 33,
+        "percent": 85.65,
+        "total": 230
+      },
+      "method": {
+        "covered": 24,
+        "missed": 1,
+        "percent": 96.0,
+        "total": 25
+      }
+    },
+    "completionUseCase": {
+      "branch": {
+        "covered": 2,
+        "missed": 0,
+        "percent": 100.0,
+        "total": 2
+      },
+      "class": {
+        "covered": 1,
+        "missed": 0,
+        "percent": 100.0,
+        "total": 1
+      },
+      "complexity": {
+        "covered": 13,
+        "missed": 0,
+        "percent": 100.0,
+        "total": 13
+      },
+      "instruction": {
+        "covered": 153,
+        "missed": 0,
+        "percent": 100.0,
+        "total": 153
+      },
+      "line": {
+        "covered": 29,
+        "missed": 0,
+        "percent": 100.0,
+        "total": 29
+      },
+      "method": {
+        "covered": 12,
+        "missed": 0,
+        "percent": 100.0,
+        "total": 12
+      }
+    },
+    "reconciler": {
+      "branch": {
+        "covered": 0,
+        "missed": 6,
+        "percent": 0.0,
+        "total": 6
+      },
+      "class": {
+        "covered": 1,
+        "missed": 0,
+        "percent": 100.0,
+        "total": 1
+      },
+      "complexity": {
+        "covered": 3,
+        "missed": 6,
+        "percent": 33.33,
+        "total": 9
+      },
+      "instruction": {
+        "covered": 35,
+        "missed": 46,
+        "percent": 43.21,
+        "total": 81
+      },
+      "line": {
+        "covered": 7,
+        "missed": 12,
+        "percent": 36.84,
+        "total": 19
+      },
+      "method": {
+        "covered": 3,
+        "missed": 3,
+        "percent": 50.0,
+        "total": 6
+      }
+    },
+    "requireExactCreatorGrants": {
+      "branch": {
+        "covered": 4,
+        "missed": 0,
+        "percent": 100.0,
+        "total": 4
+      },
+      "complexity": {
+        "covered": 3,
+        "missed": 0,
+        "percent": 100.0,
+        "total": 3
+      },
+      "instruction": {
+        "covered": 70,
+        "missed": 0,
+        "percent": 100.0,
+        "total": 70
+      },
+      "line": {
+        "covered": 17,
+        "missed": 0,
+        "percent": 100.0,
+        "total": 17
+      },
+      "method": {
+        "covered": 1,
+        "missed": 0,
+        "percent": 100.0,
+        "total": 1
+      }
+    },
+    "schedulerLifecycle": {
+      "branch": {
+        "covered": 23,
+        "missed": 17,
+        "percent": 57.5,
+        "total": 40
+      },
+      "class": {
+        "covered": 1,
+        "missed": 0,
+        "percent": 100.0,
+        "total": 1
+      },
+      "complexity": {
+        "covered": 21,
+        "missed": 20,
+        "percent": 51.22,
+        "total": 41
+      },
+      "instruction": {
+        "covered": 272,
+        "missed": 69,
+        "percent": 79.77,
+        "total": 341
+      },
+      "line": {
+        "covered": 77,
+        "missed": 16,
+        "percent": 82.8,
+        "total": 93
+      },
+      "method": {
+        "covered": 15,
+        "missed": 4,
+        "percent": 78.95,
+        "total": 19
+      }
+    },
+    "sqliteDiscovery": {
+      "branch": {
+        "covered": 9,
+        "missed": 7,
+        "percent": 56.25,
+        "total": 16
+      },
+      "class": {
+        "covered": 1,
+        "missed": 0,
+        "percent": 100.0,
+        "total": 1
+      },
+      "complexity": {
+        "covered": 7,
+        "missed": 7,
+        "percent": 50.0,
+        "total": 14
+      },
+      "instruction": {
+        "covered": 103,
+        "missed": 25,
+        "percent": 80.47,
+        "total": 128
+      },
+      "line": {
+        "covered": 26,
+        "missed": 9,
+        "percent": 74.29,
+        "total": 35
+      },
+      "method": {
+        "covered": 6,
+        "missed": 0,
+        "percent": 100.0,
+        "total": 6
+      }
+    }
+  },
+  "honestGaps": [
+    "requireExactCreatorGrants is fully covered in the merged selection, but JaCoCo cannot attribute its match and mismatch probes exclusively to REQ-REPO-015.",
+    "SqliteOnlineVanillaRepositoryCompletionTransaction remains partial overall: 741/839 instructions, 49/88 branches, 197/230 lines, and 24/25 methods.",
+    "INTENT absence/duplication/corruption, alternative recovery/reservation mismatches, storage-verification variants, conditional-write conflicts, JDBC failure/close suppression, non-canonical UUIDs, and rollback-failure suppression remain defensive gaps.",
+    "The tasked canonical matrix omits REQ-REPO-011; reconcileBatch and reconcileBatchToTerminal are therefore uncovered even though reconcileOnce is covered.",
+    "Lifecycle admission, invalid bounds/durations, batch/COMPLETED mode, duplicate-close variants, ACL blank-principal defense, and SQLite non-singular/invalid-query defenses remain partial.",
+    "Surefire's aggregate discovery summary and the naive sum of nine XML discovery roots disagree; both are preserved, while Cucumber's own 9/423 summaries are used as semantic totals.",
+    "Aggregate percentages are bounded-selection observations with no configured or invented threshold and do not establish project-wide completion."
+  ],
+  "modifiedProductionMethodCoverage": {
+    "interpretation": "This is a vacuous no-change boundary, not a claim that every production method is covered.",
+    "modifiedProductionMethodCount": 0,
+    "modifiedProductionMethods": [],
+    "zeroCoveredModifiedProductionMethodCount": 0
+  },
+  "requirementId": "REQ-REPO-015",
+  "result": "PASS_WITH_GAPS",
+  "resultBoundary": "The only clean selected-suite coverage invocation passed completely and generated a cross-module aggregate report. Uncovered defensive branches and explicit runtime/interface exclusions prevent an unqualified completeness claim.",
+  "runtimeBoundary": "Maven, Surefire, Cucumber, javaspec, and JaCoCo ran on Oracle GraalVM Java 25.0.3 while maven.compiler.release remained 21 and the observed production class major version was 65 (Java 21).",
+  "schemaVersion": 1,
+  "scopeExclusions": [
+    "No public HTTP, browser, SSH, or other public-interface behavior is covered or claimed by this bundle.",
+    "No end-to-end, packaged-runtime, container, deployed, production, release, or operational-readiness coverage is claimed.",
+    "No stress, repeatability, causal-independence, race-exclusion, or flake-exclusion result is claimed from one passing invocation.",
+    "No crash/restart, corruption, SQLite unavailability/contention, rollback failure, Git storage failure, authorization fallback, or broader grant-matrix completeness is inferred.",
+    "No feature-status promotion, ARC42/C4 reconciliation, final requirements-quality approval, or project-completion claim is made."
+  ],
+  "singleAttemptPolicy": {
+    "authorizedAttempts": 1,
+    "performedAttempts": 1,
+    "result": "PASS",
+    "retriesPerformed": 0
+  },
+  "successfulTestEvidence": {
+    "cucumber": {
+      "errors": 0,
+      "failures": 0,
+      "passingExecutionsIncludingTaggedAfterHooks": 423,
+      "runners": [
+        {
+          "passingExecutionsIncludingTaggedAfterHook": 24,
+          "requirement": "REQ-REPO-005",
+          "runner": "ReqRepo005AcceptanceTest",
+          "scenarios": 1,
+          "sourceSteps": 23
+        },
+        {
+          "passingExecutionsIncludingTaggedAfterHook": 56,
+          "requirement": "REQ-REPO-010",
+          "runner": "ReqRepo010AcceptanceTest",
+          "scenarios": 1,
+          "sourceSteps": 55
+        },
+        {
+          "passingExecutionsIncludingTaggedAfterHook": 50,
+          "requirement": "REQ-REPO-012",
+          "runner": "ReqRepo012AcceptanceTest",
+          "scenarios": 1,
+          "sourceSteps": 49
+        },
+        {
+          "passingExecutionsIncludingTaggedAfterHook": 60,
+          "requirement": "REQ-REPO-013",
+          "runner": "ReqRepo013AcceptanceTest",
+          "scenarios": 1,
+          "sourceSteps": 59
+        },
+        {
+          "passingExecutionsIncludingTaggedAfterHook": 65,
+          "requirement": "REQ-REPO-014",
+          "runner": "ReqRepo014AcceptanceTest",
+          "scenarios": 1,
+          "sourceSteps": 64
+        },
+        {
+          "passingExecutionsIncludingTaggedAfterHook": 65,
+          "requirement": "REQ-REPO-015",
+          "runner": "ReqRepo015AcceptanceTest",
+          "scenarios": 1,
+          "sourceSteps": 64
+        },
+        {
+          "passingExecutionsIncludingTaggedAfterHook": 16,
+          "requirement": "REQ-SQLITE-010",
+          "runner": "ReqSqlite010AcceptanceTest",
+          "scenarios": 1,
+          "sourceSteps": 15
+        },
+        {
+          "passingExecutionsIncludingTaggedAfterHook": 26,
+          "requirement": "REQ-SQLITE-011",
+          "runner": "ReqSqlite011AcceptanceTest",
+          "scenarios": 1,
+          "sourceSteps": 25
+        },
+        {
+          "passingExecutionsIncludingTaggedAfterHook": 61,
+          "requirement": "REQ-SQLITE-013",
+          "runner": "ReqSqlite013AcceptanceTest",
+          "scenarios": 1,
+          "sourceSteps": 60
+        }
+      ],
+      "scenarios": 9,
+      "sourceSteps": 414
+    },
+    "javaspec": {
+      "errors": 0,
+      "examples": 179,
+      "failures": 0,
+      "moduleBreakdown": [
+        {
+          "examples": 27,
+          "module": "code-review-domain",
+          "specificationClasses": 4
+        },
+        {
+          "examples": 6,
+          "module": "identity-access-domain",
+          "specificationClasses": 4
+        },
+        {
+          "examples": 23,
+          "module": "namespace-catalog-domain",
+          "specificationClasses": 9
+        },
+        {
+          "examples": 113,
+          "module": "repository-governance-domain",
+          "specificationClasses": 22
+        },
+        {
+          "examples": 7,
+          "module": "repository-governance-reactive-application",
+          "specificationClasses": 1
+        },
+        {
+          "examples": 3,
+          "module": "repository-governance-reactive-infrastructure",
+          "specificationClasses": 1
+        }
+      ],
+      "specificationClasses": 41
+    }
+  },
+  "toolchainDisclosure": {
+    "classMajorVersionMeaning": "65 is Java 21 bytecode; execution occurred on Java 25.",
+    "cucumber": "7.34.4",
+    "jacoco": "0.8.13",
+    "javaRuntimeVersion": "25.0.3+9-LTS-jvmci-b01",
+    "javaVendorVersion": "Oracle GraalVM 25.0.3+9.1",
+    "javaVersion": "25.0.3",
+    "javaspec": "1.0.0-RC4",
+    "mavenCompilerRelease": 21,
+    "mavenWrapper": "3.9.11",
+    "mavenWrapperScript": "3.3.4",
+    "observedProductionClassMajorVersion": 65,
+    "runtimeJavaSpecification": 25,
+    "surefire": "3.5.4"
+  }
+}

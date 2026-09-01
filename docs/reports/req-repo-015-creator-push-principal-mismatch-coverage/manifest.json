@@ -1,0 +1,115 @@
+{
+  "algorithms": {
+    "bytes": "exact file length",
+    "digest": "SHA-256",
+    "lines": "count of LF bytes"
+  },
+  "classification": "ALREADY_IMPLEMENTED_VALIDATION_ONLY",
+  "coverageAttempts": [
+    {
+      "aggregateReportGenerated": true,
+      "mavenExit": 0,
+      "ordinal": 1,
+      "result": "BUILD_SUCCESS"
+    }
+  ],
+  "datasetRecordingRequested": false,
+  "datasetWriterStatus": "NOT_APPLICABLE_COVERAGE",
+  "entries": [
+    {
+      "bytes": 401666,
+      "lfLines": 2110,
+      "path": "00-clean-dual-bdd-aggregate-coverage-attempt-1-passed.log",
+      "sha256": "c496ce39b72acd8249f48fa23239f72e9dbcfb61dfc8465ad3f937bb196b2b4e"
+    },
+    {
+      "bytes": 3593,
+      "lfLines": 53,
+      "path": "chronology.json",
+      "sha256": "80a7944f1296ab01d9b9411277c668653252bc5c26b3f312bb449aa81b080677"
+    },
+    {
+      "bytes": 219916,
+      "lfLines": 8083,
+      "path": "class-method-coverage.json",
+      "sha256": "5f3d72421fd96114c48d6a92bc27ea048b0b291707560779c7017d00cbc49741"
+    },
+    {
+      "bytes": 17587,
+      "lfLines": 555,
+      "path": "coverage-receipt.json",
+      "sha256": "ad0d7ff723d71b54f1d563807899989c8b25db3303c4153588c22730852ad593"
+    },
+    {
+      "bytes": 11956,
+      "lfLines": 138,
+      "path": "coverage-summary.md",
+      "sha256": "ade278d1f00cf13430795dc5ff7f3b8679d8e08708dc180b88fe72a3142029a0"
+    },
+    {
+      "bytes": 2111,
+      "lfLines": 11,
+      "path": "jacoco-class-proof.csv",
+      "sha256": "c55f0524dd4573d35936712646babc117fcbb7f888a5d2fbd194be62468f6189"
+    },
+    {
+      "bytes": 54167,
+      "lfLines": 199,
+      "path": "jacoco-method-proof.csv",
+      "sha256": "9e622d88615159b7ba4f8f526b45419b824314efb93633147b072da2c8597e17"
+    },
+    {
+      "bytes": 1498,
+      "lfLines": 44,
+      "path": "no-change-proof.json",
+      "sha256": "66f5376c87a09ccbafda862997cdbcc8c3345400d86c225c0b1affb918db77ec"
+    },
+    {
+      "bytes": 2400,
+      "lfLines": 65,
+      "path": "sanitization-report.json",
+      "sha256": "779b1f1a2b879b653b4d0ad4e0c2dc36ca1f048e1d5adc4ff44c7dc48501fdef"
+    },
+    {
+      "bytes": 26155,
+      "lfLines": 530,
+      "path": "source-manifest-bindings.json",
+      "sha256": "0885740fb6ee66b256c6be9560938add4e84608001fe70ccea34569dd775e49c"
+    },
+    {
+      "bytes": 33320,
+      "lfLines": 827,
+      "path": "test-report-provenance.json",
+      "sha256": "3955f0a5a0eb22494983b905aa5c0a28044a8c77241901da3f1f50c6dc392bb4"
+    },
+    {
+      "bytes": 30042,
+      "lfLines": 540,
+      "path": "validate-manifest.py",
+      "sha256": "42630bfc995aac1d18869188a26e8aeb48f0b8cb3d718e2fb04405686ea880e1"
+    }
+  ],
+  "excludedSelfReferentialFiles": [
+    "manifest.json",
+    "manifest-validation-1.json",
+    "manifest-validation-2.json"
+  ],
+  "manifestScope": "Immutable sanitized single-attempt aggregate JaCoCo coverage evidence with dual-BDD and cross-module correlation",
+  "requirementId": "REQ-REPO-015",
+  "result": "PASS_WITH_GAPS",
+  "schemaVersion": 1,
+  "source": {
+    "aggregateCsvSha256": "7f36c84cdb948465f26b5e42a5a3327a5af640f3efdd2a75c2960a72e4684b67",
+    "aggregateXmlSha256": "23729317c1bb05eb8c1789680efe050532e60a85495844162416ac8acb3103b6",
+    "baselineSha256": "a7406c3279f36a1924e4a1b9e95d7da31f182cd2f1c59c989252f9ae8c520ea2",
+    "commit": "c22584a87c52b445d77a674025adb4d4dd61d522",
+    "featureSha256": "a7d197834171ffaf947da85315ceceeb68cc9e77ec35a58baa24a5a8c0128bd7",
+    "pomSchemaConfigurationOrGherkinModified": false,
+    "productionModified": false,
+    "requirementStatus": "not-implemented",
+    "scenarioBlockSha256": "98e50255f40793a2e29b20f9d33016f47b0416bea8819053e31bf69361d18a7e",
+    "technicalManifestSha256": "a44fec539b58fbf6dcc38d0befb1d232cef4013c9c674e952430578625e20c93",
+    "technicalValidationSha256": "f84220861394f187f365136d41930fd3d7b4a6563ea63f27f21156d7a59cf962",
+    "tree": "2cd7fd92b0f2ae86af4f53f707d3f627dcda1e39"
+  }
+}

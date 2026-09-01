@@ -1,0 +1,53 @@
+{
+  "classification": "ALREADY_IMPLEMENTED_VALIDATION_ONLY",
+  "coverageAttemptCount": 1,
+  "coverageRetryCount": 0,
+  "events": [
+    {
+      "event": "SOURCE_AND_TECHNICAL_V3_PRECONDITION_PASS",
+      "evidence": "Clean c22584a87c52b445d77a674025adb4d4dd61d522/tree 2cd7fd92b0f2ae86af4f53f707d3f627dcda1e39; immutable technical manifest and committed validation receipt matched and the technical self-validator output was byte-identical.",
+      "observedAtUtc": "2026-09-01T16:45:36Z",
+      "sequence": 1
+    },
+    {
+      "event": "ONLY_CLEAN_COVERAGE_ATTEMPT_STARTED",
+      "evidence": "./mvnw -B -ntp clean verify -Pcoverage -Dtest=CanonicalExplanationEvidenceSpec,CanonicalExplanationHashSpec,CanonicalExplanationIdentifierSpec,CanonicalExplanationOrdinalSpec,CanonicalExplanationTextSpec,CanonicalExplanationValueSpec,CanonicalExplanationViewSpec,CompiledPolicyPersistenceFieldsSpec,CompiledPolicySpec,DiffSpec,DirectRemoteIpAddressSpec,EvidenceSpec,ExternalSubjectKeySpec,GovernanceLimitSetSpec,GroupSpec,LocalLoginAttemptKeySpec,LocalLoginRollingLimiterSpec,NamespacePathSpec,NextSchemaCapabilityCompletenessSpec,ProfileFamilyContinuitySpec,ProfileSelectionSpec,PublicPrimitiveSpec,PullRequestCommentSpec,PullRequestIdSpec,PullRequestSpec,PullRequestStatusSpec,ReasonSpec,RepositoryIdSpec,RepositoryKindSpec,RepositoryNameSpec,RepositoryReadinessMismatchSpec,RepositoryReadinessVerificationSpec,RepositorySpec,RepositoryStateSpec,SemanticEquivalenceVerifierSpec,SemanticParityResultSpec,SemanticPolicyHashSpec,SemanticResultSpec,StrictPolicyYamlValidatorSpec,TransactionEffectSpec,TransactionGroupSpec,ReqRepo005AcceptanceTest,ReqRepo010AcceptanceTest,ReqRepo012AcceptanceTest,ReqRepo013AcceptanceTest,ReqRepo014AcceptanceTest,ReqRepo015AcceptanceTest,ReqSqlite010AcceptanceTest,ReqSqlite011AcceptanceTest,ReqSqlite013AcceptanceTest -Dsurefire.failIfNoSpecifiedTests=false -Dstyle.color=never",
+      "observedAtUtc": "2026-09-01T16:46:14Z",
+      "sequence": 2
+    },
+    {
+      "event": "ONLY_CLEAN_COVERAGE_ATTEMPT_PASSED",
+      "evidence": "Maven exit 0, BUILD SUCCESS, 27/27 reactor projects, aggregate report generated.",
+      "observedAtUtc": "2026-09-01T16:48:14Z",
+      "sequence": 3
+    },
+    {
+      "event": "DUAL_BDD_REPORTS_CORRELATED",
+      "evidence": "41 javaspec classes/179 examples and nine Cucumber scenarios/423 executions passed; seven execution-data files were loaded for 24 production bundles.",
+      "observedAtUtc": "2026-09-01T16:48:14Z",
+      "sequence": 4
+    },
+    {
+      "event": "AGGREGATE_COUNTERS_AND_METHOD_PROOF_DERIVED",
+      "evidence": "XML 23729317c1bb05eb8c1789680efe050532e60a85495844162416ac8acb3103b6; CSV 7f36c84cdb948465f26b5e42a5a3327a5af640f3efdd2a75c2960a72e4684b67; requireExactCreatorGrants 70/70 instructions, 4/4 branches, 17/17 lines.",
+      "observedAtUtc": "2026-09-01T16:48:14Z",
+      "sequence": 5
+    },
+    {
+      "event": "SANITIZED_BUNDLE_ASSEMBLED",
+      "evidence": "Full log sanitized without line filtering, reordering, or truncation; XML/CSV proofs, source bindings, no-change receipt, chronology, and exclusions recorded.",
+      "observedAtUtc": "2026-09-01T17:03:16Z",
+      "sequence": 6
+    },
+    {
+      "event": "NO_RETRY_BOUNDARY_SEALED",
+      "evidence": "Exactly one clean coverage invocation occurred. No Maven retry, resume, second coverage command, or threshold-only test was performed.",
+      "observedAtUtc": "2026-09-01T17:03:16Z",
+      "sequence": 7
+    }
+  ],
+  "requirementId": "REQ-REPO-015",
+  "result": "PASS_WITH_GAPS",
+  "retryPerformed": false,
+  "schemaVersion": 1
+}

@@ -1,0 +1,65 @@
+{
+  "algorithm": {
+    "absoluteLocations": "project, Maven repository/distribution, private-home, and temporary paths replaced with stable placeholders",
+    "encoding": "strict UTF-8",
+    "lineEndings": "carriage returns removed; terminal LF state retained",
+    "lineOrder": "preserved; no line filtering, reordering, or truncation",
+    "sensitiveLiterals": "UUID-shaped fixture values, SHA-256-prefixed fixture fingerprints, encoded hosted identities, JDBC locations, authorization values, credential assignments, and PHC values replaced",
+    "whitespace": "tabs expanded to four spaces and trailing spaces removed"
+  },
+  "log": {
+    "attempt": 1,
+    "inputBytes": 415330,
+    "inputLfLines": 2110,
+    "inputSha256": "99f3f96cb2495ebb4eeb21b131ed906e4171abe271f3c45442c44e44c9739dc0",
+    "outputBytes": 401666,
+    "outputLfLines": 2110,
+    "outputPath": "00-clean-dual-bdd-aggregate-coverage-attempt-1-passed.log",
+    "outputSha256": "c496ce39b72acd8249f48fa23239f72e9dbcfb61dfc8465ad3f937bb196b2b4e",
+    "scan": {
+      "ansiFindings": 0,
+      "authorizationFindings": 0,
+      "carriageReturnFindings": 0,
+      "credentialFindings": 0,
+      "encodedHostedIdentityFindings": 0,
+      "jdbcFindings": 0,
+      "nulFindings": 0,
+      "phcFindings": 0,
+      "privateKeyFindings": 0,
+      "privatePathFindings": 0,
+      "rawFingerprintFindings": 0,
+      "rawUuidFindings": 0,
+      "tabFindings": 0,
+      "trailingWhitespaceFindings": 0
+    },
+    "sourceLabel": "external temporary raw Maven capture",
+    "terminalLfRetained": true,
+    "transformations": {
+      "ansiSequencesRemoved": 0,
+      "authorizationValueReplacements": 0,
+      "carriageReturnsRemoved": 1,
+      "credentialAssignmentReplacements": 0,
+      "fingerprintReplacements": 3,
+      "hostedIdentityReplacements": 9,
+      "jdbcReplacements": 0,
+      "mavenDistributionReplacements": 1,
+      "mavenRepositoryReplacements": 55,
+      "phcReplacements": 0,
+      "privateHomeReplacements": 0,
+      "projectRootReplacements": 225,
+      "tabCharactersExpanded": 0,
+      "temporaryPathReplacements": 0,
+      "trailingWhitespaceCharactersRemoved": 300,
+      "uuidReplacements": 162
+    }
+  },
+  "privateStagingPathRetained": false,
+  "rawCaptureCommitted": false,
+  "requirementId": "REQ-REPO-015",
+  "result": "PASS",
+  "scan": {
+    "findingCount": 0,
+    "result": "PASS"
+  },
+  "schemaVersion": 1
+}

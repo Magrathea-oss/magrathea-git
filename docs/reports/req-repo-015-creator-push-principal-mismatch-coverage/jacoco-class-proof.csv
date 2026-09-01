@@ -1,0 +1,11 @@
+GROUP,PACKAGE,CLASS,INSTRUCTION_MISSED,INSTRUCTION_COVERED,BRANCH_MISSED,BRANCH_COVERED,LINE_MISSED,LINE_COVERED,COMPLEXITY_MISSED,COMPLEXITY_COVERED,METHOD_MISSED,METHOD_COVERED
+Magrathea Git :: aggregate coverage report/namespace-catalog-reactive-infrastructure,works.magrathea.git.namespace.catalog.infrastructure,SqliteOnlineVanillaRepositoryCompletionTransaction,98,741,39,49,33,197,38,31,1,24
+Magrathea Git :: aggregate coverage report/namespace-catalog-reactive-application,works.magrathea.git.namespace.catalog.application,OnlineVanillaRepositoryCompletionUseCase,0,153,0,2,0,29,0,13,0,12
+Magrathea Git :: aggregate coverage report/namespace-catalog-reactive-infrastructure,works.magrathea.git.namespace.catalog.infrastructure,SqlitePendingOnlineVanillaRepositoryReconciliationAdapter,25,103,7,9,9,26,7,7,0,6
+Magrathea Git :: aggregate coverage report/namespace-catalog-reactive-application,works.magrathea.git.namespace.catalog.application,VanillaRepositoryStartupReconciler,46,35,6,0,12,7,6,3,3,3
+Magrathea Git :: aggregate coverage report/bootstrap-application,works.magrathea.git.bootstrap,VanillaRepositoryStartupReconciliationLifecycle,69,272,17,23,16,77,20,21,4,15
+Magrathea Git :: aggregate coverage report/bootstrap-application,works.magrathea.git.bootstrap,CurrentStableGroupRepositoryCreationAuthorizationAcl,3,43,1,1,1,10,1,5,0,5
+Magrathea Git :: aggregate coverage report/namespace-catalog-reactive-infrastructure,works.magrathea.git.namespace.catalog.infrastructure,SqliteCurrentGroupPermissionAccess,15,128,5,11,3,32,5,7,0,4
+Magrathea Git :: aggregate coverage report/namespace-catalog-reactive-infrastructure,works.magrathea.git.namespace.catalog.infrastructure,SqliteNamespaceCatalogAdapter,2113,854,196,20,522,214,165,41,60,38
+Magrathea Git :: aggregate coverage report/bootstrap-application,works.magrathea.git.bootstrap,LocalHostedRepositoryReadinessAcl,5,44,1,1,1,9,1,4,0,4
+Magrathea Git :: aggregate coverage report/git-repository-reactive-infrastructure,works.magrathea.git.git.repository.infrastructure,LocalBareHostedRepositoryProvisioningAdapter,120,335,24,30,27,84,26,20,4,15

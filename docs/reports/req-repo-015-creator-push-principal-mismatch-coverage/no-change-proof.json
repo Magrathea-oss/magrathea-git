@@ -1,0 +1,44 @@
+{
+  "authorizedWriteScope": "docs/reports/req-repo-015-creator-push-principal-mismatch-coverage/",
+  "classification": "ALREADY_IMPLEMENTED_VALIDATION_ONLY",
+  "finalCommitBoundary": "The self-validator admits only a direct bundle-only child commit of the source boundary; the return handoff supplies the resulting commit and tree because content cannot self-embed them.",
+  "modifiedProductionMethodCoverage": {
+    "interpretation": "This is a vacuous no-change boundary, not a claim that every production method is covered.",
+    "modifiedProductionMethodCount": 0,
+    "modifiedProductionMethods": [],
+    "zeroCoveredModifiedProductionMethodCount": 0
+  },
+  "postAttemptBeforeBundle": {
+    "generatedTargetArtifacts": "IGNORED_OBSERVATION_ONLY",
+    "headUnchanged": true,
+    "mavenExit": 0,
+    "stagedDiffPaths": [],
+    "trackedDiffPaths": [],
+    "treeUnchanged": true,
+    "untrackedPaths": [],
+    "worktreeClean": true
+  },
+  "preAttempt": {
+    "coverageBundleAbsent": true,
+    "headMatched": true,
+    "technicalManifestMatched": true,
+    "treeMatched": true,
+    "worktreeClean": true
+  },
+  "prohibitedChangesByCoverageSlice": {
+    "baseline": 0,
+    "configuration": 0,
+    "gherkin": 0,
+    "pom": 0,
+    "production": 0,
+    "schema": 0,
+    "technicalV3": 0
+  },
+  "requirementId": "REQ-REPO-015",
+  "result": "PASS",
+  "schemaVersion": 1,
+  "source": {
+    "commit": "c22584a87c52b445d77a674025adb4d4dd61d522",
+    "tree": "2cd7fd92b0f2ae86af4f53f707d3f627dcda1e39"
+  }
+}
