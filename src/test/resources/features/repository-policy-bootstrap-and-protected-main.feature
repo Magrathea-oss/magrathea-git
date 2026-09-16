@@ -1,7 +1,7 @@
 @UC-REPOSITORY-POLICY-ENFORCEMENT
 Ability: Bootstrap and enforce a selected repository profile without a policy bypass
   These scenarios depend on canonical repository identity, current authorization, expected-object-ID checks,
-  pull-request gate facts, and conditional Git ref updates specified by the repository, push, and pull-request features.
+  pull-request precondition facts, and conditional Git ref updates specified by the repository, push, and pull-request features.
   They add profile-specific governance and do not replace those baseline requirements.
 
   @REQ-GOV-008 @functional-requirement @non-functional-requirement @implemented-and-validated

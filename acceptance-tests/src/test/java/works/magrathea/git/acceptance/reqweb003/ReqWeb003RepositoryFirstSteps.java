@@ -212,16 +212,11 @@ public final class ReqWeb003RepositoryFirstSteps {
         harness.assertActiveJourneyDestinationsChangeDeepLink();
     }
 
-    @Then("each action waits for its destination-specific content before its network and console gates are evaluated")
-    public void actionsWaitForDestinationContent() {
-        harness.assertDestinationReadinessBeforeGates();
-    }
-
     @Then(
-            "after each action the network gate reports no failed, forbidden, or not-found response and"
-                    + " the console gate reports no related error")
-    public void eachActionPassesNetworkAndConsoleGate() {
-        harness.assertJourneyNetworkAndConsoleGates();
+            "after each action the network check reports no failed, forbidden, or not-found response and"
+                    + " the console check reports no related error")
+    public void eachActionPassesNetworkAndConsoleCheck() {
+        harness.assertJourneyNetworkAndConsoleChecks();
     }
 
     @Then(
@@ -584,10 +579,10 @@ public final class ReqWeb003RepositoryFirstSteps {
     }
 
     @Then(
-            "each action waits for destination-specific content before its network and console gates"
+            "each action waits for destination-specific content before its network and console checks"
                     + " are evaluated")
     public void actionsWaitForDestinationSpecificContent() {
-        harness.assertDestinationReadinessBeforeGates();
+        harness.assertDestinationReadinessBeforeChecks();
     }
 
     @Then(

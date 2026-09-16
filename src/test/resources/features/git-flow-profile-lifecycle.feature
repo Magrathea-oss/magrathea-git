@@ -2,13 +2,13 @@
 Ability: Govern a representative Git Flow lifecycle through the declarative profile
   Git Flow behavior comes from the exact compiled "magrathea:git-flow" YAML profile.
   Baseline pull-request, authorization, stale-tip, and expected-object-ID behavior remains specified elsewhere.
-  Fine-grained gates and bounded choices for the accepted final-scope primitives still need review.
+  Fine-grained checks and bounded choices for the accepted final-scope primitives still need review.
 
   @REQ-GOV-014 @functional-requirement @non-functional-requirement @implemented-and-validated
   Scenario: Complete a feature through the declared development transition
     Given an active Git Flow repository has production ref "main" and development ref "develop"
     And feature ref "feature/navigation" was started from the profile-permitted development tip
-    And its governing pull request currently satisfies the profile's declared gates
+    And its governing pull request currently satisfies the profile's declared checks
     When an authorized actor finishes the feature through the typed lifecycle command
     Then only the profile-declared transition may integrate the feature into "develop"
     And the complete ref change uses current expected object IDs
@@ -19,7 +19,7 @@ Ability: Govern a representative Git Flow lifecycle through the declarative prof
     Given the compiled profile maps opaque release instance "1.2.0" to source ref "release/1.2.0" and unsigned annotated tag "v1.2.0"
     And the release source is recorded as originating from "develop"
     And "main", "develop", and "release/1.2.0" are at their current expected object IDs and tag "v1.2.0" is expected to be absent
-    And the release has 2 approvals and passing build and security gates
+    And the release has 2 approvals and passing build and security checks
     When an authorized actor finishes the release with those expected states and an idempotency key
     Then an independent MERGE_COMMIT into "main" has the expected "main" tip as first parent and the release tip as second parent
     And an independent MERGE_COMMIT into "develop" has the expected "develop" tip as first parent and the release tip as second parent
@@ -28,7 +28,7 @@ Ability: Govern a representative Git Flow lifecycle through the declarative prof
     And REQUIRED atomic expected-ID compare-and-swap updates all four refs or none
     And the resulting repository conforms to the same compiled profile
     And durable intent and completion audit preserve the outcome, and replay with the same idempotency key returns it without another Git effect
-    And the explanation lists the instance mappings, "develop" origin, 2 approvals, build and security gates, both target-first source-second MERGE_COMMIT choices, unsigned annotated tag targeting "main", DELETE, and REQUIRED four-ref expected-ID atomicity
+    And the explanation lists the instance mappings, "develop" origin, 2 approvals, build and security checks, both target-first source-second MERGE_COMMIT choices, unsigned annotated tag targeting "main", DELETE, and REQUIRED four-ref expected-ID atomicity
 
   @REQ-GOV-016 @functional-requirement @non-functional-requirement @implemented-and-validated
   Scenario: Finish an opaque hotfix instance through the exact R1 declared effects
@@ -40,13 +40,13 @@ Ability: Govern a representative Git Flow lifecycle through the declarative prof
       | recorded origin              | exact production "main" object ID                           |
       | reintegration selector       | ACTIVE_RELEASE_ELSE_DEVELOP                                  |
       | merge strategy               | MERGE_COMMIT for production and reintegration                |
-      | review gates                 | 2 approvals plus passing build and security                  |
+      | review checks                 | 2 approvals plus passing build and security                  |
       | source disposition           | DELETE                                                       |
       | ref transaction atomicity    | REQUIRED four-ref expected-ID compare-and-swap               |
     And the exact lifecycle snapshot records the production "main" origin object ID, and the current "hotfix/1.2.1" tip descends from that exact origin
     And "main" and "hotfix/1.2.1" are at their current expected object IDs and tag "v1.2.1" is expected to be absent
     When an actor requests hotfix finish with the expected states, an idempotency key, and an operation fingerprint
-    Then execution revalidates current actor authorization, exact profile identity, version, semantic hash, binding revision, lifecycle snapshot, 2 approvals, passing build and security gates, atomic-ref capability, and production-origin ancestry
+    Then execution revalidates current actor authorization, exact profile identity, version, semantic hash, binding revision, lifecycle snapshot, 2 approvals, passing build and security checks, atomic-ref capability, and production-origin ancestry
     And ACTIVE_RELEASE_ELSE_DEVELOP resolves the exact current lifecycle snapshot as follows:
       | current active-release state                                                       | selector result                             |
       | none                                                                               | select exact ref "develop"                  |
@@ -64,7 +64,7 @@ Ability: Govern a representative Git Flow lifecycle through the declarative prof
     And durable intent is recorded before Git execution and durable completion after resulting conformance
     And only replay with the same idempotency key and operation fingerprint returns the recorded outcome without another Git effect
     And an existing open intent fails closed with "RECOVERY_REQUIRED" and performs no Git effect
-    And the bounded deterministic explanation is ordered over the exact mappings, main origin and ancestry, selector input and result, approvals and gates, both target-first source-second MERGE_COMMITs, tag form and main target, DELETE, four expected ref states, REQUIRED atomicity, resulting conformance, and decision outcome
+    And the bounded deterministic explanation is ordered over the exact mappings, main origin and ancestry, selector input and result, approvals and checks, both target-first source-second MERGE_COMMITs, tag form and main target, DELETE, four expected ref states, REQUIRED atomicity, resulting conformance, and decision outcome
 
   @REQ-GOV-017 @functional-requirement @non-functional-requirement @implemented-and-validated
   Scenario: Reject publication of an incomplete next-version Git Flow definition
@@ -77,7 +77,7 @@ Ability: Govern a representative Git Flow lifecycle through the declarative prof
       | release         | ENABLED or DISABLED | start, finish, and abandon         |
       | hotfix          | ENABLED or DISABLED | start, finish, and abandon         |
       | support         | ENABLED or DISABLED | start, finish, and abandon         |
-    And each enabled operation declares every applicable exact origin, gate, topology, disposition, tag or trust, interaction, and cross-repository choice in schema order
+    And each enabled operation declares every applicable exact origin, check, topology, disposition, tag or trust, interaction, and cross-repository choice in schema order
     And a disabled class has no child choices and every invocation of it is denied with "GOV-CAPABILITY-DISABLED"
     And the candidate explicitly decides these global capabilities in order:
       | global capability                 |

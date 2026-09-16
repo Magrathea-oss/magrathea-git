@@ -19,7 +19,7 @@ Ability: Govern full Git Flow and bounded workflow variants through public primi
     And an immutable lifecycle snapshot records the exact origin ref and object ID with state ACTIVE
     And durable completion follows verification of the resulting ref and lifecycle state
     And the same key and fingerprint replay the recorded outcome, a conflicting fingerprint is denied, and an open intent returns "RECOVERY_REQUIRED"
-    And this start contract imposes no maximum active-instance count and requires no review gate
+    And this start contract imposes no maximum active-instance count and requires no review check
     And it does not claim atomicity between lifecycle records and Git refs
 
     Examples:
@@ -38,7 +38,7 @@ Ability: Govern full Git Flow and bounded workflow variants through public primi
     And only "feature/navigation" is atomically deleted from its expected object ID
     And production, development, and tag refs remain unchanged
     And the lifecycle is marked ABANDONED and audited distinctly from FINISHED only after the deletion is verified
-    And abandonment requires no ancestry, approval, or check gate beyond authorization for abandonment
+    And abandonment requires no ancestry, approval, or check beyond authorization for abandonment
     And the same key and fingerprint replay the result, a conflicting fingerprint is denied, and an open intent returns "RECOVERY_REQUIRED"
     And pull-request disposition remains a separate Code Review decision
     And deleting the ref does not erase commits; ordinary unreachable-object retention and garbage collection still apply
@@ -507,7 +507,7 @@ Ability: Govern full Git Flow and bounded workflow variants through public primi
       | payload media type | application/vnd.magrathea.governance-explanation.v1+json |
       | payload bytes      | the exact complete RFC 8785 canonical UTF-8 bytes without wrapping or reconstruction |
       | response metadata  | mandatory externally observable viewHash over those delivered bytes, carried in a transport-native header or metadata field named viewHash |
-    And payload bytes and external viewHash pass one atomic release gate, while the optional sidecar is outside that gate and viewHash is never inserted into the payload
+    And payload bytes and external viewHash pass one atomic release check, while the optional sidecar is outside that check and viewHash is never inserted into the payload
     And the optional sidecar has media type "application/vnd.magrathea.governance-explanation-sidecar.v1+json" and exactly these root fields:
       | root field | exact shape |
       | viewHash   | a SHA-256 string claiming association with one canonical tuple |
@@ -542,7 +542,7 @@ Ability: Govern full Git Flow and bounded workflow variants through public primi
       | canonical ref | its exact validated full ref or registered empty non-ref value |
       | registered evidence or fact | the string produced by its declared codec |
     And there is no canonical input path through a generic JSON tree, reflection, map iteration, locale formatting, implicit null, boolean or number JSON leaf, arbitrary toString conversion, or any other non-string value
-    And the complete construction sequence is redaction, identity checks, graph validation, total ordering, RFC 8785 canonicalization, semanticResultHash construction and attachment, complete-payload hashing and size gating, then atomic release
+    And the complete construction sequence is redaction, identity checks, graph validation, total ordering, RFC 8785 canonicalization, semanticResultHash construction and attachment, complete-payload hashing and size check, then atomic release
     And the fixed ordered explanation of REQ-GOV-016 remains valid only for that operation and does not implement or claim this general format
 
   @REQ-GOV-040 @functional-requirement @non-functional-requirement @not-implemented

@@ -5,7 +5,7 @@
 [[gitlab-open-repository-view-gap-analysis]]
 Status: *non-normative research / needs-review*.
 
-This appendix persists the completed research for baseline xref:../baseline-gitlab-open-repository-view-gap-research-receipt.md[`BL-GITLAB-OPEN-REPOSITORY-GAP-v1`] at SHA-256 `c9e9a7299e6dbf4230adba56000563fd58926ebbee932da4d1213e66cfd40847`.
+This appendix persists the completed research for baseline `BL-GITLAB-OPEN-REPOSITORY-GAP-v1`.
 It is a dated requirements and interaction-gap lens, not an executable requirement, ADR, implementation claim, release declaration, product-parity promise, or authorization to change production behavior.
 
 [IMPORTANT]
@@ -28,53 +28,53 @@ Neither appendix overrides Gherkin or the current ARC42 implementation-status na
 The research admits no new software system, bounded-context container, component, relationship, runtime flow, deployment node, store authority, or architecture decision.
 Consequently, no C4 or ADR update is required.
 
-Architecture-conformance history at HEAD `48370e6`: xref:../baseline-repository-aggregate-conformance-receipt.md[`BL-REPOSITORY-AGGREGATE-CONFORMANCE-v1`] (SHA-256 `feb69ebaac03517e19a351abc1b05c7dadae0ed235485a37f608ed958cbaeaca`) confirmed that ADR-0017 remained Accepted and that the pure aggregate was then absent. The canonical archaeology is LLM Wiki `analyses/repository-aggregate-architecture-deviation-in-magrathea-git.md`, SHA-256 `c0aaf041e028e4432dd00cc0b5c7af93f05c9824d0583044c51a5a51c1ded56c`; source ledger `SRC-2026-08-23-039` has SHA-256 `4cdcc4ff8d06b23ad574e2ae63bf4eee1e29f002850a5461a6259a7a1add5c39`.
+Architecture-conformance history `BL-REPOSITORY-AGGREGATE-CONFORMANCE-v1` confirmed that ADR-0017 remained Accepted and that the pure aggregate was then absent. The canonical archaeology is LLM Wiki `analyses/repository-aggregate-architecture-deviation-in-magrathea-git.md`; source ledger `SRC-2026-08-23-039`.
 
-LATE implementation overlay at corrected implementation commit `7b61b118dcdc5e798e401c48e7bd5d2276612bb5` (tree `7d00a7d635242caff249a80411716528a5bad92f`): the pure aggregate, `REQ-SQLITE-005..012`, and success-only `REQ-REPO-005` retain their bounded evidence. `REQ-SSH-SVC-007` validates one bounded authoritative online READY route admission: exact current parent-route/name derivation and one `VANILLA`/`READY` row require identity-matching contract-v1 `COMPLETED`/`READY` revision-2 WAL corroboration with null blocked reason. The query-only route snapshot intentionally discovers and reads retained `catalog_repository` and `vanilla_repository_provisioning` solely as bounded overlap evidence; the no-legacy fixture yields zero route or identity claims, selects `AUTHORITATIVE`, and never selects or falls back to `LEGACY`. Stable-ID emission precedes one separate fresh direct READ query that reads only `current_repository_permission_grant`. The path performs no governance query, DML, storage access, or listener invocation, while exact positive stopped-service legacy provisioning remains supported. Corrected focused GREEN is 1/25 with SHA-256 `799c05aabe9eb22e91ae1e672282ffe280bb5b8a11359dda4817e1c86a9e639c`; legacy SSH005/006 is 2/45; SSH001..007 is 13/142; full Maven test is 13,086/0. `REQ-SSH-SVC-008` at implementation commit `a979bc9474e510faf3ecd4f7d3d471d97edf959e` (tree `369339568ef18a35518d53daea3efca2d04f35f5`) carries that exact positive path through the real production listener and existing empty storage. Exact protocol-v2 negotiation plus a narrow JGit pkt-line unborn-HEAD responder makes server `main` authoritative over an isolated client `master` default without branch override/rewrite and without server mutation. Meaningful RED SHA-256 is `8949df1154d44d0f76caa75ad88490f037062c2ee1a5dcf75d5dbaffeea45bc6`; focused GREEN 1/40 SHA-256 is `6220e2c6ba69aac29a94f00cbc78b8e1ed170362fea2fc908a29946d5f7fc192`; supplied trace prefix is `5f555…`; full Maven test is 13,317/0. Negative route matrices, online-authoritative push/restart, completed-replay failure/restart/reconciliation behavior and endpoint problem mapping, broader protocol compatibility, and broader browser cutover remain absent or separate. Overall remediation remains partial. A later LATE overlay at implementation commit `399d6b4ad7f499989682282839bd0946addf82f1` and clean status revision `bc3dc1ba104a2f8df859f3af74a3d620c17110c1` implements-and-validates `REQ-WEB-030` only for post-detail-ACL RFC 6570 advertisement, separate fresh stable-ID READ, UUID-only real-JGit HAL ref presentation, safe failures, and no mutation. This updates current backend evidence but does not retroactively rewrite the dated `ORV-*` research dispositions, create selector UI, change a C4 element/ADR, or establish product parity. The EARLY requirement overlay at `ceae80ce747dce42db8a205dded0df9c040d267c` introduced `REQ-REPO-007`; the 2026-08-26 LATE overlay records implementation commit `c6048af8d1c5cfa4c3eeb37012bd7a71ce608fe5` (tree `1a08093a4392038bf60ebfcba918cc378f810526`) and clean status revision `550d5a0420a8f1bb3917b973baf08993b99c8030`. Fresh production collaborators reauthorize the stable parent and use one coherent read-only transaction, READY reconstruction through the existing aggregate transition, mutable-grant exclusion, post-commit exact `REPLAYED`/`READY`, and zero allocation/DML/grant/Git/readiness/governance/legacy effect. A later bounded LATE overlay at clean implementation commit `c039e4e37aa05316697072c1706d30a4a298391b` (tree `3b5701f1c28823f029b9ec15f2ec43275178f7dc`) composes aggregate-backed `REQ-WEB-022` through one production in-process LOCAL success/exact-replay route, authoritative projection listing, and browser closure-memory retry key. `REQ-WEB-031` at implementation commit `e5115b628ef414795e6bffa077c64502d4c25da9` and clean status commit `2ad90dda5eb8d9f7a9bd3d459c3067a953106b31` now implements-and-validates the exact completed-key changed-valid-name safe-409 mapping with zero effects and unpoisoned replay at that in-process boundary. `REQ-WEB-032` at implementation commit `81f9279226119f5d562987965aa1f2d3bf870e4b` and clean status commit `df84170715fa9b5ccb86299e2b18807360af08fc` now implements-and-validates the four invalid-header-shape safe-400 forms before body subscription or downstream work. One common private adapter-only no-message/cause/stack marker maps all forms to generic detail; safe fields differ only by opaque instances; and real state/bytes remain unchanged. Delegated RED observed body-specific rather than generic detail (reported SHA-256 `24db33f96eeed8a162c439207686ff6f58012e2e6af508ff0c780762789865c8`; raw child log not local); focused GREEN is 1/22 and full verify is 14,502/0. `REQ-WEB-022` remains `@partial`; anonymous/body/name/malformed-route handling, changed-principal/changed-parent public variants, sibling/parent/infrastructure problems, public-route failure recovery, separate JVM/process/container/crash restart, scheduled/batched reconciliation, residual legacy authority and public packaged/live-socket validation remain later. A 2026-08-29 LATE overlay now records production `dae061c2c85adb047db13c465d1973d9e08100cd`, status `e3336f08d71036b6bf03eab3101b234fd6d2469f`, and immutable evidence `0684c6622877c6bd576298cbe9f89b8f671093c7`: `REQ-REPO-008` is `@implemented-and-validated` only for one automatic key-only pending candidate after application-context reconstruction in the same JVM. Focused 1/37, combined 5/128, and full 170/2,118 plus 14,924/0 evidence do not establish separate restart, scheduled/batched reconciliation, public route/browser behavior, legacy cutover, or release. A later promoted `REQ-SQLITE-013` LATE overlay retains historical `RQR-REQ-SQLITE-013-SCHEMA-001/002`, records corrected source `98154f55b540ffa26a521b40448879ca9b4820b6`, fixed normalized whole-DDL admission, independent rolled-back READ/CREATE probing, retained `PRAGMA index_xinfo` defenses, and V3 technical/selected-coverage manifests `626ce7bded6009a5e9487e6b00d448a6d293181f2097ff02166084cd3d412e3e` / `aaff05bc98acb005e16eded6029247df6dd3e3f29705d45175ba3b78dbc55a1c`. V1/V2 and all REDs remain historical. Independent pre-promotion PASS at `76c750d` preceded promotion `84cd949`; sealed evidence is at `d780501`, current feature SHA-256 `a41dc66ec001ef5cf3d5369a22ae9eb7f3369f14cb0991da7fc4fa856508d3a9`. Source is `@implemented-and-validated`; final independent completion review remains pending. It changes no dated `ORV-*` disposition, ADR, C4 element/relationship/view/store/deployment structure, or research conclusion.
+LATE implementation overlay at the corrected revision: the pure aggregate, `REQ-SQLITE-005..012`, and success-only `REQ-REPO-005` retain their bounded evidence. `REQ-SSH-SVC-007` validates one bounded authoritative online READY route admission: exact current parent-route/name derivation and one `VANILLA`/`READY` row require identity-matching contract-v1 `COMPLETED`/`READY` revision-2 WAL corroboration with null blocked reason. The query-only route snapshot intentionally discovers and reads retained `catalog_repository` and `vanilla_repository_provisioning` solely as bounded overlap the no-legacy fixture yields zero route or identity claims, selects `AUTHORITATIVE`, and never selects or falls back to `LEGACY`. Stable-ID emission precedes one separate fresh direct READ query that reads only `current_repository_permission_grant`. The path performs no governance query, DML, storage access, or listener invocation, while exact positive stopped-service legacy provisioning remains supported. Corrected focused GREEN is 1/25; legacy SSH005/006 is 2/45; SSH001..007 is 13/142; full Maven test is 13,086/0. `REQ-SSH-SVC-008` at implementation carries that exact positive path through the real production listener and existing empty storage. Exact protocol-v2 negotiation plus a narrow JGit pkt-line unborn-HEAD responder makes server `main` authoritative over an isolated client `master` default without branch override/rewrite and without server mutation. Meaningful RED; focused GREEN 1/40; supplied trace prefix is `5f555…`; full Maven test is 13,317/0. Negative route matrices, online-authoritative push/restart, completed-replay failure/restart/reconciliation behavior and endpoint problem mapping, broader protocol compatibility, and broader browser cutover remain absent or separate. Overall remediation remains partial. A later LATE overlay at implementation and clean status implements-and-validates `REQ-WEB-030` only for post-detail-ACL RFC 6570 advertisement, separate fresh stable-ID READ, UUID-only real-JGit HAL ref presentation, safe failures, and no mutation. This updates current backend evidence but does not retroactively rewrite the dated `ORV-*` research dispositions, create selector UI, change a C4 element/ADR, or establish product parity. The EARLY requirement overlay introduced `REQ-REPO-007`; the 2026-08-26 LATE overlay records implementation and clean status. Fresh production collaborators reauthorize the stable parent and use one coherent read-only transaction, READY reconstruction through the existing aggregate transition, mutable-grant exclusion, post-commit exact `REPLAYED`/`READY`, and zero allocation/DML/grant/Git/readiness/governance/legacy effect. A later bounded LATE overlay at the clean revision composes aggregate-backed `REQ-WEB-022` through one production in-process LOCAL success/exact-replay route, authoritative projection listing, and browser closure-memory retry key. `REQ-WEB-031` at implementation and clean status now implements-and-validates the exact completed-key changed-valid-name safe-409 mapping with zero effects and unpoisoned replay at that in-process boundary. `REQ-WEB-032` at implementation and clean status now implements-and-validates the four invalid-header-shape safe-400 forms before body subscription or downstream work. One common private adapter-only no-message/cause/stack marker maps all forms to generic detail; safe fields differ only by opaque instances; and real state/bytes remain unchanged. Delecheckd RED observed body-specific rather than generic detail (reported; raw child log not local); focused GREEN is 1/22 and full verify is 14,502/0. `REQ-WEB-022` remains `@partial`; anonymous/body/name/malformed-route handling, changed-principal/changed-parent public variants, sibling/parent/infrastructure problems, public-route failure recovery, separate JVM/process/container/crash restart, scheduled/batched reconciliation, residual legacy authority and public packaged/live-socket validation remain later. A 2026-08-29 LATE overlay now records, status, and immutable: `REQ-REPO-008` is `@implemented-and-validated` only for one automatic key-only pending candidate after application-context reconstruction in the same JVM. Focused 1/37, combined 5/128, and full 170/2,118 plus 14,924/0 evidence do not establish separate restart, scheduled/batched reconciliation, public route/browser behavior, legacy cutover, or release. A later promoted `REQ-SQLITE-013` LATE overlay retains historical `RQR-REQ-SQLITE-013-SCHEMA-001/002`, records the corrected source, fixed normalized whole-DDL admission, independent rolled-back READ/CREATE probing, retained `PRAGMA index_xinfo` defenses, and V3 technical/selected-coverage manifests. V1/V2 and all REDs remain historical. Independent pre-promotion PASS preceded sealed evidence and current feature. Source is `@implemented-and-validated`; final independent completion review remains pending. It changes no dated `ORV-*` disposition, ADR, C4 element/relationship/view/store/deployment structure, or research conclusion.
 
 [cols="2,5",options="header"]
 |===
 |Artifact |Pinned research boundary
 
-|Baseline receipt
-|xref:../baseline-gitlab-open-repository-view-gap-research-receipt.md[`BL-GITLAB-OPEN-REPOSITORY-GAP-v1`], SHA-256 `c9e9a7299e6dbf4230adba56000563fd58926ebbee932da4d1213e66cfd40847`; approved research scope, non-normative until explicit Gherkin admission.
+|Baseline evidence record
+|`BL-GITLAB-OPEN-REPOSITORY-GAP-v1`; approved research scope, non-normative until explicit Gherkin admission.
 
 |Canonical synthesis
-|LLM Wiki `analyses/gitlab-open-repository-view-requirements-for-magrathea-git.md`, reviewed 2026-08-23, SHA-256 `f764ad071e43fb3df93b3125fecd90ca3a41a8f3a6c0129b252a3cfd0cabe25c`; inspected repository revision `ef021fe22f9fc9646d54c9accf778233d0c772d7`.
+|LLM Wiki `analyses/gitlab-open-repository-view-requirements-for-magrathea-git.md`, reviewed 2026-08-23; inspected repository.
 
 |Opened-repository concept
-|LLM Wiki `concepts/opened-repository-view.md`, SHA-256 `a747f4f9bef1b9461282d840fb7bbdcb4f266d29db1fcdb03776cb0f2425bbfa`; a downstream snapshot-aware read projection, not an aggregate or authority.
+|LLM Wiki `concepts/opened-repository-view.md`; a downstream snapshot-aware read projection, not an aggregate or authority.
 
 |Candidate Story families
-|LLM Wiki `requirements/open-repository-view-candidate-story-families.md`, SHA-256 `82ecca664506561d77a1a9143938bfd5a62af102b5c082303ec81aa3739d5a22`; candidate-only and not approved Gherkin.
+|LLM Wiki `requirements/open-repository-view-candidate-story-families.md`; candidate-only and not approved Gherkin.
 |===
 
 == Research Decision and Evidence Boundary
 
-This is the canonical research synthesis for receipt `BL-GITLAB-OPEN-REPOSITORY-GAP-v1`. The approved receipt at `docs/baseline-gitlab-open-repository-view-gap-research-receipt.md` has SHA-256 `c9e9a7299e6dbf4230adba56000563fd58926ebbee932da4d1213e66cfd40847`; the inspected revision is `ef021fe22f9fc9646d54c9accf778233d0c772d7`. `sources/SRC-2026-08-23-021`
+This is the canonical research synthesis for evidence record `BL-GITLAB-OPEN-REPOSITORY-GAP-v1`. The approved evidence record; the inspected revision. `sources/SRC-2026-08-23-021`
 
 GitLab is a requirements and interaction reference, not Magrathea's domain model, branding, visual target, tier promise, or parity contract. No marketing summary was used to infer a UI contract. The comparison uses official documentation plus the active Magrathea requirements, imported SPA view/projections, HAL handlers/client, and the current live `.161` report and screenshot. `entities/gitlab` `entities/magrathea-git` `concepts/opened-repository-view`
 
-The current browser evidence is real and material: the 2026-08-23 report is GREEN at 68/68 against `http://192.168.5.161:8083`, with repository UUID/path, complete root tree, exact `main` tip, two OID/parent-only commits, exact `project.md`, and open pull request `42` sourced from real HAL/JGit/SQLite responses. Its JSON SHA-256 is `73da50fd1e158106009c2f171f7e5747dea9689e1a6ecc2474372475c99a5a54`; the 1440×900 screenshot SHA-256 is `54a75296844d0f27b29c6391196cdbfccee6343937ca6e10c509d503f4d49a4a`. `sources/SRC-2026-08-23-028` `sources/SRC-2026-08-23-029`
+The current browser evidence is real and material: the 2026-08-23 report is GREEN at 68/68 against `http://192.168.5.161:8083`, with repository UUID/path, complete root tree, exact `main` tip, two OID/parent-only commits, exact `project.md`, and open pull request `42` sourced from real HAL/JGit/SQLite responses. Its JSON; the 1440×900 screenshot. `sources/SRC-2026-08-23-028` `sources/SRC-2026-08-23-029`
 
 [cols="2,5",options="header"]
 |===
 |Current repository evidence |Pinned boundary
 
 |Strict live report
-|xref:../../graphical-web-frontend/test-results/req-web-001-003-browser-e2e/live-browser-validation-report.json[`live-browser-validation-report.json`], 68/68 = 4 harness + 36 retained + 21 V3 + 7 local-label/capability-depth checks, SHA-256 `73da50fd1e158106009c2f171f7e5747dea9689e1a6ecc2474372475c99a5a54`.
+|xref:../../graphical-web-frontend/test-results/req-web-001-003-browser-e2e/live-browser-validation-report.json[`live-browser-validation-report.json`], 68/68 = 4 harness + 36 retained + 21 V3 + 7 local-label/capability-depth checks.
 
 |Desktop capture
-|xref:../../graphical-web-frontend/test-results/req-web-001-003-browser-e2e/live-v3-repository-code-1440x900.png[`live-v3-repository-code-1440x900.png`], 1440×900, SHA-256 `54a75296844d0f27b29c6391196cdbfccee6343937ca6e10c509d503f4d49a4a`.
+|xref:../../graphical-web-frontend/test-results/req-web-001-003-browser-e2e/live-v3-repository-code-1440x900.png[`live-v3-repository-code-1440x900.png`], 1440×900.
 
 |Narrow capture
-|xref:../../graphical-web-frontend/test-results/req-web-001-003-browser-e2e/live-v3-repository-code-390x844.png[`live-v3-repository-code-390x844.png`], 390×844, SHA-256 `d22ce01060e66998147b7a9d9f6bd8b8764360e4b25d7179d21ef6316b574941`.
+|xref:../../graphical-web-frontend/test-results/req-web-001-003-browser-e2e/live-v3-repository-code-390x844.png[`live-v3-repository-code-390x844.png`], 390×844.
 
 |Evidence interpretation
 |Observed against real HAL/JGit/SQLite facts at the named test endpoint. The `.161` proxy and ephemeral bearer remain test-only; the evidence establishes neither production authentication/proxy trust nor deployment TLS.
 |===
 
-That evidence does *not* turn the seven `Planned` runway rows into capabilities. The report itself classifies them as `gap-disclosure-only`, `implementedCapabilityCount: 0`, with no href or actionable element. At this research snapshot `REQ-WEB-003` was declared `@partial`; current V9 is `@implemented-and-validated` at canonical promotion revision `4ef6640` and its separate bounded Chrome 151/HTTP-LAN-test-preview scope, without promoting these absent capabilities. The independent pre-promotion PASS occurred first at clean still-`@partial` revision `49d1922`; a fresh final independent same-revision post-promotion review remains pending. `sources/SRC-2026-08-23-022` `sources/SRC-2026-08-23-024`
+That evidence does *not* turn the seven `Planned` runway rows into capabilities. The report itself classifies them as `gap-disclosure-only`, `implementedCapabilityCount: 0`, with no href or actionable element. At this research snapshot `REQ-WEB-003` was declared `@partial`; current V9 is `@implemented-and-validated` at canonical promotion and its separate bounded Chrome 151/HTTP-LAN-test-preview scope, without promoting these absent capabilities. The independent pre-promotion PASS occurred first at the clean revision still-`@partial`; a fresh final independent same-revision post-promotion review remains pending. `sources/SRC-2026-08-23-022` `sources/SRC-2026-08-23-024`
 
 === Status vocabulary
 
@@ -105,123 +105,123 @@ All focused sources were retrieved on *2026-08-23*. Most GitLab pages state Free
 |All tiers/offerings; feature-rollout notes retained.
 
 |`023-003`
-|https://docs.gitlab.com/user/project/repository/files/file_tree_browser/
+|https://docs.gitlab.com/user/project/repository/files/file_tree_browser
 |All tiers/offerings; generally available only from GitLab 19.2.
 
 |`023-004`
-|https://docs.gitlab.com/user/project/repository/files/git_history/
+|https://docs.gitlab.com/user/project/repository/files/git_history
 |All tiers/offerings.
 
 |`023-005`
-|https://docs.gitlab.com/user/project/repository/files/git_blame/
+|https://docs.gitlab.com/user/project/repository/files/git_blame
 |All tiers/offerings; text files only; inline rollout is version-sensitive.
 
 |`023-006`
-|https://docs.gitlab.com/user/project/repository/compare_revisions/
+|https://docs.gitlab.com/user/project/repository/compare_revisions
 |All tiers/offerings; environment preview is configuration-dependent.
 
 |`023-007`
-|https://docs.gitlab.com/user/project/repository/commits/
+|https://docs.gitlab.com/user/project/repository/commits
 |All tiers/offerings; pipeline fields are conditional.
 
 |`023-008`
-|https://docs.gitlab.com/user/project/repository/branches/default/
+|https://docs.gitlab.com/user/project/repository/branches/default
 |Core all tiers/offerings; some instance/group enforcement is paid or Self-Managed/Dedicated.
 
 |`023-009`
-|https://docs.gitlab.com/user/project/repository/branches/protected/
+|https://docs.gitlab.com/user/project/repository/branches/protected
 |Base all tiers; group/named-principal/Code Owner controls include Premium/Ultimate caveats.
 
 |`023-010`
-|https://docs.gitlab.com/user/project/repository/mirror/
+|https://docs.gitlab.com/user/project/repository/mirror
 |Push mirror in all-tier page; pull/regex selection Premium/Ultimate.
 
 |`023-011`
-|https://docs.gitlab.com/user/project/repository/web_editor/
+|https://docs.gitlab.com/user/project/repository/web_editor
 |All tiers/offerings.
 
 |`023-012`
-|https://docs.gitlab.com/user/project/web_ide/
+|https://docs.gitlab.com/user/project/web_ide
 |Core all tiers/offerings; extension-host/OAuth/CORS details vary by offering.
 
 |`023-013`
-|https://docs.gitlab.com/user/project/settings/
+|https://docs.gitlab.com/user/project/settings
 |Core all tiers/offerings; linked controls can be paid.
 
 |`023-014`
-|https://docs.gitlab.com/user/project/project_topics/
+|https://docs.gitlab.com/user/project/project_topics
 |All tiers/offerings; status Beta and topic names have disclosure implications.
 
 |`023-015`
-|https://docs.gitlab.com/user/project/badges/
+|https://docs.gitlab.com/user/project/badges
 |All tiers/offerings; custom-badge history/status varies by version.
 
 |`023-016`
-|https://docs.gitlab.com/user/public_access/
+|https://docs.gitlab.com/user/public_access
 |Private/public all offerings; internal visibility is Self-Managed/Dedicated.
 
 |`023-017`
-|https://docs.gitlab.com/user/analytics/contributor_analytics/
+|https://docs.gitlab.com/user/analytics/contributor_analytics
 |All tiers/offerings.
 
 |`023-018`
-|https://docs.gitlab.com/user/analytics/repository_analytics/
+|https://docs.gitlab.com/user/analytics/repository_analytics
 |Community Edition/all tiers; CI-derived coverage is conditional.
 
 |`023-019`
-|https://docs.gitlab.com/topics/git/clone/
+|https://docs.gitlab.com/topics/git/clone
 |No top-level tier line; linked token/IDE behavior can vary.
 
 |`023-020`
-|https://docs.gitlab.com/user/project/repository/repository_size/
+|https://docs.gitlab.com/user/project/repository/repository_size
 |All tiers/offerings; limits/operator controls vary.
 
 |`022-025`
 |https://docs.gitlab.com/user/project/ — create/empty project
-|Verified current; SHA-256 equality recorded in `023-031`.
+|Verified current; equality recorded in `023-031`.
 
 |`022-026`
 |https://docs.gitlab.com/user/project/repository/ — clone/archive/revision/languages/graph
 |Verified current.
 
 |`022-027`
-|https://docs.gitlab.com/user/project/repository/branches/
+|https://docs.gitlab.com/user/project/repository/branches
 |Verified current.
 
 |`022-028`
-|https://docs.gitlab.com/user/project/repository/tags/
+|https://docs.gitlab.com/user/project/repository/tags
 |Verified current.
 
 |`022-029`
-|https://docs.gitlab.com/user/project/releases/
+|https://docs.gitlab.com/user/project/releases
 |Verified current; core release all tiers, group metrics paid.
 
 |`022-030`
-|https://docs.gitlab.com/user/project/issues/
+|https://docs.gitlab.com/user/project/issues
 |Verified current; all tiers/offerings.
 
 |`022-033`
-|https://docs.gitlab.com/user/project/merge_requests/
+|https://docs.gitlab.com/user/project/merge_requests
 |Verified current; individual review controls can be tier-specific.
 
 |`022-041`
-|https://docs.gitlab.com/user/profile/notifications/
+|https://docs.gitlab.com/user/profile/notifications
 |Verified current; all tiers/offerings.
 
 |`022-047`
-|https://docs.gitlab.com/user/project/settings/import_export/
+|https://docs.gitlab.com/user/project/settings/import_export
 |Verified current; export is not backup and has mapping/version limits.
 
 |`022-055`
-|https://docs.gitlab.com/user/project/repository/forking_workflow/
+|https://docs.gitlab.com/user/project/repository/forking_workflow
 |Verified current; automated pull mirroring is paid.
 
 |`022-057`
-|https://docs.gitlab.com/user/project/members/
+|https://docs.gitlab.com/user/project/members
 |Verified current; membership source/role behavior is security-sensitive.
 
 |`022-061`
-|https://docs.gitlab.com/integration/jenkins/
+|https://docs.gitlab.com/integration/jenkins
 |Verified current; used only for the external-check boundary.
 
 |===
@@ -281,7 +281,7 @@ Tree/file/history resources advertise only `self`, `code-tree`, and `commits`; P
 |Magrathea evidence / status
 |Exact contract gap
 |Pri
-|Dependency / gate
+|Dependency / check
 
 |`ORV-001`
 |Project overview identifies project contents and context. `sources/SRC-2026-08-23-001`
@@ -339,7 +339,7 @@ Tree/file/history resources advertise only `self`, `code-tree`, and `commits`; P
 
 |`ORV-007`
 |GitLab overview shows stars, forks, commits, branches, tags, releases and environments, with commit count scoped to default branch. `sources/SRC-2026-08-23-001`
-|Gauge activity and navigate common collections.
+|Gauge activity and navicheck common collections.
 |Header counters/summary rail.
 |*partial* — only complete returned root entries, complete bounded history, and current open-PR collection are shown with honest boundaries. `sources/SRC-2026-08-23-024`
 |Add authoritative totals only with explicit scope/freshness; never relabel bounded page counts as repository totals.
@@ -386,7 +386,7 @@ Tree/file/history resources advertise only `self`, `code-tree`, and `commits`; P
 |Magrathea evidence / status
 |Exact contract gap
 |Pri
-|Dependency / gate
+|Dependency / check
 
 |`ORV-011`
 |GitLab Code menu exposes clone URLs; repository docs cover SSH/HTTPS. `sources/SRC-2026-08-22-026` `sources/SRC-2026-08-23-019`
@@ -518,7 +518,7 @@ Tree/file/history resources advertise only `self`, `code-tree`, and `commits`; P
 |Magrathea evidence / status
 |Exact contract gap
 |Pri
-|Dependency / gate
+|Dependency / check
 
 |`ORV-024`
 |GitLab overview/repository exposes files at selected revision. `sources/SRC-2026-08-23-001` `sources/SRC-2026-08-22-026`
@@ -530,7 +530,7 @@ Tree/file/history resources advertise only `self`, `code-tree`, and `commits`; P
 |Git authority, bounded JGit scheduler.
 
 |`ORV-025`
-|GitLab navigates nested directories while preserving context. `sources/SRC-2026-08-23-003`
+|GitLab navichecks nested directories while preserving context. `sources/SRC-2026-08-23-003`
 |Reach non-root files.
 |Code workbench.
 |*partial* — directory buttons and `path` tree query exist, but current requirement/live journey validates the root rather than a complete nested-tree contract. `sources/SRC-2026-08-23-025`
@@ -540,7 +540,7 @@ Tree/file/history resources advertise only `self`, `code-tree`, and `commits`; P
 
 |`ORV-026`
 |GitLab provides collapsible tree, filename search and ARIA treeview keys. `sources/SRC-2026-08-23-003`
-|Navigate large trees efficiently and accessibly.
+|Navicheck large trees efficiently and accessibly.
 |Optional tree drawer/file finder.
 |*absent* — current view is a flat root table; global search is not file search.
 |Define bounded filename index/search, hierarchy loading, no-result state and WAI-ARIA keyboard behavior.
@@ -593,7 +593,7 @@ Tree/file/history resources advertise only `self`, `code-tree`, and `commits`; P
 |Git history limits and timeout policy.
 
 |`ORV-032`
-|GitLab blame attributes text lines and navigates prior changes/ignored revisions. `sources/SRC-2026-08-23-005`
+|GitLab blame attributes text lines and navichecks prior changes/ignored revisions. `sources/SRC-2026-08-23-005`
 |Find origin/owner of code.
 |File-adjacent Blame mode.
 |*absent* — no blame port/handler/view.
@@ -650,7 +650,7 @@ Tree/file/history resources advertise only `self`, `code-tree`, and `commits`; P
 |Magrathea evidence / status
 |Exact contract gap
 |Pri
-|Dependency / gate
+|Dependency / check
 
 |`ORV-037`
 |GitLab commit history is a first-class adjacent view. `sources/SRC-2026-08-23-007`
@@ -746,7 +746,7 @@ Tree/file/history resources advertise only `self`, `code-tree`, and `commits`; P
 |Magrathea evidence / status
 |Exact contract gap
 |Pri
-|Dependency / gate
+|Dependency / check
 
 |`ORV-046`
 |GitLab MRs are adjacent to code and centralize review context. `sources/SRC-2026-08-22-033`
@@ -807,7 +807,7 @@ Tree/file/history resources advertise only `self`, `code-tree`, and `commits`; P
 |Reach exact produced artifact without inventing availability.
 |Release/check summary + external deep link.
 |*external-integration* — planned External artifacts is inert; no artifact relation.
-|Project provider ID, typed coordinate and immutable digest bound to release/build/commit; disclose unavailable/unauthorized; Nexus owns bytes.
+|Project provider ID, typed coordinate and immutable digest bound to release/build/disclose unavailable/unauthorized; Nexus owns bytes.
 |P1
 |ACL, origin allowlist, secret/SSO decision, current-state association + read projection.
 
@@ -869,7 +869,7 @@ Tree/file/history resources advertise only `self`, `code-tree`, and `commits`; P
 |Magrathea evidence / status
 |Exact contract gap
 |Pri
-|Dependency / gate
+|Dependency / check
 
 |`ORV-058`
 |GitLab links project/repository settings from project context. `sources/SRC-2026-08-23-013`
@@ -947,7 +947,7 @@ Tree/file/history resources advertise only `self`, `code-tree`, and `commits`; P
 |GitLab docs expose state-specific troubleshooting, while Magrathea baseline explicitly requires loading/unavailable/degraded truth. `sources/SRC-2026-08-23-020` `sources/SRC-2026-08-23-021`
 |Retry without stale/fake values.
 |In-place replacement + page alert.
-|*partial* — projection clears stale data and live gate checks unavailable behavior; requirement remains partial and remediation is generic. `sources/SRC-2026-08-23-022` `sources/SRC-2026-08-23-028`
+|*partial* — projection clears stale data and live check checks unavailable behavior; requirement remains partial and remediation is generic. `sources/SRC-2026-08-23-022` `sources/SRC-2026-08-23-028`
 |Preserve last safe context but no value; map typed backend reason to accessible retry/correlation/help without leaking internals.
 |P0
 |Error taxonomy and manual acceptance.
@@ -1053,7 +1053,7 @@ These are capability gaps visible in or inferable directly from the current 1440
 
 == Smallest coherent delivery sequence
 
-. *Foundation continuation:* retain ADR-0017's settled aggregate and the implemented pure domain. The subordinate kind, name, authorization-target, and fail-closed legacy contracts are approved; `REQ-SQLITE-005` supplies only the unclassified-legacy block, `REQ-SQLITE-006` only direct row constraints, `REQ-SQLITE-007` only bounded `RECOVERY_REQUIRED` current-state/route-projection behavior, `REQ-SQLITE-008` only bounded validation of the existing mismatch-rejection branch, `REQ-SQLITE-009` only one exact positive legacy VANILLA admission/replay, `REQ-SQLITE-010` only direct stable-ID grant-table/port migration, `REQ-SQLITE-011/012` only the online begin/replay/conflict boundary, and `REQ-REPO-005` only one uninterrupted success completion, while `REQ-REPO-007` implements-and-validates exact completed replay at its bounded read-only scope, `REQ-SSH-SVC-007` only authoritative route/direct-READ admission, and `REQ-SSH-SVC-008` only one external empty clone with server-authoritative unborn `main`. Remaining migration/admission, negative matrices, GOVERNED admission, completed-replay failure/restart/reconciliation behavior and endpoint problem mapping, online-authoritative push/restart, broader protocol/client behavior, and API/browser replacement remain required before treating the aggregate as integrated. Default-branch visibility, nonempty-repository behavior, and clone disclosure remain decisions. `REQ-WEB-003` is now source-declared `@implemented-and-validated` only for the separate V9 common-axis contract after the premature promotion was corrected, the independent PRE-PROMOTION review passed at clean still-`@partial` revision `49d1922`, and canonical promotion followed at `4ef6640`. Do not infer any absent opened-repository capability or final review from that status; the fresh final independent same-revision post-promotion review remains pending.
+. *Foundation continuation:* retain ADR-0017's settled aggregate and the implemented pure domain. The subordinate kind, name, authorization-target, and fail-closed legacy contracts are approved; `REQ-SQLITE-005` supplies only the unclassified-legacy block, `REQ-SQLITE-006` only direct row constraints, `REQ-SQLITE-007` only bounded `RECOVERY_REQUIRED` current-state/route-projection behavior, `REQ-SQLITE-008` only bounded validation of the existing mismatch-rejection branch, `REQ-SQLITE-009` only one exact positive legacy VANILLA admission/replay, `REQ-SQLITE-010` only direct stable-ID grant-table/port migration, `REQ-SQLITE-011/012` only the online begin/replay/conflict boundary, and `REQ-REPO-005` only one uninterrupted success completion, while `REQ-REPO-007` implements-and-validates exact completed replay at its bounded read-only scope, `REQ-SSH-SVC-007` only authoritative route/direct-READ admission, and `REQ-SSH-SVC-008` only one external empty clone with server-authoritative unborn `main`. Remaining migration/admission, negative matrices, GOVERNED admission, completed-replay failure/restart/reconciliation behavior and endpoint problem mapping, online-authoritative push/restart, broader protocol/client behavior, and API/browser replacement remain required before treating the aggregate as integrated. Default-branch visibility, nonempty-repository behavior, and clone disclosure remain decisions. `REQ-WEB-003` is now source-declared `@implemented-and-validated` only for the separate V9 common-axis contract after the premature promotion was corrected, the independent PRE-PROMOTION review passed at the clean revision still-`@partial`, and canonical promotion followed. Do not infer any absent opened-repository capability or final review from that status; the fresh final independent same-revision post-promotion review remains pending.
 . `ORV-ACCESS-*` read slice: advertise one current-authorized SSH clone document from configured public SSH address, fixed username `git`, stable repository identity and availability; render copy/help from that relation. Do not add HTTPS or key administration.
 . `ORV-REFS-*` read slice: expose symbolic HEAD/default branch plus bounded branch/tag/OID catalog; select an exact OID and preserve it across Code/Commits/file deep links. No branch/tag mutations yet.
 . `ORV-HISTORY-*` read slice: add commit metadata and exact commit detail/diff, then compare, file history and blame with explicit bounds. Keep Jenkins statuses a separate typed projection.
@@ -1068,23 +1068,23 @@ Each behavior with living-documentation value belongs to Story BDD/Cucumber, sta
 
 The primary view may contain a concise status/link, but not the full operation for:
 
-* branch/protected-rule administration, merge strategy and governance profile editing;
-* member/grant administration or invitation workflows;
-* import/export, mirroring credentials/schedules and migration remediation;
-* archive/delete/transfer/restore, history rewrite, GC, blob removal and quota administration;
-* full contributor/repository analytics and activity feeds;
-* notification preference administration;
-* full Issue, PR review/diff, Release or deployment workspaces;
-* Web IDE itself (only a safe launcher belongs near Code);
-* Jenkins queue/job execution or unbounded logs—only exact check projection and external link;
-* Nexus package/container upload/download protocols or bytes—only authorized digest-bound metadata/link;
-* internal CI execution and internal package/artifact/container registries, which remain deliberately excluded;
+* branch/protected-rule administration, merge strategy and governance profile editing
+* member/grant administration or invitation workflows
+* import/export, mirroring credentials/schedules and migration remediation
+* archive/delete/transfer/restore, history rewrite, GC, blob removal and quota administration
+* full contributor/repository analytics and activity feeds
+* notification preference administration
+* full Issue, PR review/diff, Release or deployment workspaces
+* Web IDE itself (only a safe launcher belongs near Code)
+* Jenkins queue/job execution or unbounded logs—only exact check projection and external link
+* Nexus package/container upload/download protocols or bytes—only authorized digest-bound metadata/link
+* internal CI execution and internal package/artifact/container registries, which remain deliberately excluded
 * arbitrary vendor badges/remote images without an approved external-origin and disclosure policy.
 
 == Typed stops and required human decisions
 
 * *`IMPLEMENTATION_INCOMPLETE`* — ADR-0017 remains Accepted and authoritative; the pure catalog `Repository` implements stable `RepositoryId`, immutable parent/name/kind, `RECOVERY_REQUIRED`/`READY`, exact readiness transition, typed mismatch rejection, and replay. `REQ-SQLITE-005` adds only complete-table schema application plus fail-closed unclassified-legacy mutation blocking; `REQ-SQLITE-006` adds only direct complete/immutable/forward-only row constraints; `REQ-SQLITE-007` adds only bounded `RECOVERY_REQUIRED` current-state/dual-read behavior with no new legacy writes; validation-only `REQ-SQLITE-008` confirms only the existing typed mismatch branch; `REQ-SQLITE-009` validates only one exact positive legacy VANILLA admission/replay with one-snapshot validation, atomic two-row commit, post-commit `ADMITTED`, zero-DML `REPLAYED`, unchanged sources, and no grant/key/Git/readiness/`READY` interaction. `REQ-SQLITE-010` validates only transactional/idempotent direct-grant rebuild, exact tuple/schema/PK/index retention, legacy-FK removal, integrity/full rollback, and authoritative-only stable-ID READ/PUSH round trip without a legacy-row write. `REQ-SQLITE-011/012` validate only begin/replay/conflict. `REQ-REPO-005` validates one success completion through ID-only Git readiness and atomic aggregate/WAL READY, without listener/REST/replay/failure/reconciliation. `REQ-REPO-007` implements-and-validates reconstructed completed replay, and `REQ-WEB-022` now consumes it through one bounded production in-process success/replay route; neither makes an actual-restart, failure-recovery, reconciliation, or public-deployment claim. `REQ-SSH-SVC-008` separately validates one existing-empty-store listener clone; it supplies no REST, push/restart, negative, nonempty, or broader protocol evidence. Do not attach aggregate invariants to `RepositoryCatalogDetail`/`RepositoryRow`, select another aggregate, or request another ADR. Use Story BDD to implement and validate remaining migration/admission, negative matrices, GOVERNED admission, changed-principal/changed-parent public variants, anonymous/body/name/malformed-route handling, sibling/parent/infrastructure problems, completed-replay failure/restart/reconciliation behavior, external publication, residual legacy authority removal and replacement public REST/HAL/browser behavior; preserve current external behavior and do not introduce event sourcing.
-* *`DOMAIN_MODEL_INCONSISTENCY`* — broad PR review/diff expansion remains gated by the previously identified aggregate-record/ambient-time issue; current read adjacency can remain as-is, but new review lifecycle behavior must resolve it.
+* *`DOMAIN_MODEL_INCONSISTENCY`* — broad PR review/diff expansion remains checkd by the previously identified aggregate-record/ambient-time issue; current read adjacency can remain as-is, but new review lifecycle behavior must resolve it.
 * *`SPECIFICATION_AMBIGUITY`* — `Repository` remains the settled aggregate term. Decide whether maintained description/topics/visibility/settings form a separate `Repository Profile` or aggregate-owned metadata; also decide actual default-branch ownership, total-vs-bounded counters, and selected collaboration breadth.
 * *`SECURITY_DECISION_REQUIRED`* — approve visibility/existence disclosure, clone URL/credential guidance, rich markup and remote assets, web editing, badge/external-link allowlists, mirror credentials/SSRF/host-key policy, Jenkins/Nexus secrets/callbacks, and notification privacy.
 * *`HUMAN_DECISION_REQUIRED`* — decide whether a later milestone changes ADR 0017's immutable v0.1 lifecycle, whether smart HTTP/public social features are desired, which GitLab paid/enterprise behaviors are deliberately unnecessary, and the WCAG/browser/manual-AT target.
@@ -1093,7 +1093,7 @@ These stops block implementation, not this completed research inventory.
 
 == Candidate Story-BDD families only
 
-The non-normative candidate index is LLM Wiki `requirements/open-repository-view-candidate-story-families.md` at the pinned SHA-256 above:
+The non-normative candidate index is LLM Wiki `requirements/open-repository-view-candidate-story-families.md` at the pinned above:
 
 * `ORV-ACCESS-*` — authorization-filtered SSH clone relation, copy action, fixed-`git` guidance, and unavailable/revoked disclosure; HTTPS remains a separate decision.
 * `ORV-REFS-*` — actual symbolic default branch, branch/tag catalog, revision selection, protected-state disclosure, and exact snapshot restoration.
@@ -1127,7 +1127,7 @@ No Gherkin is written or approved here. The broader backlog remains xref:appendi
 
 |*Catalog Repository — Namespace Catalog*
 |Pure final aggregate plus `RepositoryId`, exact name, closed kind/state, readiness verification, and typed mismatch error exist; JavaSpec is 23/23 GREEN. `REQ-SQLITE-005` preserves an unclassified legacy projection and blocks mutation. `REQ-SQLITE-006` validates direct DDL integrity. `REQ-SQLITE-007` validates atomic `RECOVERY_REQUIRED` row/stable-reservation admission, zero-or-one approved reload, and current-route exact-overlap projection without new legacy writes or mutation. Validation-only `REQ-SQLITE-008` validates typed stable-ID `LEGACY_OVERLAP_MISMATCH`, zero emission/fallback, sanitized errors, and unchanged logical/file-byte snapshots across five fresh catalogs. `REQ-SQLITE-009` validates one-snapshot exact positive legacy VANILLA admission, atomic authoritative-row/stable-reservation commit, post-commit `ADMITTED`, zero-DML `REPLAYED`, unchanged sources, and no grant/key/Git/readiness/`READY` interaction. `REQ-SQLITE-010` validates transactional/idempotent direct-grant migration, exact tuple/constraint/PK/index retention, legacy-FK removal, integrity/full rollback, and authoritative-only stable-ID READ/PUSH round trip without legacy-row fabrication. `REQ-SQLITE-011` validates current authorization, specialized canonical fingerprinting, and one atomic aggregate/reservation/grants/WAL `INTENT` begin with exact reconstructed replay; validation-only `REQ-SQLITE-012` validates three zero-effect conflicts. `REQ-REPO-005` validates one key-only success completion through ID-only Git ACL/readiness, exact domain transition, and atomic aggregate/WAL READY.
-|Aggregate root remains final and privately constructed; application/persistence adapters translate snapshots without moving invariants into DTOs. REST creation remains outside that path.
+|Aggrecheck root remains final and privately constructed; application/persistence adapters translate snapshots without moving invariants into DTOs. REST creation remains outside that path.
 |Stable ID; immutable parent/name/kind; `RECOVERY_REQUIRED`/`READY`; owns catalog invariants and transitions, not Git objects/grants. Remaining migration/admission, negative matrices, GOVERNED admission, completed-replay failure/restart/reconciliation behavior, and endpoint problem mapping remain absent or unvalidated.
 |Identity and Access grants and Git storage remain separate authorities through ACL/application process manager. `REQ-REPO-005` passes only RepositoryId into Git and reauthorizes before Git and SQLite. `REQ-SSH-SVC-007/008` add bounded authoritative READ admission and one existing-empty-store listener clone. `REQ-WEB-027` separately implemented repository-detail REST authorization/projection by principal plus stable `RepositoryId`; its physical inherited scope was path keyed at that checkpoint. Promoted `REQ-SQLITE-013` now uses stable `group_id` at the exact current persistence/query boundary; final independent completion review remains pending. `REQ-WEB-030` now separately implements authorized read-only HAL ref presentation after the detail ACL plus a fresh stable-ID READ immediately before UUID-only Git. REQ-WEB-022 now supplies one bounded integrated production in-process aggregate-backed REST success/exact replay. Frontend ref selection/mutation, online-authoritative push/restart, anonymous/body/name/malformed-route handling, changed-principal/changed-parent public variants, and sibling/parent/infrastructure problems, completed-replay failure/restart/reconciliation, residual legacy authority, public deployment, and broader external cutover are not implemented. `REQ-WEB-032` separately validates only the four invalid-header forms at the exact in-process boundary.
 
@@ -1152,12 +1152,12 @@ No Gherkin is written or approved here. The broader backlog remains xref:appendi
 |*BranchProtectionRule — Repository Governance/Administration decision*
 |Profile-specific policies exist, but no general forge rule document/view.
 |Versioned current-state policy document; sealed rule/value types if finite.
-|Stable rule ID/version, pattern, permissions/gates; deterministic matching; rule set is consistency boundary.
+|Stable rule ID/version, pattern, permissions/checks; deterministic matching; rule set is consistency boundary.
 |Identity/Access principals translated through ACL; Git service executes only typed allowed effect with expected OIDs.
 
 |*Forge Release — Release Management candidate*
 |Absent; `ReleaseFinish*` means governance workflow completion.
-|Aggregate root final class; `ReleaseId`, command/event-like records for requests/outcomes.
+|Aggrecheck root final class; `ReleaseId`, command/event-like records for requests/outcomes.
 |Stable ID; draft/published/archived; exact RepositoryId + tag/OID; notes/assets association invariants.
 |Git supplies immutable tag/OID; Nexus link through Integration Hub ACL; no registry bytes.
 
@@ -1253,7 +1253,7 @@ Each proposed durable mechanism has exactly one primary pattern:
 |CI jobs, workspaces and logs
 |*external Jenkins-like authority*, not Magrathea persistence
 
-|Aggregate event store
+|Aggrecheck event store
 |*rejected* — no newly implied aggregate justifies event history as source of truth; Git history, activity, audit and delivery attempts are not event sourcing.
 
 |===

@@ -3,7 +3,7 @@
 ## Status
 Accepted
 
-Decision lifecycle status is Accepted. At full HEAD `5a92e5519f575777aee1b3ee67bb59307c8bf469`, the bounded single-node vanilla Git-over-SSH path in [REQ-REPO-004, REQ-SSH-SVC-005, and REQ-SSH-SVC-006](../../src/test/resources/features/vanilla-git-over-ssh.feature) is **implemented-and-validated** at the production Spring/host-socket and graceful-restart boundaries. The Docker image is **implemented-not-e2e-validated** at its external bridge boundary. These implementation notes do not change the accepted decision or claim broader SSH and deployment hardening is complete.
+Decision lifecycle status is Accepted. At full, the bounded single-node vanilla Git-over-SSH path in [REQ-REPO-004, REQ-SSH-SVC-005, and REQ-SSH-SVC-006](../../src/test/resources/features/vanilla-git-over-ssh.feature) is **implemented-and-validated** at the production Spring/host-socket and graceful-restart boundaries. The Docker image is **implemented-not-e2e-validated** at its external bridge boundary. These implementation notes do not change the accepted decision or claim broader SSH and deployment hardening is complete.
 
 ## Context
 Git clients invoke server-side Git services through SSH exec requests. The required transport username is always `git`, so it cannot identify the application principal. Passing the exec string to a shell would create command- and path-injection risks.
@@ -31,8 +31,7 @@ Clone, fetch, and push work with standard SSH Git clients while the endpoint exp
 
 ## Evidence
 
-Implementation evidence was refreshed on 2026-08-02 at full HEAD `5a92e5519f575777aee1b3ee67bb59307c8bf469`:
-
+Implementation evidence was refreshed on 2026-08-02 at full: 
 - The production Spring assembly in [`ProductionSshGitServer`](../../bootstrap-application/src/main/java/works/magrathea/git/bootstrap/ProductionSshGitServer.java) explicitly starts Apache MINA SSHD only when `magrathea.ssh-git.enabled=true`. It fixes the transport username to `git`, enables only accepted public-key authentication, strictly dispatches only upload-pack or receive-pack, and rejects password, keyboard-interactive, GSS, host-based, shell, PTY, subsystem, forwarding, agent, arbitrary global-request, and filesystem surfaces.
 - [`SshGitServiceRequest`](../../ssh-transport-reactive-application/src/main/java/works/magrathea/git/ssh/transport/application/SshGitServiceRequest.java) accepts the precise transport-relative `~/` marker produced by the canonical `/~/` clone URI, then delegates to strict canonical path validation. [`SqliteUngovernedSshGitCatalogAdapter`](../../ssh-transport-reactive-infrastructure/src/main/java/works/magrathea/git/ssh/transport/infrastructure/SqliteUngovernedSshGitCatalogAdapter.java) resolves that path to a stable repository UUID and performs current direct `REPOSITORY_READ` and `REPOSITORY_PUSH` checks; push permission is checked both at service admission and again in pre-receive.
 - Request handling, upload-pack, and receive-pack use separate bounded schedulers. Persistent installation data, the SSH host key, catalog/key databases, refs, and objects remain owner-only under the held [`OwnerOnlyInstallationLock`](../../identity-access-reactive-infrastructure/src/main/java/works/magrathea/git/identity/access/infrastructure/OwnerOnlyInstallationLock.java).
@@ -43,6 +42,6 @@ Implementation evidence was refreshed on 2026-08-02 at full HEAD `5a92e5519f5757
 
 Background architecture references:
 
-- `/home/paperboy/.llm-wiki/wiki/concepts/ssh-public-key-identity.md`
-- `/home/paperboy/.llm-wiki/wiki/concepts/ssh-git-command-dispatch.md`
-- `/home/paperboy/.llm-wiki/wiki/concepts/authorization-boundaries.md`
+- SSH public-key identity (internal)
+- SSH Git command dispatch (internal)
+- authorization boundaries (internal)

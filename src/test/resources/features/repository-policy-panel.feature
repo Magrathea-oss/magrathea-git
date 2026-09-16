@@ -18,7 +18,7 @@ Ability: Understand and change repository governance through one Policy panel
     And a compatible version "1.0.1" is available in the same family
     When authorized principal "alice" requests an upgrade preview
     Then the panel shows exact source and candidate versions and hashes
-    And it explains changed protections, gates, lifecycle effects, and impact on current work
+    And it explains changed protections, checks, lifecycle effects, and impact on current work
     And activation remains unavailable until the candidate hash and semantic diff are acknowledged
 
   @REQ-GOV-023 @functional-requirement @non-functional-requirement @implemented-and-validated

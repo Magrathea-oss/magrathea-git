@@ -181,7 +181,7 @@ final class VanillaRepositoryProvisioningAcceptanceHarness implements AutoClosea
             require(directRead != null, "the direct repository-read permission query");
             require(directPush != null, "the generic direct repository-push permission query");
             require(catalog.findCurrentPushAuthority(writerPrincipal, repositoryId).block() == null,
-                    "the governed push query to remain governance-gated");
+                    "the governed push query to remain governance-checked");
         }
     }
 

@@ -71,17 +71,19 @@ final class SqliteGroupPermissionGrantMigrationHarness implements AutoCloseable 
             "Scenario: Migrate current Group grants from canonical routes "
                     + "to stable GroupId authority";
     private static final String PROMOTED_SCENARIO_BLOCK_SHA256 =
-            "1ddd0f224294634b503c8eec3285fe0d7f9ad30f0f4d80949a8b3df01a14d9f4";
-    private static final String PROMOTED_GATE_FOUR =
+            "7ec9d1eb765ec2e145f671fe80a38f0b15e3ac6e39da7d9126308287ff1c7ece";
+    private static final String PROMOTED_CHECK_FOUR =
             "inventory and ARC42/C4 were synchronized and independent "
                     + "pre-promotion review passed before promotion; completion "
                     + "remains withheld until a fresh independent final review "
                     + "passes on the exact promoted revision";
-    private static final String OBSOLETE_GATE_FOUR =
+    private static final String OBSOLETE_WORDING_FOUR =
             "inventory and ARC42/C4 are synchronized, an independent "
                     + "pre-promotion requirements-quality review passes, only then "
                     + "is REQ-SQLITE-013 promoted, and a fresh independent final "
                     + "review passes on that exact promoted revision";
+    private static final String BASELINE_DOCUMENT_COMMIT =
+            "36899f8a188226295c5d76238c05a5371ecc1d9b";
     private static final String BASELINE_PATH =
             "docs/baseline-stable-group-permission-grant-migration-receipt.md";
     private static final String BASELINE_SHA256 =
@@ -202,7 +204,7 @@ final class SqliteGroupPermissionGrantMigrationHarness implements AutoCloseable 
     private Path emptyLegacyDatabaseFile;
     private final Map<String, RejectionFixture> rejectionFixtures =
             new LinkedHashMap<>();
-    private boolean evidenceGatesValidated;
+    private boolean evidencePreconditionsValidated;
 
     void declareIdentityAndAccessOwnership() {
         identityOwnershipDeclared = true;
@@ -1309,18 +1311,18 @@ final class SqliteGroupPermissionGrantMigrationHarness implements AutoCloseable 
                 "The slice introduced an excluded durable mechanism");
     }
 
-    void requireOrderedEvidenceGates(DataTable table) {
+    void requireOrderedEvidencePreconditions(DataTable table) {
         List<Map<String, String>> rows = table.asMaps(String.class, String.class);
         require(rows.size() == 4
-                        && rows.stream().map(row -> fact(row, "gate"))
+                        && rows.stream().map(row -> fact(row, "check"))
                                 .toList().equals(List.of("1", "2", "3", "4"))
                         && rows.stream().allMatch(row ->
                                 !fact(row, "required evidence").isBlank()),
-                "The ordered evidence gate table changed");
-        String gateFour = fact(rows.getLast(), "required evidence");
-        require(PROMOTED_GATE_FOUR.equals(gateFour)
-                        && !OBSOLETE_GATE_FOUR.equals(gateFour),
-                "The promoted gate-four wording changed or regressed");
+                "The ordered evidence precondition table changed");
+        String checkFour = fact(rows.getLast(), "required evidence");
+        require(PROMOTED_CHECK_FOUR.equals(checkFour)
+                        && !OBSOLETE_WORDING_FOUR.equals(checkFour),
+                "The promoted check-four wording changed or regressed");
 
         Path root = projectRoot();
         try {
@@ -1335,13 +1337,17 @@ final class SqliteGroupPermissionGrantMigrationHarness implements AutoCloseable 
                             "@implemented-and-validated", "@not-implemented"));
             require(!promotedRequirementBlockAccepted(downgraded),
                     "An in-memory REQ-SQLITE-013 status downgrade was accepted");
-            String obsoleteGate = replaceExactlyOnce(
-                    feature, PROMOTED_GATE_FOUR, OBSOLETE_GATE_FOUR);
-            require(!promotedRequirementBlockAccepted(obsoleteGate),
-                    "The obsolete REQ-SQLITE-013 gate-four wording was accepted");
+            String obsoleteWording = replaceExactlyOnce(
+                    feature, PROMOTED_CHECK_FOUR, OBSOLETE_WORDING_FOUR);
+            require(!promotedRequirementBlockAccepted(obsoleteWording),
+                    "The obsolete REQ-SQLITE-013 four-part wording was accepted");
 
-            requirePinnedFile(root.resolve(BASELINE_PATH), BASELINE_SHA256,
-                    "immutable REQ-SQLITE-013 baseline receipt");
+            requirePinnedGitBlob(
+                    root,
+                    BASELINE_DOCUMENT_COMMIT,
+                    BASELINE_PATH,
+                    BASELINE_SHA256,
+                    "immutable REQ-SQLITE-013 promotion-evidence document");
             requirePinnedFile(
                     root.resolve(TECHNICAL_V3_MANIFEST_PATH),
                     TECHNICAL_V3_MANIFEST_SHA256,
@@ -1358,15 +1364,15 @@ final class SqliteGroupPermissionGrantMigrationHarness implements AutoCloseable 
                     "REQ-SQLITE-013 V3 RED log");
         } catch (IOException failure) {
             throw new AssertionError(
-                    "The promoted REQ-SQLITE-013 evidence gate could not be read",
+                    "The promoted REQ-SQLITE-013 evidence precondition could not be read",
                     failure);
         }
-        evidenceGatesValidated = true;
+        evidencePreconditionsValidated = true;
     }
 
     void requireStoryEvidenceBoundary() {
-        require(evidenceGatesValidated,
-                "The ordered Story BDD evidence gates were not validated");
+        require(evidencePreconditionsValidated,
+                "The ordered Story BDD evidence preconditions were not validated");
         require(preMigrationGrant != null
                         && replayAfter != null
                         && rejectionFixtures.size() == 29,
@@ -1434,6 +1440,38 @@ final class SqliteGroupPermissionGrantMigrationHarness implements AutoCloseable 
         require(Files.isRegularFile(path, LinkOption.NOFOLLOW_LINKS)
                         && expectedSha256.equals(sha256(Files.readAllBytes(path))),
                 "The pinned " + subject + " changed");
+    }
+
+    private static void requirePinnedGitBlob(
+            Path root,
+            String documentCommit,
+            String documentPath,
+            String expectedSha256,
+            String subject)
+            throws IOException {
+        byte[] blob = gitBlob(root, documentCommit, documentPath);
+        require(expectedSha256.equals(sha256(blob)), "The pinned " + subject + " changed");
+    }
+
+    private static byte[] gitBlob(Path root, String documentCommit, String documentPath)
+            throws IOException {
+        try {
+            Process process = new ProcessBuilder(
+                            "git", "show", documentCommit + ":" + documentPath)
+                    .directory(root.toFile())
+                    .redirectErrorStream(true)
+                    .start();
+            byte[] blob = process.getInputStream().readAllBytes();
+            int exit = process.waitFor();
+            require(exit == 0 && blob.length > 0,
+                    "The promotion-evidence document is not readable from git");
+            return blob;
+        } catch (InterruptedException interrupted) {
+            Thread.currentThread().interrupt();
+            throw new IOException(
+                    "Interrupted while reading the promotion-evidence document",
+                    interrupted);
+        }
     }
 
     private static String sha256(byte[] bytes) {

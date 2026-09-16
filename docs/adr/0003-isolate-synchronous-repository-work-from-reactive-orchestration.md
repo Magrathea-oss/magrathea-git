@@ -13,7 +13,7 @@ Use Spring WebFlux for web/API orchestration and bounded streaming. Isolate ever
 
 Use separate concurrency and queue limits where workloads differ, including upload-pack, receive-pack, diff, merge, and metadata persistence. JDBC access runs on a database-specific bounded blocking scheduler rather than an event loop or the JGit scheduler, so pack load cannot starve metadata access. Bound the database connection pool and scheduler concurrency consistently.
 
-Apply timeouts and size/resource limits, propagate cancellation where safe, close repositories, walkers, inserters, JDBC resources, and streams deterministically, and serialize ref mutations per repository when correctness requires it.
+Apply timeouts and size/resource limits, propacheck cancellation where safe, close repositories, walkers, inserters, JDBC resources, and streams deterministically, and serialize ref mutations per repository when correctness requires it.
 
 Instrument queue depth, saturation, execution duration, rejection, timeout, and cancellation. Verify the boundary with event-loop blocking tests.
 
@@ -26,14 +26,14 @@ Reactive request handling remains responsive while blocking and CPU-heavy work i
 - Replace JGit solely to claim end-to-end non-blocking behavior: rejected because Git repository work remains resource-intensive and needs bounds regardless of API style.
 
 ## Evidence
-- `/home/paperboy/.llm-wiki/wiki/concepts/reactive-blocking-boundary.md`
-- `/home/paperboy/.llm-wiki/wiki/concepts/sqlite-in-reactive-services.md`
+- reactive blocking boundary (internal)
+- SQLite in reactive services (internal)
 - [C4 workspace](../c4/workspace.dsl)
 
 Implementation evidence refreshed and checked on 2026-07-16:
 
 - [REQ-SQLITE-001](../../src/test/resources/features/sqlite-operational-boundaries.feature) is `implemented-and-validated` by validation-only evidence against the unchanged production [`SqliteNamespaceCatalogAdapter`](../../namespace-catalog-reactive-infrastructure/src/main/java/works/magrathea/git/namespace/catalog/infrastructure/SqliteNamespaceCatalogAdapter.java). The validated adapter instance uses the bounded database executor name `namespace-catalog-sqlite`, a thread cap of 1, and a queue capacity of 8.
-- The acceptance harness uses a unique delegating recording JDBC driver backed by real SQLite. Latches hold connection opening until explicit release while the application metadata query subscription and an independent heartbeat are observed on the same named single-thread `metadata-event-loop`. The heartbeat completes before release; after release, the query succeeds.
+- The acceptance harness uses a unique delegates recording JDBC driver backed by real SQLite. Latches hold connection opening until explicit release while the application metadata query subscription and an independent heartbeat are observed on the same named single-thread `metadata-event-loop`. The heartbeat completes before release; after release, the query succeeds.
 - The recording boundary observes exactly one connection-open operation and one prepared-query execution. Both execute on one designated `namespace-catalog-sqlite` database worker and never on the event-loop thread. The validation uses no sleeps, source inspection, or reflection.
 - Focused REQ-SQLITE-001 Cucumber validation passes with 1 scenario and 12 step executions. At the 2026-07-16 checkpoint, the CQRS regression and affected-reactor validations passed, and full-reactor verification including all three SQLite requirements reported 1,914 acceptance tests with zero failures or errors.
 - [REQ-SQLITE-003](../../src/test/resources/features/sqlite-operational-boundaries.feature) is `implemented-and-validated` only for production `SqliteNamespaceCatalogAdapter.createRepository`. The adapter accepts an explicit positive busy timeout, the legacy three-argument constructor defaults it to 5,000 milliseconds, and every opened connection applies `PRAGMA busy_timeout`. The focused scenario uses 50 milliseconds and observes no adapter or application retry after policy exhaustion.

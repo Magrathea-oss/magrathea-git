@@ -61,7 +61,7 @@ Decision basis refreshed and checked on 2026-07-14:
 
 - [ADR 0008](0008-evaluate-optional-repository-git-flow-governance.md) accepts D40 as part of the wider ambiguity-resolution package while preserving the R1 prohibition on family switching.
 - [REQ-GOV-040](../../src/test/resources/features/full-git-flow-and-bounded-workflow-variants.feature) records post-R1 family migration and remains `@not-implemented`.
-- `/home/paperboy/.llm-wiki/wiki/analyses/magrathea-git-needs-review-ambiguity-audit-2026-07-14.md` identifies literal cross-store atomicity as incompatible with the selected architecture and recommends this fenced recoverable saga.
+- The 2026-07-14 ambiguity audit identifies literal cross-store atomicity as incompatible with the selected architecture and recommends this fenced recoverable saga.
 
 No implementation evidence exists. In particular, there is no validated durable fence, migration marker, reconciler, recovery/compensation flow, quarantine behavior, cross-store crash test, or operator runbook. Existing REQ-GOV-007 same-family binding activation and REQ-GOV-015/016 lifecycle journals do not implement or validate REQ-GOV-040.
 

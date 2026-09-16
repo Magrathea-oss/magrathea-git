@@ -3,7 +3,7 @@
 ## Status
 Proposed — Needs Review
 
-Decision lifecycle status remains Proposed — Needs Review. At full HEAD `5a92e5519f575777aee1b3ee67bb59307c8bf469`, the bounded in-process vanilla Git-over-SSH slice in [REQ-SSH-SVC-005 and REQ-SSH-SVC-006](../../src/test/resources/features/vanilla-git-over-ssh.feature) is **implemented-and-validated** at the production Spring/host-socket and graceful-restart boundaries. The Docker image is **implemented-not-e2e-validated** at its external bridge boundary. The unresolved acceptance and security gates below prevent this evidence from promoting the ADR lifecycle status.
+Decision lifecycle status remains Proposed — Needs Review. At full, the bounded in-process vanilla Git-over-SSH slice in [REQ-SSH-SVC-005 and REQ-SSH-SVC-006](../../src/test/resources/features/vanilla-git-over-ssh.feature) is **implemented-and-validated** at the production Spring/host-socket and graceful-restart boundaries. The Docker image is **implemented-not-e2e-validated** at its external bridge boundary. The unresolved acceptance and security checks below prevent this evidence from promoting the ADR lifecycle status.
 
 ## Context
 The SSH endpoint must integrate public-key identity, authorization, canonical namespace resolution, restricted Git service dispatch, and bounded repository execution. An embedded Java SSH library could keep these integrations in process, but Spring Boot 4/Java 21 compatibility, security behavior, and operational isolation have not been demonstrated.
@@ -12,10 +12,10 @@ The SSH endpoint must integrate public-key identity, authorization, canonical na
 Prototype an embedded Java SSH server in the initial application process, with Apache MINA SSHD as the leading library candidate. Expose SSH on a dedicated configurable TCP port distinct from HTTPS; do not tunnel Git SSH through the HTTP port.
 
 Do not accept the candidate for production until a spike verifies:
-- Java 21 and Spring Boot 4 dependency compatibility and pinned versions;
-- public-key authentication and session-signature validation;
-- complete disabling of shell, PTY, subsystem, forwarding, and arbitrary exec features;
-- host-key loading, rotation, approved algorithms, audit, timeouts, and connection limits;
+- Java 21 and Spring Boot 4 dependency compatibility and pinned versions
+- public-key authentication and session-signature validation
+- complete disabling of shell, PTY, subsystem, forwarding, and arbitrary exec features
+- host-key loading, rotation, approved algorithms, audit, timeouts, and connection limits
 - streaming integration with bounded JGit execution, cancellation, backpressure, and resource cleanup; and
 - security maintenance history and vulnerability response.
 
@@ -31,8 +31,7 @@ The prototype can use in-process application ports and avoid an external SSH dae
 
 ## Evidence
 
-Implementation evidence was refreshed on 2026-08-02 at full HEAD `5a92e5519f575777aee1b3ee67bb59307c8bf469`:
-
+Implementation evidence was refreshed on 2026-08-02 at full: 
 - The root [`pom.xml`](../../pom.xml) pins Java 21, Spring Boot 4.1.0, and Apache MINA SSHD 2.16.0. [`ProductionSshGitServer`](../../bootstrap-application/src/main/java/works/magrathea/git/bootstrap/ProductionSshGitServer.java) is the explicit Spring-managed Apache MINA lifecycle and starts only with `magrathea.ssh-git.enabled=true` on a dedicated SSH listener, separate from HTTP.
 - The assembled listener admits only fixed username `git` with an active public key and exposes only strictly parsed upload-pack/receive-pack exec. Password, keyboard-interactive, GSS, host-based, shell, PTY, subsystem, forwarding, agent, arbitrary global-request, and filesystem surfaces are disabled. The canonical advertised URI uses `/~/`; the parser removes only the corresponding precise `~/` transport marker before validating a canonical namespace path.
 - Repository resolution and authorization use direct stable-UUID catalog permission queries. Reads check current `REPOSITORY_READ`; pushes check current `REPOSITORY_PUSH` at service admission and recheck it in pre-receive. Request, upload-pack, and receive-pack work run on separate bounded schedulers. [`OwnerOnlySshGitRuntimeLayout`](../../bootstrap-application/src/main/java/works/magrathea/git/bootstrap/OwnerOnlySshGitRuntimeLayout.java) keeps persistent data and the host key owner-only while holding the installation lock.
@@ -44,4 +43,4 @@ Implementation evidence was refreshed on 2026-08-02 at full HEAD `5a92e5519f5757
 Background architecture references:
 
 - [C4 workspace](../c4/workspace.dsl)
-- `/home/paperboy/.llm-wiki/wiki/analyses/magrathea-git-domain-research-and-mvp-model.md`
+- domain research and MVP model analysis (internal)

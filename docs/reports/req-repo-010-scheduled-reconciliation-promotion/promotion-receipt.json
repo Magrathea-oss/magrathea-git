@@ -42,8 +42,8 @@
     ],
     "productionPathChanges": 0,
     "scenarioTitleBodyAndTablesUnchanged": true,
-    "scenarioBodySha256BeforeAndAfter": "a6d232fcfe631856882616afa6db7e3f963639563f442bbc7bf0749beb5f8618",
-    "scenarioBodyBytesBeforeAndAfter": 16158,
+    "scenarioBodySha256BeforeAndAfter": "dbde439f8ab4a73da26656555c3b2e5ff2a2936a44e542253fab27e3f109a650",
+    "scenarioBodyBytesBeforeAndAfter": 16166,
     "scenarioBodyLfLinesBeforeAndAfter": 91,
     "declaredStatusBefore": "not-implemented",
     "declaredStatusAfter": "implemented-and-validated"

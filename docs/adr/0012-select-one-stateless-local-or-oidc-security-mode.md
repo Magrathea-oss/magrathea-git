@@ -27,10 +27,10 @@ Act only as an OAuth 2 resource server. Require one exact HTTPS issuer, one exac
 
 Accept only signed JWT access tokens conforming to the RFC 9068 profile:
 
-- exact header type `at+jwt` or `application/at+jwt`;
-- required `iss`, `sub`, `aud`, `exp`, `client_id`, `iat`, and `jti` claims;
-- exact configured issuer and expected audience;
-- an allowlisted asymmetric algorithm and trusted issuer key, rejecting RSA keys below 2048 bits and requiring P-256 for ES256;
+- exact header type `at+jwt` or `application/at+jwt`
+- required `iss`, `sub`, `aud`, `exp`, `client_id`, `iat`, and `jti` claims
+- exact configured issuer and expected audience
+- an allowlisted asymmetric algorithm and trusted issuer key, rejecting RSA keys below 2048 bits and requiring P-256 for ES256
 - expiration and issued-at validation; and
 - maximum `exp-iat` of 60 minutes by default, configurable only from 5 minutes through 24 hours, with clock skew of 30 seconds by default and configurable only from 0 through 60 seconds.
 
@@ -38,18 +38,18 @@ Reject a future `iat` beyond skew, an expired token, excessive token lifetime, `
 
 Resolve external identity only by the exact case-sensitive `(iss, sub)` pair after standards-compliant JWT JSON decoding. Compare both values as exact Unicode scalar sequences; do not URI-normalize `iss` or Unicode-normalize either value. A current durable active pair maps to an operator-created immutable local principal UUID. Do not auto-provision or link by `sub` alone, username, email, display name, groups, roles, or entitlements. A malformed or invalid token receives one generic no-store 401 with a Bearer challenge. A cryptographically valid but unmapped or inactive pair receives the same generic no-store 403 used for a principal without global API admission; either denial leaves principal and binding state unchanged. R1 authorization derives no grant from `scope`, `groups`, `roles`, or `entitlements`.
 
-OIDC mode assembles no LOCAL password, bootstrap, credential-exchange, recovery, or signing-token route and rejects locally signed bearer tokens. It creates no session or cookie security context. The API does not run `oauth2Login()`, process authorization responses, issue external tokens, or accept ID tokens as bearer credentials.
+OIDC mode assembles no LOCAL password, bootstrap, credential-exchange, recovery, or signing-token route and rejects locally signed bearer tokens. It creates no session or cookie security context. The API does not run `oauth2Login`, process authorization responses, issue external tokens, or accept ID tokens as bearer credentials.
 
 ### Startup and network boundary
 
 Validate security configuration and installation state before binding any listener. Fail closed before network bind for:
 
-- missing or unknown mode, mode text with incorrect case, or settings that enable or configure both trust modes;
-- wildcard or non-loopback cleartext HTTP;
-- non-loopback service with missing or unreadable direct TLS material, TLS below 1.2, or an unsupported key/certificate state;
-- invalid issuer, audience, algorithm allowlist, token lifetime, or clock-skew bounds;
-- failed issuer metadata consistency or initial HTTPS JWKS acquisition in `OIDC` mode;
-- incomplete installation or local-administrator state in `LOCAL` mode, including recovery intent, prepared-key, or SQLite recovery residue;
+- missing or unknown mode, mode text with incorrect case, or settings that enable or configure both trust modes
+- wildcard or non-loopback cleartext HTTP
+- non-loopback service with missing or unreadable direct TLS material, TLS below 1.2, or an unsupported key/certificate state
+- invalid issuer, audience, algorithm allowlist, token lifetime, or clock-skew bounds
+- failed issuer metadata consistency or initial HTTPS JWKS acquisition in `OIDC` mode
+- incomplete installation or local-administrator state in `LOCAL` mode, including recovery intent, prepared-key, or SQLite recovery residue
 - insecure installation data or private-key permissions, symlinked secret material, or a platform on which owner-only ACL enforcement is unsupported; and
 - a configuration belonging to the inactive mode.
 
@@ -72,7 +72,7 @@ REQ-AUTH-005 additionally implements and validates the packaged stopped-service 
 - Server sessions, cookies, or persistent security contexts: rejected because the API contract requires per-request bearer-token validation.
 - Accept OIDC ID tokens as API credentials: rejected because ID tokens target clients rather than this resource server.
 - Dynamic or multiple issuers, opaque-token introspection, token exchange, or token-controlled key URLs: rejected from the first capability set to keep trust configuration exact and fail closed.
-- `oauth2Login()` in the API: rejected because it is a browser relying-party/session boundary, not stateless resource-server behavior.
+- `oauth2Login` in the API: rejected because it is a browser relying-party/session boundary, not stateless resource-server behavior.
 - Trust reverse-proxy headers for transport security in the first slice: deferred until a separate proxy trust and TLS-termination decision exists.
 
 The first capability set does not include an OAuth authorization server or OpenID Provider, hosted login UI, BFF login, refresh tokens, logout blacklist, durable browser token storage, DPoP, mTLS sender-constrained tokens, local fallback in OIDC mode, claim-based auto-provisioning, or scope-to-action authorization.
@@ -80,13 +80,13 @@ The first capability set does not include an OAuth authorization server or OpenI
 ## Evidence
 Decision basis checked on 2026-07-16:
 
-- `/home/paperboy/.llm-wiki/wiki/analyses/magrathea-git-api-and-authentication-decision-package.md`
-- `/home/paperboy/.llm-wiki/wiki/concepts/stateless-oauth-resource-server-boundary.md`
-- `/home/paperboy/.llm-wiki/wiki/concepts/jwt-access-token-identity-and-validation.md`
-- `/home/paperboy/.llm-wiki/wiki/sources/webflux-hal-oidc-responsibility-boundaries.md`
-- `/home/paperboy/.llm-wiki/wiki/sources/SRC-2026-07-16-008.md` — RFC 9068
-- `/home/paperboy/.llm-wiki/wiki/sources/SRC-2026-07-16-011.md` — RFC 8725
-- `/home/paperboy/.llm-wiki/wiki/sources/SRC-2026-07-16-015.md` — Spring Security reactive resource-server guidance
+- API and authentication decision package analysis (internal)
+- stateless OAuth resource-server boundary (internal)
+- JWT access-token identity and validation (internal)
+- WebFlux HAL OIDC responsibility boundaries (internal)
+- RFC 9068 (primary source)
+- RFC 8725 (primary source)
+- Spring Security reactive resource-server guidance (primary source)
 
 Implementation evidence refreshed and checked on 2026-07-17:
 
@@ -94,7 +94,7 @@ Implementation evidence refreshed and checked on 2026-07-17:
 - The production [bearer converter and security chain](../../bootstrap-application/src/main/java/works/magrathea/git/bootstrap/LocalAuthenticationConfiguration.java) route any Authorization/query/cookie credential presentation into admission, accept only the Authorization Bearer carrier, and reject query and cookie carriers. `NoOpServerSecurityContextRepository`, disabled HTTP Basic/form login/logout/request cache, and the acceptance check that a subsequent no-credential request remains anonymous provide evidence against a persistent context or alternate path.
 - The production [current-key decoder](../../identity-access-reactive-infrastructure/src/main/java/works/magrathea/git/identity/access/infrastructure/LocalAccessTokenDecoder.java) verifies a real ES256 signature against only the current installation P-256 public key and opaque `kid`. It requires exactly header set `{alg,typ,kid}` with `typ=magrathea-local-access+jwt` and exactly claim set `{iss,sub,aud,iat,nbf,exp,jti}`; exact installation issuer, one installation API audience, and canonical immutable-administrator UUID subject; integer dates with `nbf=iat`; exactly 900 seconds from `iat` to `exp`; 30-second future and expiry skew; and a canonical unpadded base64url `jti` decoding to at least 16 bytes. Missing, additional, malformed, non-current, wrong-signature, wrong-algorithm, and role/permission/scope-grant variants fail before admission.
 - The production [authentication manager](../../bootstrap-application/src/main/java/works/magrathea/git/bootstrap/LocalBearerAuthenticationManager.java) resolves a validated subject through the application port and durable SQLite current-principal lookup before creating an authority-free request principal. The acceptance harness deletes the active login binding and proves the same otherwise-valid token is then rejected with the generic `application/problem+json` 401 and `WWW-Authenticate: Bearer` response.
-- Signature/profile work runs on the bounded `local-access-validation-*` scheduler; SQLite principal resolution runs on the separate bounded `local-login-sqlite-*` scheduler. This REQ-AUTH-003 slice is not itself REQ-REACTIVE-001 saturation or event-loop-availability evidence; current REQ-REACTIVE-001 provides that evidence separately for its three declared blocking-work types.
+- Signature/profile work runs on the bounded `local-access-validation-*` scheduler; SQLite principal resolution runs on the separate bounded `local-login-sqlite-*` scheduler. This REQ-AUTH-003 slice is not itself REQ-REACTIVE-001 saturation or event-loop-availability current REQ-REACTIVE-001 provides that evidence separately for its three declared blocking-work types.
 
 ### REQ-AUTH-004 — implemented and validated
 
@@ -105,18 +105,18 @@ Implementation evidence refreshed and checked on 2026-07-17:
 - Acceptance admits five profiles: all four RS256/ES256 and `at+jwt`/`application/at+jwt` combinations plus one otherwise valid token expired by 29 seconds. It rejects wrong issuer case, trailing slash, and URI-equivalent spelling; wrong audience; each missing required claim; empty `client_id`/`jti`; future `iat`; nonpositive or excessive lifetime; expiry beyond skew; unsigned, HS256, foreign-signature, issuer-owned 1024-bit RSA, and ID-token profiles; and an unknown key after one controlled refresh.
 - The decoded exact `(iss, sub)` is carried by [ExternalSubjectKey](../../identity-access-domain/src/main/java/works/magrathea/git/identity/access/domain/ExternalSubjectKey.java) without case folding, URI normalization, or Unicode normalization. The read-only [SQLite repository](../../identity-access-reactive-infrastructure/src/main/java/works/magrathea/git/identity/access/infrastructure/SqliteExternalPrincipalBindingRepository.java) compares both UTF-8 values byte-exactly and resolves only a durable active pair to its immutable internal UUID. Lowercase `å`, canonically equivalent decomposed `A` plus combining ring, an unmapped claim-rich subject, and an inactive subject all receive the same generic no-store 403, without a Bearer challenge or durable mutation.
 - Malformed or profile-invalid bearer credentials receive the same generic no-store `application/problem+json` 401 and `WWW-Authenticate: Bearer`; binding resolution occurs only after successful decoding. The authentication object exposes only the resolved UUID and one server-created binding authority, or an opaque authority-free no-admission marker. Username, email, display name, group, role, scope, entitlement, and other token claims create no principal, binding, or grant.
-- `./mvnw -pl acceptance-tests -am -Dtest=ReqAuth001AcceptanceTest,ReqAuth002AcceptanceIT,ReqAuth003AcceptanceIT,ReqAuth004AcceptanceIT -Dsurefire.failIfNoSpecifiedTests=false test -Dstyle.color=never` passes all regressions and 7/7 REQ-AUTH-004 examples. REQ-AUTH-004 executes 147 concrete Gherkin steps plus 7 hooks = 154 executions; the Maven selection reports 300 tests, zero failures, zero errors, and 279 skipped. Captured log SHA-256: `3c2899bbcebb25de54799cbbd724ecc038334e54369b2b2326d928abe4906e91`.
-- `./mvnw -pl bootstrap-application dependency:tree -Dscope=test -Dstyle.color=never -Dincludes=org.springframework:spring-webmvc,jakarta.servlet:jakarta.servlet-api,javax.servlet:javax.servlet-api,org.springframework.boot:spring-boot-starter-web,org.springframework.security:spring-security-oauth2-client,org.springframework.boot:spring-boot-starter-oauth2-client,org.springframework.security:spring-security-oauth2-authorization-server,org.springframework.boot:spring-boot-starter-oauth2-authorization-server,org.springframework.security:spring-security-oauth2-resource-server,org.springframework.security:spring-security-oauth2-jose,org.springframework:spring-webflux,org.springframework.boot:spring-boot-starter-webflux` reports WebFlux, OAuth2 Resource Server, and JOSE only from that selected set: no Spring MVC, Jakarta/Javax Servlet API, OAuth client, or OAuth authorization server. Captured log SHA-256: `73b769a9e247d8b563076e3cadc9040784477c0f2e7d1254e5761516dad3d10e`.
-- `./mvnw verify -Dstyle.color=never` passes all 26 reactor projects with 2,250 acceptance-test reports, zero failures, zero errors, and 2,202 skipped; the same run passes `ExternalSubjectKeySpec` 1/1. Captured log SHA-256: `040568fe61b8322e6edbbf49a4b769b28b6894d4dc140e5ba4caba45dc31fdef`.
+- `./mvnw -pl acceptance-tests -am -Dtest=ReqAuth001AcceptanceTest,ReqAuth002AcceptanceIT,ReqAuth003AcceptanceIT,ReqAuth004AcceptanceIT -Dsurefire.failIfNoSpecifiedTests=false test -Dstyle.color=never` passes all regressions and 7/7 REQ-AUTH-004 examples. REQ-AUTH-004 executes 147 concrete Gherkin steps plus 7 hooks = 154 executions; the Maven selection reports 300 tests, zero failures, zero errors, and 279 skipped. Captured log :.
+- `./mvnw -pl bootstrap-application dependency:tree -Dscope=test -Dstyle.color=never -Dincludes=org.springframework:spring-webmvc,jakarta.servlet:jakarta.servlet-api,javax.servlet:javax.servlet-api,org.springframework.boot:spring-boot-starter-web,org.springframework.security:spring-security-oauth2-client,org.springframework.boot:spring-boot-starter-oauth2-client,org.springframework.security:spring-security-oauth2-authorization-server,org.springframework.boot:spring-boot-starter-oauth2-authorization-server,org.springframework.security:spring-security-oauth2-resource-server,org.springframework.security:spring-security-oauth2-jose,org.springframework:spring-webflux,org.springframework.boot:spring-boot-starter-webflux` reports WebFlux, OAuth2 Resource Server, and JOSE only from that selected set: no Spring MVC, Jakarta/Javax Servlet API, OAuth client, or OAuth authorization server. Captured log :.
+- `./mvnw verify -Dstyle.color=never` passes all 26 reactor projects with 2,250 acceptance-test reports, zero failures, zero errors, and 2,202 skipped; the same run passes `ExternalSubjectKeySpec` 1/1. Captured log :.
 
 ### REQ-AUTH-005 — implemented and validated
 
-- The packaged [LOCAL administrator command](../../bootstrap-application/src/main/java/works/magrathea/git/bootstrap/LocalAdminCommand.java) dispatches exact `local-admin recover --data-dir ... --secret-stdin` input through stdin and the exact no-flag form through `ConsoleSecretSource`, before and instead of web startup. The [offline session](../../identity-access-reactive-infrastructure/src/main/java/works/magrathea/git/identity/access/infrastructure/OfflineLocalAdministratorRecoverySession.java) owns the installation lock for the complete operation.
+- The packaged [LOCAL administrator command](../../bootstrap-application/src/main/java/works/magrathea/git/bootstrap/LocalAdminCommand.java) dispatches exact `local-admin recover --data-dir... --secret-stdin` input through stdin and the exact no-flag form through `ConsoleSecretSource`, before and instead of web startup. The [offline session](../../identity-access-reactive-infrastructure/src/main/java/works/magrathea/git/identity/access/infrastructure/OfflineLocalAdministratorRecoverySession.java) owns the installation lock for the complete operation.
 - The production [LOCAL runtime assembly](../../bootstrap-application/src/main/java/works/magrathea/git/bootstrap/LocalAuthenticationConfiguration.java) acquires that same owner-only installation lock before identity beans and holds it through context shutdown. A separate JVM cannot acquire it while a real live-socket runtime is serving, and a packaged recovery attempt is refused without changing installation bytes. The production [recovery-state check](../../identity-access-reactive-infrastructure/src/main/java/works/magrathea/git/identity/access/infrastructure/LocalAdministratorRecoveryState.java) rejects an intent, prepared key, or SQLite journal/WAL/shared-memory residue before the listener binds.
 - After completed recovery, a fresh production LOCAL runtime rejects the predecessor token with the generic no-store 401 and Bearer challenge. Real live-socket discovery followed by JSON exchanges rejects the old credential with the generic 401 and accepts the replacement credential; its ES256 token carries the new current opaque `kid`. Functional and annotated production mappings contain no recovery or password-reset route, and method-appropriate candidate probes are indistinguishable from an unmapped control without mutation.
 - `./mvnw -pl acceptance-tests -am -Dtest=ReqAuth005AcceptanceIT -Dsurefire.failIfNoSpecifiedTests=false test -Dstyle.color=never` passes the selected authoritative scenario with 26/26 concrete steps; the Surefire report records 158 discovered tests, 157 skipped by selection, zero failures, and zero errors. The current `./mvnw verify -Dstyle.color=never` evidence passes all 26 reactor projects with 2,250 acceptance-test reports, zero failures, and zero errors.
 - [ARC42 chapter 9](../arc42/09-architecture-decisions.adoc) was reread but remains owned by the ARC42 workflow. At the dated 2026-07-17 evidence checkpoint, complete fail-before-bind mode/transport validation and reactive saturation remained gaps; that checkpoint is retained as historical context rather than current status.
-- Current status checked on 2026-08-02 at full HEAD `5a92e5519f575777aee1b3ee67bb59307c8bf469`: the authoritative feature and the current [`ReqSec001AcceptanceTest`](../../acceptance-tests/src/test/java/works/magrathea/git/acceptance/ReqSec001AcceptanceTest.java) and [`ReqReactive001AcceptanceTest`](../../acceptance-tests/src/test/java/works/magrathea/git/acceptance/ReqReactive001AcceptanceTest.java) Surefire reports record 12/12 and 3/3 active examples respectively, with zero failures and zero errors. This implements and validates those requirements only at the declared boundaries above. Broader deployment/TLS operations, generalized cancellation and load/capacity evidence, normal signing-key rotation, and an operational UI or CLI for external-binding enrollment remain gaps.
+- Current status checked on 2026-08-02 at full: the authoritative feature and the current [`ReqSec001AcceptanceTest`](../../acceptance-tests/src/test/java/works/magrathea/git/acceptance/ReqSec001AcceptanceTest.java) and [`ReqReactive001AcceptanceTest`](../../acceptance-tests/src/test/java/works/magrathea/git/acceptance/ReqReactive001AcceptanceTest.java) Surefire reports record 12/12 and 3/3 active examples respectively, with zero failures and zero errors. This implements and validates those requirements only at the declared boundaries above. Broader deployment/TLS operations, generalized cancellation and load/capacity evidence, normal signing-key rotation, and an operational UI or CLI for external-binding enrollment remain gaps.
 
 ## Related ADRs
 - [ADR 0001](0001-platform-and-product-architecture-constraints.md)

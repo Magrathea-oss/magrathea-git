@@ -1226,7 +1226,7 @@ final class LocalCredentialExchangeAcceptanceHarness implements AutoCloseable {
                 Collections.synchronizedList(new ArrayList<>());
         private final List<String> dummyThreads =
                 Collections.synchronizedList(new ArrayList<>());
-        private final AtomicReference<CyclicBarrier> verificationGate =
+        private final AtomicReference<CyclicBarrier> verificationCheck =
                 new AtomicReference<>();
 
         private ObservedVerifier(LocalCredentialVerificationPort delegate) {
@@ -1238,7 +1238,7 @@ final class LocalCredentialExchangeAcceptanceHarness implements AutoCloseable {
             return delegate.verify(presentedSecret, credentialPhc).doOnNext(ignored -> {
                 actual.incrementAndGet();
                 actualThreads.add(Thread.currentThread().getName());
-                awaitVerificationGate();
+                awaitVerificationCheck();
             });
         }
 
@@ -1251,19 +1251,19 @@ final class LocalCredentialExchangeAcceptanceHarness implements AutoCloseable {
         }
 
         void releaseTwoActualVerificationsTogether() {
-            if (!verificationGate.compareAndSet(null, new CyclicBarrier(2))) {
-                throw new IllegalStateException("A verification gate is already active");
+            if (!verificationCheck.compareAndSet(null, new CyclicBarrier(2))) {
+                throw new IllegalStateException("A verification check is already active");
             }
         }
 
-        private void awaitVerificationGate() {
-            CyclicBarrier gate = verificationGate.get();
-            if (gate == null) {
+        private void awaitVerificationCheck() {
+            CyclicBarrier check = verificationCheck.get();
+            if (check == null) {
                 return;
             }
             try {
-                gate.await(10, TimeUnit.SECONDS);
-                verificationGate.compareAndSet(gate, null);
+                check.await(10, TimeUnit.SECONDS);
+                verificationCheck.compareAndSet(check, null);
             } catch (InterruptedException failure) {
                 Thread.currentThread().interrupt();
                 throw new IllegalStateException("Concurrent verification was interrupted", failure);

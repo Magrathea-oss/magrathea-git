@@ -29,7 +29,7 @@ The initial system avoids network and distributed-transaction overhead between c
 
 ## Evidence
 - [C4 workspace](../c4/workspace.dsl)
-- `/home/paperboy/.llm-wiki/wiki/analyses/magrathea-git-domain-research-and-mvp-model.md`
+- domain research and MVP model analysis (internal)
 
 ## Related ADRs
 - [ADR 0008](0008-evaluate-optional-repository-git-flow-governance.md)

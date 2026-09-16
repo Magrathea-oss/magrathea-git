@@ -5,7 +5,7 @@ Accepted
 
 Decision lifecycle status is Accepted. Current implementation state is **partial** and is now supported by substantial current-HEAD evidence. Several accepted-decision slices are implemented and validated, but the capability-complete v3 workflow-neutral model and all required production contracts are not complete. This ADR does not claim overall implementation completion.
 
-The operational gates in this ADR govern safe execution of the accepted decision; they do not make the decision Proposed.
+The operational checks in this ADR govern safe execution of the accepted decision; they do not make the decision Proposed.
 
 ## Context
 [ADR 0008](0008-evaluate-optional-repository-git-flow-governance.md) establishes declarative profiles and a common public engine. [ADR 0009](0009-persist-repository-governance-in-private-local-git.md) establishes private Governance Git authority and rebuildable compiled projections. [ADR 0004](0004-separate-metadata-and-git-storage-authority.md) separates application metadata from hosted Git object/ref authority.
@@ -18,7 +18,7 @@ Current HEAD substantially realizes parts of those boundaries while remaining in
 - Application and infrastructure code still contain hardcoded refs and defaults. [`VerifySemanticParityUseCase`](../../repository-governance-reactive-application/src/main/java/works/magrathea/git/governance/application/VerifySemanticParityUseCase.java) hardcodes `magrathea:git-flow@1.0.0` primitive identities, while [`SemanticEquivalenceVerifier`](../../repository-governance-domain/src/main/java/works/magrathea/git/repository/governance/domain/parity/SemanticEquivalenceVerifier.java) still substitutes constant `ALLOW` results instead of evaluating both policies through the common evaluator.
 - The exact `magrathea:git-flow@1.0.0` source is restored. REQ-GOV-041 now protects its raw byte identity and frozen v1 loading path; there is no current tracked-source divergence to use as an implementation baseline.
 
-A stable architecture therefore needs one capability-complete semantic value, one vocabulary, explicit context ownership, immutable versioning, and evidence gates that do not treat a bundled workflow as product architecture.
+A stable architecture therefore needs one capability-complete semantic value, one vocabulary, explicit context ownership, immutable versioning, and evidence checks that do not treat a bundled workflow as product architecture.
 
 ## Decision
 
@@ -30,9 +30,9 @@ Repository Governance shall have **exactly one canonical top-level domain vocabu
 
 All behavior-affecting content shall participate coherently in:
 
-- structural `equals` and `hashCode`;
-- canonical ordering and the derived cryptographic semantic hash;
-- persistence encoding and complete decode/rebuild round trips;
+- structural `equals` and `hashCode`
+- canonical ordering and the derived cryptographic semantic hash
+- persistence encoding and complete decode/rebuild round trips
 - preview, default-ref derivation, conformance, and evaluation; and
 - parity comparison and compiler-generated effect plans.
 
@@ -42,11 +42,11 @@ No mutable side field, post-construction setter, capability-specific `withX` fac
 
 The v3 policy language shall use generic, bounded, typed public primitives for:
 
-- profile-defined role, lifecycle-type, and operation IDs;
-- canonical refs and an explicit default ref;
-- lifecycle interaction and concurrency behavior;
-- merge topology and source disposition;
-- approval, check, ancestry, trust, and capability gates; and
+- profile-defined role, lifecycle-type, and operation IDs
+- canonical refs and an explicit default ref
+- lifecycle interaction and concurrency behavior
+- merge topology and source disposition
+- approval, check, ancestry, trust, and capability checks; and
 - compiler-generated, typed, dependency-ordered effects and transaction groups.
 
 Primitive kinds and fields are closed. Profile-defined IDs are validated opaque values with bounded grammar, not Git Flow enums or engine dispatch keys. A profile declares typed semantics; only the compiler generates executable effect plans. The language permanently excludes scripts, arbitrary expressions, executable hooks, plugins, reflection-based extension, raw Git commands or object operations, shell execution, and filesystem or network access.
@@ -55,15 +55,15 @@ Git Flow is reference/example data only. Removing the complete Git Flow artifact
 
 ### Version and identity boundary
 
-Existing published identities are immutable. Freeze the v1 and v2 schemas, compilers, codecs, compiler behavior, and already published profile family/version/hash tuples. Do not add capabilities to, reinterpret, or republish them under their existing identities.
+Existing published identities are immutable. Freeze the v1 and v2 schemas, compilers, codecs, compiler behavior, and already published profile family/version/hash tuples. Do not add capabilities reinterpret, or republish them under their existing identities.
 
 All work for this model targets only:
 
-- policy schema `magrathea.repository-governance.policy/v3`;
+- policy schema `magrathea.repository-governance.policy/v3`
 - compiler `magrathea.repository-governance.compiler/v3`; and
 - reference artifact `magrathea:git-flow@2.0.0`.
 
-Frozen v1/v2 readers remain available for exact legacy rebuild and evaluation. A v3 compiler shall not rebuild a v1/v2 identity, and a v1/v2 compiler shall not admit v3 fields. New writes use v3 only after its evidence gates pass. No migration rewrites an authoritative historical document or semantic hash in place.
+Frozen v1/v2 readers remain available for exact legacy rebuild and evaluation. A v3 compiler shall not rebuild a v1/v2 identity, and a v1/v2 compiler shall not admit v3 fields. New writes use v3 only after its evidence checks pass. No migration rewrites an authoritative historical document or semantic hash in place.
 
 ### Bounded-context map
 
@@ -74,9 +74,9 @@ Every cross-context collaboration uses an owning context's **Published Language*
 | Identity and Access Management (IAM), upstream → Repository Governance, downstream | IAM owns principals, credentials, grants, and current authorization facts. Governance's ACL translates only the typed facts needed for a decision. |
 | Namespace Catalog, upstream → Repository Governance, downstream | Namespace Catalog owns stable repository identity, namespace/catalog state, and repository availability facts. Paths are never governance identity. |
 | Code Review, upstream → Repository Governance, downstream | Code Review owns pull requests, reviews, approvals, and check facts. Governance consumes complete typed facts through an ACL. |
-| Repository Governance, upstream → Code Review, downstream | Governance publishes typed decisions, reasons, gates, and effect plans; Code Review does not reinterpret policy. |
+| Repository Governance, upstream → Code Review, downstream | Governance publishes typed decisions, reasons, checks, and effect plans; Code Review does not reinterpret policy. |
 | Git Repository Service, upstream → Repository Governance, downstream | Git Repository Service publishes typed ref/object/capability snapshots and execution outcomes. It owns hosted JGit repositories, objects, packs, quarantine, refs, expected-object-ID mutation, and other hosted JGit mechanics. |
-| Repository Governance, upstream → Git Repository Service, downstream | Governance publishes an authorized typed effect plan. The Git Repository Service ACL translates that plan to hosted mechanics and returns typed evidence; Governance never embeds raw JGit operations. |
+| Repository Governance, upstream → Git Repository Service, downstream | Governance publishes an authorized typed effect plan. The Git Repository Service ACL translates that plan to hosted mechanics and returns typed Governance never embeds raw JGit operations. |
 | Repository Governance application contracts, upstream → SSH and Web adapters, downstream | SSH and Web extract transport input, invoke application use cases, and map typed results. They own no governance rules, family defaults, persistence, or Git mechanics. |
 
 Private **Governance Git** remains the narrow Repository Governance persistence exception established by ADR 0009. It is application-private infrastructure behind semantic repository ports, never a hosted repository or tenant surface, and does not expose JGit concepts as a shared domain model.
@@ -86,22 +86,22 @@ Private **Governance Git** remains the narrow Repository Governance persistence 
 | Model | Classification, identity, invariants, and lifecycle |
 |---|---|
 | `CompiledPolicy` | Immutable semantic document/value. It has structural value equality over the complete semantics and no aggregate identity. Top-level immutable records/value types are appropriate for its leaves; the final document enforces complete construction. |
-| `RepositoryProfileBinding` | Aggregate root identified by stable repository ID. Its consistency boundary is one repository's exact family, profile version, semantic hash, and monotonic binding revision. Creation establishes revision 1; later revisions require expected-revision compare-and-set, family/upgrade invariants, explicit acknowledgement, and conformance. Historical revisions are immutable. |
-| Repository lifecycle | Aggregate root identified by `(repository ID, lifecycle-type ID, instance ID)`. Its boundary owns the binding snapshot, origin/source refs and object IDs, lifecycle state, and allowed start/complete/abandon transitions. State advances by expected aggregate version; terminal transitions are not silently resurrected. |
+| `RepositoryProfileBinding` | Aggrecheck root identified by stable repository ID. Its consistency boundary is one repository's exact family, profile version, semantic hash, and monotonic binding revision. Creation establishes revision 1; later revisions require expected-revision compare-and-set, family/upgrade invariants, explicit acknowledgement, and conformance. Historical revisions are immutable. |
+| Repository lifecycle | Aggrecheck root identified by `(repository ID, lifecycle-type ID, instance ID)`. Its boundary owns the binding snapshot, origin/source refs and object IDs, lifecycle state, and allowed start/complete/abandon transitions. State advances by expected aggregate version; terminal transitions are not silently resurrected. |
 | Cross-repository integration | Process manager/saga identified by an operation/idempotency ID. It coordinates separate source and target authorities, current authorization and review facts, object quarantine, verification, promotion, target-ref CAS, cleanup, and audit. It is not one cross-repository aggregate and does not imply a distributed transaction. |
 | Semantic parity | Stateless pure domain service/policy. It sends both semantic documents and identical complete facts through the same evaluator and compares the canonical semantic results. It contains no artifact lookup, family branch, persistence, transport, or JGit behavior. |
 
-Aggregate roots are final classes with controlled transition methods and immutable state snapshots; leaf identities, declarations, facts, and results favor records and sealed result types. This shape keeps invariants at consistency boundaries rather than in adapters or serialization code.
+Aggrecheck roots are final classes with controlled transition methods and immutable state snapshots; leaf identities, declarations, facts, and results favor records and sealed result types. This shape keeps invariants at consistency boundaries rather than in adapters or serialization code.
 
 ### Persistence, domain purity, and reactive boundaries
 
 Durable components have these explicit roles:
 
-- authoritative profile source/version records in Governance Git are an **immutable document store**;
-- `RepositoryProfileBinding` persistence is an **aggregate current-state repository with immutable revision documents**, not an aggregate event store;
-- persisted `CompiledPolicy` forms, previews, default-ref views, and lookup caches are verified **rebuildable projections**, never a second authority;
-- repository-lifecycle state uses an **aggregate current-state repository**; command intent, idempotency, and recovery records form a **WAL/idempotency store**;
-- cross-repository saga progress uses a **WAL/idempotency store**, while security and outcome records use a separate **audit-evidence store**;
+- authoritative profile source/version records in Governance Git are an **immutable document store**
+- `RepositoryProfileBinding` persistence is an **aggregate current-state repository with immutable revision documents**, not an aggregate event store
+- persisted `CompiledPolicy` forms, previews, default-ref views, and lookup caches are verified **rebuildable projections**, never a second authority
+- repository-lifecycle state uses an **aggregate current-state repository**; command intent, idempotency, and recovery records form a **WAL/idempotency store**
+- cross-repository saga progress uses a **WAL/idempotency store**, while security and outcome records use a separate **audit-evidence store**
 - hosted objects and refs remain Git Repository Service authority; and
 - this decision selects neither event sourcing nor a transactional outbox.
 
@@ -111,10 +111,10 @@ Compilation, evaluation, conformance, and parity are synchronous pure operations
 
 Binding and lifecycle mutations use expected revisions; hosted ref effects use expected object IDs. Cross-store and cross-repository work is a durable, idempotent saga. Missing complete facts, stale revisions/OIDs, unsupported capabilities, persistence/hash mismatch, cancellation, or recovery ambiguity fail closed without a partial decision or effect plan.
 
-### Operational gates
+### Operational checks
 
 1. **`magrathea:git-flow@1.0.0` identity provenance.** Before any implementation repair or publication, determine whether the altered YAML bytes or any derived semantic hash under the `1.0.0` identity ever escaped this working tree into Governance Git, a release, cache, binding, report, or external consumer. If they escaped, handle the condition as an identity incident: preserve and inventory both identities, identify affected bindings and evidence, and issue explicit incident/identity handling. Never silently overwrite or reuse `magrathea:git-flow@1.0.0`. If they did not escape, restore the exact prior committed bytes and hashes before repair begins.
-2. **Upgrade-edge evidence.** Publish no `magrathea:git-flow@1.0.0` → `magrathea:git-flow@2.0.0` upgrade edge in an artifact, catalog, or Governance Git until v3 parity and repository-conformance contracts have passed their Story BDD evidence gates. SemVer and an Accepted ADR are not conformance evidence.
+2. **Upgrade-edge evidence.** Publish no `magrathea:git-flow@1.0.0` → `magrathea:git-flow@2.0.0` upgrade edge in an artifact, catalog, or Governance Git until v3 parity and repository-conformance contracts have passed their Story BDD evidence checks. SemVer and an Accepted ADR are not conformance evidence.
 
 ## Consequences
 
@@ -126,20 +126,20 @@ A capability-complete value and all-or-nothing codecs are less convenient than c
 
 ## Evidence
 
-The evidence snapshot was refreshed on 2026-08-02 at full HEAD `5a92e5519f575777aee1b3ee67bb59307c8bf469`. Current implementation evidence is substantial, but overall implementation remains **partial**:
+The evidence snapshot was refreshed on 2026-08-02 at full. Current implementation evidence is substantial, but overall implementation remains **partial**:
 
 - Direct source-tag inventory reports 20 feature files, 103 unique requirements, and 177 concrete cases. Classification totals are 90 functional and 87 non-functional requirements (the classifications overlap). Status totals are 74 **implemented-and-validated**, 5 **implemented-not-e2e-validated**, 4 **partial**, 1 **placeholder**, and 19 **not implemented**.
-- `wc -c` and `sha256sum` over [`git-flow-1.0.0.yaml`](../../repository-governance-reactive-infrastructure/src/main/resources/works/magrathea/git/governance/profiles/git-flow-1.0.0.yaml) report exactly 2,699 bytes and SHA-256 `2ddc38fd72dd17de809aca56b7493709585e08c30be52e3960167017928acc28`. [REQ-GOV-041](../../src/test/resources/features/full-git-flow-and-bounded-workflow-variants.feature) is **implemented-and-validated** and protects raw-source identity plus loading through the frozen v1 schema/compiler path.
+- `wc -c` and `sha256sum` over [`git-flow-1.0.0.yaml`](../../repository-governance-reactive-infrastructure/src/main/resources/works/magrathea/git/governance/profiles/git-flow-1.0.0.yaml) report exactly 2,699 bytes. [REQ-GOV-041](../../src/test/resources/features/full-git-flow-and-bounded-workflow-variants.feature) is **implemented-and-validated** and protects raw-source identity plus loading through the frozen v1 schema/compiler path.
 - Source inspection confirms that `CompiledPolicy` has only `private final Snapshot snapshot`; cross-repository, disposable-ref, and lifecycle-interaction semantics contribute to snapshot/semantic identity. The canonical top-level migration slices listed in Context are implemented, but `wc -l` and nested-declaration inspection report the current exact shape as 827 lines, eight nested type declarations, and seven same-name top-level shadows. The remaining nested/shadow family is the support/maintenance compatibility family listed in Context, plus non-shadow `Snapshot`; this is not canonicalization completion.
 - Production-backed acceptance evidence validates merge-result tree correctness for the feature-finish representative in [REQ-GOV-031](../../src/test/resources/features/full-git-flow-and-bounded-workflow-variants.feature), release finish in [REQ-GOV-015](../../src/test/resources/features/git-flow-profile-lifecycle.feature), hotfix finish in REQ-GOV-016, and protected-main pull-request merge in [REQ-GOV-013](../../src/test/resources/features/repository-policy-bootstrap-and-protected-main.feature). These bounded slices do not implement the generic workflow-neutral v3 maintenance completion now specified by REQ-GOV-030; cross-repository integration remains **partial / unsafe**.
 - REQ-GOV-030 is now a generic workflow-neutral v3 maintenance-completion scenario tagged **`@not-implemented`**, not partial. Within [the bounded-workflow feature](../../src/test/resources/features/full-git-flow-and-bounded-workflow-variants.feature), REQ-GOV-035 alone remains **`@partial`** and retains the explicit focused RED runner [`ReqGov035AcceptanceIT`](../../acceptance-tests/src/test/java/works/magrathea/git/acceptance/ReqGov035AcceptanceIT.java) for the absent compiled lifecycle-interaction rule. Default-excluded RED or glue execution is evidence of open behavior, not default-suite success.
-- [REQ-GOV-036.1](../../src/test/resources/features/cross-repository-integration.feature) remains **placeholder / not-implemented**. [`FinishCrossRepositoryIntegrationUseCase`](../../repository-governance-reactive-application/src/main/java/works/magrathea/git/governance/application/FinishCrossRepositoryIntegrationUseCase.java) still returns a hardcoded receipt rather than a common-evaluator decision and effect plan. REQ-GOV-036.2 and REQ-GOV-036.3 remain **partial / unsafe**: [`LocalBareCrossRepositoryIntegrationAdapter`](../../repository-governance-reactive-infrastructure/src/main/java/works/magrathea/git/governance/infrastructure/LocalBareCrossRepositoryIntegrationAdapter.java) does not yet prove exact authorized closure, physical quarantine isolation, every declared bound, strict verification, a merge-result tree, durable failure audit/cleanup, and source immutability.
+- [REQ-GOV-036.1](../../src/test/resources/features/cross-repository-integration.feature) remains **placeholder / not-implemented**. [`FinishCrossRepositoryIntegrationUseCase`](../../repository-governance-reactive-application/src/main/java/works/magrathea/git/governance/application/FinishCrossRepositoryIntegrationUseCase.java) still returns a hardcoded evidence record rather than a common-evaluator decision and effect plan. REQ-GOV-036.2 and REQ-GOV-036.3 remain **partial / unsafe**: [`LocalBareCrossRepositoryIntegrationAdapter`](../../repository-governance-reactive-infrastructure/src/main/java/works/magrathea/git/governance/infrastructure/LocalBareCrossRepositoryIntegrationAdapter.java) does not yet prove exact authorized closure, physical quarantine isolation, every declared bound, strict verification, a merge-result tree, durable failure audit/cleanup, and source immutability.
 - [REQ-GOV-037](../../src/test/resources/features/full-git-flow-and-bounded-workflow-variants.feature) remains **not-implemented** with an explicit focused RED in [`SemanticParityAcceptanceIT`](../../acceptance-tests/src/test/java/works/magrathea/git/acceptance/SemanticParityAcceptanceIT.java). Current production counter-evidence remains concrete: `CompiledPolicyPersistenceFields.decode` loses mixed-capability semantics by priority, `StrictPolicyYamlValidator` gives cross-repository construction priority, `SemanticEquivalenceVerifier` returns constant `ALLOW`, and `VerifySemanticParityUseCase` hardcodes Git Flow primitive identities.
 - REQ-GOV-034.1 through REQ-GOV-034.8 remain **not-implemented** despite fixture/glue execution. At this HEAD, REQ-GOV-032.1–032.2, REQ-GOV-033.1–033.6, and REQ-GOV-034.1–034.8 have unique scenario IDs; unique IDs and executable glue do not upgrade implementation status.
 - The latest supplied current validation evidence for `./mvnw -B clean test -Dstyle.color=never` at this full HEAD is `BUILD SUCCESS`: 6,655 tests discovered with zero failures and zero errors. This ADR refresh did not run that command; the final planner clean rerun remains pending. Focused default-excluded `*IT` REDs are outside that result and do not upgrade open requirements.
 - Open ADR-0016 implementation work remains: the capability-complete workflow-neutral v3 model, including generic maintenance completion; mixed-capability decode and validator priority; the remaining support/maintenance compatibility shadows; domain codec/hash-provider extraction; hardcoded refs/defaults; bounded-context ACLs; hosted Git ownership; cross-repository integration; semantic parity; and the still-partial lifecycle-interaction behavior. The accepted decision is not governance implementation completion.
 
-Declared tags, generated reports, fixture/glue execution, no-op glue, hardcoded receipts, or status-only tests are not stronger evidence than behavior observed through real production contracts.
+Declared tags, generated reports, fixture/glue execution, no-op glue, hardcoded evidence records, or status-only tests are not stronger evidence than behavior observed through real production contracts.
 
 ## Alternatives Considered
 

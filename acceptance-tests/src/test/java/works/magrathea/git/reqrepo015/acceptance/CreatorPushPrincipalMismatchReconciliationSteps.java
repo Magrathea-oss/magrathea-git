@@ -306,9 +306,9 @@ public final class CreatorPushPrincipalMismatchReconciliationSteps {
         harness.requireBlockingIsolation();
     }
 
-    @Then("the validation-only `@not-implemented` status may advance only through these ordered gates")
-    public void requireStatusGates(DataTable gates) throws Exception {
-        harness.requireStatusGates(gates);
+    @Then("the validation-only `@not-implemented` status may advance only through these ordered preconditions")
+    public void requireStatusPreconditions(DataTable preconditions) throws Exception {
+        harness.requireStatusPreconditions(preconditions);
     }
 
     @Then("this source authoring, official io.cucumber:gherkin:36.1.0 parser and inventory validation, and bounded Cucumber dry-run with undefined or skipped steps and no REQ-REPO-015 glue are requirement evidence only, cannot count as a semantic RED or GREEN, and cannot upgrade status")

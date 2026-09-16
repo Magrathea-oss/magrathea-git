@@ -209,8 +209,8 @@ public final class GitFlowReleaseFinishSteps {
         require(hostedGit.ref(REPOSITORY_ID, TAG_REF).block().isEmpty(), "absent release tag");
     }
 
-    @Given("the release has {int} approvals and passing build and security gates")
-    public void releaseHasApprovalsAndPassingGates(int approvals) {
+    @Given("the release has {int} approvals and passing build and security checks")
+    public void releaseHasApprovalsAndPassingChecks(int approvals) {
         requireEqual(2, approvals, "scenario approvals");
         releases.recordApproval(REPOSITORY_ID, INSTANCE, "alice").block();
         releases.recordApproval(REPOSITORY_ID, INSTANCE, "carol").block();
@@ -327,7 +327,7 @@ public final class GitFlowReleaseFinishSteps {
                 "unchanged hosted refs after replay");
     }
 
-    @Then("the explanation lists the instance mappings, {string} origin, {int} approvals, build and security gates, both target-first source-second MERGE_COMMIT choices, unsigned annotated tag targeting {string}, DELETE, and REQUIRED four-ref expected-ID atomicity")
+    @Then("the explanation lists the instance mappings, {string} origin, {int} approvals, build and security checks, both target-first source-second MERGE_COMMIT choices, unsigned annotated tag targeting {string}, DELETE, and REQUIRED four-ref expected-ID atomicity")
     public void explanationListsExactDeclaredChoices(
             String origin, int approvals, String tagTarget) {
         requireEqual("develop", origin, "explanation origin");

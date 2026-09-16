@@ -4,11 +4,11 @@
 
 Status: *analysis-informed / non-normative / needs-review*.
 
-LATE implementation overlay (2026-08-25, corrected repository implementation commit `7b61b118dcdc5e798e401c48e7bd5d2276612bb5`, tree `7d00a7d635242caff249a80411716528a5bad92f`): the original research boundary remains dated and non-normative. The pure aggregate, `REQ-SQLITE-005..012`, and success-only `REQ-REPO-005` retain their bounded evidence. `REQ-SSH-SVC-007` validates one bounded authoritative online READY route admission: one query-only route snapshot derives route from current parent plus exact name; exact `VANILLA`/`READY` current state requires identity-matching contract-v1 `COMPLETED`/`READY` revision-2 WAL corroboration with null blocked reason. The snapshot intentionally discovers and reads retained `catalog_repository` and `vanilla_repository_provisioning` solely as bounded overlap evidence; the no-legacy fixture yields zero route or identity claims, selects `AUTHORITATIVE`, and never selects or falls back to `LEGACY`. Stable-ID resolution precedes one separate fresh direct READ query that reads only `current_repository_permission_grant`. The path performs no governance query, DML, storage call, or listener invocation; exact positive stopped-service legacy provisioning remains supported. Corrected focused GREEN is 1/25 with SHA-256 `799c05aabe9eb22e91ae1e672282ffe280bb5b8a11359dda4817e1c86a9e639c`; legacy SSH005/006 is 2/45; SSH001..007 is 13/142; full Maven test is 13,086/0. `REQ-SSH-SVC-008` at implementation commit `a979bc9474e510faf3ecd4f7d3d471d97edf959e` (tree `369339568ef18a35518d53daea3efca2d04f35f5`) carries that exact positive path through the real production listener and existing empty storage. External Git 2.55/OpenSSH 10.5 negotiates exact protocol v2; a narrow JGit pkt-line responder advertises unborn `HEAD` -> `main`; an isolated client whose verified default is `master` ends on `main` without branch override or rewrite; complete server state remains unchanged. Meaningful RED SHA-256 is `8949df1154d44d0f76caa75ad88490f037062c2ee1a5dcf75d5dbaffeea45bc6`; focused GREEN 1/40 SHA-256 is `6220e2c6ba69aac29a94f00cbc78b8e1ed170362fea2fc908a29946d5f7fc192`; supplied trace prefix is `5f555…`; full Maven test is 13,317/0. Recovery, WAL mismatch, overlap-negative, governed, revocation, completed-replay failure/restart/reconciliation behavior and endpoint problem mapping, online-authoritative push/restart, REST cutover, broader protocol compatibility, and external replacement remain absent or separate. Overall remediation remains partial; this historical SSH overlay changes no `FORGE-*` candidate, C4 artifact, ADR, or research conclusion. A later LATE overlay at implementation commit `399d6b4ad7f499989682282839bd0946addf82f1` and status revision `bc3dc1ba104a2f8df859f3af74a3d620c17110c1` implements-and-validates `REQ-WEB-030` only for authorization-filtered read-only HAL ref discovery. That REQ-WEB-030 slice changes no `FORGE-*` research conclusion and adds no selector UI, ref mutation, aggregate-backed REST creation, ADR, or C4 structure; the later REQ-WEB-022 overlay below is separate. The EARLY requirement overlay at `ceae80ce747dce42db8a205dded0df9c040d267c` introduced dual-classified `REQ-REPO-007`; the 2026-08-26 LATE overlay now records implementation commit `c6048af8d1c5cfa4c3eeb37012bd7a71ce608fe5` (tree `1a08093a4392038bf60ebfcba918cc378f810526`) and clean status revision `550d5a0420a8f1bb3917b973baf08993b99c8030`. Fresh reconstructed production collaborators reauthorize the stable parent and use one coherent read-only transaction, READY reconstruction through the existing aggregate transition, mutable-grant exclusion, post-commit exact `REPLAYED`/`READY`, and zero repeated allocation/DML/grant/Git/readiness/governance/legacy effect. Producer RED/GREEN evidence is recorded in the requirements appendix. A later bounded LATE overlay at clean implementation commit `c039e4e37aa05316697072c1706d30a4a298391b` (tree `3b5701f1c28823f029b9ec15f2ec43275178f7dc`) composes aggregate-backed `REQ-WEB-022` through one production in-process LOCAL success/exact-replay route, authoritative projection listing, and browser closure-memory retry key. `REQ-WEB-031` at implementation commit `e5115b628ef414795e6bffa077c64502d4c25da9` and clean status commit `2ad90dda5eb8d9f7a9bd3d459c3067a953106b31` now implements-and-validates the exact completed-key changed-valid-name safe-409 mapping with zero effects and unpoisoned replay at that in-process boundary. `REQ-WEB-032` at implementation commit `81f9279226119f5d562987965aa1f2d3bf870e4b` and clean status commit `df84170715fa9b5ccb86299e2b18807360af08fc` now implements-and-validates the four invalid-header-shape safe-400 guard before body subscription or downstream work. One private adapter-only no-message/cause/stack marker maps all forms to generic detail; safe fields differ only by opaque instances; real state/bytes remain unchanged. Delegated RED observed body-specific rather than generic detail (reported SHA-256 `24db33f96eeed8a162c439207686ff6f58012e2e6af508ff0c780762789865c8`; raw child log not local); focused GREEN is 1/22 and full verify is 14,502/0. `REQ-WEB-022` remains `@partial`; anonymous/body/name/malformed-route handling, changed-principal/changed-parent public variants, sibling/parent/infrastructure problems, failure recovery, separate JVM/process/container/crash restart, scheduled/batched reconciliation, residual legacy authority and public packaged/live-socket validation remain later. A final V9 overlay records canonical promotion revision `4ef664059947a071e68eb35da5c032e49ad4e171` (feature SHA-256 `511b5a1f1ce5f08c62cac77e9b080b3292f597b28f96a64dab2968cb34f5b1d2`): `REQ-WEB-003` is `@implemented-and-validated` only for its bounded common-axis contract. The premature promotion was corrected, the independent PRE-PROMOTION review passed at clean still-`@partial` revision `49d1922`, and promotion followed; a fresh final independent same-revision post-promotion review remains pending. This status promotes no `FORGE-*` candidate and establishes no anonymous API, TLS/login, broad-browser, manual assistive-technology, supported deployment, exact public-package SPDX completion, release, milestone, or final post-promotion PASS. A later EARLY Gherkin overlay at `3b4283f61e4e74225316d1949412972c698d99a8` historically admitted dual-classified xref:appendix-requirements.adoc#REQ-REPO-008[`REQ-REPO-008`] as `@not-implemented`; its undefined dry-run was not meaningful RED production evidence. The 2026-08-29 LATE overlay now records production `dae061c2c85adb047db13c465d1973d9e08100cd`, status `e3336f08d71036b6bf03eab3101b234fd6d2469f`, and immutable evidence `0684c6622877c6bd576298cbe9f89b8f671093c7`: `REQ-REPO-008` is `@implemented-and-validated` only for one automatic key-only candidate after same-JVM application-context reconstruction. Focused 1/37, combined 5/128, and full 170/2,118 plus 14,924/0 evidence do not establish separate restart, scheduled/batched reconciliation, public behavior, legacy cutover, or release. These overlays change no `FORGE-*`, ADR, C4 bounded-context/store/deployment structure, or dated research conclusion.
+LATE implementation overlay (2026-08-25, corrected repository implementation): the original research boundary remains dated and non-normative. The pure aggregate, `REQ-SQLITE-005..012`, and success-only `REQ-REPO-005` retain their bounded evidence. `REQ-SSH-SVC-007` validates one bounded authoritative online READY route admission: one query-only route snapshot derives route from current parent plus exact name; exact `VANILLA`/`READY` current state requires identity-matching contract-v1 `COMPLETED`/`READY` revision-2 WAL corroboration with null blocked reason. The snapshot intentionally discovers and reads retained `catalog_repository` and `vanilla_repository_provisioning` solely as bounded overlap the no-legacy fixture yields zero route or identity claims, selects `AUTHORITATIVE`, and never selects or falls back to `LEGACY`. Stable-ID resolution precedes one separate fresh direct READ query that reads only `current_repository_permission_grant`. The path performs no governance query, DML, storage call, or listener invocation; exact positive stopped-service legacy provisioning remains supported. Corrected focused GREEN is 1/25; legacy SSH005/006 is 2/45; SSH001..007 is 13/142; full Maven test is 13,086/0. `REQ-SSH-SVC-008` at implementation carries that exact positive path through the real production listener and existing empty storage. External Git 2.55/OpenSSH 10.5 negotiates exact protocol v2; a narrow JGit pkt-line responder advertises unborn `HEAD` -> `main`; an isolated client whose verified default is `master` ends on `main` without branch override or rewrite; complete server state remains unchanged. Meaningful RED; focused GREEN 1/40; supplied trace prefix is `5f555…`; full Maven test is 13,317/0. Recovery, WAL mismatch, overlap-negative, governed, revocation, completed-replay failure/restart/reconciliation behavior and endpoint problem mapping, online-authoritative push/restart, REST cutover, broader protocol compatibility, and external replacement remain absent or separate. Overall remediation remains partial; this historical SSH overlay changes no `FORGE-*` candidate, C4 artifact, ADR, or research conclusion. A later LATE overlay at implementation and status implements-and-validates `REQ-WEB-030` only for authorization-filtered read-only HAL ref discovery. That REQ-WEB-030 slice changes no `FORGE-*` research conclusion and adds no selector UI, ref mutation, aggregate-backed REST creation, ADR, or C4 structure; the later REQ-WEB-022 overlay below is separate. The EARLY requirement overlay introduced dual-classified `REQ-REPO-007`; the 2026-08-26 LATE overlay now records implementation and clean status. Fresh reconstructed production collaborators reauthorize the stable parent and use one coherent read-only transaction, READY reconstruction through the existing aggregate transition, mutable-grant exclusion, post-commit exact `REPLAYED`/`READY`, and zero repeated allocation/DML/grant/Git/readiness/governance/legacy effect. Producer RED/GREEN evidence is recorded in the requirements appendix. A later bounded LATE overlay at the clean revision composes aggregate-backed `REQ-WEB-022` through one production in-process LOCAL success/exact-replay route, authoritative projection listing, and browser closure-memory retry key. `REQ-WEB-031` at implementation and clean status now implements-and-validates the exact completed-key changed-valid-name safe-409 mapping with zero effects and unpoisoned replay at that in-process boundary. `REQ-WEB-032` at implementation and clean status now implements-and-validates the four invalid-header-shape safe-400 guard before body subscription or downstream work. One private adapter-only no-message/cause/stack marker maps all forms to generic detail; safe fields differ only by opaque instances; real state/bytes remain unchanged. Delecheckd RED observed body-specific rather than generic detail (reported; raw child log not local); focused GREEN is 1/22 and full verify is 14,502/0. `REQ-WEB-022` remains `@partial`; anonymous/body/name/malformed-route handling, changed-principal/changed-parent public variants, sibling/parent/infrastructure problems, failure recovery, separate JVM/process/container/crash restart, scheduled/batched reconciliation, residual legacy authority and public packaged/live-socket validation remain later. A final V9 overlay records canonical promotion: `REQ-WEB-003` is `@implemented-and-validated` only for its bounded common-axis contract. The premature promotion was corrected, the independent PRE-PROMOTION review passed at the clean revision still-`@partial`, and promotion followed a fresh final independent same-revision post-promotion review remains pending. This status promotes no `FORGE-*` candidate and establishes no anonymous API, TLS/login, broad-browser, manual assistive-technology, supported deployment, exact public-package SPDX completion, release, milestone, or final post-promotion PASS. A later EARLY Gherkin overlay historically admitted dual-classified xref:appendix-requirements.adoc#REQ-REPO-008[`REQ-REPO-008`] as `@not-implemented`; its undefined dry-run was not meaningful RED production evidence. The 2026-08-29 LATE overlay now records, status, and immutable: `REQ-REPO-008` is `@implemented-and-validated` only for one automatic key-only candidate after same-JVM application-context reconstruction. Focused 1/37, combined 5/128, and full 170/2,118 plus 14,924/0 evidence do not establish separate restart, scheduled/batched reconciliation, public behavior, legacy cutover, or release. These overlays change no `FORGE-*`, ADR, C4 bounded-context/store/deployment structure, or dated research conclusion.
 
-A later 2026-08-31 promoted `REQ-SQLITE-013` overlay supersedes only the earlier candidate-evidence pointer, not this research. After the historical `RQR-REQ-SQLITE-013-SCHEMA-001/002` pre-promotion FAILs, corrected source `98154f55b540ffa26a521b40448879ca9b4820b6` uses a fixed normalized whole-DDL allowlist, an independent rolled-back READ/CREATE probe, and retained `PRAGMA index_xinfo` defenses. V3 technical/selected-coverage manifests are `626ce7bded6009a5e9487e6b00d448a6d293181f2097ff02166084cd3d412e3e` and `aaff05bc98acb005e16eded6029247df6dd3e3f29705d45175ba3b78dbc55a1c`; V1/V2 and all REDs remain historical. Independent pre-promotion PASS at `76c750d` preceded promotion `84cd949`; sealed evidence is at `d780501`, current feature SHA-256 `a41dc66ec001ef5cf3d5369a22ae9eb7f3369f14cb0991da7fc4fa856508d3a9`. Canonical status is `@implemented-and-validated`; final independent completion review remains pending. This changes no `FORGE-*` disposition, ADR, C4 element/relationship/view/store/deployment structure, or dated research conclusion.
+A later 2026-08-31 promoted `REQ-SQLITE-013` overlay supersedes only the earlier candidate-evidence pointer, not this research. After the historical `RQR-REQ-SQLITE-013-SCHEMA-001/002` pre-promotion FAILs, the corrected source uses a fixed normalized whole-DDL allowlist, an independent rolled-back READ/CREATE probe, and retained `PRAGMA index_xinfo` defenses. V3 technical/selected-coverage manifests are recorded; V1/V2 and all REDs remain historical. Independent pre-promotion PASS preceded sealed evidence and current feature. Canonical status is `@implemented-and-validated`; final independent completion review remains pending. This changes no `FORGE-*` disposition, ADR, C4 element/relationship/view/store/deployment structure, or dated research conclusion.
 
-This appendix persists the capability-gap analysis for baseline xref:../baseline-complete-forge-experience-gap-receipt.md[`BL-COMPLETE-FORGE-GAP-v1`] at SHA-256 `779ae81b96dc2b3dc342160562364752be48b11f6c4eee80549892f78eb78e1d`.
+This appendix persists the capability-gap analysis for baseline `BL-COMPLETE-FORGE-GAP-v1`.
 It is a planning and decision artifact, not an executable requirement, ADR, implementation claim, release declaration, or vendor-parity commitment.
 
 [IMPORTANT]
@@ -25,11 +25,11 @@ This analysis changes no requirement status.
 |===
 |Evidence |Boundary
 
-|Baseline receipt
-|`BL-COMPLETE-FORGE-GAP-v1`, SHA-256 `779ae81b96dc2b3dc342160562364752be48b11f6c4eee80549892f78eb78e1d`; defines the approved breadth, exclusions, and anti-overclaiming rules.
+|Baseline evidence record
+|`BL-COMPLETE-FORGE-GAP-v1`; defines the approved breadth, exclusions, and anti-overclaiming rules.
 
 |Domain analysis
-|LLM Wiki page `analyses/complete-modern-git-forge-gap-for-magrathea-git.md`, reviewed 2026-08-22, SHA-256 `f85ff655fbf6dc1a6c8edc973d6fafa0761b55bd9c894493f2ced1b31bff952c`; analysis snapshot is repository commit `a3218299bbb7469e8467ecc55c8ba70d7d16df40`.
+|LLM Wiki page `analyses/complete-modern-git-forge-gap-for-magrathea-git.md`, reviewed 2026-08-22; analysis snapshot is repository.
 
 |Candidate-family and taxonomy research
 |LLM Wiki pages `requirements/complete-forge-candidate-requirement-families.md`, `concepts/complete-modern-git-forge-capability-taxonomy.md`, and `concepts/external-forge-execution-and-artifact-boundary.md`; recommendations remain non-normative.
@@ -41,21 +41,21 @@ This analysis changes no requirement status.
 |Official Jenkins API, credentials, authentication, integration, fingerprint, status, and checks material plus official Sonatype Nexus Repository API, webhook, privilege, token, search, and lifecycle material captured 2026-08-22 in immutable source packets `SRC-2026-08-22-058` through `SRC-2026-08-22-071`. Product-specific APIs inform a generic Jenkins-like/Nexus-like boundary; no provider is selected here.
 
 |Executable inventory
-|xref:appendix-requirements.adoc[The executable-requirements appendix] owns the derived catalogue. At clean pre-documentation requirements revision `0684c6622877c6bd576298cbe9f89b8f671093c7` (tree `6ff5d09703f62321a8e02f462347fc10e92d0fa7`; `repository-creation-and-browsing.feature` SHA-256 `c74be19636e8301eec7649365d7be007b7f660b9c8351012f92512e9ff0026a5`), the reconciled source set contains 21 feature files, 142 repository-unique requirement IDs, and 216 concrete cases: 122 plain scenarios plus 94 Scenario Outline rows.
+|xref:appendix-requirements.adoc[The executable-requirements appendix] owns the derived catalogue. at the clean revision pre-documentation requirements (`repository-creation-and-browsing.feature`), the reconciled source set contains 21 feature files, 142 repository-unique requirement IDs, and 216 concrete cases: 122 plain scenarios plus 94 Scenario Outline rows.
 |===
 
 The 142 declared statuses are exactly:
 
-* 112 `@implemented-and-validated`;
-* 5 `@implemented-not-e2e-validated`;
-* 8 `@partial`;
+* 112 `@implemented-and-validated`
+* 5 `@implemented-not-e2e-validated`
+* 8 `@partial`
 * 1 `@placeholder`; and
 * 16 `@not-implemented`.
 
 The current derived inventory retains `REQ-WEB-030` as implemented-and-validated after its post-detail-ACL template, separate fresh stable-ID authorization, UUID-only real-JGit HAL, safe-failure, and read-only validation; retains implemented-and-validated `REQ-REPO-007` at its exact read-only replay scope; adds implemented-and-validated `REQ-WEB-031` at its exact in-process completed-key changed-valid-name conflict boundary; adds implemented-and-validated `REQ-WEB-032` for invalid header-shape rejection at its exact in-process boundary; records `REQ-WEB-003` as implemented-and-validated only after the ordered independent pre-promotion PASS and canonical promotion described above; and records `REQ-REPO-008` as dual-classified and `@implemented-and-validated` only for one automatic key-only startup reconciliation after same-JVM application-context reconstruction, with immutable focused/combined/full evidence and explicit separate-restart, scheduled/batched, public, cutover, and release exclusions. None changes any `FORGE-*` research conclusion or implies aggregate/product completion.
 
 These counts measure the current requirement inventory, not percentage completion of a modern forge.
-The seven visible `REQ-WEB-003` `Planned` widgets are gap disclosure with `implementedCapabilityCount: 0` at the `dc50230` UI evidence revision. `REQ-WEB-030` later adds an authorized read-only HAL branch/tag relation and representation, but no frontend selector; the widget remains planned/inert. Clone/access, contributors/membership, Releases, external checks, external artifacts, and governance/settings remain incomplete.
+The seven visible `REQ-WEB-003` `Planned` widgets are gap disclosure with `implementedCapabilityCount: 0` at the UI evidence revision. `REQ-WEB-030` later adds an authorized read-only HAL branch/tag relation and representation, but no frontend selector; the widget remains planned/inert. Clone/access, contributors/membership, Releases, external checks, external artifacts, and governance/settings remain incomplete.
 No top-level capability family is complete at GitHub/GitLab-comparable breadth.
 Magrathea has a meaningful validated kernel inside a much larger incomplete product surface. `REQ-REPO-006` supplies the read-only branch/tag core and `REQ-WEB-030` exposes it through authorized HAL, but selector UI and Clone/access remain absent. The next external bounded capability is authorization-filtered Clone/access or frontend ref presentation, with membership/visibility admission required before broader collaboration claims.
 
@@ -113,14 +113,14 @@ There are no current `config-only` requirements in the reconciled status totals.
 |`VK + LR + NR + DD`
 |Partial
 |The stable nested `GroupId` catalogue and shared sibling reservation are real deliberate strengths. Membership/invitations/access requests, teams, role/permission provenance, expiry/deny/override, visibility/disclosure, sharing, settings, ownership continuity, and lifecycle are absent or ambiguous. Candidate: `FORGE-ORG-*`.
-|P0 gate; P1 delivery. Blocks almost every collaborative read/write family.
+|P0 check; P1 delivery. Blocks almost every collaborative read/write family.
 
 |Repositories and Git transport
 |`REQ-REPO-001..005`, `REQ-SSH-SVC-001..008`, `REQ-PUSH-001..005`; partial `REQ-WEB-020/022/023/027`
 |`VK + LR + NR + DD`
 |Partial
 |Bounded governed creation/browsing and the stopped-service one-ref vanilla SSH journey form a real kernel. ADR-0017's pure Namespace Catalog aggregate is implemented at its bounded domain boundary: stable ID/parent/name/kind, `RECOVERY_REQUIRED`/`READY`, exact readiness transition, typed mismatch rejection, and replay are JavaSpec-validated. `REQ-SQLITE-005` keeps one coherent unclassified legacy projection readable while blocking mutation with `KIND_EVIDENCE_MISSING`, without an authoritative row or state change. `REQ-SQLITE-006` directly validates complete non-null/closed/parent-bound rows, immutable identity/parent/name/kind, same-state replay, only `RECOVERY_REQUIRED` -> `READY`, downgrade/delete rejection, and unchanged rejection snapshots. `REQ-SQLITE-007` validates one atomic `RECOVERY_REQUIRED` authoritative-row/stable-reservation commit, zero-or-one approved reload, current-parent-derived bounded route projection, no new legacy writes, and unchanged exact-overlap de-duplication. Validation-only `REQ-SQLITE-008` confirms five typed, zero-emission/no-fallback mismatching-overlap rejections with sanitized stable-ID evidence and unchanged logical/file-byte snapshots. `REQ-SQLITE-009` validates one exact positive legacy VANILLA admission/replay with one-snapshot validation, atomic authoritative-row/stable-reservation commit, post-commit `ADMITTED`, zero-DML `REPLAYED`, unchanged sources, and no grant/key/Git/readiness/`READY` interaction. `REQ-SQLITE-010` validates the direct current-grant transactional rebuild, exact tuple/constraint/PK/index retention, legacy-FK removal, integrity/full-rollback evidence, and authoritative-only stable-ID READ/PUSH round trip without a fabricated legacy row. `REQ-SQLITE-011/012` validate only begin/replay/conflict. `REQ-REPO-005` validates one uninterrupted success completion through ID-only Git readiness and atomic aggregate/WAL READY; `REQ-REPO-007` validates completed replay; and `REQ-WEB-022` now composes them through one production in-process LOCAL REST success/exact-replay route that writes no legacy `RepositoryRow`. The deprecated legacy method/authority remains compatibility debt. `REQ-SSH-SVC-007/008` add exact authoritative route/direct-READ admission and one external no-mutation empty clone with server-authoritative unborn `main`. Remaining migration/admission, negative matrices, GOVERNED admission, anonymous/body/name/malformed-route handling, changed-principal/changed-parent public variants, and sibling/parent/infrastructure problems, completed-replay failure/restart/reconciliation, residual legacy authority, online-authoritative push/restart, public replacement REST/HAL/browser/packaged/live-socket evidence, broader protocol/client compatibility, general settings/lifecycle, smart HTTP, LFS, import/templates/mirrors, archives, integrity operations, multi-ref atomicity, crash recovery, quotas, and broad client/load evidence are missing. `REQ-WEB-032` separately validates only the four invalid-header forms at its exact in-process boundary. Candidate: `FORGE-REPO-*`.
-|P0 foundation; P1 delivery. The aggregate choice and subordinate kind/name/legacy/authorization contracts are settled. Complete migration/external cutover, role/visibility semantics, and recovery targets remain gates.
+|P0 foundation; P1 delivery. The aggregate choice and subordinate kind/name/legacy/authorization contracts are settled. Complete migration/external cutover, role/visibility semantics, and recovery targets remain checks.
 
 |Code browsing, history, blame, and compare
 |`REQ-REPO-002/003`, `REQ-WEB-001`
@@ -197,7 +197,7 @@ There are no current `config-only` requirements in the reconciled status totals.
 |`VK + NR`
 |Partial
 |No complete admin surface, coordinated SQLite/WAL/hosted-Git/Governance-Git/secrets backup and restore, RPO/RTO, health/readiness/metrics/alerts, support bundle, upgrades, quotas, capacity, incident workflow, HA, or disaster-recovery contract exists. Candidate: `FORGE-AUDIT-OPS-*`; later `FORGE-HA-*` and `FORGE-GEO-DR-*`.
-|P0 operability gate; P3 HA/geo. Blocks broad durable collaboration claims.
+|P0 operability check; P3 HA/geo. Blocks broad durable collaboration claims.
 
 |Migration, import, export, and portability
 |`REQ-GOV-040` is not implemented; `REQ-GOV-036.*` is placeholder/partial and is not forge migration
@@ -218,7 +218,7 @@ There are no current `config-only` requirements in the reconciled status totals.
 |`VK + NR`
 |Partial
 |No approved WCAG version/level and manual assistive-technology matrix, browser/device/localization support policy, latency/throughput/availability SLO, repository/pack/LFS limits, cancellation/load/soak evidence, capacity model, HA/failover, geo/DR, or scale trigger exists. Candidates: `FORGE-SCALE-*`, `FORGE-HA-*`, `FORGE-GEO-DR-*`, and `FORGE-LOCALIZATION-*` after target decisions.
-|P0 target gates; P3 delivery. Human targets are mandatory before measurable requirements.
+|P0 target checks; P3 delivery. Human targets are mandatory before measurable requirements.
 
 |External Jenkins-like CI integration
 |Fixed `build`/`security` facts are not an adapter, build identity, event contract, or check projection
@@ -239,10 +239,10 @@ There are no current `config-only` requirements in the reconciled status totals.
 
 The following differences must not be silently rewritten as vendor-parity defects:
 
-* stable `GroupId` and `RepositoryId` are authorization and collaboration identities; routes and storage paths are not identities;
-* subgroup and repository slugs share one sibling namespace;
-* the SSH transport username is always `git`; the accepted public key identifies the principal;
-* original Magrathea branding and interaction identity remain mandatory; GitHub/GitLab familiarity is limited to information architecture and interaction conventions;
+* stable `GroupId` and `RepositoryId` are authorization and collaboration identities; routes and storage paths are not identities
+* subgroup and repository slugs share one sibling namespace
+* the SSH transport username is always `git`; the accepted public key identifies the principal
+* original Magrathea branding and interaction identity remain mandatory; GitHub/GitLab familiarity is limited to information architecture and interaction conventions
 * ADR-0017 deliberately keeps v0.1 group/repository paths immutable and excludes rename, move, delete, and redirect until a later explicit decision; and
 * Repository Governance lifecycle completion and forge Release publication are separate concepts.
 
@@ -321,7 +321,7 @@ Magrathea may own forge Release metadata plus a projection of exact external art
 |Map Magrathea view/configure/link permissions through an ACL to external repository, role, and content-selector semantics. External authorization remains authoritative for byte access; a forge page must not reveal a private coordinate.
 
 |Artifact identity
-|Use typed coordinates plus immutable digest: provider/configuration ID, external repository ID, format, namespace/group, name, version, classifier/extension or image repository, and SHA-256/OCI digest. A mutable tag or filename is insufficient identity.
+|Use typed coordinates plus immutable digest: provider/configuration ID, external repository ID, format, namespace/group, name, version, classifier/extension or image repository, and /OCI digest. A mutable tag or filename is insufficient identity.
 
 |Build and release correlation
 |Bind an external artifact to the exact Magrathea repository UUID, commit OID, CI build identity/attempt, and forge Release ID/tag object. Show producer and available provenance, SBOM, or attestation links without inventing trust.
@@ -360,7 +360,7 @@ P1 forms the smallest complete collaborative spine after P0 decisions.
 
 |P0
 |`FORGE-ID-*`, `FORGE-ORG-*`, `FORGE-REPO-*`, `FORGE-AUDIT-OPS-*`, `FORGE-API-SEC-*`
-|Admit account, authorization, visibility, one complete usable-repository journey, platform audit/backup/restore/health, API/webhook security, Integration Hub, secrets, event reliability, and measurable product/quality targets. Resolve the gates below before broad implementation.
+|Admit account, authorization, visibility, one complete usable-repository journey, platform audit/backup/restore/health, API/webhook security, Integration Hub, secrets, event reliability, and measurable product/quality targets. Resolve the checks below before broad implementation.
 
 |P1
 |`FORGE-REF-*`, `FORGE-ISSUE-*`, `FORGE-REVIEW-*`, `FORGE-RELEASE-*`, `FORGE-JENKINS-*`, `FORGE-NEXUS-*`; delivery increments of the P0 families
@@ -377,11 +377,11 @@ P1 forms the smallest complete collaborative spine after P0 decisions.
 
 [cols="2,2,4,2",options="header"]
 |===
-|Decision gate |Typed stop while unresolved |Decision required |Unlocks
+|Decision check |Typed stop while unresolved |Decision required |Unlocks
 
 |Catalog Repository migration and external cutover
 |`IMPLEMENTATION_INCOMPLETE` (not an aggregate-choice stop)
-|Do not select another aggregate or create another ADR: ADR-0017 and the approved subordinate contracts remain authoritative. Retain the implemented pure aggregate, `REQ-SQLITE-005` fail-closed legacy block, `REQ-SQLITE-006` DDL constraints, `REQ-SQLITE-007` bounded current-state/dual-read behavior, `REQ-SQLITE-008` bounded mismatch-rejection evidence, `REQ-SQLITE-009` exact positive legacy VANILLA admission/replay evidence, `REQ-SQLITE-010` direct stable-ID grant-table migration evidence, `REQ-SQLITE-011/012` online begin/replay/conflict evidence, success-only `REQ-REPO-005` completion evidence, implemented-and-validated `REQ-REPO-007` exact completed-replay evidence, and bounded `REQ-SSH-SVC-007/008` authoritative admission/empty-clone evidence; use Story BDD for remaining migration/admission, negative legacy matrices, GOVERNED admission, completed-replay failure/restart/reconciliation behavior and endpoint problem mapping, online-authoritative push/restart, broader protocol/client compatibility, and replacement REST/HAL/browser evidence. Event sourcing remains rejected.
+|Do not select another aggregate or create another ADR: ADR-0017 and the approved subordinate contracts remain authoritative. Retain the implemented pure aggregate, `REQ-SQLITE-005` fail-closed legacy block, `REQ-SQLITE-006` DDL constraints, `REQ-SQLITE-007` bounded current-state/dual-read behavior, `REQ-SQLITE-008` bounded mismatch-rejection evidence, `REQ-SQLITE-009` exact positive legacy VANILLA admission/replay evidence, `REQ-SQLITE-010` direct stable-ID grant-table migration evidence, `REQ-SQLITE-011/012` online begin/replay/conflict evidence, success-only `REQ-REPO-005` completion evidence, implemented-and-validated `REQ-REPO-007` exact completed-replay evidence, and bounded `REQ-SSH-SVC-007/008` authoritative admission/empty-clone use Story BDD for remaining migration/admission, negative legacy matrices, GOVERNED admission, completed-replay failure/restart/reconciliation behavior and endpoint problem mapping, online-authoritative push/restart, broader protocol/client compatibility, and replacement REST/HAL/browser evidence. Event sourcing remains rejected.
 |Online VANILLA creation, truthful lifecycle/recovery, profile/settings admission, safe migration, and aggregate-backed APIs.
 
 |Membership and grant ownership
@@ -396,7 +396,7 @@ P1 forms the smallest complete collaborative spine after P0 decisions.
 
 |Pull Request aggregate and time purity
 |`DOMAIN_MODEL_INCONSISTENCY`
-|Resolve the current record aggregate exception and ambient `Instant.now()` factory. Prefer an identity-bearing final aggregate with supplied time unless an explicit exception is approved; define exact head/base snapshot and review consistency boundaries.
+|Resolve the current record aggregate exception and ambient `Instant.now` factory. Prefer an identity-bearing final aggregate with supplied time unless an explicit exception is approved; define exact head/base snapshot and review consistency boundaries.
 |Broad reviews, approvals, Code Owners, merge queue, and external checks.
 
 |External integration security
@@ -407,7 +407,7 @@ P1 forms the smallest complete collaborative spine after P0 decisions.
 |Accessibility targets
 |`HUMAN_DECISION_REQUIRED`
 |Select WCAG version/level, required task set, screen-reader/voice/zoom/high-contrast/browser matrix, manual review evidence, and remediation objective.
-|Measurable accessibility requirements and release gates.
+|Measurable accessibility requirements and release checks.
 
 |SLO, recovery, and scale targets
 |`HUMAN_DECISION_REQUIRED`
@@ -424,27 +424,26 @@ P1 forms the smallest complete collaborative spine after P0 decisions.
 
 The candidate model uses explicit persistence patterns and does not infer event sourcing:
 
-* accounts, profiles, grants, issues, PRs, reviews, Releases, subscriptions, and integration configurations use current-state repositories;
-* effective access, listings, search, activity, notification views, external checks, and artifact browse state are rebuildable projections;
-* external delivery, webhook, notification, and migration attempts use WAL/idempotency/exact-result stores;
-* domain changes destined for another process use a transactional outbox when atomic capture is required;
-* security/administrative actions, overrides, merges, Releases, integration changes, and migration results use an audit-evidence store;
+* accounts, profiles, grants, issues, PRs, reviews, Releases, subscriptions, and integration configurations use current-state repositories
+* effective access, listings, search, activity, notification views, external checks, and artifact browse state are rebuildable projections
+* external delivery, webhook, notification, and migration attempts use WAL/idempotency/exact-result stores
+* domain changes destined for another process use a transactional outbox when atomic capture is required
+* security/administrative actions, overrides, merges, Releases, integration changes, and migration results use an audit-evidence store
 * package/artifact/container bytes remain in the external artifact service; and
 * CI execution, workspaces, and logs remain in the external CI system.
 
 An append-only file, an `Event` suffix, audit history, webhook attempts, Git history, or activity feed is not event sourcing.
-Introducing an aggregate event store requires a separate approved decision and the workflow's event-sourcing admission gate.
+Introducing an aggregate event store requires a separate approved decision and the workflow's event-sourcing guard.
 
 == Approval and Traceability Rule
 
 For any candidate selected for delivery:
 
-. confirm the affected Chapter 1 goal or obtain explicit goal/scope approval;
-. resolve every applicable decision gate above and record any architecture decision through an ADR;
-. assign one stable use-case family and repository-unique `@REQ-*` ID per production scenario;
-. state functional/non-functional classification and exactly one effective declared status;
-. preserve the boundary between Magrathea authority and external authority;
-. define meaningful RED evidence before production behavior changes; and
-. update this appendix from analysis status to a link to the new normative Gherkin rather than duplicating the requirement.
+. confirm the affected Chapter 1 goal or obtain explicit goal/scope approval
+. resolve every applicable decision check above and record any architecture decision through an ADR
+. assign one stable use-case family and repository-unique `@REQ-*` ID per production scenario
+. state functional/non-functional classification and exactly one effective declared status
+. preserve the boundary between Magrathea authority and external authority
+. define meaningful RED evidence before production behavior changes. update this appendix from analysis status to a link to the new normative Gherkin rather than duplicating the requirement.
 
 Until then, every candidate remains `needs-review` or `blocked`, every current REQ status remains unchanged, and the overall complete-forge verdict remains *incomplete*.

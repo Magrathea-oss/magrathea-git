@@ -284,18 +284,18 @@ final class LifecycleAbandonAcceptanceHarness implements AutoCloseable {
         require(denialsVerified, "complete denial matrix");
     }
 
-    void verifyNoExtraGates() {
+    void verifyNoExtraPreconditions() {
         var declaration = CompiledPolicyPersistenceFields.decode(profile.normalizedSemanticFields())
                 .snapshot().lifecycleAbandonDeclarations().getFirst();
-        requireEqual(LifecycleAbandonAncestry.NONE, declaration.ancestry(), "no ancestry gate");
-        requireEqual(LifecycleAbandonGate.NONE, declaration.gate(), "no approval or check gate");
+        requireEqual(LifecycleAbandonAncestry.NONE, declaration.ancestry(), "no ancestry precondition");
+        requireEqual(LifecycleAbandonGate.NONE, declaration.gate(), "no approval or check precondition");
         requireEqual(LifecycleAbandonRefScope.SOURCE_ONLY, declaration.refScope(), "source-only scope");
         requireEqual(LifecycleAbandonCommitDisposition.RETAIN,
                 declaration.commitDisposition(), "commit retention");
         requireEqual("NONE", receipt.completion().explanation().get("ancestry"),
                 "canonical no-ancestry explanation");
         requireEqual("NONE", receipt.completion().explanation().get("gate"),
-                "canonical no-gate explanation");
+                "canonical no-precondition explanation");
     }
 
     void verifyReplayConflictOpenAndRestart(String recoveryCode) {

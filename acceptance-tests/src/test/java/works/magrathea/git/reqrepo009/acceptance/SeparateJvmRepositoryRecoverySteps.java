@@ -32,12 +32,12 @@ public final class SeparateJvmRepositoryRecoverySteps {
         harness.acceptTransportContract(contract);
     }
 
-    @Given("each child may emit only bounded sanitized logs and one versioned immutable test receipt containing its phase, operating-system PID and start evidence, opaque correlation, outcome, and non-sensitive counts or state names")
+    @Given("each child may emit only bounded sanitized logs and one versioned immutable test evidence record containing its phase, operating-system PID and start evidence, opaque correlation, outcome, and non-sensitive counts or state names")
     public void acceptReceiptContract() {
         harness.acceptReceiptContract();
     }
 
-    @Given("no child output, environment dump, log, receipt, exception, or report exposes credentials, bearer values, signing or SSH keys, raw private paths, JDBC URLs, SQL, idempotency keys, principal identities, grant provenance, stack traces, command lines, or argument vectors")
+    @Given("no child output, environment dump, log, evidence record, exception, or report exposes credentials, bearer values, signing or SSH keys, raw private paths, JDBC URLs, SQL, idempotency keys, principal identities, grant provenance, stack traces, command lines, or argument vectors")
     public void acceptSensitiveOutputExclusions() {
         harness.acceptSensitiveOutputExclusions();
     }
@@ -97,7 +97,7 @@ public final class SeparateJvmRepositoryRecoverySteps {
         harness.acquireParentInstallationLock();
     }
 
-    @Then("the parent verifies the exact post-A recovery boundary directly from SQLite and JGit rather than trusting child A's receipt")
+    @Then("the parent verifies the exact post-A recovery boundary directly from SQLite and JGit rather than trusting child A's evidence record")
     public void verifyExactPostAState() throws Exception {
         harness.verifyExactPostAState();
     }
@@ -127,7 +127,7 @@ public final class SeparateJvmRepositoryRecoverySteps {
         harness.requireChildBSameFilesystemConfiguration();
     }
 
-    @Then("from child A into child B only the parent-supplied installation paths and bounded immutable oracle inputs are reused; no product object, Spring context, bean, adapter, scheduler, subscription, cached result, queue, fault state, or child-A receipt is passed to B or acts as recovery authority")
+    @Then("from child A into child B only the parent-supplied installation paths and bounded immutable oracle inputs are reused; no product object, Spring context, bean, adapter, scheduler, subscription, cached result, queue, fault state, or child-A evidence record is passed to B or acts as recovery authority")
     public void requireNoProductStatePassedToB() {
         harness.requireNoProductStatePassedToB();
     }
@@ -172,7 +172,7 @@ public final class SeparateJvmRepositoryRecoverySteps {
         harness.requireChildBExitedWithoutDescendants();
     }
 
-    @When("the parent opens the released durable authorities independently without using either child receipt as product evidence")
+    @When("the parent opens the released durable authorities independently without using either child evidence record as product evidence")
     public void openFinalAuthoritiesIndependently() throws Exception {
         harness.openFinalAuthoritiesIndependently();
     }

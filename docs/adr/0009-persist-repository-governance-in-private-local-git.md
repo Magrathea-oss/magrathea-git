@@ -47,7 +47,7 @@ This remains an accepted persistence architecture with partial implementation ev
 - Rely on Git history as the complete security audit: rejected because Git commits do not by themselves establish authenticated application actor, authorization, intent, or cross-store outcome.
 
 ## Evidence
-- `/home/paperboy/.llm-wiki/wiki/analyses/magrathea-git-declarative-repository-workflow-governance-architecture.md`
+- declarative repository workflow governance architecture analysis (internal)
 
 ### REQ-REPO-001 initial private binding (checked 2026-07-18)
 

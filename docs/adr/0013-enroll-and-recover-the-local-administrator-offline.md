@@ -29,17 +29,17 @@ Local login uses a generic constant-shape failure and performs a dummy Argon2id 
 
 After successful local authentication, issue only a short-lived bearer token signed by the installation. Its JOSE header is exactly:
 
-- `alg=ES256`;
+- `alg=ES256`
 - `typ=magrathea-local-access+jwt`; and
 - an opaque random key-version `kid`.
 
 Its required claims are:
 
-- `iss=urn:magrathea-git:installation:<installation-uuid>`;
-- `sub=<immutable-admin-principal-uuid>`;
-- `aud=urn:magrathea-git:api:<installation-uuid>`;
-- integer `iat`;
-- `nbf=iat`;
+- `iss=urn:magrathea-git:installation:<installation-uuid>`
+- `sub=<immutable-admin-principal-uuid>`
+- `aud=urn:magrathea-git:api:<installation-uuid>`
+- integer `iat`
+- `nbf=iat`
 - bounded `exp`; and
 - a cryptographically random `jti` containing at least 128 bits of entropy.
 
@@ -91,22 +91,22 @@ Network bootstrap, online password reset, local self-registration, multiple loca
 ## Evidence
 Decision basis checked on 2026-07-16:
 
-- `/home/paperboy/.llm-wiki/wiki/analyses/magrathea-git-api-and-authentication-decision-package.md`
-- `/home/paperboy/.llm-wiki/wiki/concepts/local-installation-authentication.md`
-- `/home/paperboy/.llm-wiki/wiki/concepts/jwt-access-token-identity-and-validation.md`
-- `/home/paperboy/.llm-wiki/wiki/concepts/installation-signing-key-lifecycle.md`
-- `/home/paperboy/.llm-wiki/wiki/sources/SRC-2026-07-16-016.md` — ECDSA and P-256/ES256 standards basis
-- `/home/paperboy/.llm-wiki/wiki/sources/SRC-2026-07-16-017.md` — OWASP password-storage guidance
-- `/home/paperboy/.llm-wiki/wiki/sources/SRC-2026-07-16-018.md` — RFC 9106 Argon2 guidance
-- `/home/paperboy/.llm-wiki/wiki/sources/SRC-2026-07-16-024.md` — OWASP secrets lifecycle guidance
-- `/home/paperboy/.llm-wiki/wiki/sources/SRC-2026-07-16-033.md` — deterministic ECDSA guidance
+- API and authentication decision package analysis (internal)
+- local installation authentication (internal)
+- JWT access-token identity and validation (internal)
+- installation signing-key lifecycle (internal)
+- ECDSA and P-256/ES256 standards basis (primary source)
+- OWASP password-storage guidance (primary source)
+- RFC 9106 Argon2 guidance (primary source)
+- OWASP secrets lifecycle guidance (primary source)
+- deterministic ECDSA guidance (primary source)
 
 Implementation evidence refreshed and checked on 2026-07-17:
 
 ### REQ-AUTH-001 — implemented and validated / validation-only
 
 - This is an `ALREADY_IMPLEMENTED` validation-only refresh. It changes acceptance evidence and the Gherkin lifecycle tag, but makes no production-code or production-behavior change.
-- The packaged bootstrap dispatches `local-admin init --data-dir ... --username ... [--secret-stdin]` before and instead of Spring web startup. The production [command adapter](../../bootstrap-application/src/main/java/works/magrathea/git/bootstrap/LocalAdminCommand.java) accepts only the bounded explicit invocation, obtains the secret from an interactive console or stdin, delegates to the initialization use case, and emits only sanitized outcomes.
+- The packaged bootstrap dispatches `local-admin init --data-dir... --username... [--secret-stdin]` before and instead of Spring web startup. The production [command adapter](../../bootstrap-application/src/main/java/works/magrathea/git/bootstrap/LocalAdminCommand.java) accepts only the bounded explicit invocation, obtains the secret from an interactive console or stdin, delegates to the initialization use case, and emits only sanitized outcomes.
 - The production [offline session](../../identity-access-reactive-infrastructure/src/main/java/works/magrathea/git/identity/access/infrastructure/OfflineLocalAdministratorInitializationSession.java) requires an owner-only, no-symlink POSIX installation directory and an exclusive installation lock. It atomically creates the SQLite database with mode `0600` before JDBC access and refuses an existing database that is symlinked or has broader permissions.
 - Initialization hashes the supplied secret as an exact Argon2id v19 PHC string with `m=65536`, `t=3`, `p=1`, a cryptographically random 16-byte salt, and a 32-byte output. Argon2 and SQLite execute on separate bounded schedulers rather than an event loop.
 - One SQLite transaction guarded by singleton state creates exactly one immutable UUIDv4 administrator principal and one case-sensitive login binding. A repeat invocation refuses initialization and preserves the exact existing UUID, username, and PHC string. The acceptance boundary observes that the secret is absent from arguments, environment variables, command output, and raw persisted values; no default, emergency, or second account is created.
@@ -128,7 +128,7 @@ Implementation evidence refreshed and checked on 2026-07-17:
 - Known- and unknown-user failures are indistinguishable no-store `application/problem+json` RFC 9457-shaped generic 401 responses with a Bearer challenge. Limited attempts receive the generic RFC 9457-shaped 429 plus `Retry-After`. Valid and rejected secrets are absent from persisted values, URIs, headers, HAL links, logs, tokens, and responses; no session, cookie, refresh token, or server-side bearer session is created.
 - The production security chain permits only `GET /api` and `POST /_internal/local-credential-exchange`; every other exchange is denied. Live method-correct probes use POST for token, initialization, and registration candidates and GET for authorization, browser-login, callback, OpenID Provider, and unrelated candidates; GET on the exchange path and POST on `/api` also deny. The exact wrong-credential POST reaches the production handler rather than an alternate security surface. These method-correct route-policy probes remain REQ-AUTH-002 evidence. REQ-AUTH-001 has separate requirement-owned evidence from its actual-context bean and mapping checks and its live method-appropriate candidate-surface probes.
 - The focused Surefire report classpath contains Spring WebFlux and `spring-security-oauth2-jose` but no Spring MVC, Jakarta or Javax Servlet API, Spring Boot HATEOAS, or OAuth authorization-server artifact. `./mvnw -pl bootstrap-application dependency:tree -Dscope=test -Dstyle.color=never -Dincludes=org.springframework:spring-webmvc,jakarta.servlet:jakarta.servlet-api,javax.servlet:javax.servlet-api,org.springframework.boot:spring-boot-starter-hateoas,org.springframework.security:spring-security-oauth2-authorization-server,org.springframework.security:spring-security-oauth2-jose,org.springframework:spring-webflux,org.springframework.boot:spring-boot-starter-webflux` returns the WebFlux path and none of the selected forbidden artifacts.
-- `./mvnw -pl acceptance-tests -am -Dtest=ReqAuth002AcceptanceIT -Dsurefire.failIfNoSpecifiedTests=false test -Dstyle.color=never` passes the focused [ReqAuth002AcceptanceIT](../../acceptance-tests/src/test/java/works/magrathea/git/acceptance/ReqAuth002AcceptanceIT.java) and its [production-path harness](../../acceptance-tests/src/test/java/works/magrathea/git/acceptance/LocalCredentialExchangeAcceptanceHarness.java): 1 scenario / 35 concrete Gherkin steps, 36 executions including one hook. The latest focused log SHA-256 is `b97e17776618d9c05196f7c9bbd1982f4ff79846269c903c3e48aa8b2cd93d87`. A fresh `./mvnw verify -Dstyle.color=never` passes all 26 reactor projects; its captured log SHA-256 is `cc446336d37eb468333736df14c7574ff8ee584a2a53aca7e1e1776ad804b5af` and reports 2,250 acceptance-test reports, zero failures, zero errors, and 2,202 skipped.
+- `./mvnw -pl acceptance-tests -am -Dtest=ReqAuth002AcceptanceIT -Dsurefire.failIfNoSpecifiedTests=false test -Dstyle.color=never` passes the focused [ReqAuth002AcceptanceIT](../../acceptance-tests/src/test/java/works/magrathea/git/acceptance/ReqAuth002AcceptanceIT.java) and its [production-path harness](../../acceptance-tests/src/test/java/works/magrathea/git/acceptance/LocalCredentialExchangeAcceptanceHarness.java): 1 scenario / 35 concrete Gherkin steps, 36 executions including one hook. The latest focused log. A fresh `./mvnw verify -Dstyle.color=never` passes all 26 reactor projects; its captured log and reports 2,250 acceptance-test reports, zero failures, zero errors, and 2,202 skipped.
 
 ### REQ-AUTH-003 — implemented and validated (checked 2026-07-17)
 
@@ -138,8 +138,8 @@ Implementation evidence refreshed and checked on 2026-07-17:
 - The production [authentication manager](../../bootstrap-application/src/main/java/works/magrathea/git/bootstrap/LocalBearerAuthenticationManager.java) resolves the validated subject through the [application service](../../identity-access-reactive-application/src/main/java/works/magrathea/git/identity/access/application/LocalBearerPrincipalResolutionService.java) and durable [SQLite current-principal lookup](../../identity-access-reactive-infrastructure/src/main/java/works/magrathea/git/identity/access/infrastructure/SqliteLocalCredentialExchangeRepository.java) before constructing an authority-free request principal. Removing the active durable login binding causes the same otherwise-valid token to be rejected on its next request.
 - The production [security configuration](../../bootstrap-application/src/main/java/works/magrathea/git/bootstrap/LocalAuthenticationConfiguration.java) uses `NoOpServerSecurityContextRepository`. After each admitted or rejected credential request, a subsequent no-credential request remains anonymous and returns the original discovery response; no session, cookie, refresh token, query token, server bearer-token state, or alternate authentication path is created or accepted.
 - Rejection is a generic no-store RFC 9457-shaped `application/problem+json` 401 with `WWW-Authenticate: Bearer`. Signature/profile validation uses the finite `local-access-validation-*` scheduler, and durable principal resolution uses the separate finite `local-login-sqlite-*` scheduler. This REQ-AUTH-003 slice does not itself establish REQ-REACTIVE-001 saturation, controlled-overload, or held-event-loop behavior; current REQ-REACTIVE-001 provides that evidence separately for its three declared blocking-work types.
-- `./mvnw -pl acceptance-tests -am -Dtest=ReqAuth001AcceptanceTest,ReqAuth002AcceptanceIT,ReqAuth003AcceptanceIT -Dsurefire.failIfNoSpecifiedTests=false test -Dstyle.color=never` passes the REQ-AUTH-001 and REQ-AUTH-002 regressions plus all REQ-AUTH-003 examples: 168 concrete Gherkin steps / 180 executions including 12 hooks. Captured log SHA-256: `0e6b59223c488eeef1ed7033fa0a53f34b8cadcd97ff5c2370e0d0e69dd4daea`.
-- The strict selected dependency tree contains Spring WebFlux, OAuth2 Resource Server, and JOSE and excludes Spring MVC, Jakarta/Javax Servlet API, OAuth client, and OAuth authorization server. The current `./mvnw verify -Dstyle.color=never` passes all 26 reactor projects with 2,250 acceptance-test reports, zero failures, zero errors, and 2,202 skipped; captured log SHA-256: `040568fe61b8322e6edbbf49a4b769b28b6894d4dc140e5ba4caba45dc31fdef`.
+- `./mvnw -pl acceptance-tests -am -Dtest=ReqAuth001AcceptanceTest,ReqAuth002AcceptanceIT,ReqAuth003AcceptanceIT -Dsurefire.failIfNoSpecifiedTests=false test -Dstyle.color=never` passes the REQ-AUTH-001 and REQ-AUTH-002 regressions plus all REQ-AUTH-003 examples: 168 concrete Gherkin steps / 180 executions including 12 hooks. Captured log :.
+- The strict selected dependency tree contains Spring WebFlux, OAuth2 Resource Server, and JOSE and excludes Spring MVC, Jakarta/Javax Servlet API, OAuth client, and OAuth authorization server. The current `./mvnw verify -Dstyle.color=never` passes all 26 reactor projects with 2,250 acceptance-test reports, zero failures, zero errors, and 2,202 skipped; captured log :.
 - [ARC42 chapter 9](../arc42/09-architecture-decisions.adoc) was reread for consistency but is not modified here. At this 2026-07-17 checkpoint, complete mode/transport validation and reactive saturation were remaining gaps; their current status is recorded below. Normal signing-key rotation and operational external-binding enrollment remain current gaps. REQ-AUTH-004 remains separately implemented-and-validated under ADR 0012.
 
 ### REQ-AUTH-005 — implemented and validated (checked 2026-07-17)
@@ -156,7 +156,7 @@ Implementation evidence refreshed and checked on 2026-07-17:
 
 ### Current REQ-SEC-001 and REQ-REACTIVE-001 status — implemented and validated (checked 2026-08-02)
 
-- At full HEAD `5a92e5519f575777aee1b3ee67bb59307c8bf469`, both requirements carry `@implemented-and-validated` in the authoritative [security feature](../../src/test/resources/features/stateless-local-and-oidc-security.feature).
+- At full, both requirements carry `@implemented-and-validated` in the authoritative [security feature](../../src/test/resources/features/stateless-local-and-oidc-security.feature).
 - The current [`ReqSec001AcceptanceTest`](../../acceptance-tests/src/test/java/works/magrathea/git/acceptance/ReqSec001AcceptanceTest.java) Surefire report records 12/12 active examples with zero failures and zero errors. Its declared boundary covers exact/cross-mode handling, loopback cleartext, non-loopback direct-TLS configuration and material/version checks, OIDC issuer validation, and the pre-bind outcome.
 - The current [`ReqReactive001AcceptanceTest`](../../acceptance-tests/src/test/java/works/magrathea/git/acceptance/ReqReactive001AcceptanceTest.java) Surefire report records 3/3 active examples with zero failures and zero errors. Its declared boundary covers held Argon2id verification, signing-key generation, and owner-only key replacement on dedicated bounded executors, same-event-loop heartbeat, controlled queue exhaustion, and safe release/completion.
 - These boundaries do not establish broader TLS/service operations or generalized scheduler cancellation and quantified load/capacity behavior. Normal signing-key rotation and operational external-binding enrollment also remain gaps.

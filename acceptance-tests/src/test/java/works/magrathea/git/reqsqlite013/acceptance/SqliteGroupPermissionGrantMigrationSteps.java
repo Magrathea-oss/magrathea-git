@@ -311,8 +311,8 @@ public final class SqliteGroupPermissionGrantMigrationSteps {
     }
 
     @Then("status advancement from @not-implemented requires this ordered evidence")
-    public void requireOrderedEvidenceGates(DataTable gates) {
-        harness.requireOrderedEvidenceGates(gates);
+    public void requireOrderedEvidencePreconditions(DataTable preconditions) {
+        harness.requireOrderedEvidencePreconditions(preconditions);
     }
 
     @Then("this Gherkin authoring, official parser and inventory result, and bounded Cucumber dry-run are requirement evidence only, request no dataset recording, cannot substitute for the meaningful production RED, and cannot upgrade implementation status")

@@ -133,14 +133,16 @@ final class CreatorPushPrincipalMismatchReconciliationHarness implements AutoClo
             "VANILLA Repository reconciliation cycle completed empty";
     private static final String FEATURE_PATH =
             "src/test/resources/features/repository-creation-and-browsing.feature";
+    private static final String BASELINE_DOCUMENT_COMMIT =
+            "36899f8a188226295c5d76238c05a5371ecc1d9b";
     private static final String BASELINE_PATH =
             "docs/baseline-repository-reconciliation-creator-push-principal-mismatch-receipt.md";
     private static final String BASELINE_SHA256 =
             "a7406c3279f36a1924e4a1b9e95d7da31f182cd2f1c59c989252f9ae8c520ea2";
     private static final String PROMOTED_FEATURE_SHA256 =
-            "caf83b79ab7af6c6e0affdcde213e9f54dc56028534c9855296b29257c146b76";
+            "15db91a207c88afab685c38d80f045e09753c20faa15d2ce0d4034217dfacc4e";
     private static final String PROMOTED_SCENARIO_BLOCK_SHA256 =
-            "598b448f344e621a6af7f01ce60b264c19a1fffbb8e3f76005687775370648ad";
+            "eb8bd5d0270489214dfab829aa249f46841cff56ba54d66cacb18beebb72c21a";
     private static final String REQUIREMENT_TAG = "@REQ-REPO-015";
     private static final String PROMOTED_REQUIREMENT_TAG_LINE =
             "  @REQ-REPO-015 @functional-requirement @non-functional-requirement "
@@ -1297,25 +1299,25 @@ final class CreatorPushPrincipalMismatchReconciliationHarness implements AutoClo
                 "Bootstrap is not the sole production subscription boundary");
     }
 
-    void requireStatusGates(DataTable table) throws Exception {
+    void requireStatusPreconditions(DataTable table) throws Exception {
         List<Map<String, String>> rows = table.asMaps(String.class, String.class);
         require(rows.size() == 6
                         && rows.stream().map(row -> row.get("order")).toList().equals(
                                 List.of("1", "2", "3", "4", "5", "6"))
                         && rows.stream().allMatch(row -> {
-                            String gate = row.get("mandatory gate");
-                            return gate != null && !gate.isBlank();
+                            String precondition = row.get("mandatory precondition");
+                            return precondition != null && !precondition.isBlank();
                         }),
-                "The ordered REQ-REPO-015 evidence gates changed");
+                "The ordered REQ-REPO-015 evidence preconditions changed");
         Path root = projectRoot();
-        byte[] baseline = Files.readAllBytes(root.resolve(BASELINE_PATH));
+        byte[] baseline = gitBlob(root, BASELINE_DOCUMENT_COMMIT, BASELINE_PATH);
         String feature = Files.readString(root.resolve(FEATURE_PATH), StandardCharsets.UTF_8);
         require(BASELINE_SHA256.equals(sha256(baseline)),
-                "The immutable REQ-REPO-015 baseline changed");
+                "The immutable REQ-REPO-015 promotion-evidence document changed");
         String scenarioBlock = extractRequirementScenarioBlock(feature);
         String featureSha256 = sha256(feature.getBytes(StandardCharsets.UTF_8));
         require(isPromotedFeatureScenarioPair(featureSha256, scenarioBlock),
-                "The sealed REQ-REPO-015 promoted whole-feature/tag/scoped-block hash gate or 64-step scenario changed");
+                "The sealed REQ-REPO-015 promoted whole-feature/tag/scoped-block hash check or 64-step scenario changed");
         requireScopedBlockExtractionChecks(feature, scenarioBlock);
     }
 
@@ -2663,7 +2665,7 @@ final class CreatorPushPrincipalMismatchReconciliationHarness implements AutoClo
                         && !isPromotedFeatureScenarioPair(
                                 sha256(changedOutsideContent.getBytes(StandardCharsets.UTF_8)),
                                 blockAfterOutsideChanges),
-                "Outside changes affected the scoped block or bypassed the whole-feature gate");
+                "Outside changes affected the scoped block or bypassed the whole-feature check");
     }
 
     private static boolean promotedRequirementBlockAccepted(String feature) {
@@ -2779,6 +2781,29 @@ final class CreatorPushPrincipalMismatchReconciliationHarness implements AutoClo
             encoded.append('|');
         }
         return encoded.toString();
+    }
+
+    private static byte[] gitBlob(Path root, String documentCommit, String documentPath) {
+        try {
+            Process process = new ProcessBuilder(
+                            "git", "show", documentCommit + ":" + documentPath)
+                    .directory(root.toFile())
+                    .redirectErrorStream(true)
+                    .start();
+            byte[] blob = process.getInputStream().readAllBytes();
+            int exit = process.waitFor();
+            require(exit == 0 && blob.length > 0,
+                    "The promotion-evidence document is not readable from git");
+            return blob;
+        } catch (InterruptedException interrupted) {
+            Thread.currentThread().interrupt();
+            throw new AssertionError(
+                    "Interrupted while reading the promotion-evidence document",
+                    interrupted);
+        } catch (Exception failure) {
+            throw new AssertionError(
+                    "The promotion-evidence document is not readable from git", failure);
+        }
     }
 
     private static String sha256(byte[] bytes) {

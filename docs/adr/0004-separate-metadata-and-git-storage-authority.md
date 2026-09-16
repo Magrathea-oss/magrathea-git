@@ -42,10 +42,10 @@ Each datum has one declared authority, and failure recovery is designed rather t
 - Best-effort dual writes without explicit workflow state or reconciliation: rejected because partial failure would be silent and persistent.
 
 ## Evidence
-- `/home/paperboy/.llm-wiki/wiki/concepts/sqlite-in-reactive-services.md`
-- `/home/paperboy/.llm-wiki/wiki/concepts/persistence-port-portability.md`
-- `/home/paperboy/.llm-wiki/wiki/concepts/git-repository-model.md`
-- `/home/paperboy/.llm-wiki/wiki/analyses/magrathea-git-domain-research-and-mvp-model.md`
+- SQLite in reactive services (internal)
+- persistence port portability (internal)
+- Git repository model (internal)
+- domain research and MVP model analysis (internal)
 
 Implementation evidence refreshed and checked on 2026-07-16:
 

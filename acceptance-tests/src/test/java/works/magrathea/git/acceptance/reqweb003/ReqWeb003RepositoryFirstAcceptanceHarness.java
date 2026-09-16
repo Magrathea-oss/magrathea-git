@@ -835,7 +835,7 @@ final class ReqWeb003RepositoryFirstAcceptanceHarness implements AutoCloseable {
                 "engineering",
                 "engineering",
                 groupEntityExpression(platformGroupId, GROUP_PATH, "platform"));
-        assertCleanActionGate("engineering group destination", checkpoint);
+        assertCleanActionCheck("engineering group destination", checkpoint);
         engineeringGroupSnapshot = browser.evaluateMap(localLabelSnapshotExpression());
 
         checkpoint = browser.markObservations();
@@ -843,7 +843,7 @@ final class ReqWeb003RepositoryFirstAcceptanceHarness implements AutoCloseable {
                 groupEntityExpression(platformGroupId, GROUP_PATH, "platform"),
                 "follow group platform"));
         waitForGroupRepository();
-        assertCleanActionGate("platform group destination", checkpoint);
+        assertCleanActionCheck("platform group destination", checkpoint);
         groupSnapshot = browser.evaluateMap(localLabelSnapshotExpression());
 
         repositoryCardHash = String.valueOf(browser.evaluate(
@@ -856,7 +856,7 @@ final class ReqWeb003RepositoryFirstAcceptanceHarness implements AutoCloseable {
         initialRepositoryPointer = browser.physicalClick(
                 repositoryEntityExpression(), "follow repository road-runner");
         waitForDestination(Destination.CODE);
-        assertCleanActionGate("initial repository destination", checkpoint);
+        assertCleanActionCheck("initial repository destination", checkpoint);
         finalHistoryLength = ((Number) browser.evaluate("history.length")).intValue();
         initialHashTrace = List.of(
                 initialHash, String.valueOf(browser.evaluate("location.hash")));
@@ -1171,7 +1171,7 @@ final class ReqWeb003RepositoryFirstAcceptanceHarness implements AutoCloseable {
                         && number(settled, "commitCount") == 0,
                 "An older response replaced the newer Pull requests destination; observed="
                         + settled);
-        assertCleanActionGate("stale-response rejection", checkpoint);
+        assertCleanActionCheck("stale-response rejection", checkpoint);
         staleResponseVerified = true;
     }
 
@@ -1685,7 +1685,7 @@ final class ReqWeb003RepositoryFirstAcceptanceHarness implements AutoCloseable {
                             && String.valueOf(staleDisclosureEvidence.get("metricText"))
                                     .toLowerCase(Locale.ROOT).contains("unavailable"),
                     "The stale value was cleared without a visible disclosed state");
-            assertExpectedForbiddenGate(
+            assertExpectedForbiddenCheck(
                     "permission-revoked pull-request refresh", checkpoint);
         } finally {
             pullRequestStore.setReadPermission(repositoryId.toString(), PRINCIPAL, true).block();
@@ -1700,7 +1700,7 @@ final class ReqWeb003RepositoryFirstAcceptanceHarness implements AutoCloseable {
                         + "?.querySelector('.repository-tab-metric-value')?.textContent.trim()"
                         + " === '1'",
                 "restored current pull-request collection");
-        assertCleanActionGate("restored pull-request permission", restore);
+        assertCleanActionCheck("restored pull-request permission", restore);
     }
 
     void assertExternalPlannedWidgetsAreGeneric() {
@@ -1783,7 +1783,7 @@ final class ReqWeb003RepositoryFirstAcceptanceHarness implements AutoCloseable {
             browser.physicalClick(expression, "inspect planned " + widget.get("label"));
             requireEquals(hash, browser.evaluate("location.hash"),
                     "planned widget inert hash " + widget.get("id"));
-            assertCleanActionGate("planned widget " + widget.get("id"), checkpoint);
+            assertCleanActionCheck("planned widget " + widget.get("id"), checkpoint);
         }
     }
 
@@ -1931,7 +1931,7 @@ final class ReqWeb003RepositoryFirstAcceptanceHarness implements AutoCloseable {
                     }
                     waitForDestination(plan.destination());
                     ReqWeb003CdpBrowser.ActionObservations observations =
-                            assertCleanActionGate(input + " " + action, checkpoint);
+                            assertCleanActionCheck(input + " " + action, checkpoint);
                     String endHash = String.valueOf(browser.evaluate("location.hash"));
                     requireEquals(hashFor(plan.destination()), endHash,
                             "canonical destination for " + input + " " + action);
@@ -2007,18 +2007,18 @@ final class ReqWeb003RepositoryFirstAcceptanceHarness implements AutoCloseable {
         }
     }
 
-    void assertDestinationReadinessBeforeGates() {
+    void assertDestinationReadinessBeforeChecks() {
         require(journeyEvidence.size() == 28,
                 "The complete two-input, two-viewport journey was not executed");
         require(journeyEvidence.stream().allMatch(JourneyEvidence::destinationReady),
-                "An action gate ran before destination-specific content was ready");
+                "An action check ran before destination-specific content was ready");
         for (JourneyEvidence evidence : journeyEvidence) {
             require(destinationMatchesContext(evidence.destination(), evidence.context()),
-                    "Destination content did not settle before its gate: " + evidence);
+                    "Destination content did not settle before its check: " + evidence);
         }
     }
 
-    void assertJourneyNetworkAndConsoleGates() {
+    void assertJourneyNetworkAndConsoleChecks() {
         for (JourneyEvidence evidence : journeyEvidence) {
             require(evidence.observations().responses().stream()
                             .noneMatch(response -> response.status() >= 400),
@@ -2124,7 +2124,7 @@ final class ReqWeb003RepositoryFirstAcceptanceHarness implements AutoCloseable {
                         browser.markObservations();
                 navigateFresh(destination, width, height);
                 ReqWeb003CdpBrowser.ActionObservations directObservations =
-                        assertCleanActionGate(
+                        assertCleanActionCheck(
                                 "direct open " + destination + " at " + width, direct);
                 restorationEvidence.add(new RestorationEvidence(
                         "Direct open",
@@ -2139,7 +2139,7 @@ final class ReqWeb003RepositoryFirstAcceptanceHarness implements AutoCloseable {
                 browser.reload();
                 waitForDestination(destination);
                 ReqWeb003CdpBrowser.ActionObservations reloadObservations =
-                        assertCleanActionGate(
+                        assertCleanActionCheck(
                                 "reload " + destination + " at " + width, reload);
                 restorationEvidence.add(new RestorationEvidence(
                         "Reload",
@@ -2997,7 +2997,7 @@ final class ReqWeb003RepositoryFirstAcceptanceHarness implements AutoCloseable {
                 destination + " local icon resources");
     }
 
-    private ReqWeb003CdpBrowser.ActionObservations assertCleanActionGate(
+    private ReqWeb003CdpBrowser.ActionObservations assertCleanActionCheck(
             String action,
             ReqWeb003CdpBrowser.ObservationCheckpoint checkpoint) {
         ReqWeb003CdpBrowser.ActionObservations observations =
@@ -3012,7 +3012,7 @@ final class ReqWeb003RepositoryFirstAcceptanceHarness implements AutoCloseable {
         return observations;
     }
 
-    private void assertExpectedForbiddenGate(
+    private void assertExpectedForbiddenCheck(
             String action,
             ReqWeb003CdpBrowser.ObservationCheckpoint checkpoint) {
         browser.evaluate("new Promise((resolve) => setTimeout(() => resolve(true), 100))");
@@ -3043,7 +3043,7 @@ final class ReqWeb003RepositoryFirstAcceptanceHarness implements AutoCloseable {
         ReqWeb003CdpBrowser.ObservationCheckpoint checkpoint = browser.markObservations();
         browser.physicalClick(targetExpression, label);
         waitForDestination(destination);
-        assertCleanActionGate(label, checkpoint);
+        assertCleanActionCheck(label, checkpoint);
     }
 
     private void performRestoration(
@@ -3056,7 +3056,7 @@ final class ReqWeb003RepositoryFirstAcceptanceHarness implements AutoCloseable {
         navigation.run();
         waitForDestination(destination);
         ReqWeb003CdpBrowser.ActionObservations observations =
-                assertCleanActionGate(
+                assertCleanActionCheck(
                         operation + " " + destination + " at " + width, checkpoint);
         restorationEvidence.add(new RestorationEvidence(
                 operation,

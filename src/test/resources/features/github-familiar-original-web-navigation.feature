@@ -109,8 +109,8 @@ Ability: Navigate collaboration features through an original and familiar web ex
     Then pointer hit testing resolves each activation to its visible labelled control without an overlay or displaced target intercepting it
     And the selected Code navigation tab may be non-interactive or may idempotently keep the same canonical URL and repository context
     And every other available journey changes both visible context and the canonical URL hash to its deep link
-    And each action waits for destination-specific content before its network and console gates are evaluated
-    And after each action the network gate reports no failed, forbidden, or not-found response and the console gate reports no related error
+    And each action waits for destination-specific content before its network and console checks are evaluated
+    And after each action the network check reports no failed, forbidden, or not-found response and the console check reports no related error
     And repository identity, selected ref, Code, Commits, Pull requests, file content, and pull-request detail agree with their current real HAL, JGit, and SQLite responses
     And a stale response cannot replace content for a newer canonical destination
     And the Pull requests collection and pull request "42" remain usable and retain canonical repository identity "engineering/platform/road-runner" at both viewport sizes

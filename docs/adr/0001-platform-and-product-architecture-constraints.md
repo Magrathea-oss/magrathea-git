@@ -26,4 +26,4 @@ All further design and dependency choices must support Java 21 and Spring Boot 4
 
 ## Evidence
 - [C4 workspace](../c4/workspace.dsl)
-- `/home/paperboy/.llm-wiki/wiki/analyses/magrathea-git-domain-research-and-mvp-model.md`
+- domain research and MVP model analysis (internal)

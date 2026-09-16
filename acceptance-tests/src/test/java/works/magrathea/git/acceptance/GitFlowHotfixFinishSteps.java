@@ -254,7 +254,7 @@ public final class GitFlowHotfixFinishSteps {
         require(!receipt.replayed(), "first hotfix execution");
     }
 
-    @Then("execution revalidates current actor authorization, exact profile identity, version, semantic hash, binding revision, lifecycle snapshot, {int} approvals, passing build and security gates, atomic-ref capability, and production-origin ancestry")
+    @Then("execution revalidates current actor authorization, exact profile identity, version, semantic hash, binding revision, lifecycle snapshot, {int} approvals, passing build and security checks, atomic-ref capability, and production-origin ancestry")
     public void executionRevalidatesCurrentFacts(int approvals) {
         equal(2, approvals, "scenario approvals");
         require(identityResolutions.get() >= 3, "stable identity revalidation and post-check");
@@ -402,7 +402,7 @@ public final class GitFlowHotfixFinishSteps {
                 "open intent has no Git effect and no automatic reconciliation");
     }
 
-    @Then("the bounded deterministic explanation is ordered over the exact mappings, main origin and ancestry, selector input and result, approvals and gates, both target-first source-second MERGE_COMMITs, tag form and main target, DELETE, four expected ref states, REQUIRED atomicity, resulting conformance, and decision outcome")
+    @Then("the bounded deterministic explanation is ordered over the exact mappings, main origin and ancestry, selector input and result, approvals and checks, both target-first source-second MERGE_COMMITs, tag form and main target, DELETE, four expected ref states, REQUIRED atomicity, resulting conformance, and decision outcome")
     public void boundedDeterministicExplanation() {
         List<String> facts = receipt.completion().explanationFacts();
         equal(facts.stream().sorted().distinct().toList(), facts, "ordered distinct explanation");

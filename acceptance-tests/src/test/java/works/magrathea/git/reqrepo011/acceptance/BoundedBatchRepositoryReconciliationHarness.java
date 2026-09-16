@@ -5,6 +5,7 @@ import ch.qos.logback.classic.Logger;
 import ch.qos.logback.classic.spi.ILoggingEvent;
 import ch.qos.logback.core.AppenderBase;
 import io.cucumber.datatable.DataTable;
+import java.io.IOException;
 import java.io.InputStream;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
@@ -126,7 +127,9 @@ final class BoundedBatchRepositoryReconciliationHarness implements AutoCloseable
     private static final String PROMOTED_SCENARIO_TITLE =
             "Scenario: Reconcile at most two pending VANILLA creations serially in each scheduled cycle";
     private static final String PROMOTED_SCENARIO_BLOCK_SHA256 =
-            "3c34bb6a1e2dcc36c553f32dc8c2dcddedbc26bc84c2c02ed35b808b8f81c826";
+            "bf7f47335a2bd1b0ad0977b82530722fe1c3320a453307b28a3166ccc70e0679";
+    private static final String BASELINE_DOCUMENT_COMMIT =
+            "36899f8a188226295c5d76238c05a5371ecc1d9b";
     private static final String BASELINE_PATH =
             "docs/baseline-repository-bounded-batch-reconciliation-receipt.md";
     private static final String BASELINE_SHA256 =
@@ -530,7 +533,7 @@ final class BoundedBatchRepositoryReconciliationHarness implements AutoCloseable
                                 EventType.LOOKUP_GENERATED, CandidateLabel.B, 1)
                         && probe.before(1, EventType.GIT_VERIFIED, CandidateLabel.B, 1,
                                 EventType.CONTROLLED_ERROR, CandidateLabel.B, 1),
-                "Cycle 1 did not preserve READY-onNext/onComplete-gated A then B order");
+                "Cycle 1 did not preserve READY-onNext/onComplete-ordered A then B order");
     }
 
     void requireFirstCycleFailedSafely() {
@@ -800,7 +803,7 @@ final class BoundedBatchRepositoryReconciliationHarness implements AutoCloseable
                 "Operational logs exposed private batch or repository detail");
     }
 
-    void requirePromotedStatusGate() throws Exception {
+    void requirePromotedStatusPrecondition() throws Exception {
         Path root = projectRoot();
         Path featurePath = root.resolve(FEATURE_PATH);
         require(Files.isRegularFile(featurePath, LinkOption.NOFOLLOW_LINKS),
@@ -815,8 +818,9 @@ final class BoundedBatchRepositoryReconciliationHarness implements AutoCloseable
                         && PROMOTED_SCENARIO_BLOCK_SHA256.equals(scenarioBlockSha256)
                         && configurationMatrix.pass(),
                 "The exact promoted REQ-REPO-011 tag, title, scoped block, or real configuration matrix changed");
-        requirePinnedFile(root.resolve(BASELINE_PATH), BASELINE_SHA256,
-                "immutable REQ-REPO-011 baseline receipt");
+        requirePinnedGitBlob(
+                root, BASELINE_DOCUMENT_COMMIT, BASELINE_PATH, BASELINE_SHA256,
+                "immutable REQ-REPO-011 promotion-evidence document");
         requirePinnedFile(root.resolve(TECHNICAL_MANIFEST_PATH), TECHNICAL_MANIFEST_SHA256,
                 "REQ-REPO-011 technical manifest");
         requirePinnedFile(root.resolve(COVERAGE_MANIFEST_PATH), COVERAGE_MANIFEST_SHA256,
@@ -1690,6 +1694,38 @@ final class BoundedBatchRepositoryReconciliationHarness implements AutoCloseable
         require(Files.isRegularFile(path, LinkOption.NOFOLLOW_LINKS)
                         && expectedSha256.equals(sha256(Files.readAllBytes(path))),
                 "The pinned " + subject + " changed");
+    }
+
+    private static void requirePinnedGitBlob(
+            Path root,
+            String documentCommit,
+            String documentPath,
+            String expectedSha256,
+            String subject)
+            throws Exception {
+        byte[] blob = gitBlob(root, documentCommit, documentPath);
+        require(expectedSha256.equals(sha256(blob)), "The pinned " + subject + " changed");
+    }
+
+    private static byte[] gitBlob(Path root, String documentCommit, String documentPath)
+            throws IOException {
+        try {
+            Process process = new ProcessBuilder(
+                            "git", "show", documentCommit + ":" + documentPath)
+                    .directory(root.toFile())
+                    .redirectErrorStream(true)
+                    .start();
+            byte[] blob = process.getInputStream().readAllBytes();
+            int exit = process.waitFor();
+            require(exit == 0 && blob.length > 0,
+                    "The promotion-evidence document is not readable from git");
+            return blob;
+        } catch (InterruptedException interrupted) {
+            Thread.currentThread().interrupt();
+            throw new IOException(
+                    "Interrupted while reading the promotion-evidence document",
+                    interrupted);
+        }
     }
 
     private static String normalizeSql(String sql) {

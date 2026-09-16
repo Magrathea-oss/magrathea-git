@@ -46,7 +46,7 @@ public final class NextSchemaCompletenessSteps {
         harness.verifyLifecycleOrder(expectedOrder);
     }
 
-    @Given("each enabled operation declares every applicable exact origin, gate, topology, disposition, tag or trust, interaction, and cross-repository choice in schema order")
+    @Given("each enabled operation declares every applicable exact origin, check, topology, disposition, tag or trust, interaction, and cross-repository choice in schema order")
     public void enabledOperationsDeclareEveryChoice() {
         harness.verifyEnabledOperationChoices();
     }

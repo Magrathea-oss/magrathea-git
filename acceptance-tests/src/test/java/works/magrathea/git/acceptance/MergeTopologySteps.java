@@ -223,7 +223,7 @@ public final class MergeTopologySteps {
         var useCase = new FinishFeatureUseCase(
                 governanceGit, governanceGit, lifecycle, lifecycle, hostedGit, lifecycle);
 
-        // Set approvals and checks to satisfy the profile gates
+        // Set approvals and checks to satisfy the profile preconditions
         lifecycle.recordApproval(REPOSITORY_ID, FEATURE_REF, "alice").block();
         lifecycle.recordApproval(REPOSITORY_ID, FEATURE_REF, "carol").block();
         lifecycle.recordSuccessfulCheck(REPOSITORY_ID, FEATURE_REF, "build").block();

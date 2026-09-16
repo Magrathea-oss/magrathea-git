@@ -239,7 +239,7 @@ public final class ScheduledVanillaRepositoryReconciliationSteps {
         harness.requireDeadlineRecurrenceBoundary();
     }
 
-    @Then("the bounded timing resources execute no SQLite, JGit, or filesystem blocking work, and timing, counters, logs, and receipts are never persisted or consumed as recovery authority")
+    @Then("the bounded timing resources execute no SQLite, JGit, or filesystem blocking work, and timing, counters, logs, and evidence records are never persisted or consumed as recovery authority")
     public void requireTimingResourceIsolation() throws Exception {
         harness.requireTimingResourceIsolation();
     }

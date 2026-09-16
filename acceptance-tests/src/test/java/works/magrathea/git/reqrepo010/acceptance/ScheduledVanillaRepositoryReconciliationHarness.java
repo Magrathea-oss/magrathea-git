@@ -126,7 +126,7 @@ final class ScheduledVanillaRepositoryReconciliationHarness implements AutoClose
     private static final String PROMOTION_EVIDENCE_DIRECTORY =
             "docs/reports/req-repo-010-scheduled-reconciliation-promotion";
     private static final String PROMOTION_MANIFEST_SHA256 =
-            "01f065df98c7f513ce56e0f51c6fa83c53097bb4caa4b6e4075ea6896613f657";
+            "88dd9fb37ee66cfa96bc898fb7b27ccdb7274a8027fc81145a829cb6d17f1417";
     private static final String TECHNICAL_EVIDENCE_DIRECTORY =
             "docs/reports/req-repo-010-scheduled-reconciliation";
     private static final String TECHNICAL_MANIFEST_SHA256 =

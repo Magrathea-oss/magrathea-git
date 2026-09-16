@@ -6,7 +6,7 @@ Accepted
 
 Decision lifecycle status is **Accepted**. Implementation state is **partial**, and the first graphical release remains **planned**. Existing evidence covers bounded parts of LOCAL authentication, restricted vanilla Git over SSH, stable repository identity, and repository reads; it does not establish the complete online namespace, API, production SPA, migration, reconciliation, or browser journey decided here.
 
-No release is claimed by this ADR. In particular, a route, DTO, enum, configuration entry, frontend shell, hardcoded response, passing component test, or existing non-browser acceptance slice is not evidence that the graphical release has shipped. A real-browser end-to-end result against the production bundle is a mandatory release gate.
+No release is claimed by this ADR. In particular, a route, DTO, enum, configuration entry, frontend shell, hardcoded response, passing component test, or existing non-browser acceptance slice is not evidence that the graphical release has shipped. A real-browser end-to-end result against the production bundle is a mandatory release check.
 
 ## Context
 
@@ -30,7 +30,7 @@ The first graphical release is **v0.1: local-first vanilla graphical release**. 
 1. The installation runs in `LOCAL` mode with exactly its one immutable local-administrator UUID as the online principal.
 2. The production bundle serves an original Magrathea Git single-page application and its HAL/RFC 9457 API from the same browser origin. The release does not depend on a frontend development server.
 3. An anonymous API client discovers only the LOCAL login affordance. After login, the SPA can create a root group, nested subgroups, and a `VANILLA` repository through currently authorized API operations.
-4. The administrator can navigate bounded group pages using breadcrumbs, immediate child groups, immediate child repositories, and current capability links.
+4. The administrator can navicheck bounded group pages using breadcrumbs, immediate child groups, immediate child repositories, and current capability links.
 5. The administrator can open a repository page whose tree, README, and bounded history are all anchored to one captured exact commit. The initial README presentation is escaped plain text.
 6. A public key enrolled through the packaged offline operator boundary maps to that same immutable administrator UUID. A standard Git client can use the accepted restricted SSH service for the created repository under the existing fixed-`git` transport and platform-safety decisions.
 7. Durable metadata, grants, idempotency results, hosted Git data, and recovery state survive process restart, and incomplete online repository creation is handled by forward reconciliation.
@@ -89,7 +89,7 @@ For a governed repository, the accepted contracts remain unchanged: deliberate e
 This ADR does not rewrite, republish, reinterpret, migrate, or supersede any governance artifact. In particular:
 
 - frozen v1 and v2 policy schemas, compilers, codecs, source bytes, published profile tuples, and semantic hashes remain immutable;
-- the v3 target identities `magrathea.repository-governance.policy/v3`, `magrathea.repository-governance.compiler/v3`, and `magrathea:git-flow@2.0.0` retain the exact role and gates accepted by ADR 0016;
+- the v3 target identities `magrathea.repository-governance.policy/v3`, `magrathea.repository-governance.compiler/v3`, and `magrathea:git-flow@2.0.0` retain the exact role and checks accepted by ADR 0016;
 - private Governance Git remains authoritative only for governed profile versions and bindings under ADR 0009; and
 - ADR 0010 remains the planned post-R1 governed-family migration decision and is not invoked by vanilla creation.
 
@@ -124,7 +124,7 @@ This protocol is a recoverable local saga. It does not claim a distributed trans
 
 | Durable or derived component                                                                               | Architectural role                                                                                                                |
 | ---------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| Group and repository catalog rows, including stable IDs, parent IDs, kind, route data, and lifecycle state | Aggregate/current-state repository in SQLite.                                                                                     |
+| Group and repository catalog rows, including stable IDs, parent IDs, kind, route data, and lifecycle state | Aggrecheck/current-state repository in SQLite.                                                                                     |
 | Shared child-group/repository slug reservations                                                            | Current-state uniqueness and reservation records in SQLite, not an event stream.                                                  |
 | Vanilla creation intents, idempotency facts, exact results, and reconciliation progress                    | WAL/idempotency store in SQLite.                                                                                                  |
 | Current principal, SSH-key mapping, and direct repository grants                                           | Identity and Access current-state repositories in SQLite.                                                                         |
@@ -170,7 +170,7 @@ The following are excluded from the v0.1 release claim:
 | -------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | OIDC runtime and multi-user collaboration                                                                | ADR 0012's OIDC resource-server mode and the broader immutable-principal model remain accepted; they are not removed or deprecated. The v0.1 release configuration and browser journey use only `LOCAL` and its sole administrator. |
 | Group rename, move, delete, and redirects                                                                | Stable `GroupId` and path-independent authorization are retained so a later decision can add lifecycle behavior and migration safely.                                                                                               |
-| Governance, Policy, and pull-request links or operations for `VANILLA` repositories                      | Repository Governance, governed profile selection, Governance Git, Code Review, and governed pull-request architecture remain separate and unchanged. They are simply not vanilla capabilities or v0.1 graphical release gates.     |
+| Governance, Policy, and pull-request links or operations for `VANILLA` repositories                      | Repository Governance, governed profile selection, Governance Git, Code Review, and governed pull-request architecture remain separate and unchanged. They are simply not vanilla capabilities or v0.1 graphical release checks.     |
 | Graphical governed-repository creation or conversion between repository kinds                            | Existing governed behavior and frozen identities remain available to their owning architecture; this release neither removes them nor treats vanilla as a governed fallback.                                                        |
 | SSH key-management UI                                                                                    | Offline packaged CLI enrollment/output remains the release boundary; future online management requires its own security behavior and evidence.                                                                                      |
 | Markdown or HTML README rendering                                                                        | Exact captured-commit README access remains, rendered as escaped plain text initially.                                                                                                                                              |
@@ -190,7 +190,7 @@ The creation protocol adds durable idempotency, recovery state, and reconciliati
 
 Memory-only browser tokens reduce persistence risk but make page reloads require another login. Plain-text README rendering is safe and deterministic but intentionally less capable than Markdown. One-level group representations bound server and browser work but require clients to follow links for deeper navigation.
 
-The release remains single-node and single-administrator. It does not establish multi-user authorization semantics, OIDC browser login, high availability, broader governed-push completion, or production readiness beyond the evidence gates explicitly passed for v0.1.
+The release remains single-node and single-administrator. It does not establish multi-user authorization semantics, OIDC browser login, high availability, broader governed-push completion, or production readiness beyond the evidence checks explicitly passed for v0.1.
 
 ## Alternatives Considered
 
@@ -242,7 +242,7 @@ Checked on 2026-08-02: the repository's installed Prettier, a Python standard-li
 
 Passing these checks establishes only a coherent accepted decision record. It supplies no implementation, migration, browser, SSH, packaging, or release evidence.
 
-### Future implementation gates
+### Future implementation checks
 
 Implementation must begin from synchronized executable requirements and meaningful RED evidence. Story BDD is required for online creation, authorization, idempotent replay, concurrency, recovery, migration, API disclosure, same-origin browser behavior, SSH identity, production packaging, restart, and release journeys. Focused javaspec behavior is appropriate for pure `GroupId`, admitted-slug, shared-reservation, `RepositoryKind`, aggregate invariant, idempotency-compatibility, and state-transition rules. No purpose may be duplicated between the two modes.
 
@@ -261,13 +261,13 @@ At minimum, implementation evidence must demonstrate:
 - forward-only migration from representative legacy path-keyed databases, including restart, collision refusal, preserved governed identities, and backup/restore rehearsal; and
 - affected frontend, Maven reactor, security, packaging, restart, and external Git regression checks with current artifacts and exact commands recorded.
 
-### Hard release gates
+### Hard release checks
 
-**A real-browser end-to-end test against the packaged production bundle is a hard gate for any v0.1 release claim.** It must exercise anonymous login-only discovery, LOCAL login, memory-only bearer use, root and nested group creation, online vanilla repository creation, bounded group navigation, exact-snapshot repository browsing, escaped plain-text README presentation, absent Governance/Policy/pull-request links, and credential loss followed by login after page reload. Browser automation against a development server, mocked API, component mount, or static screenshot does not satisfy this gate.
+**A real-browser end-to-end test against the packaged production bundle is a hard check for any v0.1 release claim.** It must exercise anonymous login-only discovery, LOCAL login, memory-only bearer use, root and nested group creation, online vanilla repository creation, bounded group navigation, exact-snapshot repository browsing, escaped plain-text README presentation, absent Governance/Policy/pull-request links, and credential loss followed by login after page reload. Browser automation against a development server, mocked API, component mount, or static screenshot does not satisfy this check.
 
 A separate external standard-Git end-to-end test must use an offline-enrolled key for the same immutable administrator UUID and cross the production restricted SSH listener to the online-created UUID-backed repository. Persistence/restart and a controlled creation-recovery scenario must also pass against the release artifact.
 
-Only when those hard gates and all requirement-owned implementation, migration, security, packaging, and regression gates are current may release evidence say `implemented-and-validated` and identify a release artifact. Until then, the honest states are `partial`, `implemented-not-e2e-validated`, `planned`, or `not-implemented` at their exact boundaries.
+Only when those hard checks and all requirement-owned implementation, migration, security, packaging, and regression checks are current may release evidence say `implemented-and-validated` and identify a release artifact. Until then, the honest states are `partial`, `implemented-not-e2e-validated`, `planned`, or `not-implemented` at their exact boundaries.
 
 ## Related Requirements
 

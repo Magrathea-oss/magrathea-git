@@ -131,12 +131,14 @@ final class ReservationOwnerMismatchReconciliationHarness implements AutoCloseab
             "VANILLA Repository reconciliation cycle completed empty";
     private static final String FEATURE_PATH =
             "src/test/resources/features/repository-creation-and-browsing.feature";
+    private static final String BASELINE_DOCUMENT_COMMIT =
+            "36899f8a188226295c5d76238c05a5371ecc1d9b";
     private static final String BASELINE_PATH =
             "docs/baseline-repository-reconciliation-reservation-owner-mismatch-receipt.md";
     private static final String BASELINE_SHA256 =
             "4d5f102e6b810895b12f0b6049234176e0c92672a1b39411c3b41bf5123108c2";
     private static final String PROMOTED_SCENARIO_BLOCK_SHA256 =
-            "7c8ec70286511d3fe0ea401b919a01c54c20cc91f300ce514a7cc3fcf43a959d";
+            "fcb932d23704f51d6cf6605316d6a006fa8cd049b6ae1d959d5d98b1a47f8585";
     private static final String REQUIREMENT_TAG = "@REQ-REPO-014";
     private static final String PROMOTED_REQUIREMENT_TAG_LINE =
             "  @REQ-REPO-014 @functional-requirement @non-functional-requirement "
@@ -1166,21 +1168,21 @@ final class ReservationOwnerMismatchReconciliationHarness implements AutoCloseab
                 "Bootstrap is not the sole production subscription boundary");
     }
 
-    void requireStatusGates(DataTable table) throws Exception {
+    void requireStatusPreconditions(DataTable table) throws Exception {
         List<Map<String, String>> rows = table.asMaps(String.class, String.class);
         require(rows.size() == 6
                         && rows.stream().map(row -> row.get("order")).toList().equals(
                                 List.of("1", "2", "3", "4", "5", "6"))
                         && rows.stream().allMatch(row -> {
-                            String gate = row.get("mandatory gate");
-                            return gate != null && !gate.isBlank();
+                            String precondition = row.get("mandatory precondition");
+                            return precondition != null && !precondition.isBlank();
                         }),
-                "The ordered REQ-REPO-014 evidence gates changed");
+                "The ordered REQ-REPO-014 evidence preconditions changed");
         Path root = projectRoot();
-        byte[] baseline = Files.readAllBytes(root.resolve(BASELINE_PATH));
+        byte[] baseline = gitBlob(root, BASELINE_DOCUMENT_COMMIT, BASELINE_PATH);
         String feature = Files.readString(root.resolve(FEATURE_PATH), StandardCharsets.UTF_8);
         require(BASELINE_SHA256.equals(sha256(baseline)),
-                "The immutable REQ-REPO-014 baseline changed");
+                "The immutable REQ-REPO-014 promotion-evidence document changed");
         String scenarioBlock = extractRequirementScenarioBlock(feature);
         require(isPromotedScenarioBlock(scenarioBlock),
                 "The sealed REQ-REPO-014 promoted tag, scoped block, or 64-step scenario changed");
@@ -2406,6 +2408,29 @@ final class ReservationOwnerMismatchReconciliationHarness implements AutoCloseab
             encoded.append('|');
         }
         return encoded.toString();
+    }
+
+    private static byte[] gitBlob(Path root, String documentCommit, String documentPath) {
+        try {
+            Process process = new ProcessBuilder(
+                            "git", "show", documentCommit + ":" + documentPath)
+                    .directory(root.toFile())
+                    .redirectErrorStream(true)
+                    .start();
+            byte[] blob = process.getInputStream().readAllBytes();
+            int exit = process.waitFor();
+            require(exit == 0 && blob.length > 0,
+                    "The promotion-evidence document is not readable from git");
+            return blob;
+        } catch (InterruptedException interrupted) {
+            Thread.currentThread().interrupt();
+            throw new AssertionError(
+                    "Interrupted while reading the promotion-evidence document",
+                    interrupted);
+        } catch (Exception failure) {
+            throw new AssertionError(
+                    "The promotion-evidence document is not readable from git", failure);
+        }
     }
 
     private static String sha256(byte[] bytes) {

@@ -52,9 +52,9 @@ public final class LifecycleAbandonSteps {
         harness.verifyAbandonedAndDistinctAudit();
     }
 
-    @Then("abandonment requires no ancestry, approval, or check gate beyond authorization for abandonment")
-    public void abandonmentHasNoExtraGate() {
-        harness.verifyNoExtraGates();
+    @Then("abandonment requires no ancestry, approval, or check beyond authorization for abandonment")
+    public void abandonmentHasNoExtraPrecondition() {
+        harness.verifyNoExtraPreconditions();
     }
 
     @Then("the same key and fingerprint replay the result, a conflicting fingerprint is denied, and an open intent returns {string}")

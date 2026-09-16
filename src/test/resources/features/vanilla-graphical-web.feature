@@ -45,7 +45,7 @@ Ability: Manage the namespace-catalog group/subgroup hierarchy and hosted reposi
   # VANILLA Repository aggregate creation, Git provisioning, grants, lifecycle state, and recovery
   # are absent. The packaged static-serving, security, and Cucumber integration exercises the
   # real-backend 27-step management acceptance suite; the earlier TEST-ONLY layout-only run
-  # (1 scenario/19 steps, packaged-runtime commit 4b8ebb4; independent visual gate commit 05d3da2)
+  # (1 scenario/19 steps, packaged-runtime commit 4b8ebb4; independent visual check commit 05d3da2)
   # remains superseded and is NOT production promotion evidence for REQ-WEB-020.
   #
   # NOTE (reconciliation, gherkin-writer): REQ-WEB-020 was re-worded to be executable against the

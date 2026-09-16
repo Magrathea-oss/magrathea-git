@@ -71,7 +71,7 @@ public final class LifecycleStartSteps {
         harness.verifyReplayConflictOpenAndRestart(recoveryCode);
     }
 
-    @Then("this start contract imposes no maximum active-instance count and requires no review gate")
+    @Then("this start contract imposes no maximum active-instance count and requires no review check")
     public void noMaximumAndNoReview() {
         harness.verifyNoReviewOrMaximum();
     }

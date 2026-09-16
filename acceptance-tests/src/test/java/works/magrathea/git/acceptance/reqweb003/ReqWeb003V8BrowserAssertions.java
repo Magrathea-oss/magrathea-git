@@ -1464,7 +1464,7 @@ final class ReqWeb003V8BrowserAssertions {
                         && sidebarChecked
                         && mobileChecked
                         && credentialPolicyChecked,
-                "V8 human approval alone cannot promote status; current internal evidence gates"
+                "V8 human approval alone cannot promote status; current internal evidence checks"
                         + " are incomplete: composition=" + contentCompositionChecked
                         + ", toolbar=" + toolbarChecked
                         + ", geometry=" + geometryChecked

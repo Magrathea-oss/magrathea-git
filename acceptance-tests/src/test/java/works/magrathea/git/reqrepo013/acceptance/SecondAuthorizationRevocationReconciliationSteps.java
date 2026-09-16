@@ -279,14 +279,14 @@ public final class SecondAuthorizationRevocationReconciliationSteps {
         harness.requireReactiveAcceptanceDecorator();
     }
 
-    @Then("operational outcome output for READY and EMPTY is as bounded and non-disclosing as FAILED_SAFELY, while timing, counters, snapshots, observations, logs, and receipts never become product discovery, authorization, or recovery authority")
+    @Then("operational outcome output for READY and EMPTY is as bounded and non-disclosing as FAILED_SAFELY, while timing, counters, snapshots, observations, logs, and evidence records never become product discovery, authorization, or recovery authority")
     public void requireAllOutputBounded() throws Exception {
         harness.requireAllOutputBounded();
     }
 
-    @Then("the `@not-implemented` status may advance only through these ordered gates")
-    public void requireStatusGates(DataTable gates) throws Exception {
-        harness.requireStatusGates(gates);
+    @Then("the `@not-implemented` status may advance only through these ordered preconditions")
+    public void requireStatusPreconditions(DataTable preconditions) throws Exception {
+        harness.requireStatusPreconditions(preconditions);
     }
 
     @Then("this source authoring, official io.cucumber:gherkin:36.1.0 parser and inventory validation, and bounded Cucumber dry-run with undefined or skipped steps and no REQ-REPO-013 glue are requirement evidence only, cannot count as a semantic RED or GREEN, and cannot upgrade status")

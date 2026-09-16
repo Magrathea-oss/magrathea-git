@@ -114,12 +114,12 @@ public final class GitFlowFeatureFinishSteps {
                 "real recorded-origin ancestry");
     }
 
-    @Given("its governing pull request currently satisfies the profile's declared gates")
-    public void governingPullRequestSatisfiesDeclaredGates() {
+    @Given("its governing pull request currently satisfies the profile's declared checks")
+    public void governingPullRequestSatisfiesDeclaredPreconditions() {
         var declaration = compiledPolicy.snapshot().lifecycleTransitionDeclarations().getFirst();
-        requireEqual(2, declaration.minimumApprovals(), "declared lifecycle approval gate");
+        requireEqual(2, declaration.minimumApprovals(), "declared lifecycle approval precondition");
         requireEqual(List.of("build", "security"), declaration.requiredChecks(),
-                "declared lifecycle check gates");
+                "declared lifecycle checks");
         lifecycle.recordApproval(REPOSITORY_ID, FEATURE_REF, "alice").block();
         lifecycle.recordApproval(REPOSITORY_ID, FEATURE_REF, "carol").block();
         lifecycle.recordSuccessfulCheck(REPOSITORY_ID, FEATURE_REF, "build").block();

@@ -285,7 +285,7 @@ final class LifecycleStartAcceptanceHarness implements AutoCloseable {
         var declaration = decodedProfile().snapshot().lifecycleStartDeclarations().stream()
                 .filter(candidate -> candidate.operation().name().equals(operation))
                 .findFirst().orElseThrow();
-        requireEqual(LifecycleStartReviewGate.NONE, declaration.reviewGate(), "no review gate");
+        requireEqual(LifecycleStartReviewGate.NONE, declaration.reviewGate(), "no review precondition");
         requireEqual(LifecycleStartActiveInstanceMaximum.NONE,
                 declaration.activeInstanceMaximum(), "no maximum active-instance count");
         requireEqual(LifecycleInstanceMapping.EXACT_SINGLE_SEGMENT_SUFFIX,
