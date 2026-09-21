@@ -140,7 +140,7 @@ final class CreatorPushPrincipalMismatchReconciliationHarness implements AutoClo
     private static final String BASELINE_SHA256 =
             "a7406c3279f36a1924e4a1b9e95d7da31f182cd2f1c59c989252f9ae8c520ea2";
     private static final String PROMOTED_FEATURE_SHA256 =
-            "15db91a207c88afab685c38d80f045e09753c20faa15d2ce0d4034217dfacc4e";
+            "dc80dc129233c829c302bb516e964158f03829c7d6b5ea8a3464fa7810f2d177";
     private static final String PROMOTED_SCENARIO_BLOCK_SHA256 =
             "eb8bd5d0270489214dfab829aa249f46841cff56ba54d66cacb18beebb72c21a";
     private static final String REQUIREMENT_TAG = "@REQ-REPO-015";

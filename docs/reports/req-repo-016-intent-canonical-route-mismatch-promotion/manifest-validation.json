@@ -1,0 +1,153 @@
+{
+  "schemaVersion": 1,
+  "requirementId": "REQ-REPO-016",
+  "validator": "validate-manifest.py",
+  "result": "PASS",
+  "checksExecuted": 26,
+  "checksPassed": 26,
+  "checks": [
+    {
+      "check": "manifest.requirementId",
+      "result": "PASS",
+      "detail": "REQ-REPO-016"
+    },
+    {
+      "check": "manifest.result",
+      "result": "PASS",
+      "detail": "PASS_PROMOTION_EVIDENCE"
+    },
+    {
+      "check": "manifest.verificationStatusPending",
+      "result": "PASS",
+      "detail": "PROMOTED_SOURCE_EVIDENCE_PASS_INDEPENDENT_REQUIREMENTS_QUALITY_REVIEWS_PENDING_MISSING_AGENT_CAPABILITY"
+    },
+    {
+      "check": "manifest.entries.digestBytesLines",
+      "result": "PASS",
+      "detail": "20 entries verified"
+    },
+    {
+      "check": "manifest.selfExcluded",
+      "result": "PASS",
+      "detail": "manifest-validation.json, manifest.json, validate-manifest.py"
+    },
+    {
+      "check": "source.featureSha256",
+      "result": "PASS",
+      "detail": "dc80dc129233c829 == dc80dc129233c829"
+    },
+    {
+      "check": "source.block16.exists",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "source.block16.sha256",
+      "result": "PASS",
+      "detail": "fc110942b971fb07"
+    },
+    {
+      "check": "source.block16.steps",
+      "result": "PASS",
+      "detail": "64"
+    },
+    {
+      "check": "source.block15.sha256",
+      "result": "PASS",
+      "detail": "eb8bd5d027048921"
+    },
+    {
+      "check": "source.promotedTagLine",
+      "result": "PASS",
+      "detail": "count 1"
+    },
+    {
+      "check": "source.notDowngraded",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "authority.meaningfulRedSanitizedLogSha256",
+      "result": "PASS",
+      "detail": "00-meaningful-red.sanitized.log"
+    },
+    {
+      "check": "authority.promotedSealGreenSanitizedLogSha256",
+      "result": "PASS",
+      "detail": "03-promoted-seal-green-reqrepo016-and-015.sanitized.log"
+    },
+    {
+      "check": "authority.fullReactorSanitizedLogSha256",
+      "result": "PASS",
+      "detail": "10-full-reactor.sanitized.log"
+    },
+    {
+      "check": "authority.domainJavaSpecSanitizedLogSha256",
+      "result": "PASS",
+      "detail": "09-domain-javaspec.sanitized.log"
+    },
+    {
+      "check": "authority.inventory",
+      "result": "PASS",
+      "detail": "11-current-gherkin-inventory.json"
+    },
+    {
+      "check": "authority.promotedSealGreenAfterBaselineCorrectionSha256",
+      "result": "PASS",
+      "detail": "13-promoted-seal-green-after-baseline-correction.sanitized.log"
+    },
+    {
+      "check": "authority.fullReactorAfterBaselineCorrectionSha256",
+      "result": "PASS",
+      "detail": "14-full-reactor-after-baseline-correction.sanitized.log"
+    },
+    {
+      "check": "inventory.agreesWithManifest",
+      "result": "PASS",
+      "detail": "{\"implemented-and-validated\": 121, \"implemented-not-e2e-validated\": 5, \"partial\": 8, \"config-only\": 0, \"placeholder\": 1, \"absent\": 0, \"not-implemented\": 16, \"needs-review\": 0}"
+    },
+    {
+      "check": "reviews.bothPending",
+      "result": "PASS",
+      "detail": "['pending: missing-agent-capability', 'pending: missing-agent-capability']"
+    },
+    {
+      "check": "receipt.noApprovalClaim",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "receipt.classificationNotValidationOnly",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "receipt.coverageNotRecorded",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "receipt.noCausalIndependence",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "manifest.noCausalIndependence",
+      "result": "PASS",
+      "detail": ""
+    }
+  ],
+  "manifestSha256": "4a3030d14239dfe5ce19793a996f847ae3594a0aff2f3e9d661ccbefb096812c",
+  "featureSha256": "dc80dc129233c829c302bb516e964158f03829c7d6b5ea8a3464fa7810f2d177",
+  "scope": "Self-validation of the promotion bundle contents, sealed source hashes, recomputed inventory, and honest review-gate status.",
+  "notClaimed": [
+    "independent review approval",
+    "final requirements-quality PASS",
+    "completion",
+    "release",
+    "deployment",
+    "coverage",
+    "causal independence",
+    "flake exclusion"
+  ]
+}

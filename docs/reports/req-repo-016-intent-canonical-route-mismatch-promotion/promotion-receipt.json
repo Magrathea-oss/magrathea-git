@@ -1,0 +1,303 @@
+{
+  "schemaVersion": 1,
+  "requirementId": "REQ-REPO-016",
+  "slice": "intent-canonical-route-mismatch-promotion",
+  "classification": "STORY_BDD_PRODUCTION_DOMAIN_RULE_AND_COMPLETION_GUARD",
+  "result": "PASS_PROMOTION_EVIDENCE",
+  "verificationStatus": "PROMOTED_SOURCE_EVIDENCE_PASS_INDEPENDENT_REQUIREMENTS_QUALITY_REVIEWS_PENDING_MISSING_AGENT_CAPABILITY",
+  "promotionCommit": "PENDING_SELF_REFERENCE: this bundle is committed inside the promotion revision; the manifest cannot bind its own commit hash",
+  "baselineAuthority": {
+    "id": "BL-REPOSITORY-RECONCILIATION-INTENT-CANONICAL-ROUTE-MISMATCH-v1",
+    "commit": "af9023d57bea2f645a13737067378a00b50caa51",
+    "tree": "f00e93b248a20be839fcd279f0f6db4684120e0a",
+    "path": "docs/baseline-repository-reconciliation-intent-canonical-route-mismatch-receipt.md",
+    "blobSha256": "b33af76049a554a8202bafe2b08d32055e7148904e80688d7611f94626b4129a",
+    "startingRevision": "c87bf951cda882479c020501272a025d1c1312c5",
+    "startingTree": "d7c66407bc785fbe4096260a9cfdc56980091219",
+    "acceptanceBinding": "the harness binds the baseline blob through git show <commit>:<path>; the focused run proves the binding"
+  },
+  "sealedSource": {
+    "feature": "src/test/resources/features/repository-creation-and-browsing.feature",
+    "featureSha256": "dc80dc129233c829c302bb516e964158f03829c7d6b5ea8a3464fa7810f2d177",
+    "scenarioBlockSha256": "fc110942b971fb07fa60e97cdf1755224f1675870b84b21fcdcef843ab6f66d4",
+    "tagLine": "  @REQ-REPO-016 @functional-requirement @non-functional-requirement @implemented-and-validated",
+    "sourceSteps": 64,
+    "concreteCases": 1,
+    "summaryExecutions": 65,
+    "summaryExecutionNote": "64 source steps plus the @After(\"@REQ-REPO-016\") hook",
+    "predecessorFeatureSha256AtNotImplemented": "b795072343b1b679ea8225ec3bd52fce1b8b4c90e7eca883a2ea6ae0840f8c1c",
+    "reqRepo015": {
+      "blockSha256": "eb8bd5d0270489214dfab829aa249f46841cff56ba54d66cacb18beebb72c21a",
+      "blockChangedByThisSlice": false,
+      "wholeFeatureConstantRepointedTo": "dc80dc129233c829c302bb516e964158f03829c7d6b5ea8a3464fa7810f2d177"
+    }
+  },
+  "productionChange": {
+    "classification": "NOT_ALREADY_IMPLEMENTED_VALIDATION_ONLY",
+    "paths": [
+      "namespace-catalog-domain/src/main/java/works/magrathea/git/namespace/catalog/domain/RepositoryRoute.java",
+      "namespace-catalog-reactive-infrastructure/src/main/java/works/magrathea/git/namespace/catalog/infrastructure/SqliteOnlineVanillaRepositoryCreationBeginTransaction.java",
+      "namespace-catalog-reactive-infrastructure/src/main/java/works/magrathea/git/namespace/catalog/infrastructure/SqliteOnlineVanillaRepositoryCompletionTransaction.java"
+    ],
+    "domainRule": "RepositoryRoute.forRepositoryName(GroupRoute, RepositoryName) is the single derivation of a repository canonical route; canonicalPath() is the only join of a parent route with a repository name.",
+    "guard": "SqliteOnlineVanillaRepositoryCompletionTransaction.requireCanonicalRouteMatchesCurrentParent re-derives the canonical route from the parent route read inside the completion transaction and fails with typed COMPLETION_EVIDENCE_MISMATCH before any catalog insert, projection upsert, state transition, or hosted-repository mutation.",
+    "noNewPort": true,
+    "schemaChange": false,
+    "newTables": 0,
+    "newColumns": 0,
+    "triggers": 0,
+    "configurationKeys": 0,
+    "productionRepairAuthority": false
+  },
+  "acceptanceOnlyChange": {
+    "paths": [
+      "acceptance-tests/src/test/java/works/magrathea/git/acceptance/ReqRepo016AcceptanceTest.java",
+      "acceptance-tests/src/test/java/works/magrathea/git/reqrepo016/acceptance/IntentCanonicalRouteMismatchReconciliationHarness.java",
+      "acceptance-tests/src/test/java/works/magrathea/git/reqrepo016/acceptance/IntentCanonicalRouteMismatchReconciliationSteps.java",
+      "src/test/resources/features/repository-creation-and-browsing.feature"
+    ]
+  },
+  "testOnlyTeardownCorrection": {
+    "paths": [
+      "acceptance-tests/src/test/java/works/magrathea/git/acceptance/ReqWeb020ManagementAcceptanceHarness.java"
+    ],
+    "disposition": "TEST_HARNESS_TEARDOWN_RACE_NOT_PRODUCTION_RED",
+    "requirement": "REQ-WEB-020 (teardown only; the scenario passed 26 of 27 steps in the failing attempt)",
+    "causalIndependenceClaimed": false,
+    "flakeExclusionClaimed": false
+  },
+  "evidenceTotals": {
+    "meaningfulRed": {
+      "file": "00-meaningful-red.sanitized.log",
+      "sha256": "13768d5fdf48b159ba124a7f3c43db0233546a774e4652d4a0ad359b9866b8b7",
+      "summary": "30 passed, 34 skipped, 1 failed of 65 summary steps"
+    },
+    "focusedGreenAtNotImplemented": {
+      "file": "02-green-sealed-at-not-implemented.sanitized.log",
+      "sha256": "8fd5d26c07bce723ca4802f2f8dd94f71716eeca772727cdb020c6bddc50cf31",
+      "scenarios": 1,
+      "executions": 65
+    },
+    "promotedSealGreen": {
+      "file": "03-promoted-seal-green-reqrepo016-and-015.sanitized.log",
+      "sha256": "6521dc7aa1831430cac947e3834789143da47bca0dfebd48fc8c275d3dc73d80",
+      "scenarios": 2,
+      "executions": 130,
+      "runners": [
+        "REQ-REPO-016 1/65",
+        "REQ-REPO-015 1/65"
+      ]
+    },
+    "regressionBatch": {
+      "file": "04-regression-batch.sanitized.log",
+      "sha256": "8c028eb31d1b21a90f299c27f26f071cc2d95a21b1fb62fbaf38413c44088690",
+      "scenarios": 9,
+      "executions": 360,
+      "runners": [
+        "REQ-REPO-005 1/24",
+        "REQ-REPO-007 1/19",
+        "REQ-REPO-012 1/50",
+        "REQ-REPO-013 1/60",
+        "REQ-REPO-014 1/65",
+        "REQ-REPO-016 1/65",
+        "REQ-SQLITE-011 1/26",
+        "REQ-SQLITE-012 1/22",
+        "REQ-WEB-030 1/29"
+      ]
+    },
+    "regressionNamed": {
+      "file": "05-regression-named.sanitized.log",
+      "sha256": "5aaee500e52b422e90870c1b6387ce2b2cd168a23797837e312adc45fb82c06e",
+      "scenarios": 4,
+      "executions": 163,
+      "runners": [
+        "REQ-REPO-010 1/56",
+        "REQ-SQLITE-010 1/16",
+        "REQ-WEB-027 1/30",
+        "REQ-SQLITE-013 1/61"
+      ]
+    },
+    "regressionWeb022And016": {
+      "file": "06-regression-web022-and-016.sanitized.log",
+      "sha256": "a59a1c612674170cc76d50dcd868b6cf489e587975198cb68f1d22ab5ffde56d",
+      "scenarios": 2,
+      "executions": 97
+    },
+    "reqRepo015SealRepoint": {
+      "file": "07-reqrepo015-seal-repoint.sanitized.log",
+      "sha256": "155d15a09a3ef2db09166fc5bbfc69039cc379b5b5189d1343d10b0af99a0e4f",
+      "scenarios": 1,
+      "executions": 65
+    },
+    "reactorTestCompile": {
+      "file": "08-reactor-test-compile.sanitized.log",
+      "sha256": "590aa711a1944410e0a8ea0f2b5eb2ddc5aa8bb1bebd1b7c312fa0b5e55fdcf7",
+      "result": "exit 0"
+    },
+    "domainJavaSpec": {
+      "file": "09-domain-javaspec.sanitized.log",
+      "sha256": "d0cac02289fb018672c0ff3ddf806ae86d47d548f6648245ea62c331a01b2637",
+      "tests": 24,
+      "failures": 0,
+      "errors": 0,
+      "subject": "RepositoryRouteSpec 1/1"
+    },
+    "fullReactor": {
+      "file": "10-full-reactor.sanitized.log",
+      "sha256": "a0828808c4e4a6424977e01ed14ffd33e15e74e1560dcb2f5e8ad629918e8d68",
+      "invocations": 1,
+      "retries": 0,
+      "reactorProjects": 26,
+      "allSuccess": true,
+      "cucumberScenarios": 179,
+      "cucumberExecutions": 2620,
+      "acceptanceSurefire": {
+        "testsRun": 17022,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 16843
+      },
+      "reqRepo016Executions": 65,
+      "reactorProjectsNote": "aggregate plus 25 modules; the `coverage-report` module is activated only by the `coverage` profile, so it is not part of the default `mvn test` reactor",
+      "supersededBy": {
+        "file": "14-full-reactor-after-baseline-correction.sanitized.log",
+        "sha256": "f91f56a32ef9d608e1e6657eda7ccf1e377dabdf6cd4326f41fbb7c8629f6a5e",
+        "reason": "re-captured after the baseline AC-10 wording correction and the harness baseline-binding re-point"
+      }
+    },
+    "currentInventoryRecomputation": {
+      "file": "11-current-gherkin-inventory.json",
+      "sha256": "9bd50fe9c661000d69addd318a64e09696b7b40d2335d02ccdb241cff25a52d1",
+      "features": 21,
+      "requirements": 151,
+      "sourceSteps": 2187,
+      "concreteCases": 225,
+      "functional": 138,
+      "nonFunctional": 129,
+      "statusVector": "121/5/8/0/1/0/16/0",
+      "parseErrors": 0,
+      "parserDependencies": [
+        {
+          "coordinate": "io.cucumber:gherkin:36.1.0",
+          "sha256": "6dc395ac9d8b1a0b1b86c26a8664626b3a50fd7464729029f6324b87f382b2b2"
+        },
+        {
+          "coordinate": "io.cucumber:messages:30.1.0",
+          "sha256": "287910c8ee20e4ffe832d4d321479ac56bc9ef4e945b34d5f8f07ea52d01b733"
+        }
+      ],
+      "note": "AST counting rules reproduced from the pinned official inventory programs; the pinned probes themselves were not rerun."
+    },
+    "promotedSealGreenAfterBaselineCorrection": {
+      "file": "13-promoted-seal-green-after-baseline-correction.sanitized.log",
+      "sha256": "f479cf0bfaf85c6a20498f0d13455adefb0f4f7a5e48dff8eaed5411dabbac03",
+      "scenarios": 2,
+      "executions": 130,
+      "runners": [
+        "REQ-REPO-016 1/65",
+        "REQ-REPO-015 1/65"
+      ],
+      "note": "Re-captured after the baseline AC-10 wording correction; the harness baseline binding verifies the new blob."
+    },
+    "fullReactorAfterBaselineCorrection": {
+      "file": "14-full-reactor-after-baseline-correction.sanitized.log",
+      "sha256": "f91f56a32ef9d608e1e6657eda7ccf1e377dabdf6cd4326f41fbb7c8629f6a5e",
+      "invocations": 1,
+      "retries": 0,
+      "reactorProjects": 26,
+      "allSuccess": true,
+      "cucumberScenarios": 179,
+      "cucumberExecutions": 2620,
+      "acceptanceSurefire": {
+        "testsRun": 17022,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 16843
+      },
+      "reqRepo016Executions": 65,
+      "note": "this is the run at the promotion state of record"
+    }
+  },
+  "coverage": {
+    "status": "NOT_RECORDED_FOR_THIS_SLICE",
+    "note": "No JaCoCo run was executed at the promotion boundary; no coverage claim is made and the sibling historical coverage manifests are not reused as this slice's evidence."
+  },
+  "documentationSync": {
+    "paths": [
+      "src/test/resources/features/README.md",
+      "docs/arc42/appendix-requirements.adoc",
+      "docs/arc42/appendix-implementation-status-and-evidence.adoc",
+      "docs/arc42/02-architecture-constraints.adoc",
+      "docs/arc42/03-system-scope-and-context.adoc",
+      "docs/arc42/04-solution-strategy.adoc",
+      "docs/arc42/05-building-block-view.adoc",
+      "docs/arc42/06-runtime-view.adoc",
+      "docs/arc42/07-deployment-view.adoc",
+      "docs/arc42/08-crosscutting-concepts.adoc",
+      "docs/arc42/09-architecture-decisions.adoc",
+      "docs/arc42/10-quality-requirements.adoc",
+      "docs/arc42/11-risks-and-technical-debt.adoc",
+      "docs/arc42/12-glossary.adoc",
+      "README.md",
+      "docs/c4/workspace.dsl"
+    ],
+    "derivedTotals": {
+      "features": 21,
+      "requirements": 151,
+      "sourceSteps": 2187,
+      "concreteCases": 225,
+      "functional": 138,
+      "nonFunctional": 129,
+      "statusVector": "121/5/8/0/1/0/16/0"
+    },
+    "historicalBoundariesRelabeled": true,
+    "c4View": {
+      "name": "ScheduledVanillaReconciliationIntentCanonicalRouteMismatch",
+      "status": "planned",
+      "participants": 10,
+      "interactions": 37,
+      "validator": "no in-repository DSL validator; structural self-check only"
+    }
+  },
+  "reviewGates": [
+    {
+      "order": "pre-promotion independent requirements-quality review",
+      "status": "pending: missing-agent-capability",
+      "reason": "The multi-agent workflow is under maintenance; no independent reviewer agent is available in this session.",
+      "approvalClaimed": false
+    },
+    {
+      "order": "final independent same-revision review on the promotion revision",
+      "status": "pending: missing-agent-capability",
+      "reason": "Must run on the committed promotion revision by an independent reviewer; not performed.",
+      "approvalClaimed": false
+    }
+  ],
+  "openItems": [
+    "Independent review gates above",
+    "R-100 latent Chrome teardown race in sibling acceptance harnesses",
+    "C4 view owner validation",
+    "Coverage not recorded for this slice",
+    "None outstanding beyond the items above"
+  ],
+  "excludedClaims": [
+    "independent review approval",
+    "final requirements-quality PASS",
+    "completion",
+    "release",
+    "deployment",
+    "packaged or containerized restart",
+    "abrupt crash or kill",
+    "power loss and corrupt shutdown",
+    "host reboot",
+    "filesystem failure",
+    "multi-node behaviour",
+    "security changes",
+    "legacy cutover",
+    "recovery SLOs",
+    "additional negative matrices",
+    "performance or load suitability",
+    "ADR-0017 completion",
+    "coverage or quality-gate improvement"
+  ]
+}

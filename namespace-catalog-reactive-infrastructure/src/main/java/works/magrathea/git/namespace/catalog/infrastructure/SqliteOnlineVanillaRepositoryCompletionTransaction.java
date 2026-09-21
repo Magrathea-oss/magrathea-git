@@ -15,7 +15,9 @@ import reactor.core.publisher.Mono;
 import reactor.core.scheduler.Scheduler;
 import reactor.core.scheduler.Schedulers;
 import works.magrathea.git.namespace.catalog.domain.GroupId;
+import works.magrathea.git.namespace.catalog.domain.GroupRoute;
 import works.magrathea.git.namespace.catalog.domain.Repository;
+import works.magrathea.git.namespace.catalog.domain.RepositoryRoute;
 import works.magrathea.git.namespace.catalog.domain.RepositoryId;
 import works.magrathea.git.namespace.catalog.domain.RepositoryKind;
 import works.magrathea.git.namespace.catalog.domain.RepositoryName;
@@ -117,6 +119,7 @@ public final class SqliteOnlineVanillaRepositoryCompletionTransaction
             requireExactReservation(connection, supplied);
             requireExactCreatorGrants(connection, supplied);
             requireTrustedStorageVerification(supplied, request.storageVerification());
+            requireCanonicalRouteMatchesCurrentParent(connection, supplied);
 
             RepositoryReadinessVerification readinessVerification =
                     new RepositoryReadinessVerification(
@@ -332,6 +335,49 @@ public final class SqliteOnlineVanillaRepositoryCompletionTransaction
         if (!exact) {
             throw integrity(
                     intent.idempotencyKey(), Reason.COMPLETION_EVIDENCE_MISMATCH);
+        }
+    }
+
+    private static void requireCanonicalRouteMatchesCurrentParent(
+            Connection connection, Intent intent) throws SQLException {
+        String parentRoute = readCurrentParentRoute(
+                connection, intent.parentGroupId(), intent.idempotencyKey());
+        String authoritative = RepositoryRoute
+                .forRepositoryName(
+                        new GroupRoute(List.of(parentRoute.split("/", -1))),
+                        intent.repositoryName())
+                .canonicalPath();
+        if (!authoritative.equals(intent.canonicalRoute())) {
+            throw integrity(
+                    intent.idempotencyKey(), Reason.COMPLETION_EVIDENCE_MISMATCH);
+        }
+    }
+
+    private static String readCurrentParentRoute(
+            Connection connection, GroupId parentGroupId, UUID idempotencyKey)
+            throws SQLException {
+        try (PreparedStatement statement = connection.prepareStatement("""
+                SELECT canonical_route
+                FROM namespace_group_catalog
+                WHERE group_id = ?
+                """)) {
+            statement.setString(1, parentGroupId.value().toString());
+            try (ResultSet results = statement.executeQuery()) {
+                if (!results.next()) {
+                    throw integrity(
+                            idempotencyKey, Reason.COMPLETION_EVIDENCE_MISMATCH);
+                }
+                String route = results.getString("canonical_route");
+                if (results.next()
+                        || route == null
+                        || route.isBlank()
+                        || List.of(route.split("/", -1)).stream().anyMatch(String::isBlank)
+                        || !route.equals(String.join("/", route.split("/", -1)))) {
+                    throw integrity(
+                            idempotencyKey, Reason.COMPLETION_EVIDENCE_MISMATCH);
+                }
+                return route;
+            }
         }
     }
 

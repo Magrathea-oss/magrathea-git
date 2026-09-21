@@ -2,6 +2,7 @@ package works.magrathea.git.acceptance;
 
 import java.io.IOException;
 import java.io.InputStream;
+import java.io.UncheckedIOException;
 import java.net.URI;
 import java.net.URLEncoder;
 import java.net.http.HttpClient;
@@ -2171,17 +2172,23 @@ final class ReqWeb020ManagementAcceptanceHarness implements AutoCloseable {
             if (root == null || !Files.exists(root)) {
                 return;
             }
-            try (var paths = Files.walk(root)) {
-                paths.sorted(Comparator.reverseOrder())
-                        .forEach(path -> {
-                            try {
-                                Files.delete(path);
-                            } catch (IOException ignored) {
-                                // Best-effort profile cleanup.
-                            }
-                        });
-            } catch (IOException ignored) {
-                // Best-effort profile cleanup.
+            // Chrome renames or removes cache entries while this walk is in progress, so the
+            // directory walker can surface an unchecked NoSuchFileException mid-iteration.
+            // A second best-effort pass covers entries the aborted walk skipped.
+            for (int attempt = 0; attempt < 2; attempt++) {
+                try (var paths = Files.walk(root)) {
+                    paths.sorted(Comparator.reverseOrder())
+                            .forEach(path -> {
+                                try {
+                                    Files.deleteIfExists(path);
+                                } catch (IOException | UncheckedIOException ignored) {
+                                    // Best-effort profile cleanup.
+                                }
+                            });
+                    return;
+                } catch (IOException | UncheckedIOException ignored) {
+                    // Best-effort profile cleanup.
+                }
             }
         }
     }

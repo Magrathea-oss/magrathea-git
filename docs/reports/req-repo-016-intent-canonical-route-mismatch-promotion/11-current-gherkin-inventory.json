@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "artifact": "current-gherkin-ast-inventory",
+  "classification": "DERIVED_INVENTORY_RECOMPUTATION_NOT_PINNED_OFFICIAL_PROBE",
+  "result": "PASS_RECOMPUTED_INVENTORY_MATCHES_DERIVED_DOCUMENT_TOTALS",
+  "method": "Official Gherkin AST counting rules: one definition per scenario or scenario outline; source steps counted once per scenario definition through the parsed AST; concrete cases are plain scenarios plus Scenario Outline example rows; effective tags inherit from Feature and Rule and are cross-checked on the scenario.",
+  "parserDependencies": [
+    {
+      "coordinate": "io.cucumber:gherkin:36.1.0",
+      "sha256": "6dc395ac9d8b1a0b1b86c26a8664626b3a50fd7464729029f6324b87f382b2b2"
+    },
+    {
+      "coordinate": "io.cucumber:messages:30.1.0",
+      "sha256": "287910c8ee20e4ffe832d4d321479ac56bc9ef4e945b34d5f8f07ea52d01b733"
+    }
+  ],
+  "featureRoot": "src/test/resources/features",
+  "featureFiles": 21,
+  "sourceScenarioDefinitions": 151,
+  "uniqueRequirements": 151,
+  "sourceSteps": 2187,
+  "plainScenarios": 131,
+  "scenarioOutlines": 20,
+  "exampleRows": 94,
+  "concreteCases": 225,
+  "functionalTagged": 138,
+  "nonFunctionalTagged": 129,
+  "statusVector": {
+    "implemented-and-validated": 121,
+    "implemented-not-e2e-validated": 5,
+    "partial": 8,
+    "config-only": 0,
+    "placeholder": 1,
+    "absent": 0,
+    "not-implemented": 16,
+    "needs-review": 0
+  },
+  "deltaFromReqRepo015PromotionBoundary": {
+    "requirements": "+1 (REQ-REPO-016)",
+    "sourceSteps": "+64",
+    "concreteCases": "+1",
+    "functional": "+1",
+    "nonFunctional": "+1",
+    "implementedAndValidated": "+1",
+    "notImplemented": "unchanged (added then promoted)"
+  },
+  "historicalBoundaryRetained": {
+    "boundary": "REQ-REPO-015 promotion",
+    "features": 21,
+    "requirements": 150,
+    "sourceSteps": 2123,
+    "concreteCases": 224,
+    "functional": 137,
+    "nonFunctional": 128,
+    "statusVector": "120/5/8/0/1/0/16/0"
+  },
+  "scope": "This recomputation reproduces the counting rules of the pinned official inventory programs; it is not a rerun of those pinned probes, which require their own clean pinned revisions."
+}

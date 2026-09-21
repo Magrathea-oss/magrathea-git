@@ -1,0 +1,232 @@
+{
+  "schemaVersion": 1,
+  "requirementId": "REQ-REPO-016",
+  "slice": "intent-canonical-route-mismatch-promotion",
+  "classification": "STORY_BDD_PRODUCTION_DOMAIN_RULE_AND_COMPLETION_GUARD",
+  "result": "PASS_PROMOTION_EVIDENCE",
+  "verificationStatus": "PROMOTED_SOURCE_EVIDENCE_PASS_INDEPENDENT_REQUIREMENTS_QUALITY_REVIEWS_PENDING_MISSING_AGENT_CAPABILITY",
+  "baseCommit": "af9023d57bea2f645a13737067378a00b50caa51",
+  "baseTree": "f00e93b248a20be839fcd279f0f6db4684120e0a",
+  "startingRevision": "c87bf951cda882479c020501272a025d1c1312c5",
+  "startingTree": "d7c66407bc785fbe4096260a9cfdc56980091219",
+  "commitRule": "COMMIT_BUNDLE_ONLY_AFTER_SELF_VALIDATOR_PASS",
+  "baselineSha256": "b33af76049a554a8202bafe2b08d32055e7148904e80688d7611f94626b4129a",
+  "featureSha256": "dc80dc129233c829c302bb516e964158f03829c7d6b5ea8a3464fa7810f2d177",
+  "reqRepo016BlockSha256": "fc110942b971fb07fa60e97cdf1755224f1675870b84b21fcdcef843ab6f66d4",
+  "reqRepo015BlockSha256": "eb8bd5d0270489214dfab829aa249f46841cff56ba54d66cacb18beebb72c21a",
+  "promotedTagLine": "  @REQ-REPO-016 @functional-requirement @non-functional-requirement @implemented-and-validated\n",
+  "authorityHashes": {
+    "meaningfulRedSanitizedLogSha256": "13768d5fdf48b159ba124a7f3c43db0233546a774e4652d4a0ad359b9866b8b7",
+    "promotedSealGreenSanitizedLogSha256": "6521dc7aa1831430cac947e3834789143da47bca0dfebd48fc8c275d3dc73d80",
+    "fullReactorSanitizedLogSha256": "a0828808c4e4a6424977e01ed14ffd33e15e74e1560dcb2f5e8ad629918e8d68",
+    "domainJavaSpecSanitizedLogSha256": "d0cac02289fb018672c0ff3ddf806ae86d47d548f6648245ea62c331a01b2637",
+    "currentInventoryJsonSha256": "9bd50fe9c661000d69addd318a64e09696b7b40d2335d02ccdb241cff25a52d1",
+    "gherkinDependencySha256": "6dc395ac9d8b1a0b1b86c26a8664626b3a50fd7464729029f6324b87f382b2b2",
+    "messagesDependencySha256": "287910c8ee20e4ffe832d4d321479ac56bc9ef4e945b34d5f8f07ea52d01b733",
+    "promotedSealGreenAfterBaselineCorrectionSha256": "f479cf0bfaf85c6a20498f0d13455adefb0f4f7a5e48dff8eaed5411dabbac03",
+    "fullReactorAfterBaselineCorrectionSha256": "f91f56a32ef9d608e1e6657eda7ccf1e377dabdf6cd4326f41fbb7c8629f6a5e"
+  },
+  "evidenceTotals": {
+    "focusedPromoted": "1 scenario / 65 executions",
+    "promotedSealPair": "2 scenarios / 130 executions",
+    "regressionBatch": "9 scenarios / 360 executions",
+    "regressionNamed": "4 scenarios / 163 executions",
+    "regressionWeb022And016": "2 scenarios / 97 executions",
+    "fullReactor": "26 reactor projects SUCCESS (coverage-report is profile-only); Cucumber 179/2,620; Surefire 17,022/0/0/16,843",
+    "domainJavaSpec": "24 tests, 0 failures, 0 errors; RepositoryRouteSpec 1/1",
+    "inventory": {
+      "features": 21,
+      "requirements": 151,
+      "sourceSteps": 2187,
+      "concreteCases": 225,
+      "functional": 138,
+      "nonFunctional": 129,
+      "statusVector": "121/5/8/0/1/0/16/0"
+    },
+    "promotedSealPairAfterCorrection": "2 scenarios / 130 executions (REQ-REPO-016 1/65, REQ-REPO-015 1/65)",
+    "fullReactorAfterBaselineCorrection": "26 projects SUCCESS; Cucumber 179/2,620; Surefire 17,022/0/0/16,843; REQ-REPO-016 1/65"
+  },
+  "executionBoundary": {
+    "focusedInvocations": 1,
+    "focusedRetries": 0,
+    "fullReactorInvocations": 1,
+    "fullReactorRetries": 0,
+    "firstFullReactorAttempt": "failed in REQ-WEB-020 acceptance teardown; corrected test-only then rerun once",
+    "coverageRerun": false,
+    "coverageRecorded": false,
+    "inventoryPinnedProbeRerun": false,
+    "flakeExclusionClaimed": false,
+    "causalIndependenceClaimed": false,
+    "note": "the default `mvn test` reactor contains 26 projects because `coverage-report` is activated only by the `coverage` profile"
+  },
+  "reviewGates": [
+    {
+      "id": "independent-pre-promotion-requirements-quality-review",
+      "status": "pending: missing-agent-capability"
+    },
+    {
+      "id": "final-independent-same-revision-review",
+      "status": "pending: missing-agent-capability"
+    }
+  ],
+  "algorithms": {
+    "digest": "SHA-256",
+    "bytes": "exact file length",
+    "lines": "count of LF bytes"
+  },
+  "excludedSelfReferentialFiles": [
+    "manifest.json",
+    "manifest-validation.json",
+    "validate-manifest.py"
+  ],
+  "entries": [
+    {
+      "path": "00-meaningful-red.sanitized.log",
+      "kind": "evidence",
+      "sha256": "13768d5fdf48b159ba124a7f3c43db0233546a774e4652d4a0ad359b9866b8b7",
+      "bytes": 64314,
+      "lines": 205
+    },
+    {
+      "path": "01-green-behavioral-before-reseal.sanitized.log",
+      "kind": "evidence",
+      "sha256": "33e7d3279873473af02d648b5d06ad3b2bf0931477c423ca349019f1b6d1bc5f",
+      "bytes": 62445,
+      "lines": 189
+    },
+    {
+      "path": "02-green-sealed-at-not-implemented.sanitized.log",
+      "kind": "evidence",
+      "sha256": "8fd5d26c07bce723ca4802f2f8dd94f71716eeca772727cdb020c6bddc50cf31",
+      "bytes": 58125,
+      "lines": 150
+    },
+    {
+      "path": "03-promoted-seal-green-reqrepo016-and-015.sanitized.log",
+      "kind": "evidence",
+      "sha256": "6521dc7aa1831430cac947e3834789143da47bca0dfebd48fc8c275d3dc73d80",
+      "bytes": 108182,
+      "lines": 270
+    },
+    {
+      "path": "04-regression-batch.sanitized.log",
+      "kind": "evidence",
+      "sha256": "8c028eb31d1b21a90f299c27f26f071cc2d95a21b1fb62fbaf38413c44088690",
+      "bytes": 253404,
+      "lines": 754
+    },
+    {
+      "path": "05-regression-named.sanitized.log",
+      "kind": "evidence",
+      "sha256": "5aaee500e52b422e90870c1b6387ce2b2cd168a23797837e312adc45fb82c06e",
+      "bytes": 114161,
+      "lines": 352
+    },
+    {
+      "path": "06-regression-web022-and-016.sanitized.log",
+      "kind": "evidence",
+      "sha256": "a59a1c612674170cc76d50dcd868b6cf489e587975198cb68f1d22ab5ffde56d",
+      "bytes": 74204,
+      "lines": 213
+    },
+    {
+      "path": "07-reqrepo015-seal-repoint.sanitized.log",
+      "kind": "evidence",
+      "sha256": "155d15a09a3ef2db09166fc5bbfc69039cc379b5b5189d1343d10b0af99a0e4f",
+      "bytes": 51768,
+      "lines": 156
+    },
+    {
+      "path": "08-reactor-test-compile.sanitized.log",
+      "kind": "evidence",
+      "sha256": "590aa711a1944410e0a8ea0f2b5eb2ddc5aa8bb1bebd1b7c312fa0b5e55fdcf7",
+      "bytes": 1278,
+      "lines": 31
+    },
+    {
+      "path": "09-domain-javaspec.sanitized.log",
+      "kind": "evidence",
+      "sha256": "d0cac02289fb018672c0ff3ddf806ae86d47d548f6648245ea62c331a01b2637",
+      "bytes": 4403,
+      "lines": 59
+    },
+    {
+      "path": "10-full-reactor.sanitized.log",
+      "kind": "evidence",
+      "sha256": "a0828808c4e4a6424977e01ed14ffd33e15e74e1560dcb2f5e8ad629918e8d68",
+      "bytes": 1169729,
+      "lines": 5324
+    },
+    {
+      "path": "11-current-gherkin-inventory.json",
+      "kind": "evidence",
+      "sha256": "9bd50fe9c661000d69addd318a64e09696b7b40d2335d02ccdb241cff25a52d1",
+      "bytes": 2171,
+      "lines": 58
+    },
+    {
+      "path": "12-teardown-race-first-attempt.md",
+      "kind": "evidence",
+      "sha256": "3d24025f3f32064c81706e02fefd3000628a21663ae7b864bf5a462874f890be",
+      "bytes": 2416,
+      "lines": 32
+    },
+    {
+      "path": "13-promoted-seal-green-after-baseline-correction.sanitized.log",
+      "kind": "evidence",
+      "sha256": "f479cf0bfaf85c6a20498f0d13455adefb0f4f7a5e48dff8eaed5411dabbac03",
+      "bytes": 108181,
+      "lines": 270
+    },
+    {
+      "path": "14-full-reactor-after-baseline-correction.sanitized.log",
+      "kind": "evidence",
+      "sha256": "f91f56a32ef9d608e1e6657eda7ccf1e377dabdf6cd4326f41fbb7c8629f6a5e",
+      "bytes": 1168953,
+      "lines": 5322
+    },
+    {
+      "path": "README.md",
+      "kind": "evidence",
+      "sha256": "e919824f8b46f7c75b911c47008474b4478b7d2c8828aaeac0d0fd1ddd980ea8",
+      "bytes": 9253,
+      "lines": 70
+    },
+    {
+      "path": "chronology.json",
+      "kind": "evidence",
+      "sha256": "470f4fb3cf9a3aea57cf89e20cc5e2f3848cd6c51b4497b4caa9aefb2d2b9f6a",
+      "bytes": 7829,
+      "lines": 141
+    },
+    {
+      "path": "evidence-summary.md",
+      "kind": "evidence",
+      "sha256": "79bbd14f70a0d3c10769ea2eb1ce4ef9628f7f1d3542a5be53dc42b9c3ca810b",
+      "bytes": 6432,
+      "lines": 44
+    },
+    {
+      "path": "promotion-receipt.json",
+      "kind": "evidence",
+      "sha256": "4697c1c0ace40952ba74391f4635bdffde712ee55bcb12b6e1fbda1a9c86e51a",
+      "bytes": 12934,
+      "lines": 303
+    },
+    {
+      "path": "sanitization-report.json",
+      "kind": "evidence",
+      "sha256": "7ecdd839b8e8abc9eef8d63861d9d9123810d6efea0a2454e698daf8d84248f5",
+      "bytes": 8186,
+      "lines": 197
+    }
+  ],
+  "datasetRecordingRequested": false,
+  "datasetWriterStatus": "NOT_APPLICABLE_STORY_DRIVEN",
+  "knownGaps": [
+    "independent reviews pending (missing-agent-capability)",
+    "coverage not recorded",
+    "C4 view owner validation pending",
+    "R-100 latent sibling Chrome teardown race"
+  ]
+}

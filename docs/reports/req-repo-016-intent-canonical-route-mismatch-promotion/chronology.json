@@ -1,0 +1,141 @@
+{
+  "schemaVersion": 1,
+  "requirementId": "REQ-REPO-016",
+  "result": "RECORDED_APPEND_ONLY",
+  "order": [
+    {
+      "step": 1,
+      "event": "Baseline authored and committed alone",
+      "commit": "c95ad8831f19573f48907b278c85ee1b9c8faf1e",
+      "tree": "f0b7830eaade1032d67b9ae1707375e33755f8ec",
+      "blobSha256": "ce9b65afdc6f7a6b41a93cacd063f61cf83ada66697bdf7b3839738b2d239391",
+      "note": "The inherited baseline binding pointed at REQ-REPO-015 authority; the mis-binding was corrected by authoring this slice's own baseline."
+    },
+    {
+      "step": 2,
+      "event": "Mechanism falsification and user re-authorization",
+      "disposition": "AUTHORITATED_MECHANISM_RE_AUTHORIZATION_NOT_PRODUCTION_RED",
+      "note": "Original WAL canonical_route corruption was schema-inconsistent; the substitute axis is a protected parent-route drift in namespace_group_catalog while the retained intent keeps its immutable snapshot route."
+    },
+    {
+      "step": 3,
+      "event": "Domain rule and begin delegation",
+      "classification": "PRODUCTION_CHANGE",
+      "paths": [
+        "namespace-catalog-domain/.../RepositoryRoute.java",
+        "namespace-catalog-reactive-infrastructure/.../SqliteOnlineVanillaRepositoryCreationBeginTransaction.java"
+      ],
+      "evidence": "javaspec RepositoryRouteSpec 1/1; ten-runner regression GREEN at the delegation step."
+    },
+    {
+      "step": 4,
+      "event": "Completion guard added",
+      "classification": "PRODUCTION_CHANGE",
+      "paths": [
+        "namespace-catalog-reactive-infrastructure/.../SqliteOnlineVanillaRepositoryCompletionTransaction.java"
+      ]
+    },
+    {
+      "step": 5,
+      "event": "Meaningful RED",
+      "evidence": "00-meaningful-red.sanitized.log",
+      "outputSha256": "13768d5fdf48b159ba124a7f3c43db0233546a774e4652d4a0ad359b9866b8b7",
+      "failure": "requireCompletionSourceOrder: the real completion transaction no longer validates intent, aggregate, reservation, grants, and storage before mutation",
+      "disposition": "MEANINGFUL_RED_SOURCE_ORDERING_GUARD_ABSENT",
+      "note": "Captured with the guard temporarily removed at HEAD state; 30 passed, 34 skipped, 1 failed of 65 summary steps."
+    },
+    {
+      "step": 6,
+      "event": "Guard restored; behavioral GREEN with stale seal",
+      "evidence": "01-green-behavioral-before-reseal.sanitized.log",
+      "outputSha256": "33e7d3279873473af02d648b5d06ad3b2bf0931477c423ca349019f1b6d1bc5f",
+      "note": "58 passed, 6 skipped, 1 failed; the only remaining failure was the inherited evidence seal, not behavior."
+    },
+    {
+      "step": 7,
+      "event": "Seal re-point to the current @not-implemented state; focused GREEN",
+      "evidence": "02-green-sealed-at-not-implemented.sanitized.log",
+      "outputSha256": "8fd5d26c07bce723ca4802f2f8dd94f71716eeca772727cdb020c6bddc50cf31",
+      "totals": "1 scenario / 65 executions"
+    },
+    {
+      "step": 8,
+      "event": "Regression batches",
+      "evidence": [
+        "04-regression-batch.sanitized.log",
+        "05-regression-named.sanitized.log",
+        "06-regression-web022-and-016.sanitized.log",
+        "07-reqrepo015-seal-repoint.sanitized.log"
+      ],
+      "totals": "9/360, 4/163, 2/97, 1/65",
+      "note": "REQ-REPO-015 initially failed on its inherited whole-feature constant after the REQ-REPO-016 block rewrite; re-pointing that moving constant is test bookkeeping, not production evidence."
+    },
+    {
+      "step": 9,
+      "event": "Status flip and seal recomputation",
+      "beforeTag": "@not-implemented",
+      "afterTag": "@implemented-and-validated",
+      "featureSha256BeforeFlip": "b795072343b1b679ea8225ec3bd52fce1b8b4c90e7eca883a2ea6ae0840f8c1c",
+      "featureSha256AfterFlip": "dc80dc129233c829c302bb516e964158f03829c7d6b5ea8a3464fa7810f2d177",
+      "blockSha256AfterFlip": "fc110942b971fb07fa60e97cdf1755224f1675870b84b21fcdcef843ab6f66d4",
+      "note": "Both the REQ-REPO-016 and REQ-REPO-015 whole-feature constants were re-pointed to the promoted bytes."
+    },
+    {
+      "step": 10,
+      "event": "Promoted-state seal GREEN",
+      "evidence": "03-promoted-seal-green-reqrepo016-and-015.sanitized.log",
+      "outputSha256": "6521dc7aa1831430cac947e3834789143da47bca0dfebd48fc8c275d3dc73d80",
+      "totals": "2 scenarios / 130 executions"
+    },
+    {
+      "step": 11,
+      "event": "First full-reactor attempt failed in an acceptance teardown race",
+      "evidence": "12-teardown-race-first-attempt.md",
+      "disposition": "TEST_HARNESS_TEARDOWN_RACE_NOT_PRODUCTION_RED",
+      "failure": "ReqWeb020AcceptanceTest: UncheckedIOException(NoSuchFileException) in ReqWeb020ManagementAcceptanceHarness.deleteRecursively during browser-profile close; 26 of 27 steps passed",
+      "rawLogRetained": false,
+      "correction": "deleteRecursively now tolerates the unchecked walker failure, uses deleteIfExists, and retries once (test-only)."
+    },
+    {
+      "step": 12,
+      "event": "Full-reactor verification at the promotion boundary",
+      "evidence": "10-full-reactor.sanitized.log",
+      "outputSha256": "a0828808c4e4a6424977e01ed14ffd33e15e74e1560dcb2f5e8ad629918e8d68",
+      "totals": "26 reactor projects SUCCESS; Cucumber 179 scenarios / 2,620 executions; acceptance Surefire 17,022 tests run, 0 failures, 0 errors, 16,843 skipped; REQ-REPO-016 1/65"
+    },
+    {
+      "step": 13,
+      "event": "Independent review gates",
+      "status": "pending: missing-agent-capability",
+      "note": "The multi-agent workflow is under maintenance; no independent review approval is claimed."
+    },
+    {
+      "step": 14,
+      "event": "Baseline AC-10 wording correction",
+      "commit": "af9023d57bea2f645a13737067378a00b50caa51",
+      "tree": "f00e93b248a20be839fcd279f0f6db4684120e0a",
+      "blobSha256": "b33af76049a554a8202bafe2b08d32055e7148904e80688d7611f94626b4129a",
+      "note": "AC-10 was titled 'Supply validation-only evidence and ordered review', which contradicted the same baseline's statement that this is not an ALREADY_IMPLEMENTED_VALIDATION_ONLY increment. The title now reads 'Supply promotion evidence and ordered review'. The harness baseline binding was re-pointed to the corrected blob and the focused promoted-state run was re-captured."
+    },
+    {
+      "step": 15,
+      "event": "Promoted seal GREEN after the baseline correction",
+      "evidence": "13-promoted-seal-green-after-baseline-correction.sanitized.log",
+      "outputSha256": "f479cf0bfaf85c6a20498f0d13455adefb0f4f7a5e48dff8eaed5411dabbac03",
+      "totals": "2 scenarios / 130 executions"
+    },
+    {
+      "step": 16,
+      "event": "Full-reactor re-verification at the promotion state of record",
+      "evidence": "14-full-reactor-after-baseline-correction.sanitized.log",
+      "outputSha256": "f91f56a32ef9d608e1e6657eda7ccf1e377dabdf6cd4326f41fbb7c8629f6a5e",
+      "totals": "26 reactor projects SUCCESS; Cucumber 179 scenarios / 2,620 executions; acceptance Surefire 17,022 tests / 0 failures / 0 errors / 16,843 skipped; REQ-REPO-016 1 scenario / 65 executions",
+      "note": "the earlier recorded 27 projects was a miscount; coverage-report is activated only by the coverage profile"
+    },
+    {
+      "step": 17,
+      "event": "Living-document citation coherence pass",
+      "note": "26 dangling markdown links pointed at baseline receipts dissolved by the documentation-coherence commit; 19 were rewritten to receipt-ID citations in the living documents (README.md and src/test/resources/features/README.md) and the preservation commit 36899f8a188226295c5d76238c05a5371ecc1d9b was recorded. The 7 remaining links sit inside immutable historical evidence bundles and are deliberately untouched. The requirement pipeline order was also documented in both indexes and in the requirements appendix introduction."
+    }
+  ]
+}

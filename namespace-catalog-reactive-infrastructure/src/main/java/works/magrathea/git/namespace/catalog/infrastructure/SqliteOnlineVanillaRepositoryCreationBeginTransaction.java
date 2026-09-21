@@ -15,8 +15,10 @@ import java.util.function.Supplier;
 import reactor.core.publisher.Mono;
 import reactor.core.scheduler.Scheduler;
 import reactor.core.scheduler.Schedulers;
+import works.magrathea.git.namespace.catalog.domain.GroupRoute;
 import works.magrathea.git.namespace.catalog.domain.NamespacePath;
 import works.magrathea.git.namespace.catalog.domain.Repository;
+import works.magrathea.git.namespace.catalog.domain.RepositoryRoute;
 import works.magrathea.git.namespace.catalog.domain.RepositoryId;
 import works.magrathea.git.namespace.catalog.domain.RepositoryReadinessVerification;
 import works.magrathea.git.namespace.catalog.domain.RepositoryState;
@@ -295,9 +297,11 @@ public final class SqliteOnlineVanillaRepositoryCreationBeginTransaction
     }
 
     private static String deriveCanonicalRoute(String parentRoute, Request request) {
-        List<String> segments = new ArrayList<>(List.of(parentRoute.split("/", -1)));
-        segments.add(request.repositoryName().value());
-        return new NamespacePath(List.copyOf(segments)).canonicalPath();
+        return RepositoryRoute
+                .forRepositoryName(
+                        new GroupRoute(List.of(parentRoute.split("/", -1))),
+                        request.repositoryName())
+                .canonicalPath();
     }
 
     private static void requireNoFreshConflicts(
