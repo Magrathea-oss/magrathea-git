@@ -13,7 +13,7 @@ Use Spring WebFlux for web/API orchestration and bounded streaming. Isolate ever
 
 Use separate concurrency and queue limits where workloads differ, including upload-pack, receive-pack, diff, merge, and metadata persistence. JDBC access runs on a database-specific bounded blocking scheduler rather than an event loop or the JGit scheduler, so pack load cannot starve metadata access. Bound the database connection pool and scheduler concurrency consistently.
 
-Apply timeouts and size/resource limits, propacheck cancellation where safe, close repositories, walkers, inserters, JDBC resources, and streams deterministically, and serialize ref mutations per repository when correctness requires it.
+Apply timeouts and size/resource limits, propagate cancellation where safe, close repositories, walkers, inserters, JDBC resources, and streams deterministically, and serialize ref mutations per repository when correctness requires it.
 
 Instrument queue depth, saturation, execution duration, rejection, timeout, and cancellation. Verify the boundary with event-loop blocking tests.
 

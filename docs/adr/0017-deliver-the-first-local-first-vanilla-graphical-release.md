@@ -30,7 +30,7 @@ The first graphical release is **v0.1: local-first vanilla graphical release**. 
 1. The installation runs in `LOCAL` mode with exactly its one immutable local-administrator UUID as the online principal.
 2. The production bundle serves an original Magrathea Git single-page application and its HAL/RFC 9457 API from the same browser origin. The release does not depend on a frontend development server.
 3. An anonymous API client discovers only the LOCAL login affordance. After login, the SPA can create a root group, nested subgroups, and a `VANILLA` repository through currently authorized API operations.
-4. The administrator can navicheck bounded group pages using breadcrumbs, immediate child groups, immediate child repositories, and current capability links.
+4. The administrator can navigate bounded group pages using breadcrumbs, immediate child groups, immediate child repositories, and current capability links.
 5. The administrator can open a repository page whose tree, README, and bounded history are all anchored to one captured exact commit. The initial README presentation is escaped plain text.
 6. A public key enrolled through the packaged offline operator boundary maps to that same immutable administrator UUID. A standard Git client can use the accepted restricted SSH service for the created repository under the existing fixed-`git` transport and platform-safety decisions.
 7. Durable metadata, grants, idempotency results, hosted Git data, and recovery state survive process restart, and incomplete online repository creation is handled by forward reconciliation.
@@ -124,7 +124,7 @@ This protocol is a recoverable local saga. It does not claim a distributed trans
 
 | Durable or derived component                                                                               | Architectural role                                                                                                                |
 | ---------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| Group and repository catalog rows, including stable IDs, parent IDs, kind, route data, and lifecycle state | Aggrecheck/current-state repository in SQLite.                                                                                     |
+| Group and repository catalog rows, including stable IDs, parent IDs, kind, route data, and lifecycle state | Aggregate/current-state repository in SQLite.                                                                                     |
 | Shared child-group/repository slug reservations                                                            | Current-state uniqueness and reservation records in SQLite, not an event stream.                                                  |
 | Vanilla creation intents, idempotency facts, exact results, and reconciliation progress                    | WAL/idempotency store in SQLite.                                                                                                  |
 | Current principal, SSH-key mapping, and direct repository grants                                           | Identity and Access current-state repositories in SQLite.                                                                         |
