@@ -1316,11 +1316,13 @@ Status: *implemented-and-validated*.
 
 The implemented runtime flow:
 
-. The `localRuntimeLifecycleGate` holds the installation lock and triggers `SecurityValidationConfiguration` before releasing the listener bind.
+Current evidence boundary: the validator decisions below are proven through acceptance glue; the runtime startup flow that would block a listener bind is `planned`.
+
+. `SecurityValidationConfiguration.validate(...)` runs the sequence; it is invoked by acceptance glue today, and no production startup path calls it yet (startup wiring `planned`).
 . `SecurityValidationConfiguration` validates security mode first via `SecurityModeValidator`: confirms the configured mode is exactly `LOCAL` or `OIDC`. Rejects `NONE`, case-incorrect values, and cross-mode property contamination.
 . `SecurityValidationConfiguration` validates transport binding via `ListenerTransportValidator`: checks address binding (loopback for LOCAL default), TLS version minimum (rejects TLS 1.1 and below), TLS key material (owner-only permission, no symlinks), and cleartext-on-non-loopback rejection.
 . For `OIDC` mode, `SecurityValidationConfiguration` additionally validates issuer metadata via `OidcPreBindValidator`: proactively fetches discovery metadata and JWKS, verifies issuer reachability, JWKS key validity, and trust store integrity.
-. If all validations pass, `SecurityValidationConfiguration` reports success to `localRuntimeLifecycleGate`, which then releases the listener bind for the configured security mode.
+. When all validations pass the aggregate result is typed success; blocking the real listener bind at startup is `planned` and not wired today.
 . If any validation fails, `SecurityValidationConfiguration` reports a typed startup error, the listener bind is blocked, and the application reports the failure at startup.
 
 Existing patterns reused:

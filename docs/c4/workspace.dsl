@@ -33,7 +33,7 @@ workspace "Magrathea Git" "Designed self-hosted Git collaboration across identit
         crashSafeLocalAdministratorRecoveryAdapter = component "Crash-Safe Local Administrator Recovery Adapter" "Coordinates durable SQLite intent, prepared P-256 material, atomic key replacement, and transactional completion under a held owner-only installation lock." "Xerial SQLite JDBC; filesystem; bounded Reactor scheduler"
         argon2idRecoveryCredentialHasher = component "Argon2id Recovery Credential Hasher" "Produces a fresh bounded Argon2id v19 PHC credential from the selected offline secret channel." "Spring Security Crypto; bounded Reactor scheduler"
         ownerOnlyInstallationLock = component "Owner-Only Installation Lock" "Provides process-wide and operating-system exclusion for the owner-only, no-symlink data directory." "POSIX file lock and live-process owner marker"
-        localRuntimeLifecycleGate = component "LOCAL Runtime Lifecycle Gate" "Holds the installation lock for the Spring context lifecycle and refuses incomplete recovery before listener bind." "Spring Boot configuration; Java 21"
+        localRuntimeStartupCheck = component "LOCAL Runtime Startup Check" "Spring context startup behavior in `LocalAuthenticationConfiguration.localRuntimeInstallationLock`: acquires the owner-only installation lock and requires complete recovery state before LOCAL identity beans are created." "Spring Boot context initialization; Java 21 POSIX file lock and SQLite validation"
         localAdministratorRecoveryState = component "Local Administrator Recovery State Guard" "Rejects prepared-key, SQLite intent, journal, WAL, or SHM residue before LOCAL runtime assembly." "Java 21; filesystem and SQLite validation"
         oidcBearerAuthenticationManager = component "OIDC Bearer Authentication Manager" "Validates before exact binding resolution; emits UUID-only admission or opaque no-admission with no claim-derived grants." "Spring Security reactive resource server; Reactor Mono"
         oidcAccessTokenDecoder = component "Strict RFC 9068 Access-Token Validator" "Enforces exact issuer/audience, RFC 9068 types/claims, <=60m lifetime, 30s skew, RS256/ES256, RSA >=2048, issuer keys, and rejects ID tokens and token key URLs." "Nimbus JOSE + JWT; Reactor Mono"
@@ -490,9 +490,9 @@ workspace "Magrathea Git" "Designed self-hosted Git collaboration across identit
     magrathea.identityAccess.crashSafeLocalAdministratorRecoveryAdapter -> magrathea.metadataStore "Stores intent, then atomically commits credential, audit, and intent deletion" "SQLite/JDBC on bounded scheduler"
     magrathea.identityAccess.crashSafeLocalAdministratorRecoveryAdapter -> magrathea.identityAccess.ownerOnlyInstallationLock "Requires the held owner-only installation lock for exclusive recovery"
     magrathea.identityAccess.ownerOnlyInstallationLock -> magrathea.installationLockStore "Claims and releases the shared owner-only lock state" "POSIX lock and live-process owner marker"
-    magrathea.identityAccess.localRuntimeLifecycleGate -> magrathea.identityAccess.ownerOnlyInstallationLock "Holds the shared installation lock until Spring context shutdown" "Owner-only filesystem lock"
-    magrathea.identityAccess.localRuntimeLifecycleGate -> magrathea.identityAccess.localAdministratorRecoveryState "Requires complete recovery state before identity beans are created" "In-process Java call"
-    magrathea.identityAccess.localRuntimeLifecycleGate -> magrathea.webExperience "Allows LOCAL listener startup only after the recovery-state check passes" "Spring context initialization"
+    magrathea.identityAccess.localRuntimeStartupCheck -> magrathea.identityAccess.ownerOnlyInstallationLock "Holds the shared installation lock until Spring context shutdown" "Owner-only filesystem lock"
+    magrathea.identityAccess.localRuntimeStartupCheck -> magrathea.identityAccess.localAdministratorRecoveryState "Requires complete recovery state before identity beans are created" "In-process Java call"
+    magrathea.identityAccess.localRuntimeStartupCheck -> magrathea.webExperience "Allows LOCAL listener startup only after the recovery-state check passes" "Spring context initialization"
     magrathea.identityAccess.localAdministratorRecoveryState -> magrathea.metadataStore "Rejects durable intent and SQLite journal, WAL, or SHM residue" "SQLite/JDBC and filesystem inspection"
     magrathea.identityAccess.localAdministratorRecoveryState -> magrathea.installationKeyStore "Rejects prepared replacement-key residue before runtime assembly" "Owner-only filesystem inspection"
     magrathea.identityAccess.sqliteLocalCredentialExchangeRepository -> magrathea.metadataStore "Reads credentials and principal bindings and stores exact-pair failure state" "SQLite/JDBC on bounded scheduler"
@@ -529,10 +529,10 @@ workspace "Magrathea Git" "Designed self-hosted Git collaboration across identit
     magrathea.identityAccess.securityValidationConfiguration -> magrathea.identityAccess.oidcPreBindValidator "Validates OIDC issuer pre-bind" "Reactor Mono" {
       tags "Planned"
     }
-    magrathea.identityAccess.securityValidationConfiguration -> magrathea.identityAccess.localRuntimeLifecycleGate "Requires validation pass before listener bind" "In-process Java call" {
+    magrathea.identityAccess.securityValidationConfiguration -> magrathea.identityAccess.localRuntimeStartupCheck "planned: validation pass would gate listener bind; not wired today" "planned" {
       tags "Planned"
     }
-    magrathea.identityAccess.localRuntimeLifecycleGate -> magrathea.identityAccess.securityValidationConfiguration "Triggers pre-bind validation" "Reactor Mono" {
+    magrathea.identityAccess.localRuntimeStartupCheck -> magrathea.identityAccess.securityValidationConfiguration "planned: would trigger pre-bind validation; no production caller today" "planned" {
       tags "Planned"
     }
     magrathea.identityAccess.securityModeValidator -> magrathea.identityAccess.oidcBearerAuthenticationManager "Validates OIDC mode before admission" "In-process Java call" {
@@ -1036,7 +1036,7 @@ workspace "Magrathea Git" "Designed self-hosted Git collaboration across identit
       include magrathea.identityAccess.installationSigningKeyAdapter
       include magrathea.identityAccess.ownerOnlyInstallationLock
       include magrathea.installationLockStore
-      include magrathea.identityAccess.localRuntimeLifecycleGate
+      include magrathea.identityAccess.localRuntimeStartupCheck
       include magrathea.identityAccess.localAdministratorRecoveryState
       include magrathea.webExperience
       include magrathea.metadataStore
@@ -1539,15 +1539,15 @@ workspace "Magrathea Git" "Designed self-hosted Git collaboration across identit
       magrathea.identityAccess.crashSafeLocalAdministratorRecoveryAdapter -> magrathea.identityAccess.installationSigningKeyAdapter "1. Request activation of the prepared replacement key"
       magrathea.identityAccess.installationSigningKeyAdapter -> magrathea.installationKeyStore "2. Atomically activate and verify the replacement key"
       magrathea.identityAccess.crashSafeLocalAdministratorRecoveryAdapter -> magrathea.metadataStore "3. Leave durable intent when execution stops before SQLite completion"
-      magrathea.identityAccess.localRuntimeLifecycleGate -> magrathea.identityAccess.ownerOnlyInstallationLock "4. Acquire the lock before creating LOCAL identity beans"
-      magrathea.identityAccess.localRuntimeLifecycleGate -> magrathea.identityAccess.localAdministratorRecoveryState "5. Check prepared-key and SQLite recovery residue before listener bind"
+      magrathea.identityAccess.localRuntimeStartupCheck -> magrathea.identityAccess.ownerOnlyInstallationLock "4. Acquire the lock before creating LOCAL identity beans"
+      magrathea.identityAccess.localRuntimeStartupCheck -> magrathea.identityAccess.localAdministratorRecoveryState "5. Check prepared-key and SQLite recovery residue before listener bind"
       magrathea.identityAccess.localAdministratorRecoveryState -> magrathea.installationKeyStore "6. Detect prepared-key residue or confirm its absence"
       magrathea.identityAccess.localAdministratorRecoveryState -> magrathea.metadataStore "7. Detect intent, journal, WAL, or SHM residue and refuse startup"
       magrathea.identityAccess.localAdministratorCommandAdapter -> magrathea.identityAccess.offlineLocalAdministratorRecoverySession "8. Resume through the same stopped-service packaged command"
       magrathea.identityAccess.localAdministratorRecoveryService -> magrathea.identityAccess.argon2idLocalCredentialVerifier "9. Require the same replacement secret for an open intent"
       magrathea.identityAccess.crashSafeLocalAdministratorRecoveryAdapter -> magrathea.metadataStore "10. Commit credential, audit, and intent deletion atomically"
       magrathea.identityAccess.crashSafeLocalAdministratorRecoveryAdapter -> magrathea.identityAccess.ownerOnlyInstallationLock "Requires the held owner-only lock for exclusive recovery"
-      magrathea.identityAccess.localRuntimeLifecycleGate -> magrathea.webExperience "11. Permit listener startup only after complete state validation"
+      magrathea.identityAccess.localRuntimeStartupCheck -> magrathea.webExperience "11. Permit listener startup only after complete state validation"
       autoLayout lr
     }
 
@@ -2474,7 +2474,7 @@ workspace "Magrathea Git" "Designed self-hosted Git collaboration across identit
       title "Runtime: Startup Security Validation"
       description "Shows pre-bind security validation sequence: the installation operator triggers lifecycle gate, which invokes SecurityValidationConfiguration to validate security mode, transport binding, and OIDC issuer pre-bind before allowing listener startup."
       installationOperator -> magrathea.identityAccess.localAdministratorCommandAdapter "1. Run stopped-service operations"
-      magrathea.identityAccess.localRuntimeLifecycleGate -> magrathea.identityAccess.securityValidationConfiguration "2. Triggers pre-bind validation"
+      magrathea.identityAccess.localRuntimeStartupCheck -> magrathea.identityAccess.securityValidationConfiguration "2. planned: would trigger pre-bind validation (no production caller today)"
       magrathea.identityAccess.securityValidationConfiguration -> magrathea.identityAccess.securityModeValidator "3. Validates security mode"
       magrathea.identityAccess.securityValidationConfiguration -> magrathea.identityAccess.listenerTransportValidator "4. Validates transport binding"
       magrathea.identityAccess.securityValidationConfiguration -> magrathea.identityAccess.oidcPreBindValidator "5. Validates OIDC issuer pre-bind"
@@ -2482,7 +2482,7 @@ workspace "Magrathea Git" "Designed self-hosted Git collaboration across identit
       magrathea.identityAccess.securityModeValidator -> magrathea.identityAccess.oidcBearerAuthenticationManager "7. Confirms OIDC mode"
       magrathea.identityAccess.listenerTransportValidator -> magrathea.webExperience.localBearerAdmissionBoundary "8. Confirms TLS transport"
       magrathea.identityAccess.oidcPreBindValidator -> magrathea.identityAccess.trustedOidcIssuerClient "9. Fetches and validates issuer metadata"
-      magrathea.identityAccess.securityValidationConfiguration -> magrathea.identityAccess.localRuntimeLifecycleGate "10. Reports validation result"
+      magrathea.identityAccess.securityValidationConfiguration -> magrathea.identityAccess.localRuntimeStartupCheck "10. planned: would report the validation result to startup"
       autoLayout lr
     }
 

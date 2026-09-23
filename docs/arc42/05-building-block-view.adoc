@@ -514,16 +514,19 @@ Implemented components inside Identity and Access:
 * `SecurityModeValidator` — validates that the configured security mode is exactly `LOCAL` or `OIDC`. Rejects `NONE`, case-incorrect values, and cross-mode property contamination where both LOCAL and OIDC configuration properties are present.
 * `ListenerTransportValidator` — validates HTTP listener address binding, TLS version minimum enforcement (rejects TLS 1.1 and below), TLS key material validation (owner-only permission, no symlinks following `NOFOLLOW_LINKS` pattern from `InstallationSigningKeyStore`), and cleartext-on-non-loopback rejection.
 * `OidcPreBindValidator` — proactively fetches OIDC issuer discovery metadata and JWKS at startup, verifying issuer reachability, JWKS key validity, and OIDC trust store integrity before the listener binds. This extends the existing `TrustedOidcIssuerClient` pattern to a pre-bind context.
-* `SecurityValidationConfiguration` — wires the three validators into the startup sequence. `localRuntimeLifecycleGate` triggers this configuration before releasing the listener bind. Validation failure prevents listener startup and reports a typed startup error.
+* `SecurityValidationConfiguration` — exposes the three validators as beans and offers one aggregate `validate(...)` entry point. Boundary: no production startup path calls `validate(...)` today, so listener bind is not gated by these validators at runtime; the validators are exercised through acceptance glue. The startup wiring is `planned`, not implemented. Validation failure prevents listener startup and reports a typed startup error.
 
 Relationship order:
 
-. `localRuntimeLifecycleGate` triggers `SecurityValidationConfiguration`
-. `SecurityValidationConfiguration` calls each validator in sequence
+Relationship order (validator decisions, as exercised by acceptance glue):
+
+. `SecurityValidationConfiguration.validate(...)` calls each validator in sequence
 . `SecurityModeValidator` confirms mode is exactly `LOCAL` or `OIDC`
 . `ListenerTransportValidator` confirms TLS transport binding
 . `OidcPreBindValidator` (OIDC mode only) fetches and validates issuer metadata
-. `SecurityValidationConfiguration` reports success/failure back to `localRuntimeLifecycleGate`
+. The aggregate result is typed success or typed failure
+
+Runtime invocation of this sequence during startup is `planned` and is not wired today.
 
 Existing patterns reused:
 

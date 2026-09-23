@@ -584,9 +584,9 @@ The pattern extends existing validation boundaries:
 * `SecurityModeValidator` extends the per-configuration `requireLocal`/`requireOidc` pattern to a centralized pre-bind step that also rejects `NONE`, wrong-case, and cross-mode contamination.
 * `ListenerTransportValidator` applies the owner-only/no-symlink filesystem validation pattern from `OwnerOnlyInstallationLock` and `InstallationSigningKeyStore` to TLS key material, adds TLS version minimum enforcement, and rejects cleartext-on-non-loopback.
 * `OidcPreBindValidator` extends `TrustedOidcIssuerClient.createSslContext` trust store validation to a proactive pre-bind metadata/JWKS fetch.
-* `SecurityValidationConfiguration` wires these validators before `localRuntimeLifecycleGate` releases the listener bind.
+* `SecurityValidationConfiguration` exposes these validators as beans and one aggregate `validate(...)` entry point; production startup does not call it yet, so the pre-bind sequence is `planned`.
 
-Validation failure blocks listener startup. The application reports a typed startup error rather than binding an invalid listener.
+A failed aggregate validation yields a typed failure result. Blocking the real listener bind at startup is `planned` and is not wired today; the typed failure is currently proven through acceptance glue.
 
 This pattern is analogous to the `localAdministratorRecoveryState` pre-bind check that rejects incomplete recovery residue before LOCAL runtime assembly. Both patterns ensure the application fails fast at startup rather than exposing an invalid or partially configured service.
 
