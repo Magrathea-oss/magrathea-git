@@ -15,8 +15,8 @@ public record LifecycleStartDeclaration(
         Objects.requireNonNull(instanceMapping, "instanceMapping");
     }
 
-    public LifecycleStartReviewGate reviewGate() {
-        return LifecycleStartReviewGate.NONE;
+    public LifecycleStartReviewPrecondition reviewPrecondition() {
+        return LifecycleStartReviewPrecondition.NONE;
     }
 
     public LifecycleStartActiveInstanceMaximum activeInstanceMaximum() {

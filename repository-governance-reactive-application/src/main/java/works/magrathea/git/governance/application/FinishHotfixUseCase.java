@@ -44,7 +44,7 @@ import works.magrathea.git.repository.governance.domain.policy.Diagnostic;
 
 /**
  * REQ-GOV-016 application orchestration. Durable intent precedes Git; identity, authority,
- * profile, lifecycle facts, ancestry, refs, gates, and selector output are revalidated before
+ * profile, lifecycle facts, ancestry, refs, preconditions, and selector output are revalidated before
  * the atomic ref batch. Git objects and SQLite records are intentionally not one transaction.
  */
 public final class FinishHotfixUseCase {

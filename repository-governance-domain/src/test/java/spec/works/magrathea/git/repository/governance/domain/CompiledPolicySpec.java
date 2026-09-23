@@ -37,7 +37,7 @@ import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleAband
 import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleAbandonEffectPlan;
 import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleAbandonExplanation;
 import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleAbandonFacts;
-import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleAbandonGate;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleAbandonPrecondition;
 import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleAbandonPullRequestDisposition;
 import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleAbandonRefDeleteEffect;
 import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleAbandonRefResult;
@@ -76,7 +76,7 @@ import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleStart
 import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleStartFacts;
 import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleStartRefCreateEffect;
 import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleStartRefExpectation;
-import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleStartReviewGate;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleStartReviewPrecondition;
 import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleStartSnapshotPlan;
 import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleState;
 import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleTagDeclaration;
@@ -537,7 +537,7 @@ public class CompiledPolicySpec extends CompiledPolicySpecSupport {
                         "LifecycleStartRefCreateEffect",
                         "LifecycleStartSnapshotPlan",
                         "LifecycleStartRefExpectation",
-                        "LifecycleStartReviewGate",
+                        "LifecycleStartReviewPrecondition",
                         "LifecycleStartActiveInstanceMaximum")::contains)
                 .sorted()
                 .toList();
@@ -548,8 +548,8 @@ public class CompiledPolicySpec extends CompiledPolicySpecSupport {
                 "sha256:ac0bb62f8375294492b1640b000519dbbb0deaee5e110384237237e4507f8306");
         shouldEqual(declaration.instanceMapping(), LifecycleInstanceMapping.EXACT_SINGLE_SEGMENT_SUFFIX);
         shouldEqual(
-                declaration.reviewGate(),
-                LifecycleStartReviewGate.NONE);
+                declaration.reviewPrecondition(),
+                LifecycleStartReviewPrecondition.NONE);
         shouldEqual(
                 declaration.activeInstanceMaximum(),
                 LifecycleStartActiveInstanceMaximum.NONE);
@@ -652,7 +652,7 @@ public class CompiledPolicySpec extends CompiledPolicySpecSupport {
                         "LifecycleAbandonEffectPlan",
                         "LifecycleAbandonExplanation",
                         "LifecycleAbandonAncestry",
-                        "LifecycleAbandonGate",
+                        "LifecycleAbandonPrecondition",
                         "LifecycleAbandonCommitDisposition",
                         "LifecycleAbandonPullRequestDisposition",
                         "LifecycleAbandonRefScope",
@@ -2350,7 +2350,7 @@ public class CompiledPolicySpec extends CompiledPolicySpecSupport {
         shouldEqual(forward.snapshot().lifecycleStartDeclarations(), List.of(feature, hotfix, release));
         shouldEqual(forward.snapshot().semanticHash(), reordered.snapshot().semanticHash());
         shouldEqual(forward.snapshot().semanticHash().equals(changedPrefix.snapshot().semanticHash()), false);
-        shouldEqual(feature.reviewGate(), LifecycleStartReviewGate.NONE);
+        shouldEqual(feature.reviewPrecondition(), LifecycleStartReviewPrecondition.NONE);
         shouldEqual(feature.activeInstanceMaximum(), LifecycleStartActiveInstanceMaximum.NONE);
 
         shouldEqual(
@@ -2496,7 +2496,7 @@ public class CompiledPolicySpec extends CompiledPolicySpecSupport {
         shouldEqual(forward.snapshot().semanticHash(), reordered.snapshot().semanticHash());
         shouldEqual(forward.snapshot().semanticHash().equals(changedPrefix.snapshot().semanticHash()), false);
         shouldEqual(feature.ancestry(), LifecycleAbandonAncestry.NONE);
-        shouldEqual(feature.gate(), LifecycleAbandonGate.NONE);
+        shouldEqual(feature.precondition(), LifecycleAbandonPrecondition.NONE);
         shouldEqual(feature.refScope(), LifecycleAbandonRefScope.SOURCE_ONLY);
         shouldEqual(feature.commitDisposition(), LifecycleAbandonCommitDisposition.RETAIN);
         shouldEqual(

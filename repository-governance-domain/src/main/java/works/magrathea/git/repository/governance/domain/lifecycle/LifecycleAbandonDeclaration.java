@@ -23,8 +23,8 @@ public record LifecycleAbandonDeclaration(
         return LifecycleAbandonAncestry.NONE;
     }
 
-    public LifecycleAbandonGate gate() {
-        return LifecycleAbandonGate.NONE;
+    public LifecycleAbandonPrecondition precondition() {
+        return LifecycleAbandonPrecondition.NONE;
     }
 
     public LifecycleAbandonRefScope refScope() {

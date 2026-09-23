@@ -25,7 +25,7 @@ import works.magrathea.git.repository.governance.domain.policy.Diagnostic;
 
 /**
  * REQ-GOV-014 typed application boundary for finishing one feature into the declared development ref.
- * Current authorization, binding, gates, tips, origin ancestry, strategy, domain authorization, CAS,
+ * Current authorization, binding, preconditions, tips, origin ancestry, strategy, domain authorization, CAS,
  * source disposition, and resulting profile identity are all checked at execution time.
  * <p>REQ-GOV-031: strategy-aware parent-count validation for MERGE_COMMIT, SQUASH, and FAST_FORWARD_ONLY.</p>
  * <p>REQ-GOV-032: source disposition KEEP verifies expected ID join in atomic group, DELETE removes source atomically.</p>

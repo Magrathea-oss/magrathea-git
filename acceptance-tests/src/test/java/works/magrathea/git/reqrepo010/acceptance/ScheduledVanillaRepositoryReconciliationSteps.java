@@ -270,8 +270,8 @@ public final class ScheduledVanillaRepositoryReconciliationSteps {
     }
 
     @Then("the `@not-implemented` status cannot advance until current pinned test compilation and the focused REQ-REPO-005\\/008\\/009 plus REQ-SQLITE-011\\/012 baseline pass, the fully bound meaningful scheduled-retry RED remains preserved, a separate fully bound meaningful deadline\\/draining no-overlap RED is demonstrated before deadline production correction, focused and reactor semantic and coverage evidence is current, Gherkin and ARC42\\/C4 are synchronized, and independent pre-promotion and final same-revision reviews pass")
-    public void requireStatusGateRemainsHonest() throws Exception {
-        harness.requireStatusGateRemainsHonest();
+    public void requireStatusPreconditionRemainsHonest() throws Exception {
+        harness.requireStatusPreconditionRemainsHonest();
     }
 
     @Then("this source refinement, parser and inventory validation, and Cucumber dry-run are requirement evidence only and cannot count as that deadline RED or upgrade status")

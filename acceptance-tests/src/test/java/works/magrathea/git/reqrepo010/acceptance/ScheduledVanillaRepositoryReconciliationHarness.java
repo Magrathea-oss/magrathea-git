@@ -1072,7 +1072,7 @@ final class ScheduledVanillaRepositoryReconciliationHarness implements AutoClose
                 "Context shutdown left a descendant process");
     }
 
-    void requireStatusGateRemainsHonest() throws Exception {
+    void requireStatusPreconditionRemainsHonest() throws Exception {
         byte[] feature;
         try (InputStream input = getClass().getResourceAsStream(
                 "/features/repository-creation-and-browsing.feature")) {

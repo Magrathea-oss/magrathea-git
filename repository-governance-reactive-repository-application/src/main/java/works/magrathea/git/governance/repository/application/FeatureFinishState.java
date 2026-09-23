@@ -4,7 +4,7 @@ import java.util.List;
 import java.util.Objects;
 import works.magrathea.git.repository.governance.domain.merge.MergeStrategy;
 
-/** Current durable feature, governing-review, gate, and origin facts for execution-time validation. */
+/** Current durable feature, governing-review, precondition, and origin facts for execution-time validation. */
 public record FeatureFinishState(
         String repositoryId,
         String governingPullRequestId,

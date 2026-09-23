@@ -31,7 +31,7 @@ import works.magrathea.git.governance.repository.application.ResolveCurrentLifec
 import works.magrathea.git.governance.repository.application.ResolveCurrentRepositoryProfileBindingPort;
 import works.magrathea.git.governance.repository.application.ResolvePublishedProfileVersionPort;
 import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleStartActiveInstanceMaximum;
-import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleStartReviewGate;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleStartReviewPrecondition;
 import works.magrathea.git.repository.governance.domain.bootstrap.AtomicityRequirement;
 import works.magrathea.git.repository.governance.domain.bootstrap.BootstrapDeclaration;
 import works.magrathea.git.repository.governance.domain.bootstrap.BootstrapOperation;
@@ -285,7 +285,7 @@ final class LifecycleStartAcceptanceHarness implements AutoCloseable {
         var declaration = decodedProfile().snapshot().lifecycleStartDeclarations().stream()
                 .filter(candidate -> candidate.operation().name().equals(operation))
                 .findFirst().orElseThrow();
-        requireEqual(LifecycleStartReviewGate.NONE, declaration.reviewGate(), "no review precondition");
+        requireEqual(LifecycleStartReviewPrecondition.NONE, declaration.reviewPrecondition(), "no review precondition");
         requireEqual(LifecycleStartActiveInstanceMaximum.NONE,
                 declaration.activeInstanceMaximum(), "no maximum active-instance count");
         requireEqual(LifecycleInstanceMapping.EXACT_SINGLE_SEGMENT_SUFFIX,

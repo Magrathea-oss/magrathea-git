@@ -210,14 +210,14 @@ public final class LocalBareGovernanceGitStore implements
                     }
                 }
 
-                // Compare merge/lifecycle declarations (gates)
-                List<String> changedGates = new ArrayList<>();
+                // Compare merge/lifecycle declarations (preconditions)
+                List<String> changedPreconditions = new ArrayList<>();
                 var currentMerge = currentPolicy.snapshot().pullRequestMergeDeclaration();
                 var candidateMerge = candidatePolicy.snapshot().pullRequestMergeDeclaration();
                 if (currentMerge.isEmpty() && candidateMerge.isPresent()) {
-                    changedGates.add("Pull-request merge gate added");
+                    changedPreconditions.add("Pull-request merge precondition added");
                 } else if (currentMerge.isPresent() && candidateMerge.isEmpty()) {
-                    changedGates.add("Pull-request merge gate removed");
+                    changedPreconditions.add("Pull-request merge precondition removed");
                 }
 
                 // Compare lifecycle transitions
@@ -241,12 +241,12 @@ public final class LocalBareGovernanceGitStore implements
                     }
                 }
 
-                String impact = changedProtections.isEmpty() && changedGates.isEmpty()
+                String impact = changedProtections.isEmpty() && changedPreconditions.isEmpty()
                         && lifecycleEffects.isEmpty()
                         ? "No material semantic changes detected"
                         : "Upgrade introduces " + changedProtections.size()
-                                + " protection changes, " + changedGates.size()
-                                + " gate changes, and " + lifecycleEffects.size()
+                                + " protection changes, " + changedPreconditions.size()
+                                + " precondition changes, and " + lifecycleEffects.size()
                                 + " lifecycle effects";
 
                 return new UpgradeDiff(
@@ -255,7 +255,7 @@ public final class LocalBareGovernanceGitStore implements
                         candidateVersion,
                         candidateSemanticHash,
                         List.copyOf(changedProtections),
-                        List.copyOf(changedGates),
+                        List.copyOf(changedPreconditions),
                         List.copyOf(lifecycleEffects),
                         impact);
             }

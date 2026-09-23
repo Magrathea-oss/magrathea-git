@@ -127,7 +127,7 @@ final class LifecycleAbandonPolicy {
                 new ExplanationFact("snapshot.state.from", LifecycleState.ACTIVE.name()),
                 new ExplanationFact("snapshot.state.to", LifecycleState.ABANDONED.name()),
                 new ExplanationFact("ancestry", declaration.ancestry().name()),
-                new ExplanationFact("gate", declaration.gate().name()),
+                new ExplanationFact("gate", declaration.precondition().name()),
                 new ExplanationFact("ref.scope", declaration.refScope().name()),
                 new ExplanationFact("commit.disposition", declaration.commitDisposition().name()),
                 new ExplanationFact(

@@ -4,7 +4,7 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 
-/** Current durable hotfix lifecycle, selector, origin, and gate snapshot. */
+/** Current durable hotfix lifecycle, selector, origin, and precondition snapshot. */
 public record HotfixFinishState(
         String repositoryId,
         String instance,

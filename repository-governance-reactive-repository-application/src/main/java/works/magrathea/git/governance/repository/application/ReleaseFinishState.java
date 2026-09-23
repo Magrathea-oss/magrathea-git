@@ -3,7 +3,7 @@ package works.magrathea.git.governance.repository.application;
 import java.util.List;
 import java.util.Objects;
 
-/** Current durable release origin, gate, and lifecycle facts. */
+/** Current durable release origin, precondition, and lifecycle facts. */
 public record ReleaseFinishState(
         String repositoryId,
         String instance,

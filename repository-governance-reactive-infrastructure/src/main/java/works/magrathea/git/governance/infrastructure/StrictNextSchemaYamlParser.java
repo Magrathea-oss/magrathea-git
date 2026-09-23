@@ -31,7 +31,7 @@ import works.magrathea.git.repository.governance.domain.lifecycle.SourceDisposit
 
 /**
  * Strict schema-v2 syntax adapter for {@code REQ-GOV-017} and the incrementally supported
- * public primitives. Completeness and semantic support are separate fail-closed gates.
+ * public primitives. Completeness and semantic support are separate fail-closed guards.
  */
 final class StrictNextSchemaYamlParser {
 
@@ -58,7 +58,7 @@ final class StrictNextSchemaYamlParser {
                     operation("finish", CanonicalPath.FEATURE_FINISH,
                             choice("origin", CanonicalPath.FEATURE_FINISH_ORIGIN),
                             choice("target", CanonicalPath.FEATURE_FINISH_TARGET),
-                            choice("gates", CanonicalPath.FEATURE_FINISH_GATES),
+                            choice("gates", CanonicalPath.FEATURE_FINISH_PRECONDITIONS),
                             choice("topology", CanonicalPath.FEATURE_FINISH_TOPOLOGY),
                             choice("disposition", CanonicalPath.FEATURE_FINISH_DISPOSITION),
                             choice("crossRepository", CanonicalPath.FEATURE_FINISH_CROSS_REPOSITORY)),
@@ -71,7 +71,7 @@ final class StrictNextSchemaYamlParser {
                     operation("finish", CanonicalPath.RELEASE_FINISH,
                             choice("origin", CanonicalPath.RELEASE_FINISH_ORIGIN),
                             choice("target", CanonicalPath.RELEASE_FINISH_TARGET),
-                            choice("gates", CanonicalPath.RELEASE_FINISH_GATES),
+                            choice("gates", CanonicalPath.RELEASE_FINISH_PRECONDITIONS),
                             choice("topology", CanonicalPath.RELEASE_FINISH_TOPOLOGY),
                             choice("disposition", CanonicalPath.RELEASE_FINISH_DISPOSITION),
                             choice("tagTrust", CanonicalPath.RELEASE_FINISH_TAG_TRUST),
@@ -85,7 +85,7 @@ final class StrictNextSchemaYamlParser {
                     operation("finish", CanonicalPath.HOTFIX_FINISH,
                             choice("origin", CanonicalPath.HOTFIX_FINISH_ORIGIN),
                             choice("target", CanonicalPath.HOTFIX_FINISH_TARGET),
-                            choice("gates", CanonicalPath.HOTFIX_FINISH_GATES),
+                            choice("gates", CanonicalPath.HOTFIX_FINISH_PRECONDITIONS),
                             choice("topology", CanonicalPath.HOTFIX_FINISH_TOPOLOGY),
                             choice("disposition", CanonicalPath.HOTFIX_FINISH_DISPOSITION),
                             choice("tagTrust", CanonicalPath.HOTFIX_FINISH_TAG_TRUST),
@@ -100,7 +100,7 @@ final class StrictNextSchemaYamlParser {
                     operation("finish", CanonicalPath.SUPPORT_FINISH,
                             choice("origin", CanonicalPath.SUPPORT_FINISH_ORIGIN),
                             choice("target", CanonicalPath.SUPPORT_FINISH_TARGET),
-                            choice("gates", CanonicalPath.SUPPORT_FINISH_GATES),
+                            choice("gates", CanonicalPath.SUPPORT_FINISH_PRECONDITIONS),
                             choice("topology", CanonicalPath.SUPPORT_FINISH_TOPOLOGY),
                             choice("disposition", CanonicalPath.SUPPORT_FINISH_DISPOSITION),
                             choice("tagTrust", CanonicalPath.SUPPORT_FINISH_TAG_TRUST),

@@ -8,7 +8,7 @@ import reactor.core.publisher.Mono;
  * Compares the current repository binding against a candidate profile and
  * returns a semantic diff for the Policy panel upgrade preview.
  *
- * <p>This port identifies changed protections (rules), gates (merge/lifecycle conditions),
+ * <p>This port identifies changed protections (rules), preconditions (merge/lifecycle conditions),
  * lifecycle effects, and overall impact on current work. It does NOT activate the upgrade,
  * change any binding, or perform any mutation.</p>
  *
@@ -48,7 +48,7 @@ public interface SemanticDiffPort {
      * @param candidateVersion     the candidate profile version
      * @param candidateHash        the candidate profile semantic hash
      * @param changedProtections   descriptions of changed allow/deny rules
-     * @param changedGates         descriptions of changed merge/lifecycle gate conditions
+     * @param changedPreconditions         descriptions of changed merge/lifecycle precondition conditions
      * @param lifecycleEffects     descriptions of changed lifecycle effects
      * @param impactOnCurrentWork  overall impact assessment
      */
@@ -58,7 +58,7 @@ public interface SemanticDiffPort {
             String candidateVersion,
             String candidateHash,
             List<String> changedProtections,
-            List<String> changedGates,
+            List<String> changedPreconditions,
             List<String> lifecycleEffects,
             String impactOnCurrentWork) {
     }

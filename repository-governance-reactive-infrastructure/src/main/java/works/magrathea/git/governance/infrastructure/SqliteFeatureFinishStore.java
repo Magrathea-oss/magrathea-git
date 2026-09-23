@@ -20,7 +20,7 @@ import works.magrathea.git.repository.governance.domain.lifecycle.SourceDisposit
 import works.magrathea.git.repository.governance.domain.merge.MergeStrategy;
 
 /**
- * Durable SQLite adapter for feature origin, governing-review gates, current authorization,
+ * Durable SQLite adapter for feature origin, governing-review preconditions, current authorization,
  * lifecycle completion, and exact accepted-mutation audit. JDBC runs on a bounded scheduler.
  */
 public final class SqliteFeatureFinishStore implements
@@ -171,7 +171,7 @@ public final class SqliteFeatureFinishStore implements
                 """, repositoryId, sourceRef, reviewerId);
     }
 
-    /** Acceptance/setup boundary for a current successful lifecycle gate. */
+    /** Acceptance/setup boundary for a current successful lifecycle precondition. */
     public Mono<Void> recordSuccessfulCheck(String repositoryId, String sourceRef, String checkName) {
         return executeUpdate("""
                 INSERT INTO feature_finish_check(repository_id, source_ref, check_name, status)

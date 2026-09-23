@@ -400,7 +400,7 @@ public final class PolicyPanelHandler {
         body.put("candidateVersion", diff.candidateVersion());
         body.put("candidateHash", diff.candidateHash());
         body.put("changedProtections", diff.changedProtections());
-        body.put("changedGates", diff.changedGates());
+        body.put("changedPreconditions", diff.changedPreconditions());
         body.put("lifecycleEffects", diff.lifecycleEffects());
         body.put("impactOnCurrentWork", diff.impactOnCurrentWork());
         body.put("activationAvailable", false);

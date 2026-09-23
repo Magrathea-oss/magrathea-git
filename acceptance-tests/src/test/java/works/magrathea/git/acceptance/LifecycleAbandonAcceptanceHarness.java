@@ -45,7 +45,7 @@ import works.magrathea.git.repository.governance.domain.bootstrap.BootstrapOpera
 import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleAbandonAncestry;
 import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleInstance;
 import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleAbandonCommitDisposition;
-import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleAbandonGate;
+import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleAbandonPrecondition;
 import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleAbandonPullRequestDisposition;
 import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleAbandonRefScope;
 import works.magrathea.git.repository.governance.domain.lifecycle.LifecycleInstanceMapping;
@@ -288,7 +288,7 @@ final class LifecycleAbandonAcceptanceHarness implements AutoCloseable {
         var declaration = CompiledPolicyPersistenceFields.decode(profile.normalizedSemanticFields())
                 .snapshot().lifecycleAbandonDeclarations().getFirst();
         requireEqual(LifecycleAbandonAncestry.NONE, declaration.ancestry(), "no ancestry precondition");
-        requireEqual(LifecycleAbandonGate.NONE, declaration.gate(), "no approval or check precondition");
+        requireEqual(LifecycleAbandonPrecondition.NONE, declaration.precondition(), "no approval or check precondition");
         requireEqual(LifecycleAbandonRefScope.SOURCE_ONLY, declaration.refScope(), "source-only scope");
         requireEqual(LifecycleAbandonCommitDisposition.RETAIN,
                 declaration.commitDisposition(), "commit retention");

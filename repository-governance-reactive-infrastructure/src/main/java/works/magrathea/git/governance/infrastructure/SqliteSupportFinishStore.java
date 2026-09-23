@@ -218,7 +218,7 @@ public final class SqliteSupportFinishStore implements
                 """, repositoryId, instance, reviewerId);
     }
 
-    /** Acceptance/setup boundary for a current successful lifecycle gate. */
+    /** Acceptance/setup boundary for a current successful lifecycle precondition. */
     public Mono<Void> recordSuccessfulCheck(String repositoryId, String instance, String checkName) {
         return executeUpdate("""
                 INSERT INTO support_finish_check(repository_id, instance, check_name, status)

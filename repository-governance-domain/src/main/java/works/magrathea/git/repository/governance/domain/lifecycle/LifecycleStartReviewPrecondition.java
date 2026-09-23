@@ -1,3 +1,3 @@
 package works.magrathea.git.repository.governance.domain.lifecycle;
 
-public enum LifecycleStartReviewGate { NONE }
+public enum LifecycleStartReviewPrecondition { NONE }
