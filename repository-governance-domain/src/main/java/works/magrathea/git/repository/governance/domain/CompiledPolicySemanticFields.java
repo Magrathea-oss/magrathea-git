@@ -290,7 +290,7 @@ final class CompiledPolicySemanticFields {
                         declaration.destinationPrefix());
                 fields.put(prefix + "instanceMapping",
                         declaration.instanceMapping().name());
-                fields.put(prefix + "reviewGate",
+                fields.put(prefix + "reviewPrecondition",
                         declaration.reviewPrecondition().name());
                 fields.put(prefix + "activeInstanceMaximum",
                         declaration.activeInstanceMaximum().name());
@@ -313,7 +313,7 @@ final class CompiledPolicySemanticFields {
                         declaration.sourceDisposition().name());
                 fields.put(prefix + "ancestry",
                         declaration.ancestry().name());
-                fields.put(prefix + "gate",
+                fields.put(prefix + "precondition",
                         declaration.precondition().name());
                 fields.put(prefix + "refScope",
                         declaration.refScope().name());

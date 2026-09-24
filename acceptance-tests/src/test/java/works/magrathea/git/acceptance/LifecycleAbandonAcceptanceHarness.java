@@ -515,7 +515,7 @@ final class LifecycleAbandonAcceptanceHarness implements AutoCloseable {
                         decision: ENABLED
                         origin: refs/heads/feature/
                         target: refs/heads/develop
-                        gates: NONE
+                        preconditions: NONE
                         topology: MERGE_COMMIT
                         disposition: DELETE
                         crossRepository: DISABLED""");

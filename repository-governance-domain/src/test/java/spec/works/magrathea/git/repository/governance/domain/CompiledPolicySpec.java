@@ -545,7 +545,7 @@ public class CompiledPolicySpec extends CompiledPolicySpecSupport {
         shouldEqual(policy.snapshot().lifecycleStartDeclarations(), List.of(declaration));
         shouldEqual(
                 policy.snapshot().semanticHash(),
-                "sha256:ac0bb62f8375294492b1640b000519dbbb0deaee5e110384237237e4507f8306");
+                "sha256:b04e6988dcd143e13a2ac3afc2241d73aa172a26480a3838c7cf423e37a52081");
         shouldEqual(declaration.instanceMapping(), LifecycleInstanceMapping.EXACT_SINGLE_SEGMENT_SUFFIX);
         shouldEqual(
                 declaration.reviewPrecondition(),
@@ -666,7 +666,7 @@ public class CompiledPolicySpec extends CompiledPolicySpecSupport {
         shouldEqual(policy.snapshot().lifecycleAbandonDeclarations(), List.of(declaration));
         shouldEqual(
                 policy.snapshot().semanticHash(),
-                "sha256:4884210dd722fdccfccba7ccc22eef0c5733ae868b62d510183bb20948f69004");
+                "sha256:e269ff769088acce95c90b13e36384f4dddd9e9032ef2d01996dba7ad2031c22");
         shouldEqual(authorization,
                 new works.magrathea.git.repository.governance.domain.lifecycle.LifecycleAbandonAuthorization(
                         Decision.ALLOW,
