@@ -1,93 +1,86 @@
-# Baseline receipt — governance schema vocabulary evolution (`BL-GOVERNANCE-VOCABULARY-EVOLUTION-v1`)
+# Baseline receipt — governance vocabulary alignment (`BL-GOVERNANCE-VOCABULARY-EVOLUTION-v1`)
 
-Status: **`decision-pending`**. This receipt authorizes nothing by itself. It blocks the schema-key
-slice until the decisions below are recorded, and it is the admission document that must precede any
-`.feature` edit for this capability.
+Status: **`approved`** scope, **`ready`** implementation. This receipt replaces the earlier
+`decision-pending` version of itself. The vocabulary slice needs no product decision: option A
+(`BL-GOVERNANCE-VOCABULARY-RENAME-v1`) was approved, and the remaining surfaces are internal names
+rather than a published contract, as the evidence below shows.
 
-## Relation to the rename receipt
+## Why the earlier versioning premise was wrong
 
-`BL-GOVERNANCE-VOCABULARY-RENAME-v1` (see
-`docs/baseline-governance-vocabulary-rename-receipt.md`) recorded the approved option A then option B
-decision. Option A is executed at commit `6da5a86fc62c71983a4b57beb6c15991abed6e2e`: unasserted REST
-shape and internal Java names now read precondition. Option A deliberately left three surfaces
-unchanged because they are published or behavior-asserted. **This receipt is option B**, the evolution
-of those surfaces, and it is a capability change rather than a rename: it needs a schema version,
-dual-key acceptance, a compatibility matrix, and a deprecation path.
+The first draft of this receipt proposed a `…/v3` `apiVersion`, dual-key acceptance, a compatibility
+matrix, and a deprecation horizon. That premise was invented, not derived, and it does not apply:
 
-## Surfaces to evolve, with authoritative locations
+* the product has **never been deployed to production**. `docs/adr/0017-deliver-the-first-local-first-vanilla-graphical-release.md`
+  records implementation state `partial` with the first graphical release `planned`; the Docker host
+  `.161` is a verification target, not a live installation;
+* the frontend consumes **none** of the affected names: `graphical-web-frontend/src` has zero
+  occurrences of `gates.`, `"gate"`, `minimumApprovals`, `requiredChecks`, `changedGates`, or
+  `changedPreconditions`;
+* no semantic hash or canonical payload is persisted outside test fixtures: the only `semanticHash`
+  comparisons are computed within one acceptance run (`CompatibleProfileUpgradeSteps` lines 124-132),
+  so a consistent rename keeps its own equality assertions true;
+* the four bundled legacy profiles (`classic-1.0.0`, `protected-main-via-pr-1.0.0`,
+  `protected-main-via-pr-1.1.0`, `git-flow-1.0.0`) all declare `apiVersion` `…policy/v1` and contain
+  **zero** occurrences of the authoring key, so the byte-exact legacy artifact of `REQ-GOV-041` is
+  untouched;
+* no sealed evidence bundle contains a policy document using the key (`docs/reports` scan: zero files
+  with `gates:`);
+* no `.feature` file contains the token as a governance name (strict `\b(gates|reviewGate)\b` scan:
+  zero matches), so the behavior is asserted at the Java level only.
 
-| # | Surface | Location today | Why option A left it |
-|---|---|---|---|
-| 1 | `next`-schema authoring key `gates` | `repository-governance-reactive-infrastructure/.../StrictNextSchemaYamlParser.java` lines 61, 74, 88, 103 (`choice("gates", …)`) | Published authoring vocabulary of `apiVersion` `…/v2` |
-| 2 | Canonical presence paths `lifecycles.*.finish.gates` | `repository-governance-domain/.../NextSchemaCapabilityCompleteness.java` (`*_FINISH_PRECONDITIONS` constants carrying `…finish.gates` strings) | Asserted by `NextSchemaCapabilityCompletenessSpec` and `NextSchemaCompletenessAcceptanceHarness` |
-| 3 | Derived snapshot names `lifecycle.start.<i>.reviewGate`, `lifecycle.abandon.<i>.gate` | `repository-governance-domain/.../CompiledPolicySemanticFields.java` | Asserted 18 times by `CompiledPolicySpec`; renaming changes semantic hashes, which `REQ-GOV-026` compares |
-| 4 | Explanation fact keys `gate`, `gates.minimumApprovals`, `gates.requiredChecks` | `GitFlowReleaseFinishSteps`, `GitFlowHotfixFinishSteps`, `LifecycleAbandonAcceptanceHarness` | Part of the canonical explanation payload `application/vnd.magrathea.governance-explanation.v1+json` |
+A compatibility regime protects an installed base. There is no installed base, so the correct action
+is an in-place alignment in the current `…/v2` schema, with the old key simply no longer accepted by
+the strict parser (an unknown document key is already `PolicyRejectionReason.UNKNOWN_FIELD`,
+`StrictNextSchemaYamlParser` line 446). No `v3`, no dual-key, no deprecation notice.
 
-## Mechanism that already exists
+## Scope of this slice
 
-* `StrictNextSchemaYamlParser.API_VERSION` is `magrathea.repository-governance.policy/v2` and the
-  parser requires an exact `apiVersion` match (line 114). `StrictPolicyYamlValidator` keeps
-  `V1_API_VERSION` and dispatches on it (lines 165-169). A schema-version bump therefore has a real,
-  tested mechanism, not a new one.
-* All four bundled profiles (`classic-1.0.0`, `protected-main-via-pr-1.0.0`, `protected-main-via-pr-1.1.0`,
-  `git-flow-1.0.0`) declare `…/v1` and contain **zero** `gates` occurrences. The key exists only in the
-  `v2` next schema.
-* Strictness is asserted: an unlisted key is rejected with `PolicyRejectionReason.UNKNOWN_FIELD`
-  (line 446), so dual-key acceptance must be explicit parser support, not configuration.
-* Upgrade edges already exist: `CompatibleUpgradeDeclaration(sourceVersion, targetVersion, requiredRefs)`
-  with `CompatibleUpgradePolicy` diagnostics `GOV-UPGRADE-001` … `GOV-UPGRADE-013`, plus
-  `PublishImmutableProfileVersionPort`, `ReauthorizeConfirmProfileUpgradePort`, and
-  `AppendCompatibleUpgradeBindingPort`.
-
-## Decisions required before any source edit
-
-| ID | Decision | Recommendation |
+| In scope | Location | New name |
 |---|---|---|
-| D1 | New authoring key name. | `preconditions`, matching the internal names option A already chose. |
-| D2 | Whether the new key is a `…/v3` `apiVersion` or an additional accepted key inside `…/v2`. | `…/v3`: the `apiVersion` dispatch already exists and keeps `v2` documents byte-valid, which `REQ-GOV-004` requires. |
-| D3 | Conflict semantics when one document carries both keys. | Reject with a typed reason; never silent precedence, because strictness is an asserted property. |
-| D4 | Deprecation signal and horizon for `gates`. | Report through the existing explanation and audit surfaces with a stated removal version. No promised horizon without a separate decision. |
-| D5 | Whether derived snapshot names (surface 3) also move. | Keep them. They are internal derived names compared by semantic hash; renaming would invalidate `REQ-GOV-026` equality for existing published documents. |
-| D6 | Whether the canonical explanation contract (surface 4) moves to a `v2` payload. | Keep `v1` unchanged; a payload version bump is its own requirement with its own media type. |
+| Authoring key `gates` | `StrictNextSchemaYamlParser` lines 61, 74, 88, 103 | `preconditions` |
+| Canonical presence paths `lifecycles.*.finish.gates` | `NextSchemaCapabilityCompleteness` (4), `NextSchemaCapabilityCompletenessSpec` (4), `NextSchemaCompletenessAcceptanceHarness` (4) | `…finish.preconditions` |
+| Snapshot field names `lifecycle.start.<i>.reviewGate`, `lifecycle.abandon.<i>.gate` | `CompiledPolicySemanticFields` lines 293 and 316; asserted in `CompiledPolicySpec` | `reviewPrecondition`, `precondition` |
+| Acceptance inline documents and expectations | `LifecycleAbandonAcceptanceHarness` (`gates:`, `"gate"`), `LifecycleStartAcceptanceHarness` | matching the above |
 
-## Draft acceptance criteria (all `planned`, none authorized)
+Total vocabulary inventory measured before this slice: 41 occurrences across nine Java files, of which
+15 are production, 6 acceptance, and 20 javaspec.
 
-* `VOCAB2-AC-01` — one `.feature` scenario publishes a `…/v3` document using `preconditions` and
-  compiles it to the same semantic effect as the `v2` `gates` document.
-* `VOCAB2-AC-02` — a `v2` document with `gates` still validates byte-identically after the change,
-  proving no published-version breakage.
-* `VOCAB2-AC-03` — a single document carrying both keys is rejected with the chosen typed reason.
-* `VOCAB2-AC-04` — the compatibility upgrade declaration `v2 → v3` is accepted through the existing
-  `GOV-UPGRADE` path with acknowledgement and conformance evidence.
-* `VOCAB2-AC-05` — semantic hashes for `v3` are documented as intentionally different from `v2`
-  where the key name appears in the normalized form, and `REQ-GOV-026` equality is preserved for
-  same-version comparisons only.
-* `VOCAB2-AC-06` — the glossary, glossary boundary note, and the `appendix-requirements.adoc`
-  catalogue reconcile after the last GREEN run, never before.
+## Deferred, with a real reason
 
-## Documentation vocabulary classification (not part of the schema decision)
+The explanation fact keys `gate`, `gates.minimumApprovals`, and `gates.requiredChecks` — produced by
+`LifecycleAbandonPolicy` line 130, `LifecycleCompletionPolicy` lines 214 and 215, and
+`CompiledPolicySemanticFields` — stay unchanged in this slice. They are inputs to the canonical
+`audit-v1` explanation payload, whose contract is asserted by the `REQ-GOV-039` scenario in
+`src/test/resources/features/full-git-flow-and-bounded-workflow-variants.feature` starting at line
+360. That scenario is `@not-implemented` and it pins canonical payload bytes (1,336) and an external
+`viewHash` (`sha256:6a25030ced10e138339b834da5c26a2ceabaf7dbe51daeb005bed19f979a9b8e`). Renaming fact
+keys now would silently invalidate pinned numbers for a contract that does not exist yet. The
+vocabulary of those keys is therefore established **inside the `REQ-GOV-039` implementation**, where
+the canonical bytes and the `viewHash` are produced together for the first time.
 
-A scan of 91 living documents found 67 occurrences of the term. They fall into three classes and only
-the first is a candidate for change:
+## Acceptance criteria
 
-* **Cited published or derived names** (22 sites, for example `gates.minimumApprovals`,
-  `lifecycles.feature.finish.gates`, `approvals/gates` fact lists in `docs/arc42/08-crosscutting-concepts.adoc`):
-  accurate citations of names that still exist. Do not touch.
-* **External-system vocabulary** (`docs/research/branching-workflow-governance-profiles.md`,
-  `security/`): GitHub and GitLab check gates, MR gates, trusted external gates. Accurate descriptions
-  of third parties. Do not touch.
-* **Historical process narrative** (`README.md`, `src/test/resources/features/README.md`, sealed
-  bundles): `pre-promotion gate`, `closed gate`, `Transition gate`, `Second-gate recovery promotion`.
-  These name specific commits and already-sealed receipt keys, so rewriting them would corrupt
-  history. Do not touch; the glossary now records the term as legacy process vocabulary.
-
-## Pipeline order for this slice
-
-Gherkin first: the `.feature` file and its glue carry the meaningful RED, then the smallest GREEN,
-and only then the appendix, glossary, and README reconciliation, which are derived. A `decision-pending`
-receipt authorizes no source edit, including no `.feature` edit.
+* `VOCAB2-AC-01` — the strict parser accepts `preconditions` and rejects `gates` as an unknown field;
+  proven by `NextSchemaCompletenessAcceptanceHarness` and `StrictNextSchemaYamlParser`.
+* `VOCAB2-AC-02` — canonical presence paths read `…finish.preconditions` in
+  `NextSchemaCapabilityCompleteness`, in its javaspec, and in the acceptance harness that asserts the
+  same strings.
+* `VOCAB2-AC-03` — semantic snapshot fields are `lifecycle.start.<i>.reviewPrecondition` and
+  `lifecycle.abandon.<i>.precondition`; `CompiledPolicySpec` asserts the new names, and the
+  semantic-hash equality behavior of `REQ-GOV-026` remains verified because both sides of every
+  comparison come from the same revision.
+* `VOCAB2-AC-04` — the explanation fact keys stay untouched and the `REQ-GOV-039` scenario keeps its
+  pinned canonical numbers unchanged in this slice.
+* `VOCAB2-AC-05` — full-reactor totals are unchanged in scenario and step counts (Cucumber `179`
+  scenarios, `2,620` executions, acceptance Surefire `17,022` tests) so the alignment stays
+  behavior-preserving.
+* `VOCAB2-AC-06` — glossary, `appendix-requirements.adoc`, and the implementation-status appendix
+  reconcile after the last GREEN run, never before.
 
 ## Approved change history
 
-- None yet. This receipt is `decision-pending` and blocks the schema-vocabulary slice until the
-  decisions above are recorded.
+- 2026-09-22 — the versioning premise was withdrawn after the user rejected it as a detail that
+  should never have been escalated: the product is pre-production, so there is nothing to version
+  against. The slice is now an in-place alignment inside the existing `…/v2` schema with no dual-key
+  and no deprecation path. Explanation fact keys are deferred to the `REQ-GOV-039` implementation for
+  the reason recorded above.
