@@ -168,7 +168,7 @@ Status: *implementation-informed / partial at one production in-process receive-
 
 ADR-0015 adds no C1 actor, C2 bounded context, independent store authority, or deployment node. It refines the existing Repository Governance, SQLite Metadata Store, Private Governance Git Store, SSH Transport, and Hosted Bare-Repository Storage boundaries with three implementation-informed C3 responsibilities:
 
-* `Receive-Pack Governance Authority Gate` pins one existing Governance Git commit and verifies canonical binding history, exact profile identity and compatibility, strict source recompilation, complete normalized semantics, and semantic hash before policy or Git effects.
+* Receive-pack governance authority verification (modeled as `receivePackGovernanceAuthorityVerification` in the C4 view; implemented by `VerifiedGovernanceAuthority` and `LocalBareGovernanceGitStore`) pins one existing Governance Git commit and verifies canonical binding history, exact profile identity and compatibility, strict source recompilation, complete normalized semantics, and semantic hash before policy or Git effects.
 * `Governance Integrity Quarantine Port` defines repository-scoped fence lookup and atomic activation with bounded typed operator evidence.
 * `SQLite Governance Integrity Quarantine Store` persists the overlay and evidence together, independently of Namespace Catalog bootstrap/writability state and ordinary receive-pack policy/accepted journals.
 

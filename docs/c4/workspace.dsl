@@ -149,7 +149,7 @@ workspace "Magrathea Git" "Designed self-hosted Git collaboration across identit
         sqliteHotfixFinishStore = component "SQLite Hotfix Finish Store" "Stores hotfix lifecycle, selector, gates, permission, intent, completion, and evidence." "Xerial SQLite JDBC; bounded Reactor scheduler"
         executeRawReceivePackCommandSetUseCase = component "Execute Raw Receive-Pack Command Set Use Case" "Owns raw command-set policy evaluation and transactional command-level denial evidence." "Java 21; Reactor Mono"
         executeGovernedReceivePackUseCase = component "Execute Governed Receive-Pack Use Case" "Checks quarantine and fresh stable-ID push authority, gates on pinned verified policy authority, and journals applicable receive-pack outcomes." "Java 21; Reactor Mono"
-        receivePackGovernanceAuthorityGate = component "Receive-Pack Governance Authority Gate" "Pins one existing authority commit and verifies canonical binding history, exact profile identity, compatibility, normalized semantics, and semantic hash." "Java 21; Reactor Mono" "Component,Planned"
+        receivePackGovernanceAuthorityVerification = component "Receive-Pack Governance Authority Verification" "Pins one existing authority commit and verifies canonical binding history, exact profile identity, compatibility, normalized semantics, and semantic hash." "Java 21; Reactor Mono" "Component,Planned"
         governanceIntegrityQuarantinePort = component "Governance Integrity Quarantine Port" "Defines repository-scoped receive-pack fence lookup and atomic quarantine activation with bounded operator evidence." "Java interface; Reactor Mono" "Component,Planned"
         sqliteGovernanceIntegrityQuarantineStore = component "SQLite Governance Integrity Quarantine Store" "Persists a repository-scoped receive-pack overlay and bounded operator evidence atomically, independently of catalog write state." "Xerial SQLite JDBC; bounded Reactor scheduler" "Component,Planned"
         currentPushRepositoryAuthorityPort = component "Current Push Repository Authority Port" "Defines execution-time direct repository push permission and writable-state resolution by stable UUID." "Java interface; Reactor Mono"
@@ -756,13 +756,13 @@ workspace "Magrathea Git" "Designed self-hosted Git collaboration across identit
     magrathea.repositoryGovernance.executeGovernedReceivePackUseCase -> magrathea.repositoryGovernance.sqliteGovernanceIntegrityQuarantineStore "Checks or atomically activates quarantine before generic denial" "Reactive port; JDBC on bounded scheduler" {
       tags "Planned"
     }
-    magrathea.repositoryGovernance.executeGovernedReceivePackUseCase -> magrathea.repositoryGovernance.receivePackGovernanceAuthorityGate "Requires pinned verified authority before audit, evaluation, or Git effects" "Reactor Mono" {
+    magrathea.repositoryGovernance.executeGovernedReceivePackUseCase -> magrathea.repositoryGovernance.receivePackGovernanceAuthorityVerification "Requires pinned verified authority before audit, evaluation, or Git effects" "Reactor Mono" {
       tags "Planned"
     }
-    magrathea.repositoryGovernance.receivePackGovernanceAuthorityGate -> magrathea.repositoryGovernance.localGitGovernanceStoreAdapter "Reads one pinned existing commit without creation or projection fallback" "Reactive port; JGit on bounded scheduler" {
+    magrathea.repositoryGovernance.receivePackGovernanceAuthorityVerification -> magrathea.repositoryGovernance.localGitGovernanceStoreAdapter "Reads one pinned existing commit without creation or projection fallback" "Reactive port; JGit on bounded scheduler" {
       tags "Planned"
     }
-    magrathea.repositoryGovernance.receivePackGovernanceAuthorityGate -> magrathea.repositoryGovernance.strictPolicyYamlValidator "Strictly recompiles source and verifies normalized semantics" "Reactor Mono" {
+    magrathea.repositoryGovernance.receivePackGovernanceAuthorityVerification -> magrathea.repositoryGovernance.strictPolicyYamlValidator "Strictly recompiles source and verifies normalized semantics" "Reactor Mono" {
       tags "Planned"
     }
     magrathea.repositoryGovernance.executeGovernedReceivePackUseCase -> magrathea.repositoryGovernance.policyCompilerEvaluator "Evaluates the complete command set against verified policy" "In-process Java call"
@@ -1387,7 +1387,7 @@ workspace "Magrathea Git" "Designed self-hosted Git collaboration across identit
       include magrathea.namespaceCatalog.sqliteNamespaceCatalogAdapter
       include magrathea.repositoryGovernance.executeRawReceivePackCommandSetUseCase
       include magrathea.repositoryGovernance.executeGovernedReceivePackUseCase
-      include magrathea.repositoryGovernance.receivePackGovernanceAuthorityGate
+      include magrathea.repositoryGovernance.receivePackGovernanceAuthorityVerification
       include magrathea.repositoryGovernance.governanceIntegrityQuarantinePort
       include magrathea.repositoryGovernance.sqliteGovernanceIntegrityQuarantineStore
       include magrathea.repositoryGovernance.currentPushRepositoryAuthorityPort
@@ -2258,10 +2258,10 @@ workspace "Magrathea Git" "Designed self-hosted Git collaboration across identit
       magrathea.sshTransport.localBareSshGitProtocolAdapter -> magrathea.repositoryGovernance.executeGovernedReceivePackUseCase "2. Submit stable UUID and exact commands while objects remain quarantined"
       magrathea.repositoryGovernance.executeGovernedReceivePackUseCase -> magrathea.namespaceCatalog.sqliteNamespaceCatalogAdapter "3. Check fresh direct push permission and repository writability"
       magrathea.repositoryGovernance.executeGovernedReceivePackUseCase -> magrathea.repositoryGovernance.sqliteGovernanceIntegrityQuarantineStore "4. Deny when the repository-scoped integrity fence is active"
-      magrathea.repositoryGovernance.executeGovernedReceivePackUseCase -> magrathea.repositoryGovernance.receivePackGovernanceAuthorityGate "5. Require verified authority before intent, policy audit, or Git effects"
-      magrathea.repositoryGovernance.receivePackGovernanceAuthorityGate -> magrathea.repositoryGovernance.localGitGovernanceStoreAdapter "6. Pin one existing commit and read exact binding, source, and manifest"
+      magrathea.repositoryGovernance.executeGovernedReceivePackUseCase -> magrathea.repositoryGovernance.receivePackGovernanceAuthorityVerification "5. Require verified authority before intent, policy audit, or Git effects"
+      magrathea.repositoryGovernance.receivePackGovernanceAuthorityVerification -> magrathea.repositoryGovernance.localGitGovernanceStoreAdapter "6. Pin one existing commit and read exact binding, source, and manifest"
       magrathea.repositoryGovernance.localGitGovernanceStoreAdapter -> magrathea.governanceGitStore "7. Read private authority without creation or moving-head rereads"
-      magrathea.repositoryGovernance.receivePackGovernanceAuthorityGate -> magrathea.repositoryGovernance.strictPolicyYamlValidator "8. Verify compatibility, identity, normalized semantics, and hash"
+      magrathea.repositoryGovernance.receivePackGovernanceAuthorityVerification -> magrathea.repositoryGovernance.strictPolicyYamlValidator "8. Verify compatibility, identity, normalized semantics, and hash"
       magrathea.repositoryGovernance.executeGovernedReceivePackUseCase -> magrathea.repositoryGovernance.sqliteGovernanceIntegrityQuarantineStore "9. Atomically activate quarantine and request bounded operator evidence"
       magrathea.repositoryGovernance.sqliteGovernanceIntegrityQuarantineStore -> magrathea.metadataStore "10. Commit the fence and evidence before generic denial"
       magrathea.sshTransport.localBareSshGitProtocolAdapter -> magrathea.repositoryGovernance.executeGovernedReceivePackUseCase "11. Receive only the tenant-neutral ref update rejection"
