@@ -16,9 +16,14 @@ matrix, and a deprecation horizon. That premise was invented, not derived, and i
 * the frontend consumes **none** of the affected names: `graphical-web-frontend/src` has zero
   occurrences of `gates.`, `"gate"`, `minimumApprovals`, `requiredChecks`, `changedGates`, or
   `changedPreconditions`;
-* no semantic hash or canonical payload is persisted outside test fixtures: the only `semanticHash`
-  comparisons are computed within one acceptance run (`CompatibleProfileUpgradeSteps` lines 124-132),
-  so a consistent rename keeps its own equality assertions true;
+* nothing is persisted outside test fixtures: no production database, ref, or document stores a semantic
+  hash, and the runtime equality checks of `REQ-GOV-026` compare hashes computed inside one
+  acceptance run (`CompatibleProfileUpgradeSteps` lines 124-132).
+  Test-side pins do exist and must move with the vocabulary: `CompiledPolicySpec` pins semantic-hash
+  literals at lines 348, 476, 548, 669, 863, and 955, and exactly two of them (548 and 669) change
+  because the snapshot field names are hash inputs. The other four, plus `SemanticPolicyHashSpec`,
+  `CanonicalExplanationHashSpec`, and `GovernanceLimitSetSpec`, keep their values, which is the
+  evidence that nothing else in the canonical form moved.
 * the four bundled legacy profiles (`classic-1.0.0`, `protected-main-via-pr-1.0.0`,
   `protected-main-via-pr-1.1.0`, `git-flow-1.0.0`) all declare `apiVersion` `…policy/v1` and contain
   **zero** occurrences of the authoring key, so the byte-exact legacy artifact of `REQ-GOV-041` is
@@ -71,14 +76,24 @@ the canonical bytes and the `viewHash` are produced together for the first time.
   comparison come from the same revision.
 * `VOCAB2-AC-04` — the explanation fact keys stay untouched and the `REQ-GOV-039` scenario keeps its
   pinned canonical numbers unchanged in this slice.
-* `VOCAB2-AC-05` — full-reactor totals are unchanged in scenario and step counts (Cucumber `179`
-  scenarios, `2,620` executions, acceptance Surefire `17,022` tests) so the alignment stays
-  behavior-preserving.
+* `VOCAB2-AC-05` — the full-reactor totals are unchanged in the comparable metrics: 26 reactor
+  projects SUCCESS, 119 Cucumber runner summaries, `179` scenarios, `2,620` step executions, and
+  `179` executed acceptance tests with zero failures and zero errors. The executed scenario and step
+  totals are the comparable figure; Surefire total counts differ between a whole-reactor sweep and a
+  single-module sweep, so they are not asserted as a constant.
 * `VOCAB2-AC-06` — glossary, `appendix-requirements.adoc`, and the implementation-status appendix
   reconcile after the last GREEN run, never before.
 
 ## Approved change history
 
+- 2026-09-22 — the slice was executed as an in-place alignment. RED first: `NextSchemaCapabilityCompletenessSpec`
+  expectations edited before any production change, `mvn -q test -pl repository-governance-domain` exit 1 with
+  `Tests run 113, Failures 1`. GREEN: `mvn -q test-compile` exit 0, then the domain at `Tests run 113, Failures 0,
+  Errors 0` (`NextSchemaCapabilityCompletenessSpec` 1 passed, `CompiledPolicySpec` 46 passed), then `mvn test` with
+  26 reactor projects SUCCESS, 119 Cucumber runner summaries, `179` scenarios and `2,620` steps with zero scenario
+  or step failures. Two pinned semantic hashes moved with the renamed snapshot fields:
+  `sha256:ac0bb62f…` to `sha256:b04e6988…` for lifecycle start and `sha256:4884210d…` to `sha256:e269ff76…` for
+  lifecycle abandonment. Code commit `cbf30c11`.
 - 2026-09-22 — the versioning premise was withdrawn after the user rejected it as a detail that
   should never have been escalated: the product is pre-production, so there is nothing to version
   against. The slice is now an in-place alignment inside the existing `…/v2` schema with no dual-key
