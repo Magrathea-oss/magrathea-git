@@ -12,6 +12,12 @@ import reactor.core.publisher.Mono;
  * <p>Adapters follow {@code extract -> delegate -> response}: this port extracts
  * the principal identity and repository path, delegates to the authorization
  * authority, and returns the admission decision.</p>
+ *
+ * <p><b>Status: no production implementation.</b> No {@code src/main} class implements this port, and
+ * {@code PolicyPanelHandler} is not composed in the v0.1 runtime (ADR-0017 keeps governance out of the
+ * first release). Acceptance glue supplies a permissive lambda, so the panel authorization behavior below
+ * is validated only in-process. R-104 tracks the real authorization ACL that composition requires, and
+ * the fail-closed 401 or 403 that must replace the current absent-principal fallthrough.</p>
  */
 @FunctionalInterface
 public interface PolicyPanelAuthorizationPort {

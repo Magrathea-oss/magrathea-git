@@ -32,6 +32,25 @@ import works.magrathea.git.governance.repository.application.SemanticDiffPort.Up
  *
  * <p>The preview endpoint does NOT create, bind, or make the repository writable. It is a
  * read-only query of the governance profile definition.</p>
+ *
+ * <p><b>Status: {@code implemented-not-e2e-validated}, and not composed in the v0.1 runtime.</b>
+ * ADR-0017 keeps every governance surface out of the first {@code VANILLA} release and requires the v0.1
+ * SPA and API to emit no Governance or Policy link, so no {@code @Bean}, {@code @Configuration}, or
+ * {@code src/main} constructor registers this handler; {@code PolicyPanelSteps.createHandler()} in
+ * acceptance glue is the only caller, which is why its evidence is in-process. Four boundaries are
+ * tracked under R-104 in {@code docs/arc42/11-risks-and-technical-debt.adoc} and belong to the governed
+ * release, not to early composition:</p>
+ * <ul>
+ *   <li><b>Authorization fail-open.</b> Each endpoint ends in {@code switchIfEmpty(<success response>)} after
+ *   the principal and authorization chain, so a request that yields no principal reaches the panel data with
+ *   no authorization decision at all. Composition must answer 401 or 403 instead.</li>
+ *   <li><b>Provisional repository identity.</b> {@link #provisionalRepositoryId(String)} stands in for the
+ *   stable repository identity that the repository boundaries require resolving before authorization.</li>
+ *   <li><b>Placeholder upgrade-preview route body.</b> {@code buildUpgradePreviewResponse} returns a static
+ *   document; {@code upgradePreview(...)} is the real semantic-diff path and acceptance calls it in-process.</li>
+ *   <li><b>No production authorization implementation.</b> {@link PolicyPanelAuthorizationPort} has no
+ *   {@code src/main} implementation; acceptance supplies a permissive lambda.</li>
+ * </ul>
  */
 public final class PolicyPanelHandler {
 
@@ -112,7 +131,7 @@ public final class PolicyPanelHandler {
                             }
                             return buildPreviewResponse(canonicalPath, family, version);
                         }))
-                .switchIfEmpty(buildPreviewResponse(canonicalPath, family, version));
+                .switchIfEmpty(buildPreviewResponse(canonicalPath, family, version)); // R-104 fail-open when no principal
     }
 
     private Mono<ServerResponse> handleUpgradePreview(ServerRequest request) {
@@ -152,17 +171,31 @@ public final class PolicyPanelHandler {
                             }
                             return buildUpgradePreviewResponse(canonicalPath, family, version);
                         }))
-                .switchIfEmpty(buildUpgradePreviewResponse(canonicalPath, family, version));
+                .switchIfEmpty(buildUpgradePreviewResponse(canonicalPath, family, version)); // R-104 fail-open when no principal
     }
 
+    /**
+     * Provisional stand-in for the stable repository identity, used while this handler is not composed in
+     * the runtime. The repository boundaries require resolving the stable repository identity before
+     * authorization; R-104 tracks replacing this derivation with that resolution when the governed release
+     * is planned.
+     *
+     * @param canonicalPath namespace and repository name as {@code namespace/name}
+     * @return a path-derived identifier that is not the stable repository identity
+     */
+    private static String provisionalRepositoryId(String canonicalPath) {
+        return canonicalPath.replace('/', '-');
+    }
     private Mono<ServerResponse> buildUpgradePreviewResponse(
             String canonicalPath, String family, String version) {
         URI previewUri = publicOrigin.resolve(
                 "/api/repositories/" + canonicalPath + "/policy-panel/upgrade-preview"
                         + "?family=" + family + "&version=" + version);
-        // For the acceptance test, we return a simple diff representation
-        // showing the upgrade preview would require a real binding lookup.
-        // The step implementation calls upgradePreview() directly with full parameters.
+        // PLACEHOLDER route body (R-104). This returns a static document because the route performs
+        // no binding lookup; upgradePreview(...) is the real semantic-diff path and acceptance glue
+        // calls it in-process with full parameters. Composition must delegate to the ports instead of
+        // returning this document, and status activation stays unavailable until the candidate hash and
+        // semantic diff are acknowledged.
         return ServerResponse.ok()
                 .contentType(MediaType.parseMediaType("application/hal+json"))
                 .bodyValue(Map.of(
@@ -209,7 +242,7 @@ public final class PolicyPanelHandler {
         String namespace = request.pathVariable("namespace");
         String name = request.pathVariable("name");
         String canonicalPath = namespace + "/" + name;
-        String repositoryId = canonicalPath.replace('/', '-');
+        String repositoryId = provisionalRepositoryId(canonicalPath);
         String candidateHash = request.queryParam("candidateHash").orElse("");
         if (candidateHash.isBlank()) {
             return ServerResponse.badRequest().bodyValue(Map.of(
@@ -232,14 +265,14 @@ public final class PolicyPanelHandler {
                             }
                             return buildConformanceResponse(repositoryId, candidateHash);
                         }))
-                .switchIfEmpty(buildConformanceResponse(repositoryId, candidateHash));
+                .switchIfEmpty(buildConformanceResponse(repositoryId, candidateHash)); // R-104 fail-open when no principal
     }
 
     private Mono<ServerResponse> handleHistory(ServerRequest request) {
         String namespace = request.pathVariable("namespace");
         String name = request.pathVariable("name");
         String canonicalPath = namespace + "/" + name;
-        String repositoryId = canonicalPath.replace('/', '-');
+        String repositoryId = provisionalRepositoryId(canonicalPath);
         return request.principal()
                 .flatMap(principal -> authorizationPort.mayPreviewPolicy(
                         principal.getName(), canonicalPath)
@@ -254,7 +287,7 @@ public final class PolicyPanelHandler {
                             }
                             return buildHistoryResponse(repositoryId);
                         }))
-                .switchIfEmpty(buildHistoryResponse(repositoryId));
+                .switchIfEmpty(buildHistoryResponse(repositoryId)); // R-104 fail-open when no principal
     }
 
     private Mono<ServerResponse> buildPreviewResponse(
@@ -356,7 +389,7 @@ public final class PolicyPanelHandler {
         URI previewUri = publicOrigin.resolve(
                 "/api/repositories/" + canonicalPath + "/policy-panel/upgrade-preview"
                         + "?family=" + candidateFamily + "&version=" + candidateVersion);
-        String repositoryId = canonicalPath.replace('/', '-');
+        String repositoryId = provisionalRepositoryId(canonicalPath);
         return semanticDiffPort.diff(
                 repositoryId,
                 currentFamily, currentVersion, currentHash,
@@ -371,7 +404,7 @@ public final class PolicyPanelHandler {
             String canonicalPath, String candidateHash) {
         Objects.requireNonNull(canonicalPath, "canonicalPath");
         Objects.requireNonNull(candidateHash, "candidateHash");
-        String repositoryId = canonicalPath.replace('/', '-');
+        String repositoryId = provisionalRepositoryId(canonicalPath);
         URI conformanceUri = publicOrigin.resolve(
                 "/api/repositories/" + canonicalPath + "/policy-panel/conformance"
                         + "?candidateHash=" + candidateHash);
@@ -384,7 +417,7 @@ public final class PolicyPanelHandler {
      */
     public Mono<Map<String, Object>> viewHistory(String canonicalPath) {
         Objects.requireNonNull(canonicalPath, "canonicalPath");
-        String repositoryId = canonicalPath.replace('/', '-');
+        String repositoryId = provisionalRepositoryId(canonicalPath);
         URI historyUri = publicOrigin.resolve(
                 "/api/repositories/" + canonicalPath + "/policy-panel/history");
         return policyHistoryPort.history(repositoryId)
