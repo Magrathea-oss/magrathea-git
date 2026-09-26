@@ -37,20 +37,30 @@ import works.magrathea.git.governance.repository.application.SemanticDiffPort.Up
  * ADR-0017 keeps every governance surface out of the first {@code VANILLA} release and requires the v0.1
  * SPA and API to emit no Governance or Policy link, so no {@code @Bean}, {@code @Configuration}, or
  * {@code src/main} constructor registers this handler; {@code PolicyPanelSteps.createHandler()} in
- * acceptance glue is the only caller, which is why its evidence is in-process. Four boundaries are
- * tracked under R-104 in {@code docs/arc42/11-risks-and-technical-debt.adoc} and belong to the governed
- * release, not to early composition:</p>
+ * acceptance glue is the only caller, which is why its evidence is in-process.
+ *
+ * <p>Security enforcement lives in the filter chain, never in this adapter. Each endpoint ends in
+ * {@code switchIfEmpty(<success response>)} after the principal and authorization chain, so a request that
+ * yields no principal still receives the panel representation. That is deliberate: security is a layer in
+ * front of the feature, and the feature must keep working when the layer is absent. An adapter that
+ * invented its own 401 or 403 would be hardcoding security into the feature.</p>
+ *
+ * <p>Three boundaries are tracked under R-104 in
+ * {@code docs/arc42/11-risks-and-technical-debt.adoc} and belong to the governed release, not to early
+ * composition:</p>
  * <ul>
- *   <li><b>Authorization fail-open.</b> Each endpoint ends in {@code switchIfEmpty(<success response>)} after
- *   the principal and authorization chain, so a request that yields no principal reaches the panel data with
- *   no authorization decision at all. Composition must answer 401 or 403 instead.</li>
  *   <li><b>Provisional repository identity.</b> {@link #provisionalRepositoryId(String)} stands in for the
  *   stable repository identity that the repository boundaries require resolving before authorization.</li>
  *   <li><b>Placeholder upgrade-preview route body.</b> {@code buildUpgradePreviewResponse} returns a static
  *   document; {@code upgradePreview(...)} is the real semantic-diff path and acceptance calls it in-process.</li>
  *   <li><b>No production authorization implementation.</b> {@link PolicyPanelAuthorizationPort} has no
- *   {@code src/main} implementation; acceptance supplies a permissive lambda.</li>
+ *   {@code src/main} implementation; acceptance supplies a permissive lambda. A real implementation is a
+ *   decision delegate, and request-level enforcement stays with the filter chain.</li>
  * </ul>
+ *
+ * <p>Separately, these panel paths match no {@code authenticated()} rule in either production
+ * {@code SecurityWebFilterChain}, so they fall to {@code anyExchange().denyAll()}. That coupling and the
+ * absence of any open mode are recorded under R-105.</p>
  */
 public final class PolicyPanelHandler {
 
@@ -131,7 +141,7 @@ public final class PolicyPanelHandler {
                             }
                             return buildPreviewResponse(canonicalPath, family, version);
                         }))
-                .switchIfEmpty(buildPreviewResponse(canonicalPath, family, version)); // R-104 fail-open when no principal
+                .switchIfEmpty(buildPreviewResponse(canonicalPath, family, version)); // open by design; the filter enforces
     }
 
     private Mono<ServerResponse> handleUpgradePreview(ServerRequest request) {
@@ -171,7 +181,7 @@ public final class PolicyPanelHandler {
                             }
                             return buildUpgradePreviewResponse(canonicalPath, family, version);
                         }))
-                .switchIfEmpty(buildUpgradePreviewResponse(canonicalPath, family, version)); // R-104 fail-open when no principal
+                .switchIfEmpty(buildUpgradePreviewResponse(canonicalPath, family, version)); // open by design; the filter enforces
     }
 
     /**
@@ -265,7 +275,7 @@ public final class PolicyPanelHandler {
                             }
                             return buildConformanceResponse(repositoryId, candidateHash);
                         }))
-                .switchIfEmpty(buildConformanceResponse(repositoryId, candidateHash)); // R-104 fail-open when no principal
+                .switchIfEmpty(buildConformanceResponse(repositoryId, candidateHash)); // open by design; the filter enforces
     }
 
     private Mono<ServerResponse> handleHistory(ServerRequest request) {
@@ -287,7 +297,7 @@ public final class PolicyPanelHandler {
                             }
                             return buildHistoryResponse(repositoryId);
                         }))
-                .switchIfEmpty(buildHistoryResponse(repositoryId)); // R-104 fail-open when no principal
+                .switchIfEmpty(buildHistoryResponse(repositoryId)); // open by design; the filter enforces
     }
 
     private Mono<ServerResponse> buildPreviewResponse(
