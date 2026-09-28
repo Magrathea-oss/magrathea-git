@@ -23,8 +23,6 @@ import java.nio.file.attribute.UserPrincipal;
 import java.nio.charset.StandardCharsets;
 import java.time.Instant;
 import java.util.HashSet;
-import java.util.LinkedHashMap;
-import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 
@@ -47,23 +45,6 @@ public final class OwnerOnlyInstallationLock implements AutoCloseable {
     private final String ownerToken;
     private final FileChannel channel;
     private final FileLock lock;
-    private SharedAcquisition shared;
-    private boolean released;
-
-    /** One held lock per data directory, with the subsystems relying on it. */
-    private static final Map<Path, SharedAcquisition> SHARED_ACQUISITIONS =
-            new LinkedHashMap<>();
-
-    /** A held installation lock and the number of runtime subsystems relying on it. */
-    private static final class SharedAcquisition {
-        private final OwnerOnlyInstallationLock lock;
-        private int references;
-
-        private SharedAcquisition(OwnerOnlyInstallationLock lock) {
-            this.lock = lock;
-            this.references = 1;
-        }
-    }
 
     private OwnerOnlyInstallationLock(
             Path lockPath,
@@ -78,15 +59,6 @@ public final class OwnerOnlyInstallationLock implements AutoCloseable {
         this.lock = lock;
     }
 
-    /**
-     * Acquires the installation lock for a data directory. One operating-system
-     * process holds one lock per data directory, and a second acquisition inside
-     * that same process returns the lock already held while recording an extra
-     * reference. Runtime subsystems that legitimately share one installation -
-     * the local authentication runtime and the SSH Git runtime, for example -
-     * therefore coexist instead of colliding. The lock is released when the last
-     * reference is closed.
-     */
     public static OwnerOnlyInstallationLock acquire(Path dataDirectory) {
         Path directory = validateDirectory(dataDirectory);
         Path lockPath = directory.resolve(".installation.lock");
@@ -94,22 +66,6 @@ public final class OwnerOnlyInstallationLock implements AutoCloseable {
             throw new LocalAdministratorInfrastructureException();
         }
 
-        synchronized (SHARED_ACQUISITIONS) {
-            SharedAcquisition existing = SHARED_ACQUISITIONS.get(lockPath);
-            if (existing != null) {
-                existing.references++;
-                return existing.lock;
-            }
-            OwnerOnlyInstallationLock acquired = acquireExclusive(directory, lockPath);
-            SharedAcquisition registration = new SharedAcquisition(acquired);
-            acquired.shared = registration;
-            SHARED_ACQUISITIONS.put(lockPath, registration);
-            return acquired;
-        }
-    }
-
-    private static OwnerOnlyInstallationLock acquireExclusive(
-            Path directory, Path lockPath) {
         reserveProcessLock(lockPath);
         Path ownerMarkerPath = directory.resolve(OWNER_MARKER_FILENAME);
         String ownerToken = null;
@@ -190,19 +146,6 @@ public final class OwnerOnlyInstallationLock implements AutoCloseable {
 
     @Override
     public void close() {
-        if (shared != null) {
-            synchronized (SHARED_ACQUISITIONS) {
-                if (shared.references > 1) {
-                    shared.references--;
-                    return;
-                }
-                SHARED_ACQUISITIONS.remove(lockPath, shared);
-            }
-        }
-        if (released) {
-            return;
-        }
-        released = true;
         IOException failure = null;
         try {
             lock.release();

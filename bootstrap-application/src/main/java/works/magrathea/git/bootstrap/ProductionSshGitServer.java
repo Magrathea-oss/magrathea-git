@@ -21,12 +21,14 @@ import org.apache.sshd.server.auth.password.PasswordAuthenticator;
 import org.apache.sshd.server.channel.ChannelSession;
 import org.apache.sshd.server.channel.ChannelSessionFactory;
 import org.apache.sshd.server.forward.RejectAllForwardingFilter;
+import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.context.SmartLifecycle;
 import org.springframework.stereotype.Component;
 import reactor.core.publisher.Mono;
 import reactor.core.scheduler.Scheduler;
 import reactor.core.scheduler.Schedulers;
+import works.magrathea.git.identity.access.infrastructure.OwnerOnlyInstallationLock;
 import works.magrathea.git.ssh.transport.application.AuthorizeSshGitServiceUseCase;
 import works.magrathea.git.ssh.transport.application.SshGitProtocolPort;
 import works.magrathea.git.ssh.transport.application.SshPublicKeyAuthenticationService;
@@ -63,8 +65,14 @@ public final class ProductionSshGitServer implements SmartLifecycle {
     private SqliteUngovernedSshGitCatalogAdapter catalogAdapter;
     private SshServer server;
 
-    public ProductionSshGitServer(SshGitServerProperties properties) {
+    private final ObjectProvider<OwnerOnlyInstallationLock> sharedInstallationLock;
+
+    public ProductionSshGitServer(
+            SshGitServerProperties properties,
+            ObjectProvider<OwnerOnlyInstallationLock> sharedInstallationLock) {
         this.properties = Objects.requireNonNull(properties, "properties");
+        this.sharedInstallationLock = Objects.requireNonNull(
+                sharedInstallationLock, "sharedInstallationLock");
     }
 
     @Override
@@ -80,8 +88,7 @@ public final class ProductionSshGitServer implements SmartLifecycle {
         validateConfiguration(properties);
 
         try {
-            layout = OwnerOnlySshGitRuntimeLayout.open(
-                    properties.dataDirectory(), properties.hostKeyPath());
+            layout = openLayout();
             requestScheduler = boundedScheduler("ssh-git-request", properties.request());
             uploadPackScheduler = boundedScheduler(
                     "ssh-git-upload-pack", properties.uploadPack());
@@ -279,6 +286,24 @@ public final class ProductionSshGitServer implements SmartLifecycle {
             }
         }
         return failure;
+    }
+
+    /**
+     * Opens the runtime layout, sharing the installation lock the local
+     * authentication runtime already holds when both subsystems point at the same
+     * data directory. The lock stays exclusive and fails closed on a nested
+     * acquisition, so the SSH runtime must reuse the held lock rather than acquire
+     * a second one. When no lock is held, or the SSH data directory differs, the
+     * runtime acquires its own and owns that release.
+     */
+    private OwnerOnlySshGitRuntimeLayout openLayout() {
+        OwnerOnlyInstallationLock held = sharedInstallationLock.getIfAvailable();
+        if (held != null && held.dataDirectory().equals(properties.dataDirectory())) {
+            return OwnerOnlySshGitRuntimeLayout.open(
+                    properties.dataDirectory(), properties.hostKeyPath(), held);
+        }
+        return OwnerOnlySshGitRuntimeLayout.open(
+                properties.dataDirectory(), properties.hostKeyPath());
     }
 
     private static Scheduler boundedScheduler(

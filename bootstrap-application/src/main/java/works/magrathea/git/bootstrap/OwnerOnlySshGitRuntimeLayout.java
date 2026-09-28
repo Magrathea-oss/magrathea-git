@@ -23,6 +23,7 @@ final class OwnerOnlySshGitRuntimeLayout implements AutoCloseable {
             PosixFilePermission.OWNER_WRITE);
 
     private final OwnerOnlyInstallationLock installationLock;
+    private final boolean ownsInstallationLock;
     private final Path root;
     private final Path catalogDatabase;
     private final Path keyDatabase;
@@ -31,12 +32,14 @@ final class OwnerOnlySshGitRuntimeLayout implements AutoCloseable {
 
     private OwnerOnlySshGitRuntimeLayout(
             OwnerOnlyInstallationLock installationLock,
+            boolean ownsInstallationLock,
             Path root,
             Path catalogDatabase,
             Path keyDatabase,
             Path hostedRepositories,
             Path hostKey) {
         this.installationLock = installationLock;
+        this.ownsInstallationLock = ownsInstallationLock;
         this.root = root;
         this.catalogDatabase = catalogDatabase;
         this.keyDatabase = keyDatabase;
@@ -47,11 +50,40 @@ final class OwnerOnlySshGitRuntimeLayout implements AutoCloseable {
     static OwnerOnlySshGitRuntimeLayout open(Path configuredRoot, Path configuredHostKey) {
         Path root = requireAbsoluteNormalized(configuredRoot, "data directory");
         Path hostKey = requireAbsoluteNormalized(configuredHostKey, "host-key path");
-        if (!hostKey.startsWith(root)) {
-            throw new IllegalStateException("SSH host key must remain inside installation data");
-        }
-
+        requireHostKeyInside(root, hostKey);
         OwnerOnlyInstallationLock lock = OwnerOnlyInstallationLock.acquire(root);
+        return openWithLock(lock, root, hostKey, true);
+    }
+
+    /**
+     * Opens the runtime layout on an installation lock the composition root already
+     * holds for this same data directory.
+     *
+     * <p>{@code OwnerOnlyInstallationLock} stays exclusive and fails closed on a
+     * nested acquisition, which is the {@code REQ-AUTH-001} offline-initialization
+     * guarantee. The SSH runtime therefore reuses the held lock rather than
+     * acquiring a second one. Reuse transfers no ownership: closing this layout
+     * never releases a lock it does not own.</p>
+     */
+    static OwnerOnlySshGitRuntimeLayout open(
+            Path configuredRoot,
+            Path configuredHostKey,
+            OwnerOnlyInstallationLock heldLock) {
+        Path root = requireAbsoluteNormalized(configuredRoot, "data directory");
+        Path hostKey = requireAbsoluteNormalized(configuredHostKey, "host-key path");
+        requireHostKeyInside(root, hostKey);
+        if (!heldLock.dataDirectory().equals(root)) {
+            throw new IllegalStateException(
+                    "SSH Git runtime may share only the installation lock held for its own data directory");
+        }
+        return openWithLock(heldLock, root, hostKey, false);
+    }
+
+    private static OwnerOnlySshGitRuntimeLayout openWithLock(
+            OwnerOnlyInstallationLock lock,
+            Path root,
+            Path hostKey,
+            boolean ownsLock) {
         try {
             Path catalog = root.resolve(OwnerOnlyProvisioningDataLayout.CATALOG_DATABASE_FILENAME);
             Path keys = root.resolve(OwnerOnlyProvisioningDataLayout.KEY_DATABASE_FILENAME);
@@ -63,14 +95,23 @@ final class OwnerOnlySshGitRuntimeLayout implements AutoCloseable {
             requireDirectory(repositories, "hosted repository storage");
             requireRegularFile(hostKey, "persistent SSH host key");
             return new OwnerOnlySshGitRuntimeLayout(
-                    lock, root, catalog, keys, repositories, hostKey);
+                    lock, ownsLock, root, catalog, keys, repositories, hostKey);
         } catch (RuntimeException failure) {
+            if (!ownsLock) {
+                throw failure;
+            }
             try {
                 lock.close();
             } catch (RuntimeException closeFailure) {
                 failure.addSuppressed(closeFailure);
             }
             throw failure;
+        }
+    }
+
+    private static void requireHostKeyInside(Path root, Path hostKey) {
+        if (!hostKey.startsWith(root)) {
+            throw new IllegalStateException("SSH host key must remain inside installation data");
         }
     }
 
@@ -126,7 +167,9 @@ final class OwnerOnlySshGitRuntimeLayout implements AutoCloseable {
 
     @Override
     public void close() {
-        installationLock.close();
+        if (ownsInstallationLock) {
+            installationLock.close();
+        }
     }
 
     private static Path requireAbsoluteNormalized(Path path, String description) {
