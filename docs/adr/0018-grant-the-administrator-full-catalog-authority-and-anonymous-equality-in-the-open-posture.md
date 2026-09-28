@@ -23,26 +23,44 @@ principal that is that operator.
 
 ## Decision
 
-1. **The single local administrator holds full catalog authority.** It may create root groups,
-   subgroups, and repositories in any group without a per-group permission row. The two
-   `GroupCatalogAuthorizationPort` implementations must share one administrator-implicit rule so the
-   catalog browsing service and the repository creation use case agree; the split that produced R-107 is
-   not an acceptable steady state.
-2. **In the open posture, the anonymous principal resolves to that single local administrator.** The
-   open posture is the configuration in which no credential exchange is required. It is enabled
-   explicitly and is operator-acknowledged; it is never reached by omission, and dropping a filter must
-   not be required for features to work.
-3. **The open posture is not the published default.** ADR-0012's rejection of a `NONE` or
-   disabled-security mode continues to govern the default configuration of a hosted or advertised
-   deployment. ADR-0012 is read as a statement about the default configuration, not as a prohibition on
-   an acknowledged non-default posture for a trusted network. If that reading is later rejected, this
-   ADR is superseded explicitly rather than silently.
-4. **Grant affordance remains the open question.** This ADR authorizes the administrator-implicit rule.
-   It does not decide whether a permission mutation route is ever added; that stays a separate decision
-   for any multi-user target.
+Authority over the catalog is **posture-dependent**. The same rule must not apply in both postures,
+because a grant row means something different in each one.
+
+1. **In the authenticated posture, grants are the only source of creation authority.** No
+   administrator fallback exists anywhere, and `REQ-REPO-012` is unchanged in that respect: its clause
+   that `LOCAL-administrator identity, the canonical route, permission_scope, prior capability, direct
+   Repository grants, and legacy tables provide no fallback creation authority` remains literally true.
+   To make the affordance real and revocable, creating a root group or subgroup writes a
+   `current_group_permission_grant` row carrying `REPOSITORY_CREATE` for the creator. That row is
+   positive, per-group, and deletable, which is what REQ-REPO-012's revocation journey needs.
+2. **In the open posture, the anonymous principal resolves to the single local administrator and its
+   authority is inherent.** The open posture is a configuration that composes the API without any
+   credential exchange. There is no principal distinction inside it, so a grant row on the administrator
+   is redundant: the next group the administrator creates would re-grant it, and no account-disable
+   affordance exists to revoke the operator. The only meaningful control surface in this posture is
+   whether the operator composes it at all, and the decision says that plainly instead of dressing it
+   up as revocable grants.
+3. **The administrator-implicit rule is conditioned on posture composition, not on the presence of an
+   administrator identity.** This is what keeps `REQ-REPO-012` intact: the implicit rule is unreachable
+   in any authenticated composition, including the acceptance contexts that exercise revocation.
+4. **The open posture requires explicit enablement plus operator acknowledgement**, and is never the
+   published default. ADR-0012 continues to govern the default configuration of a hosted or advertised
+   deployment; it is read as a statement about the default rather than a prohibition on an acknowledged
+   non-default posture. If that reading is later rejected, this ADR is superseded explicitly, not
+   silently.
+5. **Grant affordance for non-administrator principals is the authenticated path.** The open posture
+   adds no multi-user authorization, no anonymous read-only boundary, and no revocation affordance. The
+   question of a permission mutation route stays a separate decision for any multi-user target.
 
 ## Consequences
 
+- The conflict with `REQ-REPO-012` resolves by scope rather than by weakening either side:
+  an administrator fallback stays forbidden in every authenticated composition, and the open posture
+  stops pretending that redundant grant rows are a control surface.
+- ADR-0018 #2 is now a **prerequisite** for #1, not a parallel detail. The open posture does not exist
+  in the runtime today - R-105 records that security is fused with API composition, so disabling
+  authentication removes the API instead of opening it. The implicit rule therefore has nothing to
+  attach to until the open posture is composed.
 - Online VANILLA repository creation becomes reachable in the packaged runtime, which is what the
   already-validated `REQ-REPO-005` and `REQ-WEB-022` behavior claims but never demonstrated from
   outside the harness.
@@ -65,4 +83,6 @@ Behavior that must be proven before this ADR can be called implemented-and-valid
 - The default configuration still refuses to compose an open posture, and the open posture requires an
   explicit enablement plus the acknowledgement that the deployment is single-operator.
 
-Implementation status: `not-implemented`. This record holds the decision; the code slices follow.
+Implementation status: `not-implemented`. This record holds the decision; the code slices follow, in
+dependency order: first the open posture as a real composed configuration (R-105), then the creator
+grant affordance for the authenticated posture, then the posture-conditioned implicit rule.
