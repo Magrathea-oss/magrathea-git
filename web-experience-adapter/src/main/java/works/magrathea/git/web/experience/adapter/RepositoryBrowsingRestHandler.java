@@ -305,10 +305,7 @@ public final class RepositoryBrowsingRestHandler {
                     "Invalid Request Shape",
                     "The request does not match the expected repository code-view schema.");
         }
-        return problem(HttpStatus.INTERNAL_SERVER_ERROR,
-                "urn:magrathea-git:problem:internal-error",
-                "Internal Error",
-                "The request could not be completed.");
+        return internalError(error);
     }
 
     private static boolean isResourceNotFound(Throwable error) {
@@ -351,6 +348,24 @@ public final class RepositoryBrowsingRestHandler {
                 .detail(detail)
                 .build();
         return ServerResponse.status(status)
+                .contentType(APPLICATION_PROBLEM_JSON)
+                .bodyValue(body);
+    }
+
+    /**
+     * Maps an unexpected failure to the same sanitized internal problem and
+     * writes the correlated operator-facing record ({@link
+     * InternalFailureRecord}); the response carries no internals.
+     */
+    private static Mono<ServerResponse> internalError(Throwable error) {
+        Map<String, Object> body = new ProblemBuilder()
+                .type("urn:magrathea-git:problem:internal-error")
+                .title("Internal Error")
+                .status(HttpStatus.INTERNAL_SERVER_ERROR.value())
+                .detail("The request could not be completed.")
+                .build();
+        InternalFailureRecord.record(body, error);
+        return ServerResponse.status(HttpStatus.INTERNAL_SERVER_ERROR)
                 .contentType(APPLICATION_PROBLEM_JSON)
                 .bodyValue(body);
     }

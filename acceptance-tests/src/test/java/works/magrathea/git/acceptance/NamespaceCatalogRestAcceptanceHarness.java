@@ -279,6 +279,10 @@ final class NamespaceCatalogRestAcceptanceHarness implements AutoCloseable {
     // Repository REST exchanges (real RouterFunction routes)
     // ---------------------------------------------------------------------
 
+    void breakPersistence() {
+        adapter.close();
+    }
+
     ExchangeResult listRepositories(String groupId) {
         return exchange(client.get().uri("/api/groups/{groupId}/repositories", groupId));
     }

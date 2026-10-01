@@ -47,3 +47,15 @@ Ability: Discover and use the REST API through authorized HAL affordances
       | a repository name exceeding its bounded Jakarta transport-shape length  | 400    | invalid-request-shape | errors contains only bounded pointer, code, and safe message entries and no validator performs I/O or policy work |
       | a request for unreadable private repository "security/keys"             | 404    | resource-not-found    | type, title, status, and body shape match the response for an absent repository                                   |
       | a mutation carrying a stale expected repository revision                | 409    | stale-state           | no current private state or persistence diagnostic is returned                                                    |
+
+  @REQ-API-004 @functional-requirement @non-functional-requirement @implemented-and-validated
+  Scenario: Correlate a sanitized internal problem with a server-side failure record
+    Given authenticated principal "alice" submits a request with persistence-unavailable
+    When the API rejects the request
+    Then the response status is 500
+    And its media type is "application/problem+json"
+    And its type is "urn:magrathea-git:problem:internal-error"
+    And its instance is only an opaque "urn:uuid:<correlation-id>"
+    And the response contains no stack trace, database or Git path, hash, token, key material, account-existence detail, rejected secret, or internal authorization reasoning
+    And the server records one error-level log entry whose message contains the response instance correlation identifier and the failure category
+    And the log entry contains no bearer token, password, secret, or signing material

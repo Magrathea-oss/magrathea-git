@@ -16,11 +16,11 @@ Baseline receipts dissolved from the working tree by the documentation-coherence
 ## Current inventory
 
 - **21 feature files**
-- **151 unique requirements**
+- **152 unique requirements**
 - **138 functional-tagged / 129 non-functional-tagged requirements** (classifications overlap)
-- **2,187 source steps**
-- **225 concrete cases** after expanding Scenario Outlines (131 plain scenarios plus 94 Scenario Outline rows)
-- **121 `@implemented-and-validated`**
+- **2,196 source steps**
+- **226 concrete cases** after expanding Scenario Outlines (132 plain scenarios plus 94 Scenario Outline rows)
+- **122 `@implemented-and-validated`**
 - **5 `@implemented-not-e2e-validated`**
 - **8 `@partial`**
 - **0 `@config-only`**

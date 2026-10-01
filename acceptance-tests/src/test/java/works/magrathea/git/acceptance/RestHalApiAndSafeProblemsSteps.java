@@ -4,9 +4,16 @@ import io.cucumber.java.Before;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.When;
 import io.cucumber.java.en.Then;
+import ch.qos.logback.classic.Level;
+import ch.qos.logback.classic.Logger;
+import ch.qos.logback.classic.LoggerContext;
+import ch.qos.logback.classic.spi.ILoggingEvent;
+import ch.qos.logback.core.AppenderBase;
+import org.slf4j.LoggerFactory;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.concurrent.CopyOnWriteArrayList;
 import reactor.core.publisher.Mono;
 import works.magrathea.git.web.experience.adapter.ProblemBuilder;
 import works.magrathea.git.web.experience.adapter.RestApiAuthorizationPort;
@@ -21,6 +28,7 @@ public final class RestHalApiAndSafeProblemsSteps {
     private String problemMediaType;
     private String existingGroupId;
     private Map<String, Object> absentProblemBody;
+    private InternalFailureLogCapture internalFailureCapture;
 
     /** Absent group UUID: no {@code namespace_group_catalog} row exists. */
     private static final String ABSENT_GROUP_ID =
@@ -38,7 +46,7 @@ public final class RestHalApiAndSafeProblemsSteps {
     private RestApiRootHandler apiRootHandler;
     private RestApiAuthorizationPort authorizationPort;
 
-    @Before("@REQ-API-003 or @REQ-WEB-017")
+    @Before("@REQ-API-003 or @REQ-WEB-017 or @REQ-API-004")
     public void prepareProblemBuilder() {
         problemBuilder = new ProblemBuilder();
     }
@@ -217,6 +225,11 @@ public final class RestHalApiAndSafeProblemsSteps {
     @Given("authenticated principal {string} submits a request with a request for unreadable private repository {string}")
     public void principalSubmitsResourceNotFound(String principal, String repoPath) {
         condition = "resource-not-found";
+    }
+
+    @Given("authenticated principal {string} submits a request with persistence-unavailable")
+    public void principalSubmitsPersistenceUnavailable(String principal) {
+        condition = "persistence-unavailable";
     }
 
     @Given("authenticated principal {string} submits a request with a mutation carrying a stale expected repository revision")
@@ -427,6 +440,28 @@ public final class RestHalApiAndSafeProblemsSteps {
                     .status(409)
                     .detail("The resource has been modified by another request.")
                     .build();
+            case "persistence-unavailable" -> {
+                NamespaceCatalogRestAcceptanceHarness harness =
+                        SharedScenarioContext.namespaceCatalogRestHarness;
+                if (harness == null) {
+                    throw new AssertionError(
+                            "REQ-API-004 requires the namespace-catalog REST harness");
+                }
+                InternalFailureLogCapture capture = new InternalFailureLogCapture();
+                capture.attach();
+                internalFailureCapture = capture;
+                try {
+                    harness.breakPersistence();
+                    NamespaceCatalogRestAcceptanceHarness.ExchangeResult failed =
+                            harness.createRootGroup("platform");
+                    failed.requireMediaType("application/problem+json");
+                    Map<String, Object> body = failed.checkedJson();
+                    problemMediaType = failed.mediaType();
+                    yield body;
+                } finally {
+                    capture.detach();
+                }
+            }
             default -> throw new AssertionError("Unknown condition: " + condition);
         };
     }
@@ -597,6 +632,82 @@ public final class RestHalApiAndSafeProblemsSteps {
                 throw new AssertionError(
                         "Error message must not be empty: " + error);
             }
+        }
+    }
+
+    @Then("the server records one error-level log entry whose message contains the response "
+            + "instance correlation identifier and the failure category")
+    public void serverRecordsCorrelatedFailureLog() {
+        InternalFailureLogCapture capture = internalFailureCapture;
+        if (capture == null) {
+            throw new AssertionError("REQ-API-004 requires an attached failure log capture");
+        }
+        Object instance = checked(effectiveProblemResponse()).get("instance");
+        if (instance == null) {
+            throw new AssertionError("problem response has no instance to correlate with");
+        }
+        String correlation = String.valueOf(instance);
+        List<String> hits = capture.errorMessages().stream()
+                .filter(message -> message.contains(correlation))
+                .filter(message -> message.contains("failure="))
+                .toList();
+        if (hits.size() != 1) {
+            throw new AssertionError("expected exactly one correlated error-level log entry for "
+                    + "correlation " + correlation + " but found " + hits.size()
+                    + " in " + capture.errorMessages());
+        }
+    }
+
+    @Then("the log entry contains no bearer token, password, secret, or signing material")
+    public void logEntryContainsNoCredentialMaterial() {
+        InternalFailureLogCapture capture = internalFailureCapture;
+        if (capture == null) {
+            throw new AssertionError("REQ-API-004 requires an attached failure log capture");
+        }
+        for (String message : capture.errorMessages()) {
+            for (String forbidden : List.of("Bearer ", "Authorization", "password",
+                    "secret", "signing", "BEGIN PRIVATE", "ssh-ed25519", "jdbc:sqlite")) {
+                if (message.contains(forbidden)) {
+                    throw new AssertionError("log entry leaks credential material "
+                            + forbidden + " in " + message);
+                }
+            }
+        }
+    }
+
+    /** Captures logback events so the correlated failure record can be asserted. */
+    private static final class InternalFailureLogCapture extends AppenderBase<ILoggingEvent> {
+
+        private final List<String> messages = new CopyOnWriteArrayList<>();
+        private Logger logger;
+
+        @Override
+        protected void append(ILoggingEvent event) {
+            if (event.getLevel().isGreaterOrEqual(Level.ERROR)) {
+                messages.add(event.getFormattedMessage());
+            }
+        }
+
+        List<String> errorMessages() {
+            return List.copyOf(messages);
+        }
+
+        void attach() {
+            Logger target = (Logger) LoggerFactory.getLogger("works.magrathea");
+            LoggerContext context = target.getLoggerContext();
+            setContext(context);
+            start();
+            target.addAppender(this);
+            logger = target;
+        }
+
+        void detach() {
+            Logger attached = logger;
+            if (attached != null) {
+                attached.detachAppender(this);
+            }
+            stop();
+            logger = null;
         }
     }
 
