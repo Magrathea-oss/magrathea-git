@@ -81,6 +81,9 @@ overloads, `SqliteNamespaceCatalogAdapter` writes the `REPOSITORY_CREATE` grant 
 the group row and its sibling reservation, and `GroupCatalogService` passes the authorized principal while
 the ungoverned seeding paths stay grant-less. Meaningful RED was `1 scenario / 11 reported steps (7 passed,
 3 skipped, 1 failed)`; focused GREEN `1 scenario / 11 steps passed`; the 26-module acceptance reactor is
-`BUILD SUCCESS` with `Tests run: 17550, Failures: 0, Errors: 0`. Live packaged-runtime verification of
-`POST /api/groups/{groupId}/repositories` is still owed. The open posture remains a separate later item for
+`BUILD SUCCESS` with `Tests run: 17550, Failures: 0, Errors: 0`. Live packaged-runtime verification on 2026-10-04 at image
+`magrathea-git:0.1.0-99d2f207`: group creation returned 201 and the following repository creation returned 201 READY for both a
+ root group and a subgroup, with exactly one `REPOSITORY_CREATE` grant row per created group; a pre-upgrade directory keeps 403 on
+ its grant-less groups while a group created after the upgrade on the same directory returns 201, so no fallback and no backfill is
+ in play. The open posture remains a separate later item for login-free browsing. The open posture remains a separate later item for
 login-free browsing.

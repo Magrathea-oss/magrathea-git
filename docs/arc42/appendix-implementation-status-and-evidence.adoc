@@ -385,7 +385,7 @@ Evidence: the meaningful RED came first, from the javaspec expectations in `Next
 
 == Creator-grant affordance in the authoritative namespace catalog (`REQ-NS-004`)
 
-Status: *implemented-and-validated in-process; packaged-runtime verification pending*. ADR-0018 option B
+Status: *implemented-and-validated, including live packaged-runtime verification*. ADR-0018 option B
 authorizes the affordance: the principal who creates a group holds repository-creation authority in it. Before
 this slice nothing in `src/main` wrote a `current_group_permission_grant` row, so online VANILLA repository
 creation had no reachable authorization path and every `POST /api/groups/{groupId}/repositories` answered
@@ -409,5 +409,10 @@ Evidence: meaningful RED `1 scenario / 11 reported steps (7 passed, 3 skipped, 1
 (production untouched at capture); focused GREEN `1 scenario / 11 steps passed` through
 `ReqNs004AcceptanceTest`; the 26-module acceptance reactor is `BUILD SUCCESS` with
 `Tests run: 17550, Failures: 0, Errors: 0`. The steps compose the production ACL over real file-backed SQLite,
-so the assertion is the same mechanism the deployed runtime uses. Outstanding: live `POST /api/groups/{groupId}/repositories`
-against the packaged runtime on the homelab host, recorded under R-107.
+so the assertion is the same mechanism the deployed runtime uses. Live packaged-runtime verification followed on 2026-10-04 at image `magrathea-git:0.1.0-99d2f207` on the homelab host: a fresh
+directory initialized through `local-admin init` answered 201 for `POST /api/groups` and then 201 READY for
+`POST /api/groups/{groupId}/repositories` (`platform/road-runner`), with the same result for a subgroup and repository
+(`platform/release/release-notes`), and the catalog database holds exactly one `REPOSITORY_CREATE` grant row per created group.
+A pre-upgrade directory keeps `403 urn:magrathea-git:problem:forbidden` for its sixteen grant-less groups while a group created
+after the upgrade on that same directory answers 201 READY, so the affordance is direct authority, not a fallback or a backfill.
+Residual: granting an existing group still needs the separate permission-mutation route decision recorded in ADR-0018.
