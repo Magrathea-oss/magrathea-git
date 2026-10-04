@@ -26,3 +26,15 @@ Ability: Organize repositories in nested groups with inherited permissions
     When "mallory" requests that repository through its namespace path
     Then access is denied
     And no repository storage path is used as authorization evidence
+
+  @REQ-NS-004 @functional-requirement @non-functional-requirement @implemented-and-validated
+  Scenario: The principal who creates a group holds repository-creation authority in it
+    Given the namespace catalog holds the pre-existing root group "legacy" admitted without a creator principal
+    And the principal "creator" may create root groups and subgroups
+    And the principal "observer" may not create root groups or subgroups
+    And "creator" holds no REPOSITORY_CREATE current group permission grant on "legacy"
+    When "creator" creates root group "platform" and then creates the subgroup "release" below it
+    Then "creator" holds the REPOSITORY_CREATE current group permission grant on "platform" and on "release"
+    And the stable-identity creation authorization resolves CREATE_REPOSITORY for "creator" on "platform" and on "release"
+    And no other principal resolves CREATE_REPOSITORY on "platform" or on "release"
+    And "creator" still holds no CREATE_REPOSITORY authority on "legacy"

@@ -443,6 +443,23 @@ public final class SqliteNamespaceCatalogAdapter
 
     @Override
     public Mono<NamespaceGroupRow> createRootGroup(NamespaceGroupRow group) {
+        return insertRootGroup(group, null);
+    }
+
+    @Override
+    public Mono<NamespaceGroupRow> createRootGroup(NamespaceGroupRow group,
+            String creatorPrincipalId) {
+        return insertRootGroup(group, requireCreatorPrincipalId(creatorPrincipalId));
+    }
+
+    /**
+     * Writes the root group row, its installation-root sibling reservation, and,
+     * for the authorized path, the creator's current {@code REPOSITORY_CREATE}
+     * grant in one transaction, so no committed group exists without its creator
+     * grant and no creator grant exists without its group.
+     */
+    private Mono<NamespaceGroupRow> insertRootGroup(NamespaceGroupRow group,
+            String creatorPrincipalId) {
         return blocking(() -> {
             try (Connection connection = open()) {
                 connection.setAutoCommit(false);
@@ -461,6 +478,9 @@ public final class SqliteNamespaceCatalogAdapter
                     }
                     insertSiblingReservation(connection, "INSTALLATION_ROOT",
                             group.slug().value());
+                    if (creatorPrincipalId != null) {
+                        insertCreatorGrant(connection, creatorPrincipalId, group.id());
+                    }
                     connection.commit();
                     return group;
                 } catch (SQLException failure) {
@@ -481,6 +501,22 @@ public final class SqliteNamespaceCatalogAdapter
 
     @Override
     public Mono<NamespaceGroupRow> createSubgroup(NamespaceGroupRow subgroup) {
+        return insertSubgroupGroup(subgroup, null);
+    }
+
+    @Override
+    public Mono<NamespaceGroupRow> createSubgroup(NamespaceGroupRow subgroup,
+            String creatorPrincipalId) {
+        return insertSubgroupGroup(subgroup, requireCreatorPrincipalId(creatorPrincipalId));
+    }
+
+    /**
+     * Writes the subgroup row, its parent-scope sibling reservation, and, for
+     * the authorized path, the creator's current {@code REPOSITORY_CREATE} grant
+     * in one transaction.
+     */
+    private Mono<NamespaceGroupRow> insertSubgroupGroup(NamespaceGroupRow subgroup,
+            String creatorPrincipalId) {
         return blocking(() -> {
             if (!(subgroup.scope() instanceof SubgroupScope scope)) {
                 throw new IllegalArgumentException(
@@ -511,6 +547,9 @@ public final class SqliteNamespaceCatalogAdapter
                     }
                     insertSiblingReservation(connection, parentScope,
                             subgroup.slug().value());
+                    if (creatorPrincipalId != null) {
+                        insertCreatorGrant(connection, creatorPrincipalId, subgroup.id());
+                    }
                     connection.commit();
                     return subgroup;
                 } catch (SQLException failure) {
@@ -1792,6 +1831,37 @@ public final class SqliteNamespaceCatalogAdapter
      * typed {@link GroupCatalogSiblingConflictException} that the REST surface
      * maps to HTTP 409.
      */
+    /**
+     * Writes the creator's current {@code REPOSITORY_CREATE} group permission
+     * grant on an open transaction. The tuple is the only authority the
+     * stable-identity creation ACL recognizes, so it is written exactly once for
+     * the creator of the group and never for another principal.
+     */
+    private static void insertCreatorGrant(Connection connection,
+            String creatorPrincipalId, GroupId groupId) throws SQLException {
+        try (PreparedStatement statement = connection.prepareStatement("""
+                INSERT INTO current_group_permission_grant(
+                    principal_id, group_id, permission)
+                VALUES (?, ?, ?)
+                ON CONFLICT(principal_id, group_id, permission) DO NOTHING
+                """)) {
+            statement.setString(1, creatorPrincipalId);
+            statement.setString(2, groupId.value().toString());
+            statement.setString(3,
+                    works.magrathea.git.namespace.catalog.repository.application
+                            .RepositoryPermission.REPOSITORY_CREATE.name());
+            statement.executeUpdate();
+        }
+    }
+
+    private static String requireCreatorPrincipalId(String creatorPrincipalId) {
+        if (creatorPrincipalId == null || creatorPrincipalId.isBlank()) {
+            throw new IllegalArgumentException(
+                    "creatorPrincipalId must be a non-blank immutable principal identifier");
+        }
+        return creatorPrincipalId;
+    }
+
     private static void insertSiblingReservation(
             Connection connection,
             String parentScope,

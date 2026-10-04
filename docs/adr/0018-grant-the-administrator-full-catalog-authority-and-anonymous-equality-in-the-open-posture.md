@@ -75,5 +75,12 @@ Behavior that must be proven before this ADR can be called implemented-and-valid
 - The default configuration still refuses to compose an open posture, and the open posture requires an
   explicit enablement plus the acknowledgement that the deployment is single-operator.
 
-Implementation status: `not-implemented`. This record holds the decision. The creator-grant rule is
-the first slice; the open posture is a separate later item for login-free browsing.
+Implementation status: `partial`. The creator-grant rule is delivered as `REQ-NS-004` (2026-09-30):
+`NamespaceGroupCatalogCommandRepository` carries creator-carrying `createRootGroup` and `createSubgroup`
+overloads, `SqliteNamespaceCatalogAdapter` writes the `REPOSITORY_CREATE` grant in the same transaction as
+the group row and its sibling reservation, and `GroupCatalogService` passes the authorized principal while
+the ungoverned seeding paths stay grant-less. Meaningful RED was `1 scenario / 11 reported steps (7 passed,
+3 skipped, 1 failed)`; focused GREEN `1 scenario / 11 steps passed`; the 26-module acceptance reactor is
+`BUILD SUCCESS` with `Tests run: 17550, Failures: 0, Errors: 0`. Live packaged-runtime verification of
+`POST /api/groups/{groupId}/repositories` is still owed. The open posture remains a separate later item for
+login-free browsing.

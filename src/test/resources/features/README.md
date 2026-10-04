@@ -16,11 +16,11 @@ Baseline receipts dissolved from the working tree by the documentation-coherence
 ## Current inventory
 
 - **21 feature files**
-- **152 unique requirements**
+- **153 unique requirements**
 - **138 functional-tagged / 129 non-functional-tagged requirements** (classifications overlap)
-- **2,196 source steps**
-- **226 concrete cases** after expanding Scenario Outlines (132 plain scenarios plus 94 Scenario Outline rows)
-- **122 `@implemented-and-validated`**
+- **2,205 source steps**
+- **227 concrete cases** after expanding Scenario Outlines (133 plain scenarios plus 94 Scenario Outline rows)
+- **123 `@implemented-and-validated`**
 - **5 `@implemented-not-e2e-validated`**
 - **8 `@partial`**
 - **0 `@config-only`**
@@ -61,15 +61,15 @@ Baseline receipts dissolved from the working tree by the documentation-coherence
 | `git-flow-profile-lifecycle.feature` | 4 | 4 | REQ-GOV-014, REQ-GOV-015, REQ-GOV-016, REQ-GOV-017 | — | — | — | — |
 | `github-familiar-original-web-navigation.feature` | 3 | 3 | REQ-WEB-001, REQ-WEB-002, REQ-WEB-003 | — | — | — | — |
 | `governance-git-operational-boundaries.feature` | 3 | 11 | REQ-GOV-018 | — | REQ-GOV-020 | — | REQ-GOV-019 |
-| `nested-groups-and-inherited-permissions.feature` | 3 | 3 | REQ-NS-001, REQ-NS-002, REQ-NS-003 | — | — | — | — |
+| `nested-groups-and-inherited-permissions.feature` | 4 | 4 | REQ-NS-001, REQ-NS-002, REQ-NS-003, REQ-NS-004 | — | — | — | — |
 | `pragmatic-cqrs-metadata-behavior.feature` | 3 | 3 | REQ-CQRS-001, REQ-CQRS-002, REQ-CQRS-003 | — | — | — | — |
 | `pull-request-lifecycle-and-safe-merge.feature` | 6 | 7 | REQ-PR-001, REQ-PR-002, REQ-PR-003, REQ-PR-004, REQ-PR-005, REQ-PR-006 | — | — | — | — |
 | `push-authorization-and-protected-default-branch.feature` | 5 | 6 | — | REQ-PUSH-001, REQ-PUSH-002, REQ-PUSH-003, REQ-PUSH-004, REQ-PUSH-005 | — | — | — |
-| `repository-creation-and-browsing.feature` | 14 | 14 | REQ-REPO-001, REQ-REPO-005, REQ-REPO-008, REQ-REPO-009, REQ-REPO-010, REQ-REPO-011, REQ-REPO-012, REQ-REPO-013, REQ-REPO-014, REQ-REPO-015, REQ-REPO-007, REQ-REPO-006, REQ-REPO-002, REQ-REPO-003 | — | — | — | — |
+| `repository-creation-and-browsing.feature` | 15 | 15 | REQ-REPO-001, REQ-REPO-005, REQ-REPO-008, REQ-REPO-009, REQ-REPO-010, REQ-REPO-011, REQ-REPO-012, REQ-REPO-013, REQ-REPO-014, REQ-REPO-015, REQ-REPO-007, REQ-REPO-006, REQ-REPO-002, REQ-REPO-003, REQ-REPO-016 | — | — | — | — |
 | `repository-governance-profile-lifecycle.feature` | 7 | 7 | REQ-GOV-001, REQ-GOV-002, REQ-GOV-003, REQ-GOV-004, REQ-GOV-005, REQ-GOV-006, REQ-GOV-007 | — | — | — | — |
 | `repository-policy-bootstrap-and-protected-main.feature` | 6 | 9 | REQ-GOV-008, REQ-GOV-009, REQ-GOV-010, REQ-GOV-011, REQ-GOV-012, REQ-GOV-013 | — | — | — | — |
 | `repository-policy-panel.feature` | 4 | 4 | REQ-GOV-021, REQ-GOV-023, REQ-GOV-024 | — | — | — | REQ-GOV-022 |
-| `rest-hal-api-and-safe-problems.feature` | 3 | 6 | REQ-API-001, REQ-API-003 | — | — | — | REQ-API-002 |
+| `rest-hal-api-and-safe-problems.feature` | 4 | 7 | REQ-API-001, REQ-API-003, REQ-API-004 | — | — | — | REQ-API-002 |
 | `restricted-ssh-git-services.feature` | 4 | 10 | REQ-SSH-SVC-001, REQ-SSH-SVC-002, REQ-SSH-SVC-003, REQ-SSH-SVC-004 | — | — | — | — |
 | `sqlite-operational-boundaries.feature` | 13 | 13 | REQ-SQLITE-001, REQ-SQLITE-002, REQ-SQLITE-003, REQ-SQLITE-004, REQ-SQLITE-005, REQ-SQLITE-006, REQ-SQLITE-007, REQ-SQLITE-008, REQ-SQLITE-009, REQ-SQLITE-010, REQ-SQLITE-011, REQ-SQLITE-012, REQ-SQLITE-013 | — | — | — | — |
 | `ssh-public-key-identity.feature` | 4 | 6 | REQ-SSH-ID-001, REQ-SSH-ID-002, REQ-SSH-ID-003, REQ-SSH-ID-004 | — | — | — | — |

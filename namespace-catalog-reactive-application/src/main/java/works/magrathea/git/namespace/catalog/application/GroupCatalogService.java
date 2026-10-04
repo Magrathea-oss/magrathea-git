@@ -140,14 +140,36 @@ public final class GroupCatalogService
 
     @Override
     public Mono<Group> createRootGroup(GroupSlug slug) {
+        return admitRootGroup(null, slug);
+    }
+
+    /**
+     * Admits one root group row. When a creator principal is present, the
+     * command persists the group, its sibling reservation, and the creator's
+     * current {@code REPOSITORY_CREATE} grant in one transaction (ADR-0018).
+     */
+    private Mono<Group> admitRootGroup(String creatorPrincipalId, GroupSlug slug) {
         GroupId id = GroupId.of(UUID.randomUUID());
         Group admitted = Group.admitRoot(id, slug);
         NamespaceGroupRow row = toRow(admitted);
-        return commands.createRootGroup(row).map(GroupCatalogService::toGroup);
+        return (creatorPrincipalId == null
+                ? commands.createRootGroup(row)
+                : commands.createRootGroup(row, creatorPrincipalId))
+                .map(GroupCatalogService::toGroup);
     }
 
     @Override
     public Mono<Group> createSubgroup(GroupId parentId, GroupSlug slug) {
+        return admitSubgroup(null, parentId, slug);
+    }
+
+    /**
+     * Admits one subgroup row under a verified stable parent, carrying the
+     * creator's current {@code REPOSITORY_CREATE} grant in the same transaction
+     * when a creator principal is present (ADR-0018).
+     */
+    private Mono<Group> admitSubgroup(String creatorPrincipalId, GroupId parentId,
+            GroupSlug slug) {
         Objects.requireNonNull(parentId, "parentId");
         Objects.requireNonNull(slug, "slug");
         // Resolve the stable parent first so the subgroup's immutable parent
@@ -161,8 +183,11 @@ public final class GroupCatalogService
                     Group admitted = Group.admitSubgroup(
                             id, slug, scope, parent.route().segments());
                     NamespaceGroupRow row = toRow(admitted);
-                    return commands.createSubgroup(row)
-                            .map(GroupCatalogService::toGroup);
+                    return creatorPrincipalId == null
+                            ? commands.createSubgroup(row)
+                                    .map(GroupCatalogService::toGroup)
+                            : commands.createSubgroup(row, creatorPrincipalId)
+                                    .map(GroupCatalogService::toGroup);
                 });
     }
 
@@ -311,7 +336,7 @@ public final class GroupCatalogService
                         return Mono.error(new GroupCatalogAuthorizationDeniedException(
                                 "principal may not create root groups"));
                     }
-                    return createRootGroup(slug)
+                    return admitRootGroup(principalId, slug)
                             .map(group -> new GroupCatalogCreationResult(
                                     group, caps));
                 });
@@ -336,7 +361,7 @@ public final class GroupCatalogService
                         return Mono.error(new GroupCatalogAuthorizationDeniedException(
                                 "principal may not create subgroups"));
                     }
-                    return createSubgroup(parentId, slug)
+                    return admitSubgroup(principalId, parentId, slug)
                             .switchIfEmpty(Mono.error(
                                     new GroupCatalogResourceNotFoundException(
                                             "parent group is absent or not readable")))
