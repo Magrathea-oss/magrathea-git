@@ -1,75 +1,57 @@
 package works.magrathea.git.code.review.domain;
 
-import java.util.Objects;
 import java.util.UUID;
 
-/**
- * Typed value object wrapping a {@link UUID} as a pull request identifier.
- * <p>
- * Factory methods {@link #of(UUID)} and {@link #random()} provide safe
- * construction. {@code null} is rejected with {@link InvalidPullRequestId}.
- * Natural ordering follows the wrapped UUID's {@link Comparable} contract.
- * </p>
- */
+/** Exact, repository-local review ID. New reviews use UUIDs and existing textual IDs retain their spelling. */
 public final class PullRequestId implements Comparable<PullRequestId> {
-
+    private final String value;
     private final UUID uuid;
 
-    private PullRequestId(UUID uuid) {
-        this.uuid = Objects.requireNonNull(uuid, "uuid must not be null");
+    private PullRequestId(String value, UUID uuid) {
+        this.value = value;
+        this.uuid = uuid;
     }
 
-    /**
-     * Creates a {@code PullRequestId} wrapping the given {@link UUID}.
-     *
-     * @param uuid the underlying UUID, must not be null
-     * @return a new PullRequestId
-     * @throws InvalidPullRequestId if uuid is null
-     */
     public static PullRequestId of(UUID uuid) {
-        if (uuid == null) {
-            throw new InvalidPullRequestId("uuid must not be null");
+        if (uuid == null) throw new InvalidPullRequestId("uuid must not be null");
+        return new PullRequestId(uuid.toString(), uuid);
+    }
+
+    public static PullRequestId random() { return of(UUID.randomUUID()); }
+
+    public static PullRequestId fromStored(String value) {
+        if (value == null || value.isBlank()) throw new InvalidPullRequestId("review ID must not be blank");
+        if (value.length() == 36) {
+            try {
+                UUID uuid = UUID.fromString(value);
+                if (uuid.toString().equals(value)) return of(uuid);
+            } catch (IllegalArgumentException ignored) {
+                // Textual IDs of this length also occur in the storage contract.
+            }
         }
-        return new PullRequestId(uuid);
+        return new PullRequestId(value, null);
     }
 
-    /**
-     * Creates a {@code PullRequestId} with a random {@link UUID}.
-     *
-     * @return a new PullRequestId backed by {@link UUID#randomUUID()}
-     */
-    public static PullRequestId random() {
-        return new PullRequestId(UUID.randomUUID());
-    }
-
-    /**
-     * Returns the wrapped UUID.
-     *
-     * @return the underlying UUID
-     */
+    /** Returns the UUID for an ID created through the UUID contract. */
     public UUID uuid() {
+        if (uuid == null) throw new InvalidPullRequestId("The stored review ID is textual");
         return uuid;
     }
 
     @Override
-    public boolean equals(Object o) {
-        if (this == o) return true;
-        if (!(o instanceof PullRequestId that)) return false;
-        return uuid.equals(that.uuid);
+    public boolean equals(Object other) {
+        return other instanceof PullRequestId that && value.equals(that.value);
     }
 
     @Override
-    public int hashCode() {
-        return uuid.hashCode();
-    }
+    public int hashCode() { return uuid == null ? value.hashCode() : uuid.hashCode(); }
 
     @Override
-    public String toString() {
-        return uuid.toString();
-    }
+    public String toString() { return value; }
 
     @Override
     public int compareTo(PullRequestId other) {
-        return uuid.compareTo(other.uuid);
+        if (uuid != null) return other.uuid == null ? -1 : uuid.compareTo(other.uuid);
+        return other.uuid == null ? value.compareTo(other.value) : 1;
     }
 }

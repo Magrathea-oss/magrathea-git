@@ -28,6 +28,8 @@ import java.util.logging.Logger;
 import java.util.regex.Pattern;
 import java.util.stream.Stream;
 import reactor.core.publisher.Mono;
+import reactor.core.publisher.Signal;
+import works.magrathea.git.namespace.catalog.application.AdmitLegacyVanillaRepositoryUseCase;
 import works.magrathea.git.namespace.catalog.domain.GroupId;
 import works.magrathea.git.namespace.catalog.domain.Repository;
 import works.magrathea.git.namespace.catalog.domain.RepositoryId;
@@ -35,6 +37,8 @@ import works.magrathea.git.namespace.catalog.domain.RepositoryKind;
 import works.magrathea.git.namespace.catalog.domain.RepositoryName;
 import works.magrathea.git.namespace.catalog.domain.RepositoryState;
 import works.magrathea.git.namespace.catalog.infrastructure.SqliteNamespaceCatalogAdapter;
+import works.magrathea.git.namespace.catalog.repository.application.LegacyVanillaAdmissionResult;
+import works.magrathea.git.namespace.catalog.repository.application.RepositoryCatalogIntegrityException;
 
 /** Real-SQLite semantic harness for exact REQ-SQLITE-009 admission and replay. */
 final class SqliteLegacyVanillaAdmissionHarness implements AutoCloseable {
@@ -83,6 +87,80 @@ final class SqliteLegacyVanillaAdmissionHarness implements AutoCloseable {
     private JdbcRecording replayedRecording;
     private SourceSnapshot sourceBaseline;
     private ForbiddenStateSnapshot forbiddenStateBaseline;
+    private Signal<LegacyVanillaAdmissionResult> parentAdmissionOutcome;
+    private boolean secondParentInserted;
+
+    void introduceParentDefect(String defect) throws SQLException {
+        String id = parentGroupId.value().toString();
+        switch (defect) {
+            case "no group at the parent route" -> changeParentFixture(
+                    "UPDATE namespace_group_catalog SET canonical_route = ? WHERE group_id = ?",
+                    parentRoute + "-elsewhere", id);
+            case "parent row without an ID" -> changeParentFixture(
+                    "UPDATE namespace_group_catalog SET group_id = NULL WHERE group_id = ?", id);
+            case "noncanonical parent ID" -> changeParentFixture(
+                    "UPDATE namespace_group_catalog SET group_id = upper(group_id) WHERE group_id = ?", id);
+            case "two groups at the parent route", "same parent UUID spelled differently elsewhere" -> {
+                boolean sameRoute = defect.equals("two groups at the parent route");
+                changeParentFixture("""
+                        INSERT INTO namespace_group_catalog(group_id, slug, scope, parent_group_id, canonical_route)
+                        SELECT ?, 'other-parent', scope, parent_group_id, ?
+                        FROM namespace_group_catalog WHERE group_id = ?
+                        """, sameRoute ? "b27690e2-76b2-4b9d-9aaf-845fb1c75569" : id.toUpperCase(java.util.Locale.ROOT),
+                        sameRoute ? parentRoute : parentRoute + "-elsewhere", id);
+                secondParentInserted = true;
+            }
+            default -> throw new IllegalArgumentException("Unknown parent fixture: " + defect);
+        }
+        sourceBaseline = readSourceSnapshot();
+        recordingDriver.reset();
+    }
+
+    void requestParentAdmission() {
+        parentAdmissionOutcome = new AdmitLegacyVanillaRepositoryUseCase(adapter)
+                .execute(repositoryId).materialize().block();
+    }
+
+    void requireInvalidParentEvidence() {
+        require(parentAdmissionOutcome.getThrowable() instanceof RepositoryCatalogIntegrityException failure
+                        && failure.reason() == RepositoryCatalogIntegrityException.Reason.LEGACY_VANILLA_EVIDENCE_INVALID
+                        && failure.repositoryId().equals(repositoryId),
+                "Expected invalid legacy evidence for the requested repository, received " + parentAdmissionOutcome);
+    }
+
+    void requireNoRejectedAdmissionWrites() throws Exception {
+        JdbcRecording recording = recordingDriver.snapshot();
+        require(recording.dml().isEmpty() && recording.commits() == 0 && recording.rollbacks() == 1,
+                "Invalid parent evidence must roll back before the first write");
+        requireSourceRowsUnchanged();
+        require(targetStateCounts().equals(new TargetStateCounts(0, 0)),
+                "Invalid parent evidence left an authoritative repository or stable reservation");
+    }
+
+    void restoreParentAndRetry() throws SQLException {
+        if (secondParentInserted) {
+            changeParentFixture("DELETE FROM namespace_group_catalog WHERE parent_group_id = ? AND slug = 'other-parent'",
+                    ROOT_GROUP_ID.toString());
+        } else {
+            changeParentFixture("""
+                    UPDATE namespace_group_catalog SET group_id = ?, canonical_route = ?
+                    WHERE parent_group_id = ? AND slug = ?
+                    """, parentGroupId.value().toString(), parentRoute, ROOT_GROUP_ID.toString(),
+                    parentRoute.substring(parentRoute.lastIndexOf('/') + 1));
+        }
+        recordingDriver.reset();
+        requestAdmission(repositoryId.value().toString());
+    }
+
+    private void changeParentFixture(String sql, String... parameters) throws SQLException {
+        try (Connection connection = openFixtureConnection();
+                PreparedStatement statement = connection.prepareStatement(sql)) {
+            for (int index = 0; index < parameters.length; index++) {
+                statement.setString(index + 1, parameters[index]);
+            }
+            require(statement.executeUpdate() == 1, "Expected to change exactly one parent fixture row");
+        }
+    }
 
     void createCanonicalLegacyRepository(DataTable table) throws Exception {
         Map<String, String> row = onlyRow(table, "canonical legacy repository");

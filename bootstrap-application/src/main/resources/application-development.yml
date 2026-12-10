@@ -1,0 +1,25 @@
+# Explicit development profile. The separate acknowledgement is required at startup.
+# Defaults remain loopback-only; the ordinary application profile never enables open access.
+server:
+  address: 127.0.0.1
+  port: ${MAGRATHEA_DEV_PORT:8080}
+
+magrathea:
+  open-access:
+    enabled: true
+    single-operator-acknowledged: false
+  local-authentication:
+    enabled: false
+    mode: LOCAL
+    public-origin: http://127.0.0.1:${MAGRATHEA_DEV_PORT:8080}
+    data-directory: ${MAGRATHEA_DEV_DATA_DIRECTORY:./.magrathea-development}
+    installation-id: ${MAGRATHEA_DEV_INSTALLATION_ID}
+    sqlite:
+      thread-cap: 2
+      queue-cap: 32
+    credential-verification:
+      thread-cap: 1
+      queue-cap: 8
+    signing:
+      thread-cap: 1
+      queue-cap: 8

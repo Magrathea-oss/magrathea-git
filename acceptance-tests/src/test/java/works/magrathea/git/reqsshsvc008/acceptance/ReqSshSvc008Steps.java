@@ -34,6 +34,11 @@ public final class ReqSshSvc008Steps {
         harness.createOnlineReadyRepository(facts);
     }
 
+    @Given("the administrator could create it only with the current creation grant for that stable parent group")
+    public void requireExactCreationGrantBoundary() throws Exception {
+        harness.requireExactCreationGrantBoundary();
+    }
+
     @Given("namespace_repository_catalog contains exactly that complete authoritative Repository row")
     public void requireAuthoritativeRepositoryRow() throws Exception {
         harness.requireAuthoritativeRepositoryRow();
@@ -68,6 +73,21 @@ public final class ReqSshSvc008Steps {
     @Given("catalog_repository and vanilla_repository_provisioning contain zero rows, and no governance profile, binding, metadata, or state exists")
     public void requireNoLegacyOrGovernanceState() throws Exception {
         harness.requireNoLegacyOrGovernanceState();
+    }
+
+    @Given("the former {string} storage root contains one distinct owner-only bare repository whose exact directory tree must be preserved")
+    public void requireFormerRootFixture(String formerRoot) throws Exception {
+        harness.requireFormerRootFixture(formerRoot);
+    }
+
+    @Given("both storage roots contain different owner-only receive-pack quarantine attempts and one exactly matching attempt")
+    public void prepareQuarantineMigrationFixtures() throws Exception {
+        harness.prepareQuarantineMigrationFixtures();
+    }
+
+    @Then("startup migrates the former {string} repository and merges the receive-pack quarantine subtrees into hosted storage, deduplicating only byte-identical same-name attempts while preserving every other path, byte, and mode before removing the former root")
+    public void requireFormerRootMigration(String formerRoot) throws Exception {
+        harness.requireFormerRootMigration(formerRoot);
     }
 
     @Given("accepted-key identity immutably maps the exact active public key from {string} to principal ID {string}")
@@ -138,7 +158,7 @@ public final class ReqSshSvc008Steps {
         harness.requireExactProtocolV2Negotiation(environmentPair);
     }
 
-    @Then("the restricted listener accepts only that supported exact environment pair, propagates only {string} to JGit UploadPack, and never accepts or propagates arbitrary environment content")
+    @Then("the restricted listener passes only {string} to the Git protocol adapter and ignores other environment entries")
     public void captureRestrictedProtocolParameterEvidence(String protocolParameter)
             throws Exception {
         harness.captureRestrictedProtocolParameterEvidence(protocolParameter);
@@ -186,7 +206,7 @@ public final class ReqSshSvc008Steps {
         harness.requireExistingOnlyUploadPack();
     }
 
-    @Then("through that protocol-v2 session JGit UploadPack advertises remote {string} as unborn with symref target {string}")
+    @Then("through that protocol-v2 session the listener advertises remote {string} as unborn with symref target {string}")
     public void captureProtocolV2UnbornAdvertisement(String symbolicRef, String target)
             throws Exception {
         harness.captureProtocolV2UnbornAdvertisement(symbolicRef, target);
@@ -224,6 +244,11 @@ public final class ReqSshSvc008Steps {
     public void requireUnchangedUnbornServerRepository(String symbolicRef, String target)
             throws Exception {
         harness.requireUnchangedUnbornServerRepository(symbolicRef, target);
+    }
+
+    @Then("both migrated receive-pack quarantine attempts remain unchanged after the clone")
+    public void requireQuarantineAttemptsUnchanged() throws Exception {
+        harness.requireQuarantineAttemptsUnchanged();
     }
 
     @Then("the complete authoritative catalog, creation WAL, direct grants, accepted-key mapping, persistent host key, and hosted repository state remain unchanged")

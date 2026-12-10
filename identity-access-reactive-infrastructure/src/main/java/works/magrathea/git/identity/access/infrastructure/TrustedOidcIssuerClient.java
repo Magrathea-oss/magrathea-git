@@ -463,7 +463,7 @@ public final class TrustedOidcIssuerClient implements AutoCloseable {
         return uri;
     }
 
-    private static String requireExactIssuer(String value) {
+    public static String requireExactIssuer(String value) {
         Objects.requireNonNull(value, "issuer");
         URI uri = URI.create(value);
         if (!uri.isAbsolute()

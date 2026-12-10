@@ -90,20 +90,20 @@ public final class SqliteOnlineVanillaRepositoryCreationBeginTransaction
     }
 
     private Result execute(Connection connection, Request request) throws SQLException {
-        connection.setAutoCommit(false);
-        try {
-            WalRow retained = readWal(connection, request.idempotencyKey());
-            Result result = retained == null
-                    ? beginFresh(connection, request)
-                    : replayExact(connection, request, retained);
-            connection.commit();
-            return result;
-        } catch (SQLException failure) {
-            rollbackPreservingOriginalFailure(connection, failure);
-            throw failure;
-        } catch (RuntimeException failure) {
-            rollbackPreservingOriginalFailure(connection, failure);
-            throw failure;
+        try (Statement transaction = connection.createStatement()) {
+            // Reserve the writer before reading the WAL and shared sibling ownership.
+            transaction.execute("BEGIN IMMEDIATE");
+            try {
+                WalRow retained = readWal(connection, request.idempotencyKey());
+                Result result = retained == null
+                        ? beginFresh(connection, request)
+                        : replayExact(connection, request, retained);
+                transaction.execute("COMMIT");
+                return result;
+            } catch (SQLException | RuntimeException failure) {
+                rollbackPreservingOriginalFailure(transaction, failure);
+                throw failure;
+            }
         }
     }
 
@@ -381,14 +381,15 @@ public final class SqliteOnlineVanillaRepositoryCreationBeginTransaction
         try (PreparedStatement statement = connection.prepareStatement("""
                 INSERT INTO namespace_repository_catalog(
                     repository_id, parent_group_id, repository_name,
-                    repository_kind, repository_state)
-                VALUES (?, ?, ?, ?, ?)
+                    repository_kind, repository_state, created_at_epoch_ms)
+                VALUES (?, ?, ?, ?, ?, ?)
                 """)) {
             statement.setString(1, repository.id().value().toString());
             statement.setString(2, repository.parentId().value().toString());
             statement.setString(3, repository.name().value());
             statement.setString(4, repository.kind().name());
             statement.setString(5, repository.state().name());
+            statement.setLong(6, System.currentTimeMillis());
             requireOneWrite(statement, "Repository aggregate");
         }
     }
@@ -606,9 +607,9 @@ public final class SqliteOnlineVanillaRepositoryCreationBeginTransaction
     }
 
     private static void rollbackPreservingOriginalFailure(
-            Connection connection, Throwable originalFailure) {
+            Statement transaction, Throwable originalFailure) {
         try {
-            connection.rollback();
+            transaction.execute("ROLLBACK");
         } catch (SQLException rollbackFailure) {
             originalFailure.addSuppressed(rollbackFailure);
         }

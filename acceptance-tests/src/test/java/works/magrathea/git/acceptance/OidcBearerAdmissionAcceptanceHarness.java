@@ -177,14 +177,19 @@ final class OidcBearerAdmissionAcceptanceHarness implements AutoCloseable {
     private boolean exchangeBoundsConfigured;
     private boolean cacheBoundsConfigured;
     private boolean productionAcquisitionRequired;
+    private boolean reviewAccess;
 
     void configureOidc(String mode, String issuer, String audience) throws IOException {
+        configureOidc(mode, issuer, audience, "req-auth-004-");
+    }
+
+    void configureOidc(String mode, String issuer, String audience, String directoryPrefix) throws IOException {
         assertEquals("OIDC", mode, "The exact external authentication mode changed");
         assertEquals(ISSUER, issuer, "The trusted issuer changed");
         assertEquals(AUDIENCE, audience, "The API audience changed");
         configuredIssuer = issuer;
         configuredAudience = audience;
-        fixtureDirectory = Files.createTempDirectory("req-auth-004-");
+        fixtureDirectory = Files.createTempDirectory(directoryPrefix);
         Files.setPosixFilePermissions(fixtureDirectory, OWNER_DIRECTORY_PERMISSIONS);
         bindingDatabase = fixtureDirectory.resolve("oidc-bindings.sqlite");
     }
@@ -1272,6 +1277,45 @@ final class OidcBearerAdmissionAcceptanceHarness implements AutoCloseable {
         return builder.build();
     }
 
+    Path bindingDirectory() {
+        return fixtureDirectory;
+    }
+
+    void startReviewerAdmission() {
+        admissionClock = new MutableClock(Instant.now().truncatedTo(ChronoUnit.SECONDS), ZoneOffset.UTC);
+        startProductionRuntime();
+    }
+
+    URI startAssignedReviewListener() {
+        reviewAccess = true;
+        startReviewerAdmission();
+        return URI.create("http://127.0.0.1:" + applicationPort);
+    }
+
+    void stopAssignedReviewListener() throws IOException {
+        context.close();
+        context = null;
+        bootstrapLoader.close();
+        bootstrapLoader = null;
+    }
+
+    String signedReviewerToken(String subject) {
+        return validRsToken(subject, admissionClock.instant(), false).compactToken();
+    }
+
+    void assertReviewerAdmission(String token, UUID expected) {
+        var response = apiGet("/api", token);
+        assertEquals(expected == null ? 403 : 200, response.status(), "Unexpected reviewer admission");
+        if (expected != null) {
+            var discovery = tools.jackson.databind.json.JsonMapper.builder().build().readTree(response.body());
+            assertEquals(expected.toString(), discovery.path("principal").asString(), "The bound principal was not returned");
+            assertEquals("/api", discovery.at("/_links/self/href").asString(), "Discovery lost the local API root");
+            assertNoLocalCredentialSurface(response);
+        }
+        assertTrue(metadataRequests.get() > 0 && jwksRequests.get() > 0,
+                "The token did not reach the trusted HTTPS issuer boundary");
+    }
+
     private void startProductionRuntime() {
         try {
             bootstrapLoader = new URLClassLoader(
@@ -1290,6 +1334,7 @@ final class OidcBearerAdmissionAcceptanceHarness implements AutoCloseable {
             });
             application.setDefaultProperties(Map.ofEntries(
                     Map.entry("server.port", "0"),
+                    Map.entry("server.address", "127.0.0.1"),
                     Map.entry("spring.main.banner-mode", "off"),
                     Map.entry("logging.level.root", "OFF"),
                     Map.entry("magrathea.oidc-authentication.enabled", "true"),
@@ -1316,7 +1361,9 @@ final class OidcBearerAdmissionAcceptanceHarness implements AutoCloseable {
                     Map.entry("magrathea.oidc-authentication.network.queue-cap", "32"),
                     Map.entry("magrathea.oidc-authentication.sqlite.thread-cap", "2"),
                     Map.entry("magrathea.oidc-authentication.sqlite.queue-cap", "32")));
-            context = application.run();
+            context = reviewAccess
+                    ? application.run("--magrathea.oidc-review.data-directory=" + fixtureDirectory)
+                    : application.run();
             Integer port = context.getEnvironment().getProperty("local.server.port", Integer.class);
             assertNotNull(port, "The production WebFlux listener did not publish its port");
             applicationPort = port;

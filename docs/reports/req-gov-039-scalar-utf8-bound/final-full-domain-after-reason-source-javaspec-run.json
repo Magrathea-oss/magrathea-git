@@ -1,0 +1,2606 @@
+{
+  "schemaVersion": 1,
+  "metadata": {
+    "timestamp": "2026-10-24T11:40:34.030083521Z",
+    "hostname": "2cfbc7719496",
+    "time": 0,
+    "properties": {
+      "javaspec.report.schemaVersion": "1",
+      "javaspec.report.tool": "javaspec"
+    }
+  },
+  "summary": {
+    "total": 124,
+    "passed": 124,
+    "failed": 0,
+    "broken": 0,
+    "skipped": 0,
+    "pending": 0,
+    "successful": true
+  },
+  "specs": [
+    {
+      "name": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationEvidenceSpec",
+      "id": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationEvidenceSpec",
+      "stableId": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationEvidenceSpec",
+      "sourceFile": "src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationEvidenceSpec.java",
+      "executable": true,
+      "notExecutableReason": "",
+      "summary": {
+        "total": 1,
+        "passed": 1,
+        "failed": 0,
+        "broken": 0,
+        "skipped": 0,
+        "pending": 0,
+        "successful": true
+      },
+      "examples": [
+        {
+          "specName": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationEvidenceSpec",
+          "id": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationEvidenceSpec#it_canonicalizes_request_and_effect_evidence_as_a_defensive_name_sorted_string_scalar_array",
+          "stableId": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationEvidenceSpec#it_canonicalizes_request_and_effect_evidence_as_a_defensive_name_sorted_string_scalar_array",
+          "fullName": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationEvidenceSpec#it_canonicalizes_request_and_effect_evidence_as_a_defensive_name_sorted_string_scalar_array",
+          "method": "it_canonicalizes_request_and_effect_evidence_as_a_defensive_name_sorted_string_scalar_array",
+          "displayName": "it canonicalizes request and effect evidence as a defensive name sorted string scalar array",
+          "sourceOrderIndex": 0,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationEvidenceSpec.java",
+            "line": 11
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        }
+      ]
+    },
+    {
+      "name": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationHashSpec",
+      "id": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationHashSpec",
+      "stableId": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationHashSpec",
+      "sourceFile": "src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationHashSpec.java",
+      "executable": true,
+      "notExecutableReason": "",
+      "summary": {
+        "total": 2,
+        "passed": 2,
+        "failed": 0,
+        "broken": 0,
+        "skipped": 0,
+        "pending": 0,
+        "successful": true
+      },
+      "examples": [
+        {
+          "specName": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationHashSpec",
+          "id": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationHashSpec#it_computes_the_canonical_explanation_hash_from_canonical_utf8_bytes",
+          "stableId": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationHashSpec#it_computes_the_canonical_explanation_hash_from_canonical_utf8_bytes",
+          "fullName": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationHashSpec#it_computes_the_canonical_explanation_hash_from_canonical_utf8_bytes",
+          "method": "it_computes_the_canonical_explanation_hash_from_canonical_utf8_bytes",
+          "displayName": "it computes the canonical explanation hash from canonical utf8 bytes",
+          "sourceOrderIndex": 0,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationHashSpec.java",
+            "line": 8
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        },
+        {
+          "specName": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationHashSpec",
+          "id": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationHashSpec#it_admits_only_an_exact_canonical_sha_256_text_scalar_without_rehashing_it",
+          "stableId": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationHashSpec#it_admits_only_an_exact_canonical_sha_256_text_scalar_without_rehashing_it",
+          "fullName": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationHashSpec#it_admits_only_an_exact_canonical_sha_256_text_scalar_without_rehashing_it",
+          "method": "it_admits_only_an_exact_canonical_sha_256_text_scalar_without_rehashing_it",
+          "displayName": "it admits only an exact canonical sha 256 text scalar without rehashing it",
+          "sourceOrderIndex": 1,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationHashSpec.java",
+            "line": 24
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        }
+      ]
+    },
+    {
+      "name": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationIdentifierSpec",
+      "id": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationIdentifierSpec",
+      "stableId": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationIdentifierSpec",
+      "sourceFile": "src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationIdentifierSpec.java",
+      "executable": true,
+      "notExecutableReason": "",
+      "summary": {
+        "total": 1,
+        "passed": 1,
+        "failed": 0,
+        "broken": 0,
+        "skipped": 0,
+        "pending": 0,
+        "successful": true
+      },
+      "examples": [
+        {
+          "specName": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationIdentifierSpec",
+          "id": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationIdentifierSpec#it_represents_one_exact_bounded_opaque_identifier_as_a_canonical_text_value",
+          "stableId": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationIdentifierSpec#it_represents_one_exact_bounded_opaque_identifier_as_a_canonical_text_value",
+          "fullName": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationIdentifierSpec#it_represents_one_exact_bounded_opaque_identifier_as_a_canonical_text_value",
+          "method": "it_represents_one_exact_bounded_opaque_identifier_as_a_canonical_text_value",
+          "displayName": "it represents one exact bounded opaque identifier as a canonical text value",
+          "sourceOrderIndex": 0,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationIdentifierSpec.java",
+            "line": 9
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        }
+      ]
+    },
+    {
+      "name": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationOrdinalSpec",
+      "id": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationOrdinalSpec",
+      "stableId": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationOrdinalSpec",
+      "sourceFile": "src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationOrdinalSpec.java",
+      "executable": true,
+      "notExecutableReason": "",
+      "summary": {
+        "total": 3,
+        "passed": 3,
+        "failed": 0,
+        "broken": 0,
+        "skipped": 0,
+        "pending": 0,
+        "successful": true
+      },
+      "examples": [
+        {
+          "specName": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationOrdinalSpec",
+          "id": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationOrdinalSpec#it_represents_only_canonical_unsigned_decimal_ordinals",
+          "stableId": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationOrdinalSpec#it_represents_only_canonical_unsigned_decimal_ordinals",
+          "fullName": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationOrdinalSpec#it_represents_only_canonical_unsigned_decimal_ordinals",
+          "method": "it_represents_only_canonical_unsigned_decimal_ordinals",
+          "displayName": "it represents only canonical unsigned decimal ordinals",
+          "sourceOrderIndex": 0,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationOrdinalSpec.java",
+            "line": 9
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        },
+        {
+          "specName": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationOrdinalSpec",
+          "id": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationOrdinalSpec#it_enforces_the_registered_scalar_utf_8_byte_bound",
+          "stableId": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationOrdinalSpec#it_enforces_the_registered_scalar_utf_8_byte_bound",
+          "fullName": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationOrdinalSpec#it_enforces_the_registered_scalar_utf_8_byte_bound",
+          "method": "it_enforces_the_registered_scalar_utf_8_byte_bound",
+          "displayName": "it enforces the registered scalar utf 8 byte bound",
+          "sourceOrderIndex": 1,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationOrdinalSpec.java",
+            "line": 28
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        },
+        {
+          "specName": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationOrdinalSpec",
+          "id": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationOrdinalSpec#it_orders_ordinals_by_digit_count_then_ascii_without_integer_parsing",
+          "stableId": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationOrdinalSpec#it_orders_ordinals_by_digit_count_then_ascii_without_integer_parsing",
+          "fullName": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationOrdinalSpec#it_orders_ordinals_by_digit_count_then_ascii_without_integer_parsing",
+          "method": "it_orders_ordinals_by_digit_count_then_ascii_without_integer_parsing",
+          "displayName": "it orders ordinals by digit count then ascii without integer parsing",
+          "sourceOrderIndex": 2,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationOrdinalSpec.java",
+            "line": 44
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        }
+      ]
+    },
+    {
+      "name": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationReasonSourceSpec",
+      "id": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationReasonSourceSpec",
+      "stableId": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationReasonSourceSpec",
+      "sourceFile": "src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationReasonSourceSpec.java",
+      "executable": true,
+      "notExecutableReason": "",
+      "summary": {
+        "total": 2,
+        "passed": 2,
+        "failed": 0,
+        "broken": 0,
+        "skipped": 0,
+        "pending": 0,
+        "successful": true
+      },
+      "examples": [
+        {
+          "specName": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationReasonSourceSpec",
+          "id": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationReasonSourceSpec#it_admits_only_exact_registered_reason_source_codes",
+          "stableId": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationReasonSourceSpec#it_admits_only_exact_registered_reason_source_codes",
+          "fullName": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationReasonSourceSpec#it_admits_only_exact_registered_reason_source_codes",
+          "method": "it_admits_only_exact_registered_reason_source_codes",
+          "displayName": "it admits only exact registered reason source codes",
+          "sourceOrderIndex": 0,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationReasonSourceSpec.java",
+            "line": 8
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        },
+        {
+          "specName": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationReasonSourceSpec",
+          "id": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationReasonSourceSpec#it_orders_platform_before_profile_independent_of_input_order",
+          "stableId": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationReasonSourceSpec#it_orders_platform_before_profile_independent_of_input_order",
+          "fullName": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationReasonSourceSpec#it_orders_platform_before_profile_independent_of_input_order",
+          "method": "it_orders_platform_before_profile_independent_of_input_order",
+          "displayName": "it orders platform before profile independent of input order",
+          "sourceOrderIndex": 1,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationReasonSourceSpec.java",
+            "line": 23
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        }
+      ]
+    },
+    {
+      "name": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationRefSpec",
+      "id": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationRefSpec",
+      "stableId": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationRefSpec",
+      "sourceFile": "src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationRefSpec.java",
+      "executable": true,
+      "notExecutableReason": "",
+      "summary": {
+        "total": 3,
+        "passed": 3,
+        "failed": 0,
+        "broken": 0,
+        "skipped": 0,
+        "pending": 0,
+        "successful": true
+      },
+      "examples": [
+        {
+          "specName": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationRefSpec",
+          "id": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationRefSpec#it_preserves_exact_full_ref_names_without_normalizing_unicode",
+          "stableId": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationRefSpec#it_preserves_exact_full_ref_names_without_normalizing_unicode",
+          "fullName": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationRefSpec#it_preserves_exact_full_ref_names_without_normalizing_unicode",
+          "method": "it_preserves_exact_full_ref_names_without_normalizing_unicode",
+          "displayName": "it preserves exact full ref names without normalizing unicode",
+          "sourceOrderIndex": 0,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationRefSpec.java",
+            "line": 8
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        },
+        {
+          "specName": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationRefSpec",
+          "id": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationRefSpec#it_rejects_ref_names_outside_the_exact_full_ref_grammar",
+          "stableId": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationRefSpec#it_rejects_ref_names_outside_the_exact_full_ref_grammar",
+          "fullName": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationRefSpec#it_rejects_ref_names_outside_the_exact_full_ref_grammar",
+          "method": "it_rejects_ref_names_outside_the_exact_full_ref_grammar",
+          "displayName": "it rejects ref names outside the exact full ref grammar",
+          "sourceOrderIndex": 1,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationRefSpec.java",
+            "line": 30
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        },
+        {
+          "specName": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationRefSpec",
+          "id": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationRefSpec#it_enforces_the_registered_unescaped_utf_8_scalar_bound",
+          "stableId": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationRefSpec#it_enforces_the_registered_unescaped_utf_8_scalar_bound",
+          "fullName": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationRefSpec#it_enforces_the_registered_unescaped_utf_8_scalar_bound",
+          "method": "it_enforces_the_registered_unescaped_utf_8_scalar_bound",
+          "displayName": "it enforces the registered unescaped utf 8 scalar bound",
+          "sourceOrderIndex": 2,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationRefSpec.java",
+            "line": 67
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        }
+      ]
+    },
+    {
+      "name": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationRevisionSpec",
+      "id": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationRevisionSpec",
+      "stableId": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationRevisionSpec",
+      "sourceFile": "src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationRevisionSpec.java",
+      "executable": true,
+      "notExecutableReason": "",
+      "summary": {
+        "total": 3,
+        "passed": 3,
+        "failed": 0,
+        "broken": 0,
+        "skipped": 0,
+        "pending": 0,
+        "successful": true
+      },
+      "examples": [
+        {
+          "specName": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationRevisionSpec",
+          "id": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationRevisionSpec#it_represents_only_positive_canonical_unsigned_decimal_revisions",
+          "stableId": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationRevisionSpec#it_represents_only_positive_canonical_unsigned_decimal_revisions",
+          "fullName": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationRevisionSpec#it_represents_only_positive_canonical_unsigned_decimal_revisions",
+          "method": "it_represents_only_positive_canonical_unsigned_decimal_revisions",
+          "displayName": "it represents only positive canonical unsigned decimal revisions",
+          "sourceOrderIndex": 0,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationRevisionSpec.java",
+            "line": 10
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        },
+        {
+          "specName": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationRevisionSpec",
+          "id": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationRevisionSpec#it_enforces_the_registered_unescaped_utf_8_scalar_bound",
+          "stableId": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationRevisionSpec#it_enforces_the_registered_unescaped_utf_8_scalar_bound",
+          "fullName": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationRevisionSpec#it_enforces_the_registered_unescaped_utf_8_scalar_bound",
+          "method": "it_enforces_the_registered_unescaped_utf_8_scalar_bound",
+          "displayName": "it enforces the registered unescaped utf 8 scalar bound",
+          "sourceOrderIndex": 1,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationRevisionSpec.java",
+            "line": 31
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        },
+        {
+          "specName": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationRevisionSpec",
+          "id": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationRevisionSpec#it_orders_revisions_by_digit_count_then_ascii_without_integer_parsing",
+          "stableId": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationRevisionSpec#it_orders_revisions_by_digit_count_then_ascii_without_integer_parsing",
+          "fullName": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationRevisionSpec#it_orders_revisions_by_digit_count_then_ascii_without_integer_parsing",
+          "method": "it_orders_revisions_by_digit_count_then_ascii_without_integer_parsing",
+          "displayName": "it orders revisions by digit count then ascii without integer parsing",
+          "sourceOrderIndex": 2,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationRevisionSpec.java",
+            "line": 47
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        }
+      ]
+    },
+    {
+      "name": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationTextSpec",
+      "id": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationTextSpec",
+      "stableId": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationTextSpec",
+      "sourceFile": "src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationTextSpec.java",
+      "executable": true,
+      "notExecutableReason": "",
+      "summary": {
+        "total": 4,
+        "passed": 4,
+        "failed": 0,
+        "broken": 0,
+        "skipped": 0,
+        "pending": 0,
+        "successful": true
+      },
+      "examples": [
+        {
+          "specName": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationTextSpec",
+          "id": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationTextSpec#it_preserves_well_formed_utf_16_without_normalization_and_rejects_every_other_input",
+          "stableId": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationTextSpec#it_preserves_well_formed_utf_16_without_normalization_and_rejects_every_other_input",
+          "fullName": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationTextSpec#it_preserves_well_formed_utf_16_without_normalization_and_rejects_every_other_input",
+          "method": "it_preserves_well_formed_utf_16_without_normalization_and_rejects_every_other_input",
+          "displayName": "it preserves well formed utf 16 without normalization and rejects every other input",
+          "sourceOrderIndex": 0,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationTextSpec.java",
+            "line": 9
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        },
+        {
+          "specName": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationTextSpec",
+          "id": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationTextSpec#it_enforces_the_registered_unescaped_utf_8_scalar_bound",
+          "stableId": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationTextSpec#it_enforces_the_registered_unescaped_utf_8_scalar_bound",
+          "fullName": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationTextSpec#it_enforces_the_registered_unescaped_utf_8_scalar_bound",
+          "method": "it_enforces_the_registered_unescaped_utf_8_scalar_bound",
+          "displayName": "it enforces the registered unescaped utf 8 scalar bound",
+          "sourceOrderIndex": 1,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationTextSpec.java",
+            "line": 32
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        },
+        {
+          "specName": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationTextSpec",
+          "id": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationTextSpec#it_exposes_the_canonical_json_string_as_defensive_utf_8_bytes",
+          "stableId": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationTextSpec#it_exposes_the_canonical_json_string_as_defensive_utf_8_bytes",
+          "fullName": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationTextSpec#it_exposes_the_canonical_json_string_as_defensive_utf_8_bytes",
+          "method": "it_exposes_the_canonical_json_string_as_defensive_utf_8_bytes",
+          "displayName": "it exposes the canonical json string as defensive utf 8 bytes",
+          "sourceOrderIndex": 2,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationTextSpec.java",
+            "line": 56
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        },
+        {
+          "specName": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationTextSpec",
+          "id": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationTextSpec#it_orders_values_by_unsigned_lexicographic_utf_16_code_units",
+          "stableId": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationTextSpec#it_orders_values_by_unsigned_lexicographic_utf_16_code_units",
+          "fullName": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationTextSpec#it_orders_values_by_unsigned_lexicographic_utf_16_code_units",
+          "method": "it_orders_values_by_unsigned_lexicographic_utf_16_code_units",
+          "displayName": "it orders values by unsigned lexicographic utf 16 code units",
+          "sourceOrderIndex": 3,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationTextSpec.java",
+            "line": 78
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        }
+      ]
+    },
+    {
+      "name": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationValueSpec",
+      "id": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationValueSpec",
+      "stableId": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationValueSpec",
+      "sourceFile": "src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationValueSpec.java",
+      "executable": true,
+      "notExecutableReason": "",
+      "summary": {
+        "total": 3,
+        "passed": 3,
+        "failed": 0,
+        "broken": 0,
+        "skipped": 0,
+        "pending": 0,
+        "successful": true
+      },
+      "examples": [
+        {
+          "specName": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationValueSpec",
+          "id": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationValueSpec#it_represents_validated_text_as_defensive_canonical_json_utf_8_bytes_and_rejects_null",
+          "stableId": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationValueSpec#it_represents_validated_text_as_defensive_canonical_json_utf_8_bytes_and_rejects_null",
+          "fullName": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationValueSpec#it_represents_validated_text_as_defensive_canonical_json_utf_8_bytes_and_rejects_null",
+          "method": "it_represents_validated_text_as_defensive_canonical_json_utf_8_bytes_and_rejects_null",
+          "displayName": "it represents validated text as defensive canonical json utf 8 bytes and rejects null",
+          "sourceOrderIndex": 0,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationValueSpec.java",
+            "line": 11
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        },
+        {
+          "specName": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationValueSpec",
+          "id": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationValueSpec#it_constructs_canonical_json_objects_and_rejects_invalid_members_with_one_stable_error",
+          "stableId": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationValueSpec#it_constructs_canonical_json_objects_and_rejects_invalid_members_with_one_stable_error",
+          "fullName": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationValueSpec#it_constructs_canonical_json_objects_and_rejects_invalid_members_with_one_stable_error",
+          "method": "it_constructs_canonical_json_objects_and_rejects_invalid_members_with_one_stable_error",
+          "displayName": "it constructs canonical json objects and rejects invalid members with one stable error",
+          "sourceOrderIndex": 1,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationValueSpec.java",
+            "line": 27
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        },
+        {
+          "specName": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationValueSpec",
+          "id": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationValueSpec#it_constructs_ordered_canonical_json_arrays_and_rejects_null_input_with_one_stable_error",
+          "stableId": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationValueSpec#it_constructs_ordered_canonical_json_arrays_and_rejects_null_input_with_one_stable_error",
+          "fullName": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationValueSpec#it_constructs_ordered_canonical_json_arrays_and_rejects_null_input_with_one_stable_error",
+          "method": "it_constructs_ordered_canonical_json_arrays_and_rejects_null_input_with_one_stable_error",
+          "displayName": "it constructs ordered canonical json arrays and rejects null input with one stable error",
+          "sourceOrderIndex": 2,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationValueSpec.java",
+            "line": 71
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        }
+      ]
+    },
+    {
+      "name": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationViewSpec",
+      "id": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationViewSpec",
+      "stableId": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationViewSpec",
+      "sourceFile": "src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationViewSpec.java",
+      "executable": true,
+      "notExecutableReason": "",
+      "summary": {
+        "total": 1,
+        "passed": 1,
+        "failed": 0,
+        "broken": 0,
+        "skipped": 0,
+        "pending": 0,
+        "successful": true
+      },
+      "examples": [
+        {
+          "specName": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationViewSpec",
+          "id": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationViewSpec#it_represents_only_the_registered_audit_v1_view",
+          "stableId": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationViewSpec#it_represents_only_the_registered_audit_v1_view",
+          "fullName": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationViewSpec#it_represents_only_the_registered_audit_v1_view",
+          "method": "it_represents_only_the_registered_audit_v1_view",
+          "displayName": "it represents only the registered audit v1 view",
+          "sourceOrderIndex": 0,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationViewSpec.java",
+            "line": 6
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        }
+      ]
+    },
+    {
+      "name": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec",
+      "id": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec",
+      "stableId": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec",
+      "sourceFile": "src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java",
+      "executable": true,
+      "notExecutableReason": "",
+      "summary": {
+        "total": 46,
+        "passed": 46,
+        "failed": 0,
+        "broken": 0,
+        "skipped": 0,
+        "pending": 0,
+        "successful": true
+      },
+      "examples": [
+        {
+          "specName": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec",
+          "id": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_exposes_evaluation_decisions_through_one_canonical_top_level_type",
+          "stableId": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_exposes_evaluation_decisions_through_one_canonical_top_level_type",
+          "fullName": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_exposes_evaluation_decisions_through_one_canonical_top_level_type",
+          "method": "it_exposes_evaluation_decisions_through_one_canonical_top_level_type",
+          "displayName": "it exposes evaluation decisions through one canonical top level type",
+          "sourceOrderIndex": 0,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java",
+            "line": 115
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        },
+        {
+          "specName": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec",
+          "id": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_exposes_every_evaluation_and_authorization_diagnostic_through_one_canonical_top_level_type",
+          "stableId": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_exposes_every_evaluation_and_authorization_diagnostic_through_one_canonical_top_level_type",
+          "fullName": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_exposes_every_evaluation_and_authorization_diagnostic_through_one_canonical_top_level_type",
+          "method": "it_exposes_every_evaluation_and_authorization_diagnostic_through_one_canonical_top_level_type",
+          "displayName": "it exposes every evaluation and authorization diagnostic through one canonical top level type",
+          "sourceOrderIndex": 1,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java",
+            "line": 129
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        },
+        {
+          "specName": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec",
+          "id": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_exposes_merge_semantics_through_one_canonical_top_level_type",
+          "stableId": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_exposes_merge_semantics_through_one_canonical_top_level_type",
+          "fullName": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_exposes_merge_semantics_through_one_canonical_top_level_type",
+          "method": "it_exposes_merge_semantics_through_one_canonical_top_level_type",
+          "displayName": "it exposes merge semantics through one canonical top level type",
+          "sourceOrderIndex": 2,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java",
+            "line": 168
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        },
+        {
+          "specName": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec",
+          "id": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_authorizes_pull_request_merge_through_the_single_canonical_top_level_contract",
+          "stableId": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_authorizes_pull_request_merge_through_the_single_canonical_top_level_contract",
+          "fullName": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_authorizes_pull_request_merge_through_the_single_canonical_top_level_contract",
+          "method": "it_authorizes_pull_request_merge_through_the_single_canonical_top_level_contract",
+          "displayName": "it authorizes pull request merge through the single canonical top level contract",
+          "sourceOrderIndex": 3,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java",
+            "line": 193
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        },
+        {
+          "specName": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec",
+          "id": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_authorizes_compatible_profile_upgrade_through_the_single_canonical_top_level_contract",
+          "stableId": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_authorizes_compatible_profile_upgrade_through_the_single_canonical_top_level_contract",
+          "fullName": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_authorizes_compatible_profile_upgrade_through_the_single_canonical_top_level_contract",
+          "method": "it_authorizes_compatible_profile_upgrade_through_the_single_canonical_top_level_contract",
+          "displayName": "it authorizes compatible profile upgrade through the single canonical top level contract",
+          "sourceOrderIndex": 4,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java",
+            "line": 238
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        },
+        {
+          "specName": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec",
+          "id": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_authorizes_a_generic_lifecycle_transition_through_the_single_canonical_top_level_contract",
+          "stableId": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_authorizes_a_generic_lifecycle_transition_through_the_single_canonical_top_level_contract",
+          "fullName": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_authorizes_a_generic_lifecycle_transition_through_the_single_canonical_top_level_contract",
+          "method": "it_authorizes_a_generic_lifecycle_transition_through_the_single_canonical_top_level_contract",
+          "displayName": "it authorizes a generic lifecycle transition through the single canonical top level contract",
+          "sourceOrderIndex": 5,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java",
+            "line": 418
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        },
+        {
+          "specName": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec",
+          "id": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_authorizes_lifecycle_start_through_the_single_canonical_top_level_contract",
+          "stableId": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_authorizes_lifecycle_start_through_the_single_canonical_top_level_contract",
+          "fullName": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_authorizes_lifecycle_start_through_the_single_canonical_top_level_contract",
+          "method": "it_authorizes_lifecycle_start_through_the_single_canonical_top_level_contract",
+          "displayName": "it authorizes lifecycle start through the single canonical top level contract",
+          "sourceOrderIndex": 6,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java",
+            "line": 499
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        },
+        {
+          "specName": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec",
+          "id": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_authorizes_lifecycle_abandonment_through_the_single_canonical_top_level_contract",
+          "stableId": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_authorizes_lifecycle_abandonment_through_the_single_canonical_top_level_contract",
+          "fullName": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_authorizes_lifecycle_abandonment_through_the_single_canonical_top_level_contract",
+          "method": "it_authorizes_lifecycle_abandonment_through_the_single_canonical_top_level_contract",
+          "displayName": "it authorizes lifecycle abandonment through the single canonical top level contract",
+          "sourceOrderIndex": 7,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java",
+            "line": 568
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        },
+        {
+          "specName": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec",
+          "id": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_authorizes_lifecycle_completion_through_the_single_canonical_top_level_contract",
+          "stableId": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_authorizes_lifecycle_completion_through_the_single_canonical_top_level_contract",
+          "fullName": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_authorizes_lifecycle_completion_through_the_single_canonical_top_level_contract",
+          "method": "it_authorizes_lifecycle_completion_through_the_single_canonical_top_level_contract",
+          "displayName": "it authorizes lifecycle completion through the single canonical top level contract",
+          "sourceOrderIndex": 8,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java",
+            "line": 691
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        },
+        {
+          "specName": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec",
+          "id": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_authorizes_disposable_ref_rebuild_through_the_single_canonical_top_level_contract",
+          "stableId": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_authorizes_disposable_ref_rebuild_through_the_single_canonical_top_level_contract",
+          "fullName": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_authorizes_disposable_ref_rebuild_through_the_single_canonical_top_level_contract",
+          "method": "it_authorizes_disposable_ref_rebuild_through_the_single_canonical_top_level_contract",
+          "displayName": "it authorizes disposable ref rebuild through the single canonical top level contract",
+          "sourceOrderIndex": 9,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java",
+            "line": 884
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        },
+        {
+          "specName": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec",
+          "id": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_authorizes_tag_signing_through_the_single_canonical_top_level_contract",
+          "stableId": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_authorizes_tag_signing_through_the_single_canonical_top_level_contract",
+          "fullName": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_authorizes_tag_signing_through_the_single_canonical_top_level_contract",
+          "method": "it_authorizes_tag_signing_through_the_single_canonical_top_level_contract",
+          "displayName": "it authorizes tag signing through the single canonical top level contract",
+          "sourceOrderIndex": 10,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java",
+            "line": 994
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        },
+        {
+          "specName": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec",
+          "id": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_evaluates_exact_rules_through_the_single_canonical_rules_vocabulary",
+          "stableId": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_evaluates_exact_rules_through_the_single_canonical_rules_vocabulary",
+          "fullName": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_evaluates_exact_rules_through_the_single_canonical_rules_vocabulary",
+          "method": "it_evaluates_exact_rules_through_the_single_canonical_rules_vocabulary",
+          "displayName": "it evaluates exact rules through the single canonical rules vocabulary",
+          "sourceOrderIndex": 11,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java",
+            "line": 1088
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        },
+        {
+          "specName": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec",
+          "id": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_keeps_the_cross_repository_declaration_in_the_immutable_semantic_snapshot",
+          "stableId": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_keeps_the_cross_repository_declaration_in_the_immutable_semantic_snapshot",
+          "fullName": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_keeps_the_cross_repository_declaration_in_the_immutable_semantic_snapshot",
+          "method": "it_keeps_the_cross_repository_declaration_in_the_immutable_semantic_snapshot",
+          "displayName": "it keeps the cross repository declaration in the immutable semantic snapshot",
+          "sourceOrderIndex": 12,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java",
+            "line": 1121
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        },
+        {
+          "specName": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec",
+          "id": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_keeps_disposable_ref_declarations_in_the_immutable_semantic_snapshot",
+          "stableId": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_keeps_disposable_ref_declarations_in_the_immutable_semantic_snapshot",
+          "fullName": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_keeps_disposable_ref_declarations_in_the_immutable_semantic_snapshot",
+          "method": "it_keeps_disposable_ref_declarations_in_the_immutable_semantic_snapshot",
+          "displayName": "it keeps disposable ref declarations in the immutable semantic snapshot",
+          "sourceOrderIndex": 13,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java",
+            "line": 1161
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        },
+        {
+          "specName": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec",
+          "id": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_compiles_and_evaluates_bounded_rules_deterministically_and_fails_closed",
+          "stableId": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_compiles_and_evaluates_bounded_rules_deterministically_and_fails_closed",
+          "fullName": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_compiles_and_evaluates_bounded_rules_deterministically_and_fails_closed",
+          "method": "it_compiles_and_evaluates_bounded_rules_deterministically_and_fails_closed",
+          "displayName": "it compiles and evaluates bounded rules deterministically and fails closed",
+          "sourceOrderIndex": 14,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java",
+            "line": 1225
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        },
+        {
+          "specName": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec",
+          "id": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_evaluates_bootstrap_conformance_through_the_single_canonical_top_level_vocabulary",
+          "stableId": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_evaluates_bootstrap_conformance_through_the_single_canonical_top_level_vocabulary",
+          "fullName": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_evaluates_bootstrap_conformance_through_the_single_canonical_top_level_vocabulary",
+          "method": "it_evaluates_bootstrap_conformance_through_the_single_canonical_top_level_vocabulary",
+          "displayName": "it evaluates bootstrap conformance through the single canonical top level vocabulary",
+          "sourceOrderIndex": 15,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java",
+            "line": 1253
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        },
+        {
+          "specName": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec",
+          "id": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_canonicalizes_and_checks_the_declared_bootstrap_snapshot_as_policy_semantics",
+          "stableId": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_canonicalizes_and_checks_the_declared_bootstrap_snapshot_as_policy_semantics",
+          "fullName": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_canonicalizes_and_checks_the_declared_bootstrap_snapshot_as_policy_semantics",
+          "method": "it_canonicalizes_and_checks_the_declared_bootstrap_snapshot_as_policy_semantics",
+          "displayName": "it canonicalizes and checks the declared bootstrap snapshot as policy semantics",
+          "sourceOrderIndex": 16,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java",
+            "line": 1297
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        },
+        {
+          "specName": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec",
+          "id": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_canonicalizes_and_authorizes_only_complete_pull_request_merge_facts_that_satisfy_the_declaration",
+          "stableId": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_canonicalizes_and_authorizes_only_complete_pull_request_merge_facts_that_satisfy_the_declaration",
+          "fullName": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_canonicalizes_and_authorizes_only_complete_pull_request_merge_facts_that_satisfy_the_declaration",
+          "method": "it_canonicalizes_and_authorizes_only_complete_pull_request_merge_facts_that_satisfy_the_declaration",
+          "displayName": "it canonicalizes and authorizes only complete pull request merge facts that satisfy the declaration",
+          "sourceOrderIndex": 17,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java",
+            "line": 1361
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        },
+        {
+          "specName": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec",
+          "id": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_canonicalizes_and_authorizes_a_declared_lifecycle_transition_with_exact_effect_ids",
+          "stableId": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_canonicalizes_and_authorizes_a_declared_lifecycle_transition_with_exact_effect_ids",
+          "fullName": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_canonicalizes_and_authorizes_a_declared_lifecycle_transition_with_exact_effect_ids",
+          "method": "it_canonicalizes_and_authorizes_a_declared_lifecycle_transition_with_exact_effect_ids",
+          "displayName": "it canonicalizes and authorizes a declared lifecycle transition with exact effect ids",
+          "sourceOrderIndex": 18,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java",
+            "line": 1452
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        },
+        {
+          "specName": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec",
+          "id": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_canonicalizes_and_authorizes_one_exact_compound_lifecycle_completion_plan",
+          "stableId": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_canonicalizes_and_authorizes_one_exact_compound_lifecycle_completion_plan",
+          "fullName": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_canonicalizes_and_authorizes_one_exact_compound_lifecycle_completion_plan",
+          "method": "it_canonicalizes_and_authorizes_one_exact_compound_lifecycle_completion_plan",
+          "displayName": "it canonicalizes and authorizes one exact compound lifecycle completion plan",
+          "sourceOrderIndex": 19,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java",
+            "line": 1624
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        },
+        {
+          "specName": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec",
+          "id": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_resolves_a_declared_hotfix_reintegration_target_and_authorizes_only_the_exact_atomic_plan",
+          "stableId": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_resolves_a_declared_hotfix_reintegration_target_and_authorizes_only_the_exact_atomic_plan",
+          "fullName": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_resolves_a_declared_hotfix_reintegration_target_and_authorizes_only_the_exact_atomic_plan",
+          "method": "it_resolves_a_declared_hotfix_reintegration_target_and_authorizes_only_the_exact_atomic_plan",
+          "displayName": "it resolves a declared hotfix reintegration target and authorizes only the exact atomic plan",
+          "sourceOrderIndex": 20,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java",
+            "line": 1926
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        },
+        {
+          "specName": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec",
+          "id": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_authorizes_only_an_exact_bound_direct_compatible_upgrade_and_pins_revision_n_plus_one",
+          "stableId": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_authorizes_only_an_exact_bound_direct_compatible_upgrade_and_pins_revision_n_plus_one",
+          "fullName": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_authorizes_only_an_exact_bound_direct_compatible_upgrade_and_pins_revision_n_plus_one",
+          "method": "it_authorizes_only_an_exact_bound_direct_compatible_upgrade_and_pins_revision_n_plus_one",
+          "displayName": "it authorizes only an exact bound direct compatible upgrade and pins revision n plus one",
+          "sourceOrderIndex": 21,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java",
+            "line": 2181
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        },
+        {
+          "specName": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec",
+          "id": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_canonicalizes_and_authorizes_only_one_exact_declared_lifecycle_start_plan",
+          "stableId": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_canonicalizes_and_authorizes_only_one_exact_declared_lifecycle_start_plan",
+          "fullName": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_canonicalizes_and_authorizes_only_one_exact_declared_lifecycle_start_plan",
+          "method": "it_canonicalizes_and_authorizes_only_one_exact_declared_lifecycle_start_plan",
+          "displayName": "it canonicalizes and authorizes only one exact declared lifecycle start plan",
+          "sourceOrderIndex": 22,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java",
+            "line": 2330
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        },
+        {
+          "specName": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec",
+          "id": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_canonicalizes_and_authorizes_only_one_exact_active_lifecycle_abandonment",
+          "stableId": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_canonicalizes_and_authorizes_only_one_exact_active_lifecycle_abandonment",
+          "fullName": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_canonicalizes_and_authorizes_only_one_exact_active_lifecycle_abandonment",
+          "method": "it_canonicalizes_and_authorizes_only_one_exact_active_lifecycle_abandonment",
+          "displayName": "it canonicalizes and authorizes only one exact active lifecycle abandonment",
+          "sourceOrderIndex": 23,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java",
+            "line": 2465
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        },
+        {
+          "specName": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec",
+          "id": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_composes_all_policy_declarations_in_one_semantic_snapshot",
+          "stableId": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_composes_all_policy_declarations_in_one_semantic_snapshot",
+          "fullName": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_composes_all_policy_declarations_in_one_semantic_snapshot",
+          "method": "it_composes_all_policy_declarations_in_one_semantic_snapshot",
+          "displayName": "it composes all policy declarations in one semantic snapshot",
+          "sourceOrderIndex": 24,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java",
+            "line": 2691
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        },
+        {
+          "specName": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec",
+          "id": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_authorizes_a_support_finish_with_single_integration_and_no_reintegration",
+          "stableId": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_authorizes_a_support_finish_with_single_integration_and_no_reintegration",
+          "fullName": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_authorizes_a_support_finish_with_single_integration_and_no_reintegration",
+          "method": "it_authorizes_a_support_finish_with_single_integration_and_no_reintegration",
+          "displayName": "it authorizes a support finish with single integration and no reintegration",
+          "sourceOrderIndex": 25,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java",
+            "line": 2726
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        },
+        {
+          "specName": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec",
+          "id": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_rejects_support_finish_with_non_merge_commit_strategy",
+          "stableId": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_rejects_support_finish_with_non_merge_commit_strategy",
+          "fullName": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_rejects_support_finish_with_non_merge_commit_strategy",
+          "method": "it_rejects_support_finish_with_non_merge_commit_strategy",
+          "displayName": "it rejects support finish with non merge commit strategy",
+          "sourceOrderIndex": 26,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java",
+            "line": 3099
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        },
+        {
+          "specName": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec",
+          "id": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_rejects_support_finish_with_keep_disposition",
+          "stableId": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_rejects_support_finish_with_keep_disposition",
+          "fullName": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_rejects_support_finish_with_keep_disposition",
+          "method": "it_rejects_support_finish_with_keep_disposition",
+          "displayName": "it rejects support finish with keep disposition",
+          "sourceOrderIndex": 27,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java",
+            "line": 3178
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        },
+        {
+          "specName": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec",
+          "id": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_rejects_support_finish_with_develop_or_main_integration_target",
+          "stableId": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_rejects_support_finish_with_develop_or_main_integration_target",
+          "fullName": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_rejects_support_finish_with_develop_or_main_integration_target",
+          "method": "it_rejects_support_finish_with_develop_or_main_integration_target",
+          "displayName": "it rejects support finish with develop or main integration target",
+          "sourceOrderIndex": 28,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java",
+            "line": 3206
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        },
+        {
+          "specName": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec",
+          "id": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_rejects_support_finish_with_enabled_reintegration",
+          "stableId": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_rejects_support_finish_with_enabled_reintegration",
+          "fullName": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_rejects_support_finish_with_enabled_reintegration",
+          "method": "it_rejects_support_finish_with_enabled_reintegration",
+          "displayName": "it rejects support finish with enabled reintegration",
+          "sourceOrderIndex": 29,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java",
+            "line": 3300
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        },
+        {
+          "specName": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec",
+          "id": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_rejects_support_finish_with_invalid_declaration_construction",
+          "stableId": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_rejects_support_finish_with_invalid_declaration_construction",
+          "fullName": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_rejects_support_finish_with_invalid_declaration_construction",
+          "method": "it_rejects_support_finish_with_invalid_declaration_construction",
+          "displayName": "it rejects support finish with invalid declaration construction",
+          "sourceOrderIndex": 30,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java",
+            "line": 3379
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        },
+        {
+          "specName": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec",
+          "id": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_constructs_policy_with_support_finish_declarations_and_preserves_backward_compatibility",
+          "stableId": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_constructs_policy_with_support_finish_declarations_and_preserves_backward_compatibility",
+          "fullName": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_constructs_policy_with_support_finish_declarations_and_preserves_backward_compatibility",
+          "method": "it_constructs_policy_with_support_finish_declarations_and_preserves_backward_compatibility",
+          "displayName": "it constructs policy with support finish declarations and preserves backward compatibility",
+          "sourceOrderIndex": 31,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java",
+            "line": 3467
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        },
+        {
+          "specName": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec",
+          "id": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_uses_maintenance_ref_and_tip_for_integration_and_delete_in_support_finish",
+          "stableId": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_uses_maintenance_ref_and_tip_for_integration_and_delete_in_support_finish",
+          "fullName": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_uses_maintenance_ref_and_tip_for_integration_and_delete_in_support_finish",
+          "method": "it_uses_maintenance_ref_and_tip_for_integration_and_delete_in_support_finish",
+          "displayName": "it uses maintenance ref and tip for integration and delete in support finish",
+          "sourceOrderIndex": 32,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java",
+            "line": 3517
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        },
+        {
+          "specName": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec",
+          "id": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_validates_maintenance_ref_and_expected_maintenance_object_id_in_support_finish_facts",
+          "stableId": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_validates_maintenance_ref_and_expected_maintenance_object_id_in_support_finish_facts",
+          "fullName": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_validates_maintenance_ref_and_expected_maintenance_object_id_in_support_finish_facts",
+          "method": "it_validates_maintenance_ref_and_expected_maintenance_object_id_in_support_finish_facts",
+          "displayName": "it validates maintenance ref and expected maintenance object id in support finish facts",
+          "sourceOrderIndex": 33,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java",
+            "line": 3581
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        },
+        {
+          "specName": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec",
+          "id": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_produces_source_delete_intent_when_transition_disposition_is_delete",
+          "stableId": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_produces_source_delete_intent_when_transition_disposition_is_delete",
+          "fullName": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_produces_source_delete_intent_when_transition_disposition_is_delete",
+          "method": "it_produces_source_delete_intent_when_transition_disposition_is_delete",
+          "displayName": "it produces source delete intent when transition disposition is delete",
+          "sourceOrderIndex": 34,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java",
+            "line": 3666
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        },
+        {
+          "specName": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec",
+          "id": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_does_not_produce_source_delete_intent_when_transition_disposition_is_keep",
+          "stableId": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_does_not_produce_source_delete_intent_when_transition_disposition_is_keep",
+          "fullName": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_does_not_produce_source_delete_intent_when_transition_disposition_is_keep",
+          "method": "it_does_not_produce_source_delete_intent_when_transition_disposition_is_keep",
+          "displayName": "it does not produce source delete intent when transition disposition is keep",
+          "sourceOrderIndex": 35,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java",
+            "line": 3703
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        },
+        {
+          "specName": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec",
+          "id": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_accepts_both_source_dispositions_in_lifecycle_transition_declaration_constructor",
+          "stableId": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_accepts_both_source_dispositions_in_lifecycle_transition_declaration_constructor",
+          "fullName": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_accepts_both_source_dispositions_in_lifecycle_transition_declaration_constructor",
+          "method": "it_accepts_both_source_dispositions_in_lifecycle_transition_declaration_constructor",
+          "displayName": "it accepts both source dispositions in lifecycle transition declaration constructor",
+          "sourceOrderIndex": 36,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java",
+            "line": 3735
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        },
+        {
+          "specName": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec",
+          "id": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_preserves_backward_compatible_constructor_and_with_lifecycle_transitions_accepts_delete",
+          "stableId": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_preserves_backward_compatible_constructor_and_with_lifecycle_transitions_accepts_delete",
+          "fullName": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_preserves_backward_compatible_constructor_and_with_lifecycle_transitions_accepts_delete",
+          "method": "it_preserves_backward_compatible_constructor_and_with_lifecycle_transitions_accepts_delete",
+          "displayName": "it preserves backward compatible constructor and with lifecycle transitions accepts delete",
+          "sourceOrderIndex": 37,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java",
+            "line": 3746
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        },
+        {
+          "specName": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec",
+          "id": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_validates_and_authorizes_disposable_ref_rebuild_with_exact_effect_plan",
+          "stableId": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_validates_and_authorizes_disposable_ref_rebuild_with_exact_effect_plan",
+          "fullName": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_validates_and_authorizes_disposable_ref_rebuild_with_exact_effect_plan",
+          "method": "it_validates_and_authorizes_disposable_ref_rebuild_with_exact_effect_plan",
+          "displayName": "it validates and authorizes disposable ref rebuild with exact effect plan",
+          "sourceOrderIndex": 38,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java",
+            "line": 3945
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        },
+        {
+          "specName": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec",
+          "id": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_validates_and_authorizes_tag_signing_mode_with_exact_decision",
+          "stableId": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_validates_and_authorizes_tag_signing_mode_with_exact_decision",
+          "fullName": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_validates_and_authorizes_tag_signing_mode_with_exact_decision",
+          "method": "it_validates_and_authorizes_tag_signing_mode_with_exact_decision",
+          "displayName": "it validates and authorizes tag signing mode with exact decision",
+          "sourceOrderIndex": 39,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java",
+            "line": 4026
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        },
+        {
+          "specName": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec",
+          "id": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_constructs_lifecycle_reintegration_declaration_with_six_arg_constructor",
+          "stableId": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_constructs_lifecycle_reintegration_declaration_with_six_arg_constructor",
+          "fullName": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_constructs_lifecycle_reintegration_declaration_with_six_arg_constructor",
+          "method": "it_constructs_lifecycle_reintegration_declaration_with_six_arg_constructor",
+          "displayName": "it constructs lifecycle reintegration declaration with six arg constructor",
+          "sourceOrderIndex": 40,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java",
+            "line": 4147
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        },
+        {
+          "specName": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec",
+          "id": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_resolves_hotfix_finish_effects_per_interaction",
+          "stableId": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_resolves_hotfix_finish_effects_per_interaction",
+          "fullName": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_resolves_hotfix_finish_effects_per_interaction",
+          "method": "it_resolves_hotfix_finish_effects_per_interaction",
+          "displayName": "it resolves hotfix finish effects per interaction",
+          "sourceOrderIndex": 41,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java",
+            "line": 4173
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        },
+        {
+          "specName": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec",
+          "id": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_resolves_hotfix_reintegration_policy_with_interaction_switch",
+          "stableId": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_resolves_hotfix_reintegration_policy_with_interaction_switch",
+          "fullName": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_resolves_hotfix_reintegration_policy_with_interaction_switch",
+          "method": "it_resolves_hotfix_reintegration_policy_with_interaction_switch",
+          "displayName": "it resolves hotfix reintegration policy with interaction switch",
+          "sourceOrderIndex": 42,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java",
+            "line": 4208
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        },
+        {
+          "specName": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec",
+          "id": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_canonicalizes_integrations_with_interaction_aware_validation",
+          "stableId": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_canonicalizes_integrations_with_interaction_aware_validation",
+          "fullName": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_canonicalizes_integrations_with_interaction_aware_validation",
+          "method": "it_canonicalizes_integrations_with_interaction_aware_validation",
+          "displayName": "it canonicalizes integrations with interaction aware validation",
+          "sourceOrderIndex": 43,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java",
+            "line": 4265
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        },
+        {
+          "specName": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec",
+          "id": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_includes_every_lifecycle_interaction_rule_field_in_semantic_identity",
+          "stableId": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_includes_every_lifecycle_interaction_rule_field_in_semantic_identity",
+          "fullName": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_includes_every_lifecycle_interaction_rule_field_in_semantic_identity",
+          "method": "it_includes_every_lifecycle_interaction_rule_field_in_semantic_identity",
+          "displayName": "it includes every lifecycle interaction rule field in semantic identity",
+          "sourceOrderIndex": 44,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java",
+            "line": 4368
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        },
+        {
+          "specName": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec",
+          "id": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_semantic_hash_changes_when_interaction_or_no_release_target_ref_differs",
+          "stableId": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_semantic_hash_changes_when_interaction_or_no_release_target_ref_differs",
+          "fullName": "spec.works.magrathea.git.repository.governance.domain.CompiledPolicySpec#it_semantic_hash_changes_when_interaction_or_no_release_target_ref_differs",
+          "method": "it_semantic_hash_changes_when_interaction_or_no_release_target_ref_differs",
+          "displayName": "it semantic hash changes when interaction or no release target ref differs",
+          "sourceOrderIndex": 45,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java",
+            "line": 4466
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        }
+      ]
+    },
+    {
+      "name": "spec.works.magrathea.git.repository.governance.domain.GovernanceLimitSetSpec",
+      "id": "spec.works.magrathea.git.repository.governance.domain.GovernanceLimitSetSpec",
+      "stableId": "spec.works.magrathea.git.repository.governance.domain.GovernanceLimitSetSpec",
+      "sourceFile": "src/test/java/spec/works/magrathea/git/repository/governance/domain/GovernanceLimitSetSpec.java",
+      "executable": true,
+      "notExecutableReason": "",
+      "summary": {
+        "total": 1,
+        "passed": 1,
+        "failed": 0,
+        "broken": 0,
+        "skipped": 0,
+        "pending": 0,
+        "successful": true
+      },
+      "examples": [
+        {
+          "specName": "spec.works.magrathea.git.repository.governance.domain.GovernanceLimitSetSpec",
+          "id": "spec.works.magrathea.git.repository.governance.domain.GovernanceLimitSetSpec#it_classifies_complete_resource_observations_under_immutable_gov_limits_v1",
+          "stableId": "spec.works.magrathea.git.repository.governance.domain.GovernanceLimitSetSpec#it_classifies_complete_resource_observations_under_immutable_gov_limits_v1",
+          "fullName": "spec.works.magrathea.git.repository.governance.domain.GovernanceLimitSetSpec#it_classifies_complete_resource_observations_under_immutable_gov_limits_v1",
+          "method": "it_classifies_complete_resource_observations_under_immutable_gov_limits_v1",
+          "displayName": "it classifies complete resource observations under immutable gov limits v1",
+          "sourceOrderIndex": 0,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/repository/governance/domain/GovernanceLimitSetSpec.java",
+            "line": 22
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        }
+      ]
+    },
+    {
+      "name": "spec.works.magrathea.git.repository.governance.domain.NextSchemaCapabilityCompletenessSpec",
+      "id": "spec.works.magrathea.git.repository.governance.domain.NextSchemaCapabilityCompletenessSpec",
+      "stableId": "spec.works.magrathea.git.repository.governance.domain.NextSchemaCapabilityCompletenessSpec",
+      "sourceFile": "src/test/java/spec/works/magrathea/git/repository/governance/domain/NextSchemaCapabilityCompletenessSpec.java",
+      "executable": true,
+      "notExecutableReason": "",
+      "summary": {
+        "total": 1,
+        "passed": 1,
+        "failed": 0,
+        "broken": 0,
+        "skipped": 0,
+        "pending": 0,
+        "successful": true
+      },
+      "examples": [
+        {
+          "specName": "spec.works.magrathea.git.repository.governance.domain.NextSchemaCapabilityCompletenessSpec",
+          "id": "spec.works.magrathea.git.repository.governance.domain.NextSchemaCapabilityCompletenessSpec#it_validates_next_schema_capability_completeness_in_canonical_bounded_order",
+          "stableId": "spec.works.magrathea.git.repository.governance.domain.NextSchemaCapabilityCompletenessSpec#it_validates_next_schema_capability_completeness_in_canonical_bounded_order",
+          "fullName": "spec.works.magrathea.git.repository.governance.domain.NextSchemaCapabilityCompletenessSpec#it_validates_next_schema_capability_completeness_in_canonical_bounded_order",
+          "method": "it_validates_next_schema_capability_completeness_in_canonical_bounded_order",
+          "displayName": "it validates next schema capability completeness in canonical bounded order",
+          "sourceOrderIndex": 0,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/repository/governance/domain/NextSchemaCapabilityCompletenessSpec.java",
+            "line": 17
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        }
+      ]
+    },
+    {
+      "name": "spec.works.magrathea.git.repository.governance.domain.ProfileFamilyContinuitySpec",
+      "id": "spec.works.magrathea.git.repository.governance.domain.ProfileFamilyContinuitySpec",
+      "stableId": "spec.works.magrathea.git.repository.governance.domain.ProfileFamilyContinuitySpec",
+      "sourceFile": "src/test/java/spec/works/magrathea/git/repository/governance/domain/ProfileFamilyContinuitySpec.java",
+      "executable": true,
+      "notExecutableReason": "",
+      "summary": {
+        "total": 1,
+        "passed": 1,
+        "failed": 0,
+        "broken": 0,
+        "skipped": 0,
+        "pending": 0,
+        "successful": true
+      },
+      "examples": [
+        {
+          "specName": "spec.works.magrathea.git.repository.governance.domain.ProfileFamilyContinuitySpec",
+          "id": "spec.works.magrathea.git.repository.governance.domain.ProfileFamilyContinuitySpec#it_authorizes_only_a_selection_from_the_repository_lifetime_family_in_r1",
+          "stableId": "spec.works.magrathea.git.repository.governance.domain.ProfileFamilyContinuitySpec#it_authorizes_only_a_selection_from_the_repository_lifetime_family_in_r1",
+          "fullName": "spec.works.magrathea.git.repository.governance.domain.ProfileFamilyContinuitySpec#it_authorizes_only_a_selection_from_the_repository_lifetime_family_in_r1",
+          "method": "it_authorizes_only_a_selection_from_the_repository_lifetime_family_in_r1",
+          "displayName": "it authorizes only a selection from the repository lifetime family in r1",
+          "sourceOrderIndex": 0,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/repository/governance/domain/ProfileFamilyContinuitySpec.java",
+            "line": 7
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        }
+      ]
+    },
+    {
+      "name": "spec.works.magrathea.git.repository.governance.domain.ProfileSelectionSpec",
+      "id": "spec.works.magrathea.git.repository.governance.domain.ProfileSelectionSpec",
+      "stableId": "spec.works.magrathea.git.repository.governance.domain.ProfileSelectionSpec",
+      "sourceFile": "src/test/java/spec/works/magrathea/git/repository/governance/domain/ProfileSelectionSpec.java",
+      "executable": true,
+      "notExecutableReason": "",
+      "summary": {
+        "total": 1,
+        "passed": 1,
+        "failed": 0,
+        "broken": 0,
+        "skipped": 0,
+        "pending": 0,
+        "successful": true
+      },
+      "examples": [
+        {
+          "specName": "spec.works.magrathea.git.repository.governance.domain.ProfileSelectionSpec",
+          "id": "spec.works.magrathea.git.repository.governance.domain.ProfileSelectionSpec#it_exposes_the_exact_profile_selection_supplied_at_repository_creation",
+          "stableId": "spec.works.magrathea.git.repository.governance.domain.ProfileSelectionSpec#it_exposes_the_exact_profile_selection_supplied_at_repository_creation",
+          "fullName": "spec.works.magrathea.git.repository.governance.domain.ProfileSelectionSpec#it_exposes_the_exact_profile_selection_supplied_at_repository_creation",
+          "method": "it_exposes_the_exact_profile_selection_supplied_at_repository_creation",
+          "displayName": "it exposes the exact profile selection supplied at repository creation",
+          "sourceOrderIndex": 0,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/repository/governance/domain/ProfileSelectionSpec.java",
+            "line": 4
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        }
+      ]
+    },
+    {
+      "name": "spec.works.magrathea.git.repository.governance.domain.SemanticPolicyHashSpec",
+      "id": "spec.works.magrathea.git.repository.governance.domain.SemanticPolicyHashSpec",
+      "stableId": "spec.works.magrathea.git.repository.governance.domain.SemanticPolicyHashSpec",
+      "sourceFile": "src/test/java/spec/works/magrathea/git/repository/governance/domain/SemanticPolicyHashSpec.java",
+      "executable": true,
+      "notExecutableReason": "",
+      "summary": {
+        "total": 1,
+        "passed": 1,
+        "failed": 0,
+        "broken": 0,
+        "skipped": 0,
+        "pending": 0,
+        "successful": true
+      },
+      "examples": [
+        {
+          "specName": "spec.works.magrathea.git.repository.governance.domain.SemanticPolicyHashSpec",
+          "id": "spec.works.magrathea.git.repository.governance.domain.SemanticPolicyHashSpec#it_computes_the_same_canonical_hash_regardless_of_field_iteration_order",
+          "stableId": "spec.works.magrathea.git.repository.governance.domain.SemanticPolicyHashSpec#it_computes_the_same_canonical_hash_regardless_of_field_iteration_order",
+          "fullName": "spec.works.magrathea.git.repository.governance.domain.SemanticPolicyHashSpec#it_computes_the_same_canonical_hash_regardless_of_field_iteration_order",
+          "method": "it_computes_the_same_canonical_hash_regardless_of_field_iteration_order",
+          "displayName": "it computes the same canonical hash regardless of field iteration order",
+          "sourceOrderIndex": 0,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/repository/governance/domain/SemanticPolicyHashSpec.java",
+            "line": 8
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        }
+      ]
+    },
+    {
+      "name": "spec.works.magrathea.git.repository.governance.domain.parity.DiffSpec",
+      "id": "spec.works.magrathea.git.repository.governance.domain.parity.DiffSpec",
+      "stableId": "spec.works.magrathea.git.repository.governance.domain.parity.DiffSpec",
+      "sourceFile": "src/test/java/spec/works/magrathea/git/repository/governance/domain/parity/DiffSpec.java",
+      "executable": true,
+      "notExecutableReason": "",
+      "summary": {
+        "total": 6,
+        "passed": 6,
+        "failed": 0,
+        "broken": 0,
+        "skipped": 0,
+        "pending": 0,
+        "successful": true
+      },
+      "examples": [
+        {
+          "specName": "spec.works.magrathea.git.repository.governance.domain.parity.DiffSpec",
+          "id": "spec.works.magrathea.git.repository.governance.domain.parity.DiffSpec#it_constructs_and_exposes_a_diff_with_field_bundledBytes_customBytes_and_offset",
+          "stableId": "spec.works.magrathea.git.repository.governance.domain.parity.DiffSpec#it_constructs_and_exposes_a_diff_with_field_bundledBytes_customBytes_and_offset",
+          "fullName": "spec.works.magrathea.git.repository.governance.domain.parity.DiffSpec#it_constructs_and_exposes_a_diff_with_field_bundledBytes_customBytes_and_offset",
+          "method": "it_constructs_and_exposes_a_diff_with_field_bundledBytes_customBytes_and_offset",
+          "displayName": "it constructs and exposes a diff with field bundledBytes customBytes and offset",
+          "sourceOrderIndex": 0,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/repository/governance/domain/parity/DiffSpec.java",
+            "line": 7
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        },
+        {
+          "specName": "spec.works.magrathea.git.repository.governance.domain.parity.DiffSpec",
+          "id": "spec.works.magrathea.git.repository.governance.domain.parity.DiffSpec#it_defensively_copies_byte_arrays",
+          "stableId": "spec.works.magrathea.git.repository.governance.domain.parity.DiffSpec#it_defensively_copies_byte_arrays",
+          "fullName": "spec.works.magrathea.git.repository.governance.domain.parity.DiffSpec#it_defensively_copies_byte_arrays",
+          "method": "it_defensively_copies_byte_arrays",
+          "displayName": "it defensively copies byte arrays",
+          "sourceOrderIndex": 1,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/repository/governance/domain/parity/DiffSpec.java",
+            "line": 17
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        },
+        {
+          "specName": "spec.works.magrathea.git.repository.governance.domain.parity.DiffSpec",
+          "id": "spec.works.magrathea.git.repository.governance.domain.parity.DiffSpec#it_rejects_null_field",
+          "stableId": "spec.works.magrathea.git.repository.governance.domain.parity.DiffSpec#it_rejects_null_field",
+          "fullName": "spec.works.magrathea.git.repository.governance.domain.parity.DiffSpec#it_rejects_null_field",
+          "method": "it_rejects_null_field",
+          "displayName": "it rejects null field",
+          "sourceOrderIndex": 2,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/repository/governance/domain/parity/DiffSpec.java",
+            "line": 24
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        },
+        {
+          "specName": "spec.works.magrathea.git.repository.governance.domain.parity.DiffSpec",
+          "id": "spec.works.magrathea.git.repository.governance.domain.parity.DiffSpec#it_rejects_null_bundledBytes",
+          "stableId": "spec.works.magrathea.git.repository.governance.domain.parity.DiffSpec#it_rejects_null_bundledBytes",
+          "fullName": "spec.works.magrathea.git.repository.governance.domain.parity.DiffSpec#it_rejects_null_bundledBytes",
+          "method": "it_rejects_null_bundledBytes",
+          "displayName": "it rejects null bundledBytes",
+          "sourceOrderIndex": 3,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/repository/governance/domain/parity/DiffSpec.java",
+            "line": 28
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        },
+        {
+          "specName": "spec.works.magrathea.git.repository.governance.domain.parity.DiffSpec",
+          "id": "spec.works.magrathea.git.repository.governance.domain.parity.DiffSpec#it_rejects_null_customBytes",
+          "stableId": "spec.works.magrathea.git.repository.governance.domain.parity.DiffSpec#it_rejects_null_customBytes",
+          "fullName": "spec.works.magrathea.git.repository.governance.domain.parity.DiffSpec#it_rejects_null_customBytes",
+          "method": "it_rejects_null_customBytes",
+          "displayName": "it rejects null customBytes",
+          "sourceOrderIndex": 4,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/repository/governance/domain/parity/DiffSpec.java",
+            "line": 32
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        },
+        {
+          "specName": "spec.works.magrathea.git.repository.governance.domain.parity.DiffSpec",
+          "id": "spec.works.magrathea.git.repository.governance.domain.parity.DiffSpec#it_rejects_negative_offset",
+          "stableId": "spec.works.magrathea.git.repository.governance.domain.parity.DiffSpec#it_rejects_negative_offset",
+          "fullName": "spec.works.magrathea.git.repository.governance.domain.parity.DiffSpec#it_rejects_negative_offset",
+          "method": "it_rejects_negative_offset",
+          "displayName": "it rejects negative offset",
+          "sourceOrderIndex": 5,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/repository/governance/domain/parity/DiffSpec.java",
+            "line": 36
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        }
+      ]
+    },
+    {
+      "name": "spec.works.magrathea.git.repository.governance.domain.parity.EvidenceSpec",
+      "id": "spec.works.magrathea.git.repository.governance.domain.parity.EvidenceSpec",
+      "stableId": "spec.works.magrathea.git.repository.governance.domain.parity.EvidenceSpec",
+      "sourceFile": "src/test/java/spec/works/magrathea/git/repository/governance/domain/parity/EvidenceSpec.java",
+      "executable": true,
+      "notExecutableReason": "",
+      "summary": {
+        "total": 4,
+        "passed": 4,
+        "failed": 0,
+        "broken": 0,
+        "skipped": 0,
+        "pending": 0,
+        "successful": true
+      },
+      "examples": [
+        {
+          "specName": "spec.works.magrathea.git.repository.governance.domain.parity.EvidenceSpec",
+          "id": "spec.works.magrathea.git.repository.governance.domain.parity.EvidenceSpec#it_constructs_and_exposes_name_and_value",
+          "stableId": "spec.works.magrathea.git.repository.governance.domain.parity.EvidenceSpec#it_constructs_and_exposes_name_and_value",
+          "fullName": "spec.works.magrathea.git.repository.governance.domain.parity.EvidenceSpec#it_constructs_and_exposes_name_and_value",
+          "method": "it_constructs_and_exposes_name_and_value",
+          "displayName": "it constructs and exposes name and value",
+          "sourceOrderIndex": 0,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/repository/governance/domain/parity/EvidenceSpec.java",
+            "line": 6
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        },
+        {
+          "specName": "spec.works.magrathea.git.repository.governance.domain.parity.EvidenceSpec",
+          "id": "spec.works.magrathea.git.repository.governance.domain.parity.EvidenceSpec#it_produces_canonical_json_bytes",
+          "stableId": "spec.works.magrathea.git.repository.governance.domain.parity.EvidenceSpec#it_produces_canonical_json_bytes",
+          "fullName": "spec.works.magrathea.git.repository.governance.domain.parity.EvidenceSpec#it_produces_canonical_json_bytes",
+          "method": "it_produces_canonical_json_bytes",
+          "displayName": "it produces canonical json bytes",
+          "sourceOrderIndex": 1,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/repository/governance/domain/parity/EvidenceSpec.java",
+            "line": 12
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        },
+        {
+          "specName": "spec.works.magrathea.git.repository.governance.domain.parity.EvidenceSpec",
+          "id": "spec.works.magrathea.git.repository.governance.domain.parity.EvidenceSpec#it_rejects_null_name",
+          "stableId": "spec.works.magrathea.git.repository.governance.domain.parity.EvidenceSpec#it_rejects_null_name",
+          "fullName": "spec.works.magrathea.git.repository.governance.domain.parity.EvidenceSpec#it_rejects_null_name",
+          "method": "it_rejects_null_name",
+          "displayName": "it rejects null name",
+          "sourceOrderIndex": 2,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/repository/governance/domain/parity/EvidenceSpec.java",
+            "line": 19
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        },
+        {
+          "specName": "spec.works.magrathea.git.repository.governance.domain.parity.EvidenceSpec",
+          "id": "spec.works.magrathea.git.repository.governance.domain.parity.EvidenceSpec#it_rejects_null_value",
+          "stableId": "spec.works.magrathea.git.repository.governance.domain.parity.EvidenceSpec#it_rejects_null_value",
+          "fullName": "spec.works.magrathea.git.repository.governance.domain.parity.EvidenceSpec#it_rejects_null_value",
+          "method": "it_rejects_null_value",
+          "displayName": "it rejects null value",
+          "sourceOrderIndex": 3,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/repository/governance/domain/parity/EvidenceSpec.java",
+            "line": 23
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        }
+      ]
+    },
+    {
+      "name": "spec.works.magrathea.git.repository.governance.domain.parity.PublicPrimitiveSpec",
+      "id": "spec.works.magrathea.git.repository.governance.domain.parity.PublicPrimitiveSpec",
+      "stableId": "spec.works.magrathea.git.repository.governance.domain.parity.PublicPrimitiveSpec",
+      "sourceFile": "src/test/java/spec/works/magrathea/git/repository/governance/domain/parity/PublicPrimitiveSpec.java",
+      "executable": true,
+      "notExecutableReason": "",
+      "summary": {
+        "total": 5,
+        "passed": 5,
+        "failed": 0,
+        "broken": 0,
+        "skipped": 0,
+        "pending": 0,
+        "successful": true
+      },
+      "examples": [
+        {
+          "specName": "spec.works.magrathea.git.repository.governance.domain.parity.PublicPrimitiveSpec",
+          "id": "spec.works.magrathea.git.repository.governance.domain.parity.PublicPrimitiveSpec#it_supports_lifecycle_start_primitive",
+          "stableId": "spec.works.magrathea.git.repository.governance.domain.parity.PublicPrimitiveSpec#it_supports_lifecycle_start_primitive",
+          "fullName": "spec.works.magrathea.git.repository.governance.domain.parity.PublicPrimitiveSpec#it_supports_lifecycle_start_primitive",
+          "method": "it_supports_lifecycle_start_primitive",
+          "displayName": "it supports lifecycle start primitive",
+          "sourceOrderIndex": 0,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/repository/governance/domain/parity/PublicPrimitiveSpec.java",
+            "line": 6
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        },
+        {
+          "specName": "spec.works.magrathea.git.repository.governance.domain.parity.PublicPrimitiveSpec",
+          "id": "spec.works.magrathea.git.repository.governance.domain.parity.PublicPrimitiveSpec#it_supports_fixed_delete_abandonment_primitive",
+          "stableId": "spec.works.magrathea.git.repository.governance.domain.parity.PublicPrimitiveSpec#it_supports_fixed_delete_abandonment_primitive",
+          "fullName": "spec.works.magrathea.git.repository.governance.domain.parity.PublicPrimitiveSpec#it_supports_fixed_delete_abandonment_primitive",
+          "method": "it_supports_fixed_delete_abandonment_primitive",
+          "displayName": "it supports fixed delete abandonment primitive",
+          "sourceOrderIndex": 1,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/repository/governance/domain/parity/PublicPrimitiveSpec.java",
+            "line": 13
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        },
+        {
+          "specName": "spec.works.magrathea.git.repository.governance.domain.parity.PublicPrimitiveSpec",
+          "id": "spec.works.magrathea.git.repository.governance.domain.parity.PublicPrimitiveSpec#it_supports_cross_repository_integration_primitive",
+          "stableId": "spec.works.magrathea.git.repository.governance.domain.parity.PublicPrimitiveSpec#it_supports_cross_repository_integration_primitive",
+          "fullName": "spec.works.magrathea.git.repository.governance.domain.parity.PublicPrimitiveSpec#it_supports_cross_repository_integration_primitive",
+          "method": "it_supports_cross_repository_integration_primitive",
+          "displayName": "it supports cross repository integration primitive",
+          "sourceOrderIndex": 2,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/repository/governance/domain/parity/PublicPrimitiveSpec.java",
+            "line": 20
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        },
+        {
+          "specName": "spec.works.magrathea.git.repository.governance.domain.parity.PublicPrimitiveSpec",
+          "id": "spec.works.magrathea.git.repository.governance.domain.parity.PublicPrimitiveSpec#it_rejects_null_family_in_lifecycle_start",
+          "stableId": "spec.works.magrathea.git.repository.governance.domain.parity.PublicPrimitiveSpec#it_rejects_null_family_in_lifecycle_start",
+          "fullName": "spec.works.magrathea.git.repository.governance.domain.parity.PublicPrimitiveSpec#it_rejects_null_family_in_lifecycle_start",
+          "method": "it_rejects_null_family_in_lifecycle_start",
+          "displayName": "it rejects null family in lifecycle start",
+          "sourceOrderIndex": 3,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/repository/governance/domain/parity/PublicPrimitiveSpec.java",
+            "line": 27
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        },
+        {
+          "specName": "spec.works.magrathea.git.repository.governance.domain.parity.PublicPrimitiveSpec",
+          "id": "spec.works.magrathea.git.repository.governance.domain.parity.PublicPrimitiveSpec#it_rejects_null_version_in_lifecycle_start",
+          "stableId": "spec.works.magrathea.git.repository.governance.domain.parity.PublicPrimitiveSpec#it_rejects_null_version_in_lifecycle_start",
+          "fullName": "spec.works.magrathea.git.repository.governance.domain.parity.PublicPrimitiveSpec#it_rejects_null_version_in_lifecycle_start",
+          "method": "it_rejects_null_version_in_lifecycle_start",
+          "displayName": "it rejects null version in lifecycle start",
+          "sourceOrderIndex": 4,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/repository/governance/domain/parity/PublicPrimitiveSpec.java",
+            "line": 31
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        }
+      ]
+    },
+    {
+      "name": "spec.works.magrathea.git.repository.governance.domain.parity.ReasonSpec",
+      "id": "spec.works.magrathea.git.repository.governance.domain.parity.ReasonSpec",
+      "stableId": "spec.works.magrathea.git.repository.governance.domain.parity.ReasonSpec",
+      "sourceFile": "src/test/java/spec/works/magrathea/git/repository/governance/domain/parity/ReasonSpec.java",
+      "executable": true,
+      "notExecutableReason": "",
+      "summary": {
+        "total": 7,
+        "passed": 7,
+        "failed": 0,
+        "broken": 0,
+        "skipped": 0,
+        "pending": 0,
+        "successful": true
+      },
+      "examples": [
+        {
+          "specName": "spec.works.magrathea.git.repository.governance.domain.parity.ReasonSpec",
+          "id": "spec.works.magrathea.git.repository.governance.domain.parity.ReasonSpec#it_constructs_and_exposes_all_fields",
+          "stableId": "spec.works.magrathea.git.repository.governance.domain.parity.ReasonSpec#it_constructs_and_exposes_all_fields",
+          "fullName": "spec.works.magrathea.git.repository.governance.domain.parity.ReasonSpec#it_constructs_and_exposes_all_fields",
+          "method": "it_constructs_and_exposes_all_fields",
+          "displayName": "it constructs and exposes all fields",
+          "sourceOrderIndex": 0,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/repository/governance/domain/parity/ReasonSpec.java",
+            "line": 6
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        },
+        {
+          "specName": "spec.works.magrathea.git.repository.governance.domain.parity.ReasonSpec",
+          "id": "spec.works.magrathea.git.repository.governance.domain.parity.ReasonSpec#it_produces_canonical_json_bytes",
+          "stableId": "spec.works.magrathea.git.repository.governance.domain.parity.ReasonSpec#it_produces_canonical_json_bytes",
+          "fullName": "spec.works.magrathea.git.repository.governance.domain.parity.ReasonSpec#it_produces_canonical_json_bytes",
+          "method": "it_produces_canonical_json_bytes",
+          "displayName": "it produces canonical json bytes",
+          "sourceOrderIndex": 1,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/repository/governance/domain/parity/ReasonSpec.java",
+            "line": 15
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        },
+        {
+          "specName": "spec.works.magrathea.git.repository.governance.domain.parity.ReasonSpec",
+          "id": "spec.works.magrathea.git.repository.governance.domain.parity.ReasonSpec#it_rejects_null_source",
+          "stableId": "spec.works.magrathea.git.repository.governance.domain.parity.ReasonSpec#it_rejects_null_source",
+          "fullName": "spec.works.magrathea.git.repository.governance.domain.parity.ReasonSpec#it_rejects_null_source",
+          "method": "it_rejects_null_source",
+          "displayName": "it rejects null source",
+          "sourceOrderIndex": 2,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/repository/governance/domain/parity/ReasonSpec.java",
+            "line": 22
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        },
+        {
+          "specName": "spec.works.magrathea.git.repository.governance.domain.parity.ReasonSpec",
+          "id": "spec.works.magrathea.git.repository.governance.domain.parity.ReasonSpec#it_rejects_null_id",
+          "stableId": "spec.works.magrathea.git.repository.governance.domain.parity.ReasonSpec#it_rejects_null_id",
+          "fullName": "spec.works.magrathea.git.repository.governance.domain.parity.ReasonSpec#it_rejects_null_id",
+          "method": "it_rejects_null_id",
+          "displayName": "it rejects null id",
+          "sourceOrderIndex": 3,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/repository/governance/domain/parity/ReasonSpec.java",
+            "line": 26
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        },
+        {
+          "specName": "spec.works.magrathea.git.repository.governance.domain.parity.ReasonSpec",
+          "id": "spec.works.magrathea.git.repository.governance.domain.parity.ReasonSpec#it_rejects_null_catalogOrdinal",
+          "stableId": "spec.works.magrathea.git.repository.governance.domain.parity.ReasonSpec#it_rejects_null_catalogOrdinal",
+          "fullName": "spec.works.magrathea.git.repository.governance.domain.parity.ReasonSpec#it_rejects_null_catalogOrdinal",
+          "method": "it_rejects_null_catalogOrdinal",
+          "displayName": "it rejects null catalogOrdinal",
+          "sourceOrderIndex": 4,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/repository/governance/domain/parity/ReasonSpec.java",
+            "line": 30
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        },
+        {
+          "specName": "spec.works.magrathea.git.repository.governance.domain.parity.ReasonSpec",
+          "id": "spec.works.magrathea.git.repository.governance.domain.parity.ReasonSpec#it_rejects_null_affectedFactKind",
+          "stableId": "spec.works.magrathea.git.repository.governance.domain.parity.ReasonSpec#it_rejects_null_affectedFactKind",
+          "fullName": "spec.works.magrathea.git.repository.governance.domain.parity.ReasonSpec#it_rejects_null_affectedFactKind",
+          "method": "it_rejects_null_affectedFactKind",
+          "displayName": "it rejects null affectedFactKind",
+          "sourceOrderIndex": 5,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/repository/governance/domain/parity/ReasonSpec.java",
+            "line": 34
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        },
+        {
+          "specName": "spec.works.magrathea.git.repository.governance.domain.parity.ReasonSpec",
+          "id": "spec.works.magrathea.git.repository.governance.domain.parity.ReasonSpec#it_rejects_null_canonicalFactId",
+          "stableId": "spec.works.magrathea.git.repository.governance.domain.parity.ReasonSpec#it_rejects_null_canonicalFactId",
+          "fullName": "spec.works.magrathea.git.repository.governance.domain.parity.ReasonSpec#it_rejects_null_canonicalFactId",
+          "method": "it_rejects_null_canonicalFactId",
+          "displayName": "it rejects null canonicalFactId",
+          "sourceOrderIndex": 6,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/repository/governance/domain/parity/ReasonSpec.java",
+            "line": 38
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        }
+      ]
+    },
+    {
+      "name": "spec.works.magrathea.git.repository.governance.domain.parity.SemanticEquivalenceVerifierSpec",
+      "id": "spec.works.magrathea.git.repository.governance.domain.parity.SemanticEquivalenceVerifierSpec",
+      "stableId": "spec.works.magrathea.git.repository.governance.domain.parity.SemanticEquivalenceVerifierSpec",
+      "sourceFile": "src/test/java/spec/works/magrathea/git/repository/governance/domain/parity/SemanticEquivalenceVerifierSpec.java",
+      "executable": true,
+      "notExecutableReason": "",
+      "summary": {
+        "total": 1,
+        "passed": 1,
+        "failed": 0,
+        "broken": 0,
+        "skipped": 0,
+        "pending": 0,
+        "successful": true
+      },
+      "examples": [
+        {
+          "specName": "spec.works.magrathea.git.repository.governance.domain.parity.SemanticEquivalenceVerifierSpec",
+          "id": "spec.works.magrathea.git.repository.governance.domain.parity.SemanticEquivalenceVerifierSpec#it_is_initializable",
+          "stableId": "spec.works.magrathea.git.repository.governance.domain.parity.SemanticEquivalenceVerifierSpec#it_is_initializable",
+          "fullName": "spec.works.magrathea.git.repository.governance.domain.parity.SemanticEquivalenceVerifierSpec#it_is_initializable",
+          "method": "it_is_initializable",
+          "displayName": "it is initializable",
+          "sourceOrderIndex": 0,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/repository/governance/domain/parity/SemanticEquivalenceVerifierSpec.java",
+            "line": 6
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        }
+      ]
+    },
+    {
+      "name": "spec.works.magrathea.git.repository.governance.domain.parity.SemanticParityResultSpec",
+      "id": "spec.works.magrathea.git.repository.governance.domain.parity.SemanticParityResultSpec",
+      "stableId": "spec.works.magrathea.git.repository.governance.domain.parity.SemanticParityResultSpec",
+      "sourceFile": "src/test/java/spec/works/magrathea/git/repository/governance/domain/parity/SemanticParityResultSpec.java",
+      "executable": true,
+      "notExecutableReason": "",
+      "summary": {
+        "total": 4,
+        "passed": 4,
+        "failed": 0,
+        "broken": 0,
+        "skipped": 0,
+        "pending": 0,
+        "successful": true
+      },
+      "examples": [
+        {
+          "specName": "spec.works.magrathea.git.repository.governance.domain.parity.SemanticParityResultSpec",
+          "id": "spec.works.magrathea.git.repository.governance.domain.parity.SemanticParityResultSpec#it_constructs_and_exposes_passed_and_diffs",
+          "stableId": "spec.works.magrathea.git.repository.governance.domain.parity.SemanticParityResultSpec#it_constructs_and_exposes_passed_and_diffs",
+          "fullName": "spec.works.magrathea.git.repository.governance.domain.parity.SemanticParityResultSpec#it_constructs_and_exposes_passed_and_diffs",
+          "method": "it_constructs_and_exposes_passed_and_diffs",
+          "displayName": "it constructs and exposes passed and diffs",
+          "sourceOrderIndex": 0,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/repository/governance/domain/parity/SemanticParityResultSpec.java",
+            "line": 8
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        },
+        {
+          "specName": "spec.works.magrathea.git.repository.governance.domain.parity.SemanticParityResultSpec",
+          "id": "spec.works.magrathea.git.repository.governance.domain.parity.SemanticParityResultSpec#it_defensively_copies_diffs_list",
+          "stableId": "spec.works.magrathea.git.repository.governance.domain.parity.SemanticParityResultSpec#it_defensively_copies_diffs_list",
+          "fullName": "spec.works.magrathea.git.repository.governance.domain.parity.SemanticParityResultSpec#it_defensively_copies_diffs_list",
+          "method": "it_defensively_copies_diffs_list",
+          "displayName": "it defensively copies diffs list",
+          "sourceOrderIndex": 1,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/repository/governance/domain/parity/SemanticParityResultSpec.java",
+            "line": 20
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        },
+        {
+          "specName": "spec.works.magrathea.git.repository.governance.domain.parity.SemanticParityResultSpec",
+          "id": "spec.works.magrathea.git.repository.governance.domain.parity.SemanticParityResultSpec#it_rejects_null_diffs",
+          "stableId": "spec.works.magrathea.git.repository.governance.domain.parity.SemanticParityResultSpec#it_rejects_null_diffs",
+          "fullName": "spec.works.magrathea.git.repository.governance.domain.parity.SemanticParityResultSpec#it_rejects_null_diffs",
+          "method": "it_rejects_null_diffs",
+          "displayName": "it rejects null diffs",
+          "sourceOrderIndex": 2,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/repository/governance/domain/parity/SemanticParityResultSpec.java",
+            "line": 30
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        },
+        {
+          "specName": "spec.works.magrathea.git.repository.governance.domain.parity.SemanticParityResultSpec",
+          "id": "spec.works.magrathea.git.repository.governance.domain.parity.SemanticParityResultSpec#it_rejects_null_diff_element",
+          "stableId": "spec.works.magrathea.git.repository.governance.domain.parity.SemanticParityResultSpec#it_rejects_null_diff_element",
+          "fullName": "spec.works.magrathea.git.repository.governance.domain.parity.SemanticParityResultSpec#it_rejects_null_diff_element",
+          "method": "it_rejects_null_diff_element",
+          "displayName": "it rejects null diff element",
+          "sourceOrderIndex": 3,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/repository/governance/domain/parity/SemanticParityResultSpec.java",
+            "line": 34
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        }
+      ]
+    },
+    {
+      "name": "spec.works.magrathea.git.repository.governance.domain.parity.SemanticResultSpec",
+      "id": "spec.works.magrathea.git.repository.governance.domain.parity.SemanticResultSpec",
+      "stableId": "spec.works.magrathea.git.repository.governance.domain.parity.SemanticResultSpec",
+      "sourceFile": "src/test/java/spec/works/magrathea/git/repository/governance/domain/parity/SemanticResultSpec.java",
+      "executable": true,
+      "notExecutableReason": "",
+      "summary": {
+        "total": 9,
+        "passed": 9,
+        "failed": 0,
+        "broken": 0,
+        "skipped": 0,
+        "pending": 0,
+        "successful": true
+      },
+      "examples": [
+        {
+          "specName": "spec.works.magrathea.git.repository.governance.domain.parity.SemanticResultSpec",
+          "id": "spec.works.magrathea.git.repository.governance.domain.parity.SemanticResultSpec#it_constructs_and_exposes_all_fields",
+          "stableId": "spec.works.magrathea.git.repository.governance.domain.parity.SemanticResultSpec#it_constructs_and_exposes_all_fields",
+          "fullName": "spec.works.magrathea.git.repository.governance.domain.parity.SemanticResultSpec#it_constructs_and_exposes_all_fields",
+          "method": "it_constructs_and_exposes_all_fields",
+          "displayName": "it constructs and exposes all fields",
+          "sourceOrderIndex": 0,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/repository/governance/domain/parity/SemanticResultSpec.java",
+            "line": 10
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        },
+        {
+          "specName": "spec.works.magrathea.git.repository.governance.domain.parity.SemanticResultSpec",
+          "id": "spec.works.magrathea.git.repository.governance.domain.parity.SemanticResultSpec#it_produces_canonical_json_bytes",
+          "stableId": "spec.works.magrathea.git.repository.governance.domain.parity.SemanticResultSpec#it_produces_canonical_json_bytes",
+          "fullName": "spec.works.magrathea.git.repository.governance.domain.parity.SemanticResultSpec#it_produces_canonical_json_bytes",
+          "method": "it_produces_canonical_json_bytes",
+          "displayName": "it produces canonical json bytes",
+          "sourceOrderIndex": 1,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/repository/governance/domain/parity/SemanticResultSpec.java",
+            "line": 24
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        },
+        {
+          "specName": "spec.works.magrathea.git.repository.governance.domain.parity.SemanticResultSpec",
+          "id": "spec.works.magrathea.git.repository.governance.domain.parity.SemanticResultSpec#it_produces_a_semantic_hash",
+          "stableId": "spec.works.magrathea.git.repository.governance.domain.parity.SemanticResultSpec#it_produces_a_semantic_hash",
+          "fullName": "spec.works.magrathea.git.repository.governance.domain.parity.SemanticResultSpec#it_produces_a_semantic_hash",
+          "method": "it_produces_a_semantic_hash",
+          "displayName": "it produces a semantic hash",
+          "sourceOrderIndex": 2,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/repository/governance/domain/parity/SemanticResultSpec.java",
+            "line": 35
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        },
+        {
+          "specName": "spec.works.magrathea.git.repository.governance.domain.parity.SemanticResultSpec",
+          "id": "spec.works.magrathea.git.repository.governance.domain.parity.SemanticResultSpec#it_rejects_null_decision",
+          "stableId": "spec.works.magrathea.git.repository.governance.domain.parity.SemanticResultSpec#it_rejects_null_decision",
+          "fullName": "spec.works.magrathea.git.repository.governance.domain.parity.SemanticResultSpec#it_rejects_null_decision",
+          "method": "it_rejects_null_decision",
+          "displayName": "it rejects null decision",
+          "sourceOrderIndex": 3,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/repository/governance/domain/parity/SemanticResultSpec.java",
+            "line": 46
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        },
+        {
+          "specName": "spec.works.magrathea.git.repository.governance.domain.parity.SemanticResultSpec",
+          "id": "spec.works.magrathea.git.repository.governance.domain.parity.SemanticResultSpec#it_rejects_null_matchedPrimitiveIds",
+          "stableId": "spec.works.magrathea.git.repository.governance.domain.parity.SemanticResultSpec#it_rejects_null_matchedPrimitiveIds",
+          "fullName": "spec.works.magrathea.git.repository.governance.domain.parity.SemanticResultSpec#it_rejects_null_matchedPrimitiveIds",
+          "method": "it_rejects_null_matchedPrimitiveIds",
+          "displayName": "it rejects null matchedPrimitiveIds",
+          "sourceOrderIndex": 4,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/repository/governance/domain/parity/SemanticResultSpec.java",
+            "line": 51
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        },
+        {
+          "specName": "spec.works.magrathea.git.repository.governance.domain.parity.SemanticResultSpec",
+          "id": "spec.works.magrathea.git.repository.governance.domain.parity.SemanticResultSpec#it_rejects_null_reasons",
+          "stableId": "spec.works.magrathea.git.repository.governance.domain.parity.SemanticResultSpec#it_rejects_null_reasons",
+          "fullName": "spec.works.magrathea.git.repository.governance.domain.parity.SemanticResultSpec#it_rejects_null_reasons",
+          "method": "it_rejects_null_reasons",
+          "displayName": "it rejects null reasons",
+          "sourceOrderIndex": 5,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/repository/governance/domain/parity/SemanticResultSpec.java",
+            "line": 56
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        },
+        {
+          "specName": "spec.works.magrathea.git.repository.governance.domain.parity.SemanticResultSpec",
+          "id": "spec.works.magrathea.git.repository.governance.domain.parity.SemanticResultSpec#it_rejects_null_transactionGroups",
+          "stableId": "spec.works.magrathea.git.repository.governance.domain.parity.SemanticResultSpec#it_rejects_null_transactionGroups",
+          "fullName": "spec.works.magrathea.git.repository.governance.domain.parity.SemanticResultSpec#it_rejects_null_transactionGroups",
+          "method": "it_rejects_null_transactionGroups",
+          "displayName": "it rejects null transactionGroups",
+          "sourceOrderIndex": 6,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/repository/governance/domain/parity/SemanticResultSpec.java",
+            "line": 61
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        },
+        {
+          "specName": "spec.works.magrathea.git.repository.governance.domain.parity.SemanticResultSpec",
+          "id": "spec.works.magrathea.git.repository.governance.domain.parity.SemanticResultSpec#it_rejects_null_reason_element",
+          "stableId": "spec.works.magrathea.git.repository.governance.domain.parity.SemanticResultSpec#it_rejects_null_reason_element",
+          "fullName": "spec.works.magrathea.git.repository.governance.domain.parity.SemanticResultSpec#it_rejects_null_reason_element",
+          "method": "it_rejects_null_reason_element",
+          "displayName": "it rejects null reason element",
+          "sourceOrderIndex": 7,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/repository/governance/domain/parity/SemanticResultSpec.java",
+            "line": 66
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        },
+        {
+          "specName": "spec.works.magrathea.git.repository.governance.domain.parity.SemanticResultSpec",
+          "id": "spec.works.magrathea.git.repository.governance.domain.parity.SemanticResultSpec#it_rejects_null_transactionGroup_element",
+          "stableId": "spec.works.magrathea.git.repository.governance.domain.parity.SemanticResultSpec#it_rejects_null_transactionGroup_element",
+          "fullName": "spec.works.magrathea.git.repository.governance.domain.parity.SemanticResultSpec#it_rejects_null_transactionGroup_element",
+          "method": "it_rejects_null_transactionGroup_element",
+          "displayName": "it rejects null transactionGroup element",
+          "sourceOrderIndex": 8,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/repository/governance/domain/parity/SemanticResultSpec.java",
+            "line": 71
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        }
+      ]
+    },
+    {
+      "name": "spec.works.magrathea.git.repository.governance.domain.parity.TransactionEffectSpec",
+      "id": "spec.works.magrathea.git.repository.governance.domain.parity.TransactionEffectSpec",
+      "stableId": "spec.works.magrathea.git.repository.governance.domain.parity.TransactionEffectSpec",
+      "sourceFile": "src/test/java/spec/works/magrathea/git/repository/governance/domain/parity/TransactionEffectSpec.java",
+      "executable": true,
+      "notExecutableReason": "",
+      "summary": {
+        "total": 8,
+        "passed": 8,
+        "failed": 0,
+        "broken": 0,
+        "skipped": 0,
+        "pending": 0,
+        "successful": true
+      },
+      "examples": [
+        {
+          "specName": "spec.works.magrathea.git.repository.governance.domain.parity.TransactionEffectSpec",
+          "id": "spec.works.magrathea.git.repository.governance.domain.parity.TransactionEffectSpec#it_constructs_and_exposes_all_fields",
+          "stableId": "spec.works.magrathea.git.repository.governance.domain.parity.TransactionEffectSpec#it_constructs_and_exposes_all_fields",
+          "fullName": "spec.works.magrathea.git.repository.governance.domain.parity.TransactionEffectSpec#it_constructs_and_exposes_all_fields",
+          "method": "it_constructs_and_exposes_all_fields",
+          "displayName": "it constructs and exposes all fields",
+          "sourceOrderIndex": 0,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/repository/governance/domain/parity/TransactionEffectSpec.java",
+            "line": 8
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        },
+        {
+          "specName": "spec.works.magrathea.git.repository.governance.domain.parity.TransactionEffectSpec",
+          "id": "spec.works.magrathea.git.repository.governance.domain.parity.TransactionEffectSpec#it_produces_canonical_json_bytes",
+          "stableId": "spec.works.magrathea.git.repository.governance.domain.parity.TransactionEffectSpec#it_produces_canonical_json_bytes",
+          "fullName": "spec.works.magrathea.git.repository.governance.domain.parity.TransactionEffectSpec#it_produces_canonical_json_bytes",
+          "method": "it_produces_canonical_json_bytes",
+          "displayName": "it produces canonical json bytes",
+          "sourceOrderIndex": 1,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/repository/governance/domain/parity/TransactionEffectSpec.java",
+            "line": 19
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        },
+        {
+          "specName": "spec.works.magrathea.git.repository.governance.domain.parity.TransactionEffectSpec",
+          "id": "spec.works.magrathea.git.repository.governance.domain.parity.TransactionEffectSpec#it_rejects_null_id",
+          "stableId": "spec.works.magrathea.git.repository.governance.domain.parity.TransactionEffectSpec#it_rejects_null_id",
+          "fullName": "spec.works.magrathea.git.repository.governance.domain.parity.TransactionEffectSpec#it_rejects_null_id",
+          "method": "it_rejects_null_id",
+          "displayName": "it rejects null id",
+          "sourceOrderIndex": 2,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/repository/governance/domain/parity/TransactionEffectSpec.java",
+            "line": 27
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        },
+        {
+          "specName": "spec.works.magrathea.git.repository.governance.domain.parity.TransactionEffectSpec",
+          "id": "spec.works.magrathea.git.repository.governance.domain.parity.TransactionEffectSpec#it_rejects_null_dependencyIds",
+          "stableId": "spec.works.magrathea.git.repository.governance.domain.parity.TransactionEffectSpec#it_rejects_null_dependencyIds",
+          "fullName": "spec.works.magrathea.git.repository.governance.domain.parity.TransactionEffectSpec#it_rejects_null_dependencyIds",
+          "method": "it_rejects_null_dependencyIds",
+          "displayName": "it rejects null dependencyIds",
+          "sourceOrderIndex": 3,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/repository/governance/domain/parity/TransactionEffectSpec.java",
+            "line": 32
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        },
+        {
+          "specName": "spec.works.magrathea.git.repository.governance.domain.parity.TransactionEffectSpec",
+          "id": "spec.works.magrathea.git.repository.governance.domain.parity.TransactionEffectSpec#it_rejects_null_kind",
+          "stableId": "spec.works.magrathea.git.repository.governance.domain.parity.TransactionEffectSpec#it_rejects_null_kind",
+          "fullName": "spec.works.magrathea.git.repository.governance.domain.parity.TransactionEffectSpec#it_rejects_null_kind",
+          "method": "it_rejects_null_kind",
+          "displayName": "it rejects null kind",
+          "sourceOrderIndex": 4,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/repository/governance/domain/parity/TransactionEffectSpec.java",
+            "line": 37
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        },
+        {
+          "specName": "spec.works.magrathea.git.repository.governance.domain.parity.TransactionEffectSpec",
+          "id": "spec.works.magrathea.git.repository.governance.domain.parity.TransactionEffectSpec#it_rejects_null_canonicalRef",
+          "stableId": "spec.works.magrathea.git.repository.governance.domain.parity.TransactionEffectSpec#it_rejects_null_canonicalRef",
+          "fullName": "spec.works.magrathea.git.repository.governance.domain.parity.TransactionEffectSpec#it_rejects_null_canonicalRef",
+          "method": "it_rejects_null_canonicalRef",
+          "displayName": "it rejects null canonicalRef",
+          "sourceOrderIndex": 5,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/repository/governance/domain/parity/TransactionEffectSpec.java",
+            "line": 42
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        },
+        {
+          "specName": "spec.works.magrathea.git.repository.governance.domain.parity.TransactionEffectSpec",
+          "id": "spec.works.magrathea.git.repository.governance.domain.parity.TransactionEffectSpec#it_rejects_null_evidence",
+          "stableId": "spec.works.magrathea.git.repository.governance.domain.parity.TransactionEffectSpec#it_rejects_null_evidence",
+          "fullName": "spec.works.magrathea.git.repository.governance.domain.parity.TransactionEffectSpec#it_rejects_null_evidence",
+          "method": "it_rejects_null_evidence",
+          "displayName": "it rejects null evidence",
+          "sourceOrderIndex": 6,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/repository/governance/domain/parity/TransactionEffectSpec.java",
+            "line": 47
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        },
+        {
+          "specName": "spec.works.magrathea.git.repository.governance.domain.parity.TransactionEffectSpec",
+          "id": "spec.works.magrathea.git.repository.governance.domain.parity.TransactionEffectSpec#it_rejects_null_evidence_element",
+          "stableId": "spec.works.magrathea.git.repository.governance.domain.parity.TransactionEffectSpec#it_rejects_null_evidence_element",
+          "fullName": "spec.works.magrathea.git.repository.governance.domain.parity.TransactionEffectSpec#it_rejects_null_evidence_element",
+          "method": "it_rejects_null_evidence_element",
+          "displayName": "it rejects null evidence element",
+          "sourceOrderIndex": 7,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/repository/governance/domain/parity/TransactionEffectSpec.java",
+            "line": 52
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        }
+      ]
+    },
+    {
+      "name": "spec.works.magrathea.git.repository.governance.domain.parity.TransactionGroupSpec",
+      "id": "spec.works.magrathea.git.repository.governance.domain.parity.TransactionGroupSpec",
+      "stableId": "spec.works.magrathea.git.repository.governance.domain.parity.TransactionGroupSpec",
+      "sourceFile": "src/test/java/spec/works/magrathea/git/repository/governance/domain/parity/TransactionGroupSpec.java",
+      "executable": true,
+      "notExecutableReason": "",
+      "summary": {
+        "total": 6,
+        "passed": 6,
+        "failed": 0,
+        "broken": 0,
+        "skipped": 0,
+        "pending": 0,
+        "successful": true
+      },
+      "examples": [
+        {
+          "specName": "spec.works.magrathea.git.repository.governance.domain.parity.TransactionGroupSpec",
+          "id": "spec.works.magrathea.git.repository.governance.domain.parity.TransactionGroupSpec#it_constructs_and_exposes_all_fields",
+          "stableId": "spec.works.magrathea.git.repository.governance.domain.parity.TransactionGroupSpec#it_constructs_and_exposes_all_fields",
+          "fullName": "spec.works.magrathea.git.repository.governance.domain.parity.TransactionGroupSpec#it_constructs_and_exposes_all_fields",
+          "method": "it_constructs_and_exposes_all_fields",
+          "displayName": "it constructs and exposes all fields",
+          "sourceOrderIndex": 0,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/repository/governance/domain/parity/TransactionGroupSpec.java",
+            "line": 8
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        },
+        {
+          "specName": "spec.works.magrathea.git.repository.governance.domain.parity.TransactionGroupSpec",
+          "id": "spec.works.magrathea.git.repository.governance.domain.parity.TransactionGroupSpec#it_produces_canonical_json_bytes",
+          "stableId": "spec.works.magrathea.git.repository.governance.domain.parity.TransactionGroupSpec#it_produces_canonical_json_bytes",
+          "fullName": "spec.works.magrathea.git.repository.governance.domain.parity.TransactionGroupSpec#it_produces_canonical_json_bytes",
+          "method": "it_produces_canonical_json_bytes",
+          "displayName": "it produces canonical json bytes",
+          "sourceOrderIndex": 1,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/repository/governance/domain/parity/TransactionGroupSpec.java",
+            "line": 17
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        },
+        {
+          "specName": "spec.works.magrathea.git.repository.governance.domain.parity.TransactionGroupSpec",
+          "id": "spec.works.magrathea.git.repository.governance.domain.parity.TransactionGroupSpec#it_rejects_null_id",
+          "stableId": "spec.works.magrathea.git.repository.governance.domain.parity.TransactionGroupSpec#it_rejects_null_id",
+          "fullName": "spec.works.magrathea.git.repository.governance.domain.parity.TransactionGroupSpec#it_rejects_null_id",
+          "method": "it_rejects_null_id",
+          "displayName": "it rejects null id",
+          "sourceOrderIndex": 2,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/repository/governance/domain/parity/TransactionGroupSpec.java",
+            "line": 24
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        },
+        {
+          "specName": "spec.works.magrathea.git.repository.governance.domain.parity.TransactionGroupSpec",
+          "id": "spec.works.magrathea.git.repository.governance.domain.parity.TransactionGroupSpec#it_rejects_null_ordinal",
+          "stableId": "spec.works.magrathea.git.repository.governance.domain.parity.TransactionGroupSpec#it_rejects_null_ordinal",
+          "fullName": "spec.works.magrathea.git.repository.governance.domain.parity.TransactionGroupSpec#it_rejects_null_ordinal",
+          "method": "it_rejects_null_ordinal",
+          "displayName": "it rejects null ordinal",
+          "sourceOrderIndex": 3,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/repository/governance/domain/parity/TransactionGroupSpec.java",
+            "line": 29
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        },
+        {
+          "specName": "spec.works.magrathea.git.repository.governance.domain.parity.TransactionGroupSpec",
+          "id": "spec.works.magrathea.git.repository.governance.domain.parity.TransactionGroupSpec#it_rejects_null_effects",
+          "stableId": "spec.works.magrathea.git.repository.governance.domain.parity.TransactionGroupSpec#it_rejects_null_effects",
+          "fullName": "spec.works.magrathea.git.repository.governance.domain.parity.TransactionGroupSpec#it_rejects_null_effects",
+          "method": "it_rejects_null_effects",
+          "displayName": "it rejects null effects",
+          "sourceOrderIndex": 4,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/repository/governance/domain/parity/TransactionGroupSpec.java",
+            "line": 34
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        },
+        {
+          "specName": "spec.works.magrathea.git.repository.governance.domain.parity.TransactionGroupSpec",
+          "id": "spec.works.magrathea.git.repository.governance.domain.parity.TransactionGroupSpec#it_rejects_null_effects_element",
+          "stableId": "spec.works.magrathea.git.repository.governance.domain.parity.TransactionGroupSpec#it_rejects_null_effects_element",
+          "fullName": "spec.works.magrathea.git.repository.governance.domain.parity.TransactionGroupSpec#it_rejects_null_effects_element",
+          "method": "it_rejects_null_effects_element",
+          "displayName": "it rejects null effects element",
+          "sourceOrderIndex": 5,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/repository/governance/domain/parity/TransactionGroupSpec.java",
+            "line": 39
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        }
+      ]
+    }
+  ]
+}

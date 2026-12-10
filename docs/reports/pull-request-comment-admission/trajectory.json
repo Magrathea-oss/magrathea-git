@@ -1,0 +1,152 @@
+{
+  "tool": "JavaSpec 1.0.0-RC4-dev-f99233c",
+  "toolSha256": "3b19c60827779a0bbf534ee71918997e24f285d87a62da58213eaf2ef266d489",
+  "module": "code-review-domain",
+  "stages": [
+    {
+      "stage": "base-root",
+      "subject": "PullRequest",
+      "sourceSha256": "6cf9d480ec32aabb657b00c28fa42edcb700eca36ce9f30a922e74914fa16f2c",
+      "specSha256": "47a2a9ae75b8e41013ea10bebc31ae802428d4c247d02e1ce02dd2795dfc298e",
+      "planSha256": "48e0163379a7fec64d6bddec9b7a3dd5b10f788c919d50014be12cda3ca6ad84",
+      "generationReportSha256": "72321536baf8581ca5af6b754a061fbb0851ed41533db1dae7e928c797c770fb",
+      "runReportSha256": "4e95f4cbfd236bbf017fa3d66e609b25af2ab0b839b85be4aef707d6c15548ae",
+      "results": {
+        "total": 9,
+        "passed": 9,
+        "failed": 0,
+        "broken": 0,
+        "skipped": 0,
+        "pending": 0,
+        "successful": true
+      }
+    },
+    {
+      "stage": "red-root",
+      "subject": "PullRequest",
+      "sourceSha256": "6cf9d480ec32aabb657b00c28fa42edcb700eca36ce9f30a922e74914fa16f2c",
+      "specSha256": "a5dfa2f32ec0dfb8df2a44eaff5fbed9a717cea3f052cbd20138b521a72b849b",
+      "planSha256": "48e0163379a7fec64d6bddec9b7a3dd5b10f788c919d50014be12cda3ca6ad84",
+      "generationReportSha256": "313fa2b3db3e3c6e6724ea74b43704245e2657ce1a59914e34e4d274412a119f",
+      "runReportSha256": "4b8bf5fff61c404e477fcef7170140ebd6da72a94fd14b96e882cc97d75f9ef9",
+      "results": {
+        "total": 10,
+        "passed": 8,
+        "failed": 2,
+        "broken": 0,
+        "skipped": 0,
+        "pending": 0,
+        "successful": false
+      }
+    },
+    {
+      "stage": "green-root-shape",
+      "subject": "PullRequest",
+      "sourceSha256": "01cd47f53c4c878ae131d81cba2a89f53a763fc3e867aa7b1265a4e798aaf96e",
+      "specSha256": "a5dfa2f32ec0dfb8df2a44eaff5fbed9a717cea3f052cbd20138b521a72b849b",
+      "planSha256": "48e0163379a7fec64d6bddec9b7a3dd5b10f788c919d50014be12cda3ca6ad84",
+      "generationReportSha256": "72321536baf8581ca5af6b754a061fbb0851ed41533db1dae7e928c797c770fb",
+      "runReportSha256": "57ea2e7ff6d7151b7ea2c2b48c09bcaf2c326adb4cc19df5a60871cd0b2facc9",
+      "results": {
+        "total": 10,
+        "passed": 10,
+        "failed": 0,
+        "broken": 0,
+        "skipped": 0,
+        "pending": 0,
+        "successful": true
+      }
+    },
+    {
+      "stage": "base-id",
+      "subject": "PullRequestId",
+      "sourceSha256": "4756335bf0003546cedfd9ace6998885a294c4e38972da4eb670fd4279d71deb",
+      "specSha256": "048472b9f3cc387da0c7c4c8a87149c3cb87edb9c4de5dc043099991772ccc0e",
+      "planSha256": "3850c82cc9e88cc63a7eb9a8524d26f0fbbb3eb6cc94fcec5384741706ecfbbb",
+      "generationReportSha256": "6473027634c394fbadf029bce833f340e5d98a425c8da3089117bf2dc7342927",
+      "runReportSha256": "59342384ef902f28adb30982c8fdf1e045bff4f38878e4d673403ed0f7bb309b",
+      "results": {
+        "total": 7,
+        "passed": 7,
+        "failed": 0,
+        "broken": 0,
+        "skipped": 0,
+        "pending": 0,
+        "successful": true
+      }
+    },
+    {
+      "stage": "red-id-admission",
+      "subject": "PullRequestId",
+      "sourceSha256": "bfca41d84371cdbbc53578b32ba647452f92cee773206ab48fe3b03fc4fd0e0a",
+      "specSha256": "d1e8b10b132d09b45cf2974b644a1e48f946e616a155a13b446f765fd8fab0c4",
+      "planSha256": "3850c82cc9e88cc63a7eb9a8524d26f0fbbb3eb6cc94fcec5384741706ecfbbb",
+      "generationReportSha256": "bd3a676d965457065b4f0169ccd1395012631644d4b0a51e686f9cb11cf7bba8",
+      "runReportSha256": "0e7da79e22825aad4391156112a9a6c4565721f200d9573f1e043db42195fcdc",
+      "results": {
+        "total": 8,
+        "passed": 7,
+        "failed": 1,
+        "broken": 0,
+        "skipped": 0,
+        "pending": 0,
+        "successful": false
+      }
+    },
+    {
+      "stage": "green-id",
+      "subject": "PullRequestId",
+      "sourceSha256": "b450d639c86ba98ec570781c52d10061940689bbc2a09dded5f8cfaa6765d94d",
+      "specSha256": "d1e8b10b132d09b45cf2974b644a1e48f946e616a155a13b446f765fd8fab0c4",
+      "planSha256": "3850c82cc9e88cc63a7eb9a8524d26f0fbbb3eb6cc94fcec5384741706ecfbbb",
+      "generationReportSha256": "6473027634c394fbadf029bce833f340e5d98a425c8da3089117bf2dc7342927",
+      "runReportSha256": "3400fd4f3ea75906ea66afc2cf056c80709c1c5ac75e43852e8cb7542e9a089e",
+      "results": {
+        "total": 8,
+        "passed": 8,
+        "failed": 0,
+        "broken": 0,
+        "skipped": 0,
+        "pending": 0,
+        "successful": true
+      }
+    },
+    {
+      "stage": "red-time",
+      "subject": "PullRequest",
+      "sourceSha256": "25742a5a1c96db846fff975857813367b66c374c7923c72f127c6981ce73db9c",
+      "specSha256": "dd742e16c4520e107c51d59858be72e5565f915316fbb124f1f85229e6a84511",
+      "planSha256": "48e0163379a7fec64d6bddec9b7a3dd5b10f788c919d50014be12cda3ca6ad84",
+      "generationReportSha256": "313fa2b3db3e3c6e6724ea74b43704245e2657ce1a59914e34e4d274412a119f",
+      "runReportSha256": "097fd2cef3459b1b2e94f69a4d8ba84015541452a3df35ad85684fa651333824",
+      "results": {
+        "total": 11,
+        "passed": 10,
+        "failed": 1,
+        "broken": 0,
+        "skipped": 0,
+        "pending": 0,
+        "successful": false
+      }
+    },
+    {
+      "stage": "final-root",
+      "subject": "PullRequest",
+      "sourceSha256": "543bbfd01cd762d0783955c0c1ffa44984043fa20a2488837bbc8d2965ab6142",
+      "specSha256": "85dc22481226884a7e91826e7b13a2a338b6c26cfdc036e96917f8dfafc9dfdd",
+      "planSha256": "48e0163379a7fec64d6bddec9b7a3dd5b10f788c919d50014be12cda3ca6ad84",
+      "generationReportSha256": "72321536baf8581ca5af6b754a061fbb0851ed41533db1dae7e928c797c770fb",
+      "runReportSha256": "169f1569fec6982ae330f37c3cba95053c417e6542e1a04162f6e696c74e52a7",
+      "results": {
+        "total": 12,
+        "passed": 12,
+        "failed": 0,
+        "broken": 0,
+        "skipped": 0,
+        "pending": 0,
+        "successful": true
+      }
+    }
+  ],
+  "suppliedTimeExampleSha256": "d502d57b804ae764ce8676c59c1ad839a0b35e34115dc13b7285ad540d9419c6"
+}

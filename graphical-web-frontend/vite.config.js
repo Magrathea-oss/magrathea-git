@@ -7,6 +7,9 @@
 // browser never crosses an origin boundary.
 export default {
   base: '/app/',
+  build: {
+    license: { fileName: 'third-party-licenses.md' },
+  },
   server: {
     port: 5174,
     proxy: {

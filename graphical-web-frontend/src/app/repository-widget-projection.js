@@ -1,4 +1,6 @@
+import { repositoryOnboarding, sshCloneUrl } from './repository-onboarding.js';
 import { createRepositoryCodeOverview } from './repository-code-overview.js';
+import { languageMeasurement } from './repository-languages.js';
 
 // Pure V8 truth projection for BL-REQWEB-V8-PRODUCTION-COMPLETION-v1.
 // The application layer supplies current representations in explicit state
@@ -16,7 +18,7 @@ const HISTORY_BOUNDARY = 'complete bounded history';
 const PULL_REQUEST_BOUNDARY = 'current collection';
 const UNAVAILABLE_LOCAL_REF_LABEL = 'Current ref';
 
-// The first six forms belong to the primary toolbar; the final four belong to
+// The first five forms belong to the primary toolbar; the final four belong to
 // the unboxed sidebar. Their sequence is the V8 rendering contract.
 const PLANNED_WIDGETS = [
   {
@@ -47,12 +49,6 @@ const PLANNED_WIDGETS = [
     label: 'Add file',
     iconId: 'forge-file',
     reason: 'No write',
-  },
-  {
-    widgetId: 'planned-code',
-    label: 'Code',
-    iconId: 'forge-code',
-    reason: 'No link',
   },
   {
     widgetId: 'planned-releases',
@@ -304,7 +300,9 @@ function validatePullRequests(sourceValue) {
   if (!Array.isArray(pullRequests)) {
     return source('unavailable', null, 'invalid-response', sourceValue.envelope);
   }
-  const itemIds = pullRequests.map(nonBlankString);
+  const itemIds = sourceValue.representation.state === 'closed' || typeof sourceValue.representation.q === 'string'
+    ? pullRequests.map((review) => nonBlankString(review?.pullRequestId))
+    : pullRequests.map(nonBlankString);
   if (itemIds.some((itemId) => itemId == null)) {
     return source('unavailable', null, 'invalid-response', sourceValue.envelope);
   }
@@ -537,12 +535,29 @@ export function createRepositoryWidgetProjection(input = {}) {
   const pullRequestCount = derivedCountData(
     pullRequests,
     pullRequests.state === 'live' ? pullRequests.itemIds.length : null,
-    PULL_REQUEST_BOUNDARY,
+    pullRequests.representation?.page?.truncated || pullRequests.representation?.page?.after != null
+      ? 'current page' : PULL_REQUEST_BOUNDARY,
     { itemIds: pullRequests.state === 'live' ? [...pullRequests.itemIds] : [] },
   );
 
+  const references = requireRepositoryIdentity(normalizeEnvelope(input?.refs), repositoryId);
+  const discovered = references.state === 'live'
+    ? repositoryOnboarding(repository, { representation: references.representation })
+    : null;
+  const discoveredRef = discovered?.ref == null ? null : {
+    name: discovered.ref,
+    shortName: discovered.branch,
+    unborn: !Object.hasOwn(references.representation.defaultBranch, 'fullCommitOid'),
+  };
+  const pinnedCommit = input?.selectedCommitId;
+  const pinnedRef = pinnedCommit != null && [treeSource, history].some(value =>
+    value.state === 'live' && representationTip(value.representation) === pinnedCommit)
+    ? discoveredRef != null && references.representation.defaultBranch.fullCommitOid === pinnedCommit
+      ? discoveredRef
+      : { name: pinnedCommit, shortName: `Commit ${pinnedCommit.slice(0, 12)}`, pinned: true }
+    : null;
   const currentRef = scalarData(
-    repositoryOverview.currentRef,
+    pinnedCommit != null ? pinnedRef : repositoryOverview.currentRef ?? discoveredRef,
     [treeSource, history],
   );
   const latestCommit = scalarData(
@@ -571,6 +586,7 @@ export function createRepositoryWidgetProjection(input = {}) {
     : null;
   const collection = relationData(identityData, collectionHref);
 
+  const cloneUrl = identityData.status === 'live' ? sshCloneUrl(repository) : null;
   const widgets = [
     widget(
       'repository-identity',
@@ -641,13 +657,20 @@ export function createRepositoryWidgetProjection(input = {}) {
       'About',
       'live',
       'semantic-codebase',
-      false,
+      about.status === 'live' && treeHref != null,
       about,
     ),
-    ...PLANNED_WIDGETS.map((definition) => plannedWidget(
-      definition,
-      currentRef,
-    )),
+    widget('code-clone', 'Code', 'live', 'forge-code', cloneUrl != null,
+      cloneUrl == null ? unavailableData('ssh-unavailable') : liveData({ href: cloneUrl })),
+    ...PLANNED_WIDGETS.map((definition) => {
+      if (definition.widgetId !== 'planned-languages' || !advertisedHref(repository, 'urn:magrathea-git:rel:languages')) {
+        return plannedWidget(definition, currentRef);
+      }
+      const source = normalizeEnvelope(input.languages);
+      const report = source.state === 'live' ? languageMeasurement(source.representation, repositoryId) : null;
+      const data = report ? liveData(detachedCopy(report)) : dataFromSourceState(source);
+      return widget('repository-languages', 'Languages', 'live', definition.iconId, report != null, data);
+    }),
   ];
 
   const counts = widgets.reduce((result, item) => {

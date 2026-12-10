@@ -808,7 +808,7 @@ final class RealRestrictedSshGitAcceptanceHarness implements AutoCloseable {
     private Repository openServerRepository() throws IOException {
         String encoded = Base64.getUrlEncoder().withoutPadding()
                 .encodeToString(repositoryId.toString().getBytes(StandardCharsets.UTF_8));
-        Path gitDirectory = dataDirectory.resolve("repositories").resolve(encoded + ".git");
+        Path gitDirectory = dataDirectory.resolve("hosted-repositories").resolve(encoded + ".git");
         require(Files.isDirectory(gitDirectory, NOFOLLOW_LINKS),
                 "UUID-mapped bare server repository is absent");
         return new FileRepositoryBuilder()

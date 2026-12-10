@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "metadata": {
+    "timestamp": "2026-10-24T11:20:13.088717627Z",
+    "hostname": "81149e56d7e4",
+    "time": 0,
+    "properties": {
+      "javaspec.report.schemaVersion": "1",
+      "javaspec.report.tool": "javaspec"
+    }
+  },
+  "summary": {
+    "total": 1,
+    "passed": 1,
+    "failed": 0,
+    "broken": 0,
+    "skipped": 0,
+    "pending": 0,
+    "successful": true
+  },
+  "specs": [
+    {
+      "name": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationRevisionSpec",
+      "id": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationRevisionSpec",
+      "stableId": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationRevisionSpec",
+      "sourceFile": "src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationRevisionSpec.java",
+      "executable": true,
+      "notExecutableReason": "",
+      "summary": {
+        "total": 1,
+        "passed": 1,
+        "failed": 0,
+        "broken": 0,
+        "skipped": 0,
+        "pending": 0,
+        "successful": true
+      },
+      "examples": [
+        {
+          "specName": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationRevisionSpec",
+          "id": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationRevisionSpec#it_represents_only_positive_canonical_unsigned_decimal_revisions",
+          "stableId": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationRevisionSpec#it_represents_only_positive_canonical_unsigned_decimal_revisions",
+          "fullName": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationRevisionSpec#it_represents_only_positive_canonical_unsigned_decimal_revisions",
+          "method": "it_represents_only_positive_canonical_unsigned_decimal_revisions",
+          "displayName": "it represents only positive canonical unsigned decimal revisions",
+          "sourceOrderIndex": 0,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationRevisionSpec.java",
+            "line": 10
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        }
+      ]
+    }
+  ]
+}

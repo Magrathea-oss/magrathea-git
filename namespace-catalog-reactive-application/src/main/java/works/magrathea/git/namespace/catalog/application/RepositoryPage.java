@@ -1,6 +1,8 @@
 package works.magrathea.git.namespace.catalog.application;
 
 import java.util.List;
+import java.util.Objects;
+import java.util.Optional;
 
 /**
  * Bounded one-level repository page (projection/read model) returned to the
@@ -13,10 +15,15 @@ import java.util.List;
  * chains.</p>
  */
 public record RepositoryPage(
-        List<RepositoryListItem> repositories, int limit, boolean hasMore) {
+        List<RepositoryListItem> repositories, int limit, boolean hasMore, Optional<String> nextCursor) {
+
+    public RepositoryPage(List<RepositoryListItem> repositories, int limit, boolean hasMore) {
+        this(repositories, limit, hasMore, Optional.empty());
+    }
 
     public RepositoryPage {
         repositories = List.copyOf(repositories);
+        Objects.requireNonNull(nextCursor, "nextCursor");
     }
 
     /** True when this bounded page is complete (no further page exists). */

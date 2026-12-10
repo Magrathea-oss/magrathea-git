@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { createRouter } from './router.js';
 
 const CODE_TREE_REL = 'urn:magrathea-git:rel:code-tree';
@@ -69,6 +69,7 @@ function createHarness(halClient) {
 }
 
 describe('V3 repository router state orchestration', () => {
+  afterEach(() => vi.unstubAllGlobals());
   it('starts the root tree, bounded commits, and current pull-request requests concurrently on the default Code load', async () => {
     const detail = repository(FIRST_REPOSITORY_ID, 'first');
     const pendingTree = deferred();
@@ -110,6 +111,9 @@ describe('V3 repository router state orchestration', () => {
 
   it('publishes tree, commits, and the exact project document without waiting for an independent pull-request failure', async () => {
     const detail = repository(FIRST_REPOSITORY_ID, 'first');
+    vi.stubGlobal('location', { origin: 'https://forge.test' });
+    const template = `/api/repositories/${FIRST_REPOSITORY_ID}/file{?commitId,path}`;
+    detail._links['urn:magrathea-git:rel:file'] = { href: template, templated: true };
     const pendingPullRequests = deferred();
     const projectDocument = {
       repositoryId: FIRST_REPOSITORY_ID,
@@ -137,6 +141,7 @@ describe('V3 repository router state orchestration', () => {
         FIRST_REPOSITORY_ID,
         'first-tip',
         'README.md',
+        template,
       );
       expect(harness.current().projectDescription?.representation)
         .toBe(projectDocument);
@@ -207,7 +212,11 @@ describe('V3 repository router state orchestration', () => {
   });
 
   it('clears every prior repository data envelope as soon as a new repository page token is created', async () => {
+    vi.stubGlobal('location', { origin: 'https://forge.test' });
     const first = repository(FIRST_REPOSITORY_ID, 'first');
+    first._links['urn:magrathea-git:rel:file'] = {
+      href: `/api/repositories/${FIRST_REPOSITORY_ID}/file{?commitId,path}`, templated: true,
+    };
     const second = repository(SECOND_REPOSITORY_ID, 'second');
     const secondDetail = deferred();
     const harness = createHarness({

@@ -25,6 +25,22 @@ Use Java 21 language features when they naturally clarify the domain model. Avoi
 
 ## Architecture and ownership
 
+Domain-Driven Design is mandatory for all new behavior and subsequent changes, by
+the repository owner's direction of 2026-11-19. Before implementation, identify
+the owning bounded context, its domain vocabulary, invariants and authoritative
+state, then express the behavior through its application boundary. Correct an
+affected boundary rather than adding parallel authority or transport-layer rules.
+Cross-context integration uses explicit application contracts and anti-corruption
+translation; canonical routes and presentation projections are not identities or
+authorization authority. Do not add domain types solely to rename transport DTOs.
+Existing nonconforming paths are migration debt, not precedent. Migrate them with
+behavioral equivalence evidence and retain explicit limits on conformance claims.
+For repository-browsing changes, the stories in `domain-driven-architecture.feature`
+are required regression checks alongside the affected domain and integration behavior.
+The product roadmap determines delivery order. Apply DDD improvements within the
+capability currently being delivered; do not start a repository-wide conversion
+or reorder product priorities merely to remove unrelated architectural debt.
+
 Typical module ownership is:
 
 - `*-domain`: pure domain behavior, owned by `spec-driven`.

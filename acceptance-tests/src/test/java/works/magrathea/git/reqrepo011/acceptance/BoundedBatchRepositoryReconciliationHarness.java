@@ -898,7 +898,7 @@ final class BoundedBatchRepositoryReconciliationHarness implements AutoCloseable
                 "reqRepo011ObservedAuthorization",
                 GroupCatalogAuthorizationPort.class,
                 probe::observedAuthorization,
-                definition -> definition.setPrimary(true));
+                definition -> definition.setAutowireCandidate(false));
         generic.registerBean(
                 "reqRepo011ObservedCompletionUseCase",
                 OnlineVanillaRepositoryCompletionUseCase.class,
@@ -960,6 +960,7 @@ final class BoundedBatchRepositoryReconciliationHarness implements AutoCloseable
 
     private Map<String, Object> productionProperties() {
         return Map.ofEntries(
+                Map.entry("server.address", "127.0.0.1"),
                 Map.entry("server.port", "0"),
                 Map.entry("spring.main.banner-mode", "off"),
                 Map.entry("logging.level.root", "OFF"),

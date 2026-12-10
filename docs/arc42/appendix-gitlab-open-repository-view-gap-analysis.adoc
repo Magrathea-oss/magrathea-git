@@ -305,7 +305,7 @@ Tree/file/history resources advertise only `self`, `code-tree`, and `commits`; P
 |GitLab overview has editable project description. `sources/SRC-2026-08-23-001`
 |Understand purpose before reading files.
 |About rail/header metadata.
-|*partial* — About is first prose from exact `project.md`; no catalog profile field or edit lifecycle. `sources/SRC-2026-08-23-025`
+|*partial*. About labels the first prose paragraph from the captured root README or project document. Its link opens the exact file at the same commit. Maintained description and editing remain pending. See xref:../reports/repository-profile-source.md[`REQ-WEB-042`].
 |Decide repository profile ownership; distinguish maintained description from captured document excerpt and disclose provenance.
 |P1
 |`DOMAIN_MODEL_INCONSISTENCY`; profile/current-state decision.
@@ -341,8 +341,8 @@ Tree/file/history resources advertise only `self`, `code-tree`, and `commits`; P
 |GitLab overview shows stars, forks, commits, branches, tags, releases and environments, with commit count scoped to default branch. `sources/SRC-2026-08-23-001`
 |Gauge activity and navigate common collections.
 |Header counters/summary rail.
-|*partial* — only complete returned root entries, complete bounded history, and current open-PR collection are shown with honest boundaries. `sources/SRC-2026-08-23-024`
-|Add authoritative totals only with explicit scope/freshness; never relabel bounded page counts as repository totals.
+|*partial*. About reports exact local branch, tag and reachable default-branch commit counts, independently of selector pages. It labels the source commit and capture time and discloses per-metric ceilings. See xref:../reports/repository-statistics.md[`REQ-WEB-044`].
+|Stars, forks, forge releases and environments still need their own authorities. Existing root listing and open-PR indicators retain their bounded collection semantics.
 |P1
 |Projection contracts, authorization, pagination and freshness.
 
@@ -350,8 +350,8 @@ Tree/file/history resources advertise only `self`, `code-tree`, and `commits`; P
 |GitLab detects default-branch languages and exposes repository analytics. `sources/SRC-2026-08-22-026` `sources/SRC-2026-08-23-018`
 |Understand technology stack.
 |About rail; full analytics adjacent.
-|*absent* — no language analyzer/projection/relation.
-|Define supported detection, `.gitattributes`, async freshness, CPU bounds and failure disclosure.
+|*implemented-and-validated* for the default-branch language summary in the development web view. The authorized relation reports the captured commit, computation time, version and limits. See xref:../reports/repository-languages.md[the supported classification and browser evidence].
+|ORV-044 supplies the Analytics destination and recent commit activity. REQ-WEB-241 types unavailable Git language inputs and verifies independent retry in Code and Analytics. xref:../reports/repository-languages.md#recover-languages-with-an-unavailable-git-object[Required source recovery].
 |P2
 |Rebuildable projection; bounded CPU scheduler.
 
@@ -359,8 +359,8 @@ Tree/file/history resources advertise only `self`, `code-tree`, and `commits`; P
 |GitLab overview includes project storage and creation date. `sources/SRC-2026-08-23-001`
 |Judge maturity/storage pressure.
 |About/details; quotas adjacent.
-|*absent* — repository detail has UUID/name/path/parent/links only. `sources/SRC-2026-08-23-027`
-|Add authorized created-at and separately scoped repository/project storage with refresh lag.
+|*partial*. About → Statistics displays the original catalog creation date when recorded and a separately dated sum of file sizes in the hosted Git directory. Opening the panel requests a fresh bounded scan. See xref:../reports/repository-creation-date.md[creation provenance] and xref:../reports/hosted-repository-storage.md[repository storage].
+|Project-wide accounting, allocated disk blocks and quota policy require separate definitions.
 |P2
 |Metadata authority and storage-accounting definition.
 
@@ -392,8 +392,8 @@ Tree/file/history resources advertise only `self`, `code-tree`, and `commits`; P
 |GitLab Code menu exposes clone URLs; repository docs cover SSH/HTTPS. `sources/SRC-2026-08-22-026` `sources/SRC-2026-08-23-019`
 |Clone immediately.
 |Primary Code action.
-|*planned-inert* — real SSH clone/push/pull is validated, but the open view advertises no clone relation. `sources/SRC-2026-08-23-037`
-|Advertise an authorization-filtered clone document containing configured public SSH origin, fixed `git`, stable repo binding and availability; copy from that relation.
+|*validated* for the configured local development SSH listener. The authorized repository detail advertises the configured endpoint, fixed `git` user and virtual repository path. Browser clipboard and a native clone follow the advertised relation. xref:../reports/repository-first-push.md[Clone and first-push evidence].
+|Current READ governs disclosure and SSH independently resolves and authorizes the stable repository identity. A disabled listener leaves the clone action unavailable.
 |P1
 |Current read permission, advertised address, host-key guidance, no path authority.
 
@@ -410,8 +410,8 @@ Tree/file/history resources advertise only `self`, `code-tree`, and `commits`; P
 |GitLab supplies credential steps and IDE launch options. `sources/SRC-2026-08-23-019`
 |Complete clone without guessing credentials.
 |Clone drawer/help link.
-|*planned-inert* — runway says no authorized clone relation; no copy/help/IDE action. `sources/SRC-2026-08-23-024`
-|Add copy confirmation, fixed-`git`/key/known-host guidance and safe optional IDE links without exposing secrets.
+|*validated* for the native first clone in local development. Code copies the advertised URL and command, and it explains how to compare the native SHA256 host prompt with the independent startup log. The clone and host-key mismatch were verified with OpenSSH. xref:../reports/repository-first-push.md#verify-the-ssh-host-before-cloning[Onboarding and host verification].
+|Optional IDE links require an allowlisted browser protocol decision.
 |P1
 |`ORV-011`; browser protocol allowlist.
 
@@ -419,8 +419,8 @@ Tree/file/history resources advertise only `self`, `code-tree`, and `commits`; P
 |GitLab downloads branch source or a directory as zip/tar variants. `sources/SRC-2026-08-22-026`
 |Obtain code without Git client.
 |Code menu and directory action.
-|*absent* — no archive relation/handler/resource contract.
-|Define exact revision/directory, format, filename, authorization, streaming, quotas, cancellation and checksum caveat.
+|*implemented-and-validated* for ZIP and TAR.GZ. xref:appendix-requirements.adoc#REQ-WEB-071[REQ-WEB-071] and xref:appendix-requirements.adoc#REQ-WEB-073[REQ-WEB-073] download the selected revision or directory with exact Git paths and bytes.
+|Git Repository owns the tree and source bytes. Namespace Catalog supplies current read authorization. Web Experience presents the attachment. TAR.GZ includes the Git executable bit. Both formats share bounded, per-response staging. See xref:../reports/repository-source-archives.md[scope and evidence].
 |P1
 |Blocking archive work behind bounded scheduler; transport streaming.
 
@@ -437,8 +437,8 @@ Tree/file/history resources advertise only `self`, `code-tree`, and `commits`; P
 |GitLab revision selector searches branch, tag or commit. `sources/SRC-2026-08-22-026`
 |Switch code/history safely.
 |Snapshot header.
-|*partial* — API accepts an exact history `ref`, but UI shows only `main` and tree handler defaults/hard-codes it. `sources/SRC-2026-08-23-026`
-|Advertise typed ref catalog and selected OID; restore selector state by canonical deep link; reject ambiguity/races.
+|*implemented-and-validated* at the bounded read scope. REQ-WEB-035 selects typed refs, REQ-WEB-084 searches names when the initial window is truncated, REQ-WEB-085 opens a full commit hash, REQ-WEB-086 pages through matching refs, and REQ-WEB-276 resolves a unique abbreviated object ID to the full commit under current READ. xref:../reports/repository-ref-search-pagination.md[Pagination evidence], xref:../reports/repository-commit-hash-navigation.md#resolve-an-abbreviated-commit-id[Lookup evidence].
+|The browser keeps the captured commit in the Code link. A continuation requires current repository READ and the same matching ref generation. Dedicated branch and tag destinations are tracked by ORV-017 and ORV-021.
 |P1
 |`ORV-019`; bounded refs projection.
 
@@ -446,8 +446,8 @@ Tree/file/history resources advertise only `self`, `code-tree`, and `commits`; P
 |Branch page lists active/stale branches, MR links, rules and status. `sources/SRC-2026-08-22-027`
 |Discover parallel work and branch health.
 |Adjacent Branches destination; compact selector in header.
-|*planned-inert* — Branches & tags runway has no relation.
-|Add authorized bounded branch page with exact name/OID, default/protected flags, ahead/behind basis and freshness; external status optional.
+|*partial* — REQ-WEB-087 provides an authorized searchable branch page with the actual default and exact Code and Compare links. REQ-WEB-091 adds inline graph distances and explicit limit states. REQ-WEB-092 lists authorized open pull requests at the exact captured source ref and tip. REQ-WEB-093 displays verified rules for governed branches. REQ-WEB-094 adds authorized Active and Stale filters with captured tip dates and activity-scoped pagination. REQ-WEB-275 filters merged and unmerged branches by native Git ancestry semantics and combines integration with name and activity before paging. xref:../reports/repository-branch-inventory.md[Evidence].
+|REQ-WEB-239 retries the same activity window when a required branch commit is unavailable. External check status is blocked on the provider admission and credential decision in ORV-051.
 |P1
 |Default branch, Git graph bounds, external check ACL.
 
@@ -455,8 +455,8 @@ Tree/file/history resources advertise only `self`, `code-tree`, and `commits`; P
 |GitLab creates branches from ref/tag/SHA and deletes merged branches. `sources/SRC-2026-08-22-027`
 |Start/clean work.
 |Branches page, not root tree rows.
-|*absent* — governance ref effects are not a general branch-management API/UI.
-|Define commands, expected OID/CAS, permissions, protected/default constraints, audit and recovery.
+|*implemented-and-validated* in the acknowledged development web. REQ-WEB-200 creates an absent branch at the commit resolved from an exact local branch, tag, HEAD or full Git object ID in a writable VANILLA development repository. xref:../reports/repository-branch-creation.md[Native Git and browser evidence].
+|REQ-WEB-201 conditionally deletes a branch proven integrated into the current default, with exact tip and symbolic HEAD comparisons. xref:../reports/repository-merged-branch-deletion.md[Deletion evidence]. REQ-WEB-202 applies current Catalog grants and exact verified profile rules to the same operations in ready GOVERNED repositories. xref:../reports/repository-governed-branch-mutations.md[Governed branch evidence]. REQ-WEB-203 preserves pending attempts and observed outcomes in the owner-only audit across restart. xref:../reports/repository-branch-audit.md[Branch audit evidence]. REQ-WEB-204 recovers an exact published outcome from the native Git reflog and preserves ambiguous pending attempts. xref:../reports/repository-branch-audit-recovery.md[Recovery evidence].
 |P2
 |Story BDD; Git authority; governance ACL; no hand-built shell command.
 
@@ -464,8 +464,8 @@ Tree/file/history resources advertise only `self`, `code-tree`, and `commits`; P
 |GitLab default branch is special, discoverable and changeable. `sources/SRC-2026-08-23-008`
 |Trust initial code/MR target.
 |Header selector + Settings.
-|*partial* — `main` is shown, but browsing handler uses constant `refs/heads/main` rather than advertised symbolic HEAD/default metadata. `sources/SRC-2026-08-23-026`
-|Resolve symbolic HEAD from Git/catalog authority, expose actual default, and separately decide mutable default migration.
+|*partial* — authorized ref discovery and unqualified commit history read the actual symbolic HEAD. REQ-WEB-083 checks a non-main branch and the Commits fallback. xref:../reports/repository-symbolic-default-history.md[Evidence].
+|REQ-WEB-205 changes the default through Settings in ready VANILLA development repositories with commits. Native Git owns symbolic HEAD, with current READ and direct PUSH admission and both captured branch tips checked atomically. xref:../reports/repository-default-branch-setting.md[Settings and clone evidence]. REQ-WEB-222 allows the same ready VANILLA writer to select an unborn name before the first commit. Native Git clone and first publication follow that name. xref:../reports/repository-default-branch-setting.md#choose-the-first-branch-name[Unborn default evidence]. REQ-WEB-223 lets a ready VANILLA writer adopt an existing branch after a first push left the original default unborn. Native SSH, Code and Commits use the recovered default. xref:../reports/repository-default-branch-setting.md#adopt-the-branch-from-the-first-push[First-push recovery]. REQ-WEB-242 restores initial Code and history at the captured symbolic default after the required object is available. xref:../reports/repository-read-recovery.md#recover-code-after-a-default-commit-becomes-readable[Initial Code recovery]. REQ-WEB-243 preserves the recovered history in its exact browser link. xref:../reports/repository-read-recovery.md#follow-captured-history-from-recovered-code[Captured history navigation]. REQ-WEB-244 keeps Code and its history at the readable root commit when ref discovery fails and Git HEAD moves. xref:../reports/repository-read-recovery.md#keep-code-and-history-on-one-commit-during-ref-failure[Code fallback]. REQ-WEB-245 confirms the standalone default history and fresh Code return while an earlier Code request is delayed. xref:../reports/repository-read-recovery.md#leave-code-while-the-default-root-is-loading[Delayed Code evidence]. Current governed profiles bind rules and automation to exact refs. The next schema also declares `refs.defaultBranch` explicitly. The governed default change still needs authorization and migration semantics for those declarations.
 |P0
 |Git vs catalog ownership; `SPECIFICATION_AMBIGUITY`.
 
@@ -473,8 +473,8 @@ Tree/file/history resources advertise only `self`, `code-tree`, and `commits`; P
 |Protected branch rules disclose push/merge/force-delete restrictions. `sources/SRC-2026-08-23-009`
 |Know why an action is unavailable.
 |Branch badge; rule details in Settings.
-|*planned-inert* — strong profile-specific protected-main mechanics exist, but no general rule relation/view; governance/settings runway is inert.
-|Compile an authorization-filtered protected-state projection without equating governance profiles to GitLab branch rules.
+|*partial* — REQ-WEB-093 shows the direct push decision and declared pull request merge rules for exact branches with current repository READ. xref:../reports/repository-branch-inventory.md#inspect-current-branch-protection[Evidence].
+|REQ-WEB-202 conditions merged deletion on the current direct-push rule and the Git ancestry proof. REQ-WEB-206 shows verified rules and current merged web deletion availability in Settings. xref:../reports/repository-branch-rules-settings.md[Settings evidence]. Independent policies for force updates and deletion and any broader disclosure remain open. The packaged SSH listener uses VANILLA admission. Governed force-update and deletion evidence is bounded to the in-process path in xref:../adr/0014-govern-receive-pack-as-one-quarantined-server-atomic-operation.md[ADR 0014].
 |P0
 |Repository Governance ACL; role/permission decision; tier parity not assumed.
 
@@ -482,17 +482,17 @@ Tree/file/history resources advertise only `self`, `code-tree`, and `commits`; P
 |GitLab tag list shows tag/OID/message/date/protection/release/download links. `sources/SRC-2026-08-22-028`
 |Find versions and releases.
 |Adjacent Tags destination; selector.
-|*planned-inert* — exact governance tag effects/signing types are not a forge tag catalog.
-|Add bounded tag projection for lightweight/annotated tags, peeled target, signature/protection and release link.
+|*partial* — REQ-WEB-088 provides searchable typed tag windows and pinned Code navigation. REQ-WEB-089 adds ZIP and TAR.GZ at the captured commit. REQ-WEB-090 discloses signature data on the exact tag object as unverified. REQ-WEB-095 displays the verified profile’s direct push decision for each exact tag ref. xref:../reports/repository-tag-inventory.md[Tag inventory], xref:../reports/repository-source-archives.md#download-source-from-tags[Archive downloads].
+|REQ-WEB-239 retries tag windows when a required tag object or its peeled target is unavailable. REQ-WEB-274 adds descending native Git version order with an order-bound continuation. See xref:../reports/repository-tag-inventory.md#sort-tags-by-git-version[Version order]. REQ-WEB-292 sorts the matching refs by native Git creator date with an order-bound continuation. See xref:../reports/repository-tag-inventory.md#sort-tags-by-git-creator-date[Git date order]. REQ-WEB-293 filters the inventory to tags reachable from an exact commit using native Git. See xref:../reports/repository-tag-inventory.md#find-tags-reachable-from-a-commit[reachability evidence]. Trusted signature verification and release associations remain open. REQ-WEB-297 adds native exact-object membership to the tag inventory, including revision-independent selection of annotated objects, trees and blobs. See xref:../reports/repository-tag-inventory.md#find-tags-at-an-exact-git-object[native Git and browser evidence].
 |P1
-|Git object parsing, signing trust decision, release ACL.
+|Git object parsing, current Governance profile, signing trust decision, release ACL.
 
 |`ORV-022`
 |GitLab creates/deletes tags and protects them. `sources/SRC-2026-08-22-028` `sources/SRC-2026-08-23-011`
 |Mark milestones safely.
 |Tags page/Web Editor.
-|*absent* — no forge tag mutation route/UI.
-|Define expected-absent create/delete CAS, annotated metadata, authorization, protected-tag policy and audit.
+|*partial* — The Tags page in writable VANILLA repositories supports lightweight and unsigned annotated creation at an exact commit (REQ-WEB-194, REQ-WEB-196) and exact deletion of a displayed direct tag ref (REQ-WEB-195) in the development web. xref:../reports/repository-tag-creation.md[Lightweight creation evidence]. xref:../reports/repository-annotated-tag-creation.md[Annotated creation evidence]. xref:../reports/repository-tag-deletion.md[Deletion evidence].
+|Creation expects an absent name. Deletion expects the displayed direct object. Both hold current READ and direct PUSH within one bounded admission. REQ-WEB-197 preserves admitted VANILLA attempts and observed outcomes in an owner-only audit store. xref:../reports/repository-tag-audit.md[Audit evidence]. REQ-WEB-198 offers authorized audit windows in Tags under the same current repository admission. xref:../reports/repository-tag-audit-inspection.md[Inspection evidence]. REQ-WEB-199 applies verified exact tag rules to governed lightweight and unsigned annotated creation and expected-old deletion. It records the binding with the existing audit attempt. xref:../reports/repository-governed-tag-mutations.md[Governed tag evidence]. Signed creation remains open when a signing provider and trust model are selected.
 |P2
 |Git authority + Repository Governance; signature provider if selected.
 
@@ -500,8 +500,8 @@ Tree/file/history resources advertise only `self`, `code-tree`, and `commits`; P
 |GitLab compares branch/tag/commit pairs with two-dot or three-dot semantics. `sources/SRC-2026-08-23-006`
 |Understand divergence before merge/release.
 |Adjacent Compare destination.
-|*absent* — no compare relation, commits/files diff or method contract.
-|Pin source/target repository+OID, compare method, merge base, bounds, ahead/behind, changed commits/files and downloadable diff.
+|*partial* — REQ-WEB-037 validates same-repository direct and common-ancestor comparison, native Git counts, bounded changed files, shareable pinned locations and a complete text-patch download. REQ-WEB-081 recovers a failed comparison at the same pair and method. REQ-WEB-151 pages through the head-only commits within the existing graph budget and retries the exact page with current READ. xref:../reports/repository-revision-comparison.md#page-through-head-only-commits[Commit page evidence]. REQ-WEB-167 groups detected Git renames before calculating the file windows and complete patch. xref:../reports/repository-revision-comparison.md#group-renames-before-paging[Rename evidence]. REQ-WEB-295 lets readers select Git’s ungrouped path comparison and download the corresponding reversible patch. See xref:../reports/repository-revision-comparison.md#compare-with-rename-detection-disabled[raw path evidence]. REQ-WEB-168 adds an optional view of native Git copy pairings with a reversible download and an explicit processing limit. xref:../reports/repository-revision-comparison.md#inspect-copies-in-compare[Copy detection evidence].
+|REQ-WEB-152 pages through changed paths within the tree traversal budget at the same pair and commit page. REQ-WEB-153 downloads complete mixed text and binary comparisons within the blob and patch limits. REQ-WEB-152 exposes that complete download on every file page. xref:../reports/repository-revision-comparison.md#download-a-comparison-with-binary-changes[Binary patch evidence]. REQ-WEB-181 binds the Split layout to the exact comparison and links source lines. xref:../reports/repository-revision-comparison.md#follow-a-line-from-split-compare[Split evidence]. REQ-WEB-182 filters the file pages and complete patch by a literal file or folder. xref:../reports/repository-revision-comparison.md#compare-a-file-or-folder[Path scope evidence]. REQ-WEB-217 applies Git whitespace comparison to the displayed text changes and retains the complete patch. xref:../reports/repository-revision-comparison.md#ignore-whitespace-in-compare[Whitespace comparison evidence]. REQ-WEB-219 includes unchanged sources in a bounded Git copy mode and retains the reversible patch. xref:../reports/repository-revision-comparison.md#find-copies-from-unchanged-files[Unchanged copy sources]. REQ-WEB-263 expands native Git text context for the same pair, method and scope while retaining the complete patch. See xref:../reports/repository-revision-comparison.md#read-more-context-in-a-pinned-revision-comparison[expanded comparison evidence]. REQ-WEB-272 pages the native Git history exclusive to the captured base while preserving the ordered pair and file comparison. See xref:../reports/repository-revision-comparison.md#page-through-base-only-commits[Base commit pages]. REQ-WEB-273 offers the proven best common ancestors and computes the ancestry-based diff from the explicitly chosen commit. See xref:../reports/repository-revision-comparison.md#choose-a-best-common-ancestor[Ancestor selection]. REQ-WEB-277 reports the complete patch's text line totals across file pages and literal scopes. See xref:../reports/repository-revision-comparison.md#read-the-complete-patch-line-totals[Complete patch line totals]. Cross-fork comparison depends on the authoritative fork relationship in ORV-053 and current READ on both repositories.
 |P1
 |Git graph/diff limits; fork ACL for cross-repository compare.
 
@@ -525,7 +525,7 @@ Tree/file/history resources advertise only `self`, `code-tree`, and `commits`; P
 |Browse code immediately.
 |Primary Code workbench.
 |*validated* — complete bounded root tree at captured OID with exact source order and kinds. `sources/SRC-2026-08-23-023` `sources/SRC-2026-08-23-028`
-|Preserve snapshot/completeness and current authorization; no new root-tree gap.
+|REQ-WEB-183 adds last-change context for the displayed file and directory rows at the captured revision. Each available commit opens through current READ. xref:../reports/repository-directories.md#see-the-last-change-for-a-file-or-folder[Last-change evidence].
 |P0
 |Git authority, bounded JGit scheduler.
 
@@ -533,8 +533,8 @@ Tree/file/history resources advertise only `self`, `code-tree`, and `commits`; P
 |GitLab navigates nested directories while preserving context. `sources/SRC-2026-08-23-003`
 |Reach non-root files.
 |Code workbench.
-|*partial* — directory buttons and `path` tree query exist, but current requirement/live journey validates the root rather than a complete nested-tree contract. `sources/SRC-2026-08-23-025`
-|Specify canonical directory state, parent/back, empty/truncated levels, stale-result rejection and browser restoration.
+|*validated at the bounded Git tree scope* — REQ-WEB-067 adds forward and backward pagination at any level, including the root. REQ-WEB-066 validates canonical nested paths at a captured commit, parent and file links, revision changes, independent mobile restoration, stale responses and revoked access. REQ-ARCH-005 validates directory identity, immediate children and read bounds. See xref:../reports/repository-directories.md[verification].
+|Each page returns at most 64 children in Git order in the development installation. REQ-WEB-183 preserves last-change context on later windows. Filename search is tracked by ORV-026.
 |P1
 |Same exact OID across levels; bounded page tokens.
 
@@ -542,19 +542,19 @@ Tree/file/history resources advertise only `self`, `code-tree`, and `commits`; P
 |GitLab provides collapsible tree, filename search and ARIA treeview keys. `sources/SRC-2026-08-23-003`
 |Navigate large trees efficiently and accessibly.
 |Optional tree drawer/file finder.
-|*absent* — current view is a flat root table; global search is not file search.
-|Define bounded filename index/search, hierarchy loading, no-result state and WAI-ARIA keyboard behavior.
+|*validated at the bounded Git read scope* — REQ-WEB-068 searches filenames and paths at a captured commit. REQ-WEB-175 extends the same finder to recorded symbolic links and submodules. REQ-WEB-178 adds bounded fixed-string search of readable UTF-8 blobs and links to the exact commit and line. See xref:../reports/repository-file-finder.md#search-code-at-the-selected-commit[code search]. REQ-WEB-248 adds search within an exact file or directory path. See xref:../reports/repository-file-finder.md#search-a-literal-git-path[scoped search evidence]. REQ-WEB-267 adds fixed-string whole-word matching verified against native Git. See xref:../reports/repository-file-finder.md#search-git-whole-words[whole-word search evidence]. REQ-WEB-069 provides an expandable tree view that loads child pages on demand and supports treeview keyboard navigation. See xref:../reports/repository-file-finder.md[file finder] and xref:../reports/repository-file-tree.md[file tree].
+|The tree is a dedicated Code view. Chromium verifies focus, key behavior, expansion and mobile paging. REQ-WEB-264 scopes the filename finder to the open Git directory and can widen that same captured search. REQ-WEB-265 adds shareable filename pages when the bounded Git ranking completes. See xref:../reports/repository-file-finder.md#page-through-ranked-filename-results[filename paging evidence]. See xref:../reports/repository-file-finder.md#find-filenames-in-a-literal-directory[scoped filename evidence]. After a transient storage error, the finder retries the same term and commit. See xref:../reports/repository-file-finder.md#recover-a-failed-search[search recovery]. REQ-WEB-236 adds exact retry for unavailable required tree and blob inputs. Manual screen-reader compatibility remains open.
 |P1
-|Search projection/ACL; performance target.
+|Fresh READ, bounded results and Git work limits. REQ-WEB-207 measures packaged search across eight large fixture repositories at the traversal and source-byte ceilings, including concurrent repository detail reads. xref:../reports/repository-search-capacity.md[Latency and bounds]. Broader installation load and screen-reader acceptance remain open.
 
 |`ORV-027`
 |GitLab file view is revision-aware and links history/blame. `sources/SRC-2026-08-23-002`
 |Read the exact file selected.
 |File detail within Code.
 |*validated* — exact commit/path blob fetch, UUID hash deep link and plain content restore are live. `sources/SRC-2026-08-23-022` `sources/SRC-2026-08-23-028`
-|Per-entry file relation is still missing, but exact current blob behavior is real.
+|REQ-WEB-107 advertises an authorized exact file template and concrete file links on readable directory entries. Packaged Chromium verifies the same pinned file after the branch moves on no-login desktop and LOCAL mobile. REQ-WEB-173 adds an exact Gitlink detail from the directory and expandable tree with bounded tracked .gitmodules metadata. See xref:../reports/repository-directories.md#inspect-a-recorded-submodule[submodule evidence]. REQ-WEB-174 adds symbolic link browsing and bounded resolution inside the selected tree. See xref:../reports/repository-directories.md#inspect-a-recorded-symbolic-link[symbolic link evidence]. REQ-WEB-254 opens exact Git blob history from the admitted file, including previews beyond the byte limit. xref:../reports/repository-commit-search.md#open-object-history-from-a-file[file object history evidence].
 |P0
-|Consider advertised file template; retain identity/commit validation.
+|Current READ, exact repository and path, same-origin HAL admission. xref:../reports/repository-directories.md#follow-the-advertised-file-link[File link evidence].
 
 |`ORV-028`
 |GitLab safely renders supported markup/README/index files. `sources/SRC-2026-08-23-002`
@@ -569,8 +569,8 @@ Tree/file/history resources advertise only `self`, `code-tree`, and `commits`; P
 |GitLab exposes raw/download actions and source archives. `sources/SRC-2026-08-23-002` `sources/SRC-2026-08-22-026`
 |Reuse exact file bytes.
 |File action bar.
-|*absent* — blob content is base64 JSON rendered as text; no raw/attachment relation.
-|Define content type/disposition, exact OID, binary/size bounds, range/streaming, filename and authorization.
+|*partial* — REQ-WEB-064 saves exact Git bytes as an attachment. REQ-WEB-070 adds an inline, sandboxed UTF-8 text representation from the selected commit and path. Both check current access. See xref:../reports/repository-file-download.md[download] and xref:../reports/repository-raw-files.md[raw evidence].
+|REQ-WEB-071 and REQ-WEB-073 provide bounded ZIP and TAR.GZ. REQ-WEB-072 and REQ-WEB-074 support single-range resumption for individual file attachments and source archives. See xref:../reports/repository-file-download-resume.md[file verification] and xref:../reports/repository-source-archives.md[archive verification]. REQ-WEB-216 applies committed archive attributes to exported paths and bytes under the same captured commit and directory. xref:../reports/repository-source-archives.md#apply-the-captured-git-archive-attributes[Native Git export evidence]. REQ-WEB-249 exports included gitlinks as empty directories in both formats. See xref:../reports/repository-source-archives.md#export-recorded-submodules[submodule archive evidence].
 |P1
 |Transport/resource boundary; do not put `byte[]` in domain.
 
@@ -578,8 +578,8 @@ Tree/file/history resources advertise only `self`, `code-tree`, and `commits`; P
 |GitLab supports line selections, heading anchors and immutable permalinks. `sources/SRC-2026-08-23-002`
 |Share durable code references.
 |File gutter/action menu.
-|*absent* — no line model, selection hash or copy permalink.
-|Define OID-pinned line ranges, canonical encoding, accessible focus/selection and invalid-range behavior.
+|*partial* — REQ-WEB-065 provides commit-pinned line and range links with keyboard selection, Shift-click, a touch range form and clipboard copy. Blame links resolve the original path and line. See xref:../reports/repository-file-lines.md[desktop and mobile evidence].
+|REQ-WEB-243 supplies an exact history address from recovered Code and preserves it across reload. xref:../reports/repository-read-recovery.md#follow-captured-history-from-recovered-code[Captured history navigation]. REQ-WEB-246 adds commit-pinned CommonMark heading links in the Code project document preview. xref:../reports/repository-profile-source.md#open-a-project-document-heading-at-its-git-commit[Document heading evidence]. REQ-WEB-247 adds a paged Markdown file outline that uses existing Git source line permalinks. xref:../reports/repository-file-lines.md#follow-a-markdown-file-heading[File heading evidence].
 |P1
 |Text decoding/newline rules; binary exclusion.
 
@@ -587,8 +587,8 @@ Tree/file/history resources advertise only `self`, `code-tree`, and `commits`; P
 |GitLab per-file history lists commit/date/author/signature and historical browse. `sources/SRC-2026-08-23-004`
 |Explain how a file evolved.
 |File-adjacent History destination.
-|*absent* — repository history is not path-filtered and carries only OIDs/parents.
-|Add exact path/ref/OID query, rename semantics, metadata, date bounds, pagination and authorization.
+|*validated at the bounded read scope* — REQ-WEB-038 follows a pinned file through edits, Git-detected renames and merges, with metadata, signature presence, UTC date filters, shareable pages and historical file links.
+|The revision selector resolves refs to an immutable commit before history opens. REQ-WEB-079 retries the same dated history window after a transient failure. REQ-WEB-234 covers unavailable Git inputs in the selected history window. REQ-WEB-251 adds optional first-parent file history, including merge changes and dated continuations. See xref:../reports/repository-file-history.md#follow-the-first-parent[first-parent file history evidence]. Larger histories may reach the scan ceiling. Signature trust and history indexing remain open. xref:../reports/repository-file-inspection-recovery.md[Recovery evidence].
 |P2
 |Git history limits and timeout policy.
 
@@ -596,8 +596,8 @@ Tree/file/history resources advertise only `self`, `code-tree`, and `commits`; P
 |GitLab blame attributes text lines and navigates prior changes/ignored revisions. `sources/SRC-2026-08-23-005`
 |Find origin/owner of code.
 |File-adjacent Blame mode.
-|*absent* — no blame port/handler/view.
-|Define text-only blame, exact OID/path, author metadata, ignored-revision config, bounds and responsive accessibility.
+|*implemented-and-validated* for pinned text files. REQ-WEB-039 compares both ignore modes with native Git. REQ-WEB-220 adds optional native tracking of intra-file moves and copies from unchanged files, with the original source line available from the pinned page.
+|Repository-root ignore rules are read at the selected commit. REQ-WEB-080 retries the same line window and mode. REQ-WEB-250 adds optional native whitespace-insensitive attribution to the pinned view. See xref:../reports/repository-file-blame.md#ignore-whitespace-in-blame[whitespace attribution evidence]. REQ-WEB-233 withholds partial native attribution when a required object is unavailable. REQ-WEB-266 shows where each line entered Git's first-parent history. See xref:../reports/repository-file-blame.md#follow-the-first-parent-in-blame[first-parent attribution evidence]. xref:../reports/repository-file-blame.md[Limits and Linux prerequisites], xref:../reports/repository-file-inspection-recovery.md[recovery evidence].
 |P1
 |Blocking JGit scheduler; PII/privacy; large-file limits.
 
@@ -605,8 +605,8 @@ Tree/file/history resources advertise only `self`, `code-tree`, and `commits`; P
 |GitLab file view links open MRs touching the branch/file. `sources/SRC-2026-08-23-002`
 |Avoid duplicate/conflicting work.
 |File header badge.
-|*absent* — current PR collection has no changed-file projection.
-|Correlate current branch+path with complete/recent MR change index and disclose scope/time window.
+|*implemented-and-validated* for the bounded development web. REQ-WEB-171 links an authorized pinned file to viewable open pull requests targeting the selected local branch and changing its literal path. xref:../reports/file-related-pull-requests.md[Evidence].
+|Each window checks the recorded opening comparisons against the current open-review and grant state. Missing Git evidence is disclosed and the window uses an authorized continuation without a global match count.
 |P2
 |Code Review diff projection; no fabricated count.
 
@@ -614,8 +614,8 @@ Tree/file/history resources advertise only `self`, `code-tree`, and `commits`; P
 |GitLab Web Editor creates/edits/uploads/deletes/replaces files with branch/MR choices. `sources/SRC-2026-08-23-011`
 |Make small fixes without local Git.
 |File/directory action menu.
-|*absent* — no mutation relations or editor.
-|Define expected base OID, current authorization, protected rules, commit identity/message, direct-vs-new-branch choice, conflict and audit.
+|*implemented-and-validated* for the scoped file commits in the acknowledged development web. REQ-WEB-208 edits one tracked UTF-8 file on the current writable VANILLA default. REQ-WEB-209 creates an absent text path or removes one tracked file with confirmation. REQ-WEB-210 initializes the exact unborn VANILLA default with one text file and a native root commit. xref:../reports/repository-web-file-edit.md[Editing], xref:../reports/repository-web-file-lifecycle.md[Creation and deletion], xref:../reports/repository-web-first-commit.md[First commit]. REQ-WEB-211 and REQ-WEB-212 add byte-preserving upload and replacement, including upload as the first commit. xref:../reports/repository-web-file-upload.md[Upload and replacement]. REQ-WEB-213 selects a live local destination or publishes a new branch and offers the authorized Code Review handoff. xref:../reports/repository-web-file-destinations.md[Branch destinations and review]. REQ-WEB-214 admits edits in initialized GOVERNED repositories under verified branch and file rules. xref:../reports/repository-governed-web-files.md[Governed file writes]. REQ-WEB-215 records exact admitted file attempts and recovers confirmed Git effects from the native reflog. xref:../reports/repository-web-file-audit.md[File mutation audit]. REQ-WEB-227 moves an exact tracked VANILLA file to an absent path in one commit with the original Git blob and mode. xref:../reports/repository-web-file-lifecycle.md#move-a-tracked-file[File move]. REQ-WEB-228 admits the same move in initialized GOVERNED repositories after checking both paths and any new branch under one verified profile. xref:../reports/repository-governed-web-files.md#move-a-governed-file[Governed move]. REQ-WEB-268 copies the exact blob and mode to an absent path while keeping the source in a VANILLA web commit. See xref:../reports/repository-web-file-lifecycle.md#copy-a-tracked-file[Copy evidence]. REQ-WEB-269 admits copies from a readable GOVERNED source under the exact destination branch and path policy. See xref:../reports/repository-governed-web-files.md#copy-a-governed-file[Governed copy evidence]. REQ-WEB-270 adds a bounded VANILLA upload batch in one guarded commit. See xref:../reports/repository-web-file-upload.md#upload-several-files-in-one-commit[Multiple-file upload evidence]. REQ-WEB-271 admits a GOVERNED batch under one verified branch and path policy and records that binding with the manifest. See xref:../reports/repository-governed-web-files.md#upload-several-governed-files[Governed batch evidence].
+|Governed first commits use the profile bootstrap workflow. Multi-file workspaces are tracked by ORV-035.
 |P2
 |Story BDD; Git mutation port; security/content bounds.
 
@@ -632,8 +632,8 @@ Tree/file/history resources advertise only `self`, `code-tree`, and `commits`; P
 |GitLab documents size limits, partial clone, text-only blame and failure/maintenance states. `sources/SRC-2026-08-23-020` `sources/SRC-2026-08-23-019`
 |Understand why content is incomplete/unavailable.
 |In-place state replacing affected value.
-|*partial* — tree completeness/truncation and typed 413/storage/concurrent errors exist; binary/raw presentation and precise remediation do not. `sources/SRC-2026-08-23-026`
-|Carry typed large/binary/truncated/concurrent/storage state through HAL to specific accessible retry/help without stale values.
+|*partial* — bounded tree, binary and Raw presentations have their own limits. Code root, directory, file, expandable tree and file search explain absence or denied access and offer an accessible retry for typed ref conflict and storage failures. xref:../reports/repository-read-recovery.md[Code recovery], xref:../reports/repository-file-tree.md#recover-a-failed-window[file tree recovery], xref:../reports/repository-file-finder.md#recover-a-failed-search[search recovery]. REQ-WEB-229 distinguishes a missing required Git object from an absent path and retries the pinned file or directory. xref:../reports/repository-read-recovery.md#recover-an-unavailable-git-snapshot-object[Snapshot object recovery]. REQ-WEB-230 carries the unavailable blob outcome into Raw and the file download preflight, with retry at the same pinned selection. xref:../reports/repository-file-download-resume.md#recover-raw-and-download-when-a-git-blob-is-unavailable[Raw and attachment recovery]. REQ-WEB-231 offers exact ZIP and TAR.GZ retry after a required Git object prevents native export. An excluded missing blob preserves the original archive. xref:../reports/repository-source-archives.md#recover-an-archive-with-an-unavailable-git-object[Archive object recovery]. REQ-WEB-232 protects the scoped archive when native Git reports missing committed attributes at an applicable path despite returning success. xref:../reports/repository-source-archives.md#require-the-captured-archive-attributes[Attribute input recovery]. REQ-WEB-233 withholds incomplete Blame despite a successful native exit and retries the original selections. xref:../reports/repository-file-inspection-recovery.md#recover-blame-with-an-unavailable-object[Blame recovery]. REQ-WEB-234 covers unavailable required objects in File history and Commits, retaining the captured request for retry. xref:../reports/repository-file-inspection-recovery.md#recover-history-with-an-unavailable-object[History object recovery]. REQ-WEB-235 distinguishes unavailable required diff objects in Compare, commit inspection and the selected parent patch. xref:../reports/repository-patch-read-recovery.md#recover-a-diff-with-an-unavailable-git-object[Diff object recovery]. REQ-WEB-236 distinguishes incomplete filename and code searches caused by unavailable objects from complete empty results. xref:../reports/repository-file-finder.md#recover-a-search-with-an-unavailable-git-object[Search object recovery]. REQ-WEB-237 covers unavailable Git history inputs in commit search and branch feeds. xref:../reports/repository-commit-search.md#recover-a-history-search-with-an-unavailable-git-object[History search object recovery]. REQ-WEB-238 covers required Git objects and applicable attributes in combined merge inspection. xref:../reports/repository-commit-inspection.md#recover-a-combined-diff-with-an-unavailable-git-object[Combined diff recovery]. REQ-WEB-239 covers required ref objects in branch, tag and default discovery. xref:../reports/repository-read-recovery.md#recover-an-inventory-with-an-unavailable-git-ref-object[Ref object recovery]. REQ-WEB-240 covers missing Git inputs in Commit authors and Statistics and validates independent Languages reads. xref:../reports/repository-commit-authors.md#recover-analytics-with-an-unavailable-git-object[Analytics object recovery]. REQ-WEB-241 covers unavailable required Git objects in the default language inventory. xref:../reports/repository-languages.md#recover-languages-with-an-unavailable-git-object[Language inventory recovery]. REQ-WEB-242 recovers initial Code at the authorized default Git commit after a required default object is restored. xref:../reports/repository-read-recovery.md#recover-code-after-a-default-commit-becomes-readable[Initial Code recovery].
+|REQ-WEB-096 retries the exact Branches and Tags window after a Git storage outage. REQ-WEB-105 adds retry at the exact selected commit history request. Packaged Chromium validated both development access modes. Code root, directory and history correlate unexpected no-login reads with a log reference and repeat the captured window. Branches and Tags correlate unexpected no-login failures with the matching server record and repeat the exact filtered window. xref:../reports/repository-read-recovery.md#find-an-unexpected-ref-inventory-error-in-the-server-log[Inventory error evidence]. Initial revision discovery in Code and directories has its own retry and log reference. xref:../reports/repository-read-recovery.md#recover-the-initial-revision-selector[Initial revision recovery]. Repository opening correlates unexpected catalog detail failures. xref:../reports/open-development-web-access.md#recover-a-repository-opening-failure[Repository opening evidence]. Operator health and recovery states remain open. xref:../reports/repository-read-recovery.md#find-an-unexpected-code-or-history-error-in-the-server-log[Unexpected read recovery]. xref:../reports/repository-read-recovery.md#recover-a-branch-or-tag-inventory-window[Inventory recovery], xref:../reports/repository-read-recovery.md#recover-commit-history-for-the-selected-revision[History recovery].
 |P0
 |Error taxonomy, resource quotas, no internal path leakage.
 
@@ -657,7 +657,7 @@ Tree/file/history resources advertise only `self`, `code-tree`, and `commits`; P
 |Trace reachable change history.
 |Commits tab.
 |*validated* — bounded all-parent traversal includes merge side history exactly once and excludes unreachable commits. `sources/SRC-2026-08-23-023`
-|Preserve bounded captured tip and no ref mutation; current semantic core is valid.
+|REQ-WEB-106 adds bounded newer and older pages pinned to the captured commit. The story verifies exact retry after an outage. Packaged Chromium verifies continuation after a branch moves in both development access modes. xref:../reports/repository-commit-inspection.md#page-through-history-for-the-captured-commit[History page evidence].
 |P0
 |Git authority; page contract before larger histories.
 
@@ -665,8 +665,8 @@ Tree/file/history resources advertise only `self`, `code-tree`, and `commits`; P
 |GitLab list shows message, author, timestamp, tags, signature and optional status. `sources/SRC-2026-08-23-007`
 |Scan what changed and by whom.
 |Commits list + latest summary.
-|*partial* — list/pulse expose OIDs and parent IDs only; latest header is a 12-char OID. `sources/SRC-2026-08-23-026` `sources/SRC-2026-08-23-029`
-|Extend immutable commit projection with author/committer, title/body, timestamps, tags and typed verification; external check status stays separate.
+|*partial* — history and latest summary expose Git title, author and time where metadata is available (REQ-WEB-036). REQ-WEB-244 aligns the summary history to the readable root during a retryable revision discovery failure.
+|REQ-WEB-104 adds bounded tag labels to the exact commit history and latest Code summary. Packaged Chromium validated both development access modes. REQ-WEB-184 discloses recorded signature data as unverified in Code, history and detail. Cryptographic trust and external check status remain open. xref:../reports/repository-commit-inspection.md#see-current-tags-beside-history-commits[History tag evidence], xref:../reports/repository-commit-inspection.md#see-recorded-commit-signature-data[Commit signature evidence].
 |P1
 |PII/display policy; signature trust; Jenkins ACL.
 
@@ -674,8 +674,8 @@ Tree/file/history resources advertise only `self`, `code-tree`, and `commits`; P
 |GitLab commit detail shows metadata, parents, refs, related MRs and file changes. `sources/SRC-2026-08-23-007`
 |Inspect one exact change.
 |Commit detail destination.
-|*partial* — canonical commit hash/detail destination exists but can show only OID/parents from loaded history. `sources/SRC-2026-08-23-025`
-|Add direct exact-OID load, missing/unreachable policy, full metadata, refs, MR links and diff summary.
+|*partial* — exact repository/commit detail loads independently of the history page, with message, author, committer, dates, parents and changed paths (REQ-WEB-036).
+|REQ-WEB-097 adds bounded current branch and tag labels. REQ-WEB-224 finds the local branches containing the exact commit and links to their captured tips. xref:../reports/repository-commit-inspection.md#find-branches-that-contain-a-commit[Branch containment]. REQ-WEB-255 shows local tags whose peeled commits contain the inspected commit and links each to its captured Code revision. See xref:../reports/repository-commit-inspection.md#find-tags-that-contain-a-commit[containing tag evidence]. REQ-WEB-256 pages forward and backward in either native result set and refreshes a changed ref generation. See xref:../reports/repository-commit-inspection.md#page-through-containing-refs[containment paging evidence]. REQ-WEB-098 pages viewable pull requests for an exact recorded source, integrated source or published result. A retained commit is readable under current repository READ while its object exists. xref:../reports/repository-commit-inspection.md#see-the-current-branches-and-tags-at-a-commit[Commit reference evidence], xref:../reports/repository-commit-inspection.md#find-related-pull-requests-at-a-commit[commit review evidence].
 |P1
 |Exact repository+OID identity; bounded diff service.
 
@@ -683,17 +683,17 @@ Tree/file/history resources advertise only `self`, `code-tree`, and `commits`; P
 |GitLab detail provides changed-file diff, line stats and plain-diff download. `sources/SRC-2026-08-23-007`
 |Review actual patch.
 |Commit detail primary work.
-|*absent* — no diff port/representation/view.
-|Define parent selection for merges, rename/binary/generated/large diff handling, truncation, unified/split presentation and raw diff download.
+|*implemented-and-validated for the bounded development scope* — the JGit comparison supports root, ordinary and merge commits, parent selection, changed paths and unified text hunks (REQ-WEB-036). REQ-WEB-082 recovers a failed read at the same commit and selected parent. REQ-WEB-235 recovers a missing required Git object at the same selected parent and checks the exact commit patch. REQ-WEB-226 adds a separate native dense combined diff for an exact merge. REQ-WEB-238 checks required inputs, including applicable committed attributes, and retries the same merge. xref:../reports/repository-commit-inspection.md#inspect-a-combined-merge-diff[Combined diff evidence].
+|REQ-WEB-099 validates line counts, REQ-WEB-100 validates complete Git diff attachments, REQ-WEB-101 validates split presentation, REQ-WEB-102 validates bounded rename detection and REQ-WEB-103 validates generated-file disclosure from committed attributes. Binary or oversized content has an explicit display status. REQ-WEB-218 applies Git’s binary diff classification under the captured head tree’s attributes in Commit and Compare. xref:../reports/repository-commit-inspection.md#respect-binary-diff-attributes[Committed attributes]. REQ-WEB-169 downloads reversible binary patches for the exact commit and parent when the complete output fits the bounds. xref:../reports/repository-commit-inspection.md#download-a-binary-commit-diff[Binary attachment evidence]. REQ-WEB-170 shows and exports the exact Git submodule changes, including file type replacements, in commit detail and Compare. xref:../reports/repository-commit-inspection.md#compare-and-download-submodule-changes[Submodule diff evidence]. REQ-WEB-177 shows the recorded modes and exports reversible Git replacements between symbolic links and files. xref:../reports/repository-commit-inspection.md#inspect-and-download-symbolic-link-replacements[Symbolic link replacement evidence]. REQ-WEB-180 opens the Git entry from the selected parent or the effective comparison base and captured source. xref:../reports/repository-commit-inspection.md#open-file-versions-from-commit-and-compare[Exact diff file versions]. xref:../reports/repository-commit-inspection.md#read-line-counts-for-the-selected-parent[Line count evidence], xref:../reports/repository-commit-inspection.md#download-the-selected-parent-diff[diff download evidence]. REQ-WEB-257 ignores whitespace in the pinned parent-relative display while preserving the exact downloadable patch. See xref:../reports/repository-commit-inspection.md#ignore-whitespace-in-a-commit[commit whitespace evidence]. REQ-WEB-258 adds forward and backward file pages for the captured parent, including Git rename grouping before paging within the read limits. See xref:../reports/repository-commit-inspection.md#page-through-changed-files-in-a-commit[commit file paging evidence]. REQ-WEB-259 filters the observed Git changes by literal name, path or extension before paging and preserves both sides of paired renames. See xref:../reports/repository-commit-inspection.md#filter-changed-files-in-a-commit[commit file filter evidence]. REQ-WEB-260 exposes the complete bounded attachment from all displayed file pages and filters. REQ-WEB-261 applies optional native Git copy pairing against the selected parent and links both captured sides. See xref:../reports/repository-commit-inspection.md#inspect-git-copies-at-a-selected-commit-parent[commit copy evidence]. REQ-WEB-262 adds expanded text context and exact source line links within a pinned file window. See xref:../reports/repository-commit-inspection.md#read-more-git-context-around-changes-in-the-selected-commit[commit context evidence]. See xref:../reports/repository-commit-inspection.md#download-the-complete-diff-across-commit-file-pages[complete commit attachment evidence], xref:../reports/repository-commit-inspection.md#read-the-selected-parent-side-by-side[split diff evidence], xref:../reports/repository-commit-inspection.md#inspect-renamed-paths-at-the-selected-parent[rename evidence], xref:../reports/repository-commit-inspection.md#identify-generated-paths-in-the-selected-comparison[generated path evidence].
 |P1
-|Serialization library/transport bounds; no hand-built patch bytes.
+|Serialization library/transport bounds; no hand-built patch bytes. REQ-WEB-285 adds a bounded native Git mailbox attachment for root and single-parent commits in the no-login development web. xref:../reports/repository-commit-inspection.md#download-an-exact-git-mailbox-patch[Native Git application evidence].
 
 |`ORV-041`
 |GitLab filters commits by author/message/date/ref, cursor-pages them and offers RSS. `sources/SRC-2026-08-23-007`
 |Find change without scanning all history.
 |Commits toolbar/actions.
-|*absent* — one configured bounded result, no filters/page token/feed.
-|Define stable cursor anchored to tip/query, max page, filter grammar, ACL, shareable URL and stale-tip behavior.
+|*implemented-and-validated* for pinned commit search and exact local branch RSS. REQ-WEB-040 and REQ-WEB-041 exercise the development browser, native Git and current ACL. REQ-WEB-176 adds a first-parent traversal consistent with native Git.
+|The shareable query binds tip, author, literal full-message text, UTC committer dates, traversal, optional commit type and excluded commit, literal file or directory and cursor. REQ-WEB-291 applies the native two-dot range at the captured endpoints. See xref:../reports/repository-commit-search.md#exclude-the-history-of-an-exact-git-commit[range evidence]. REQ-WEB-290 selects merge and non-merge commits using native Git on the same captured tip. See xref:../reports/repository-commit-search.md#filter-history-by-commit-type[commit type evidence]. REQ-WEB-221 applies native Git path history simplification and opens the search from the authorized folder. REQ-WEB-294 adds optional native full history for the literal path. See xref:../reports/repository-commit-search.md#search-full-git-path-history[full path history evidence]. REQ-WEB-225 adds native Git selection by case-sensitive occurrence-count changes in the selected revision. REQ-WEB-252 adds Git regular-expression selection on changed lines. REQ-WEB-253 adds native selection by exact object ID and a shortcut from the recorded submodule. See xref:../reports/repository-commit-search.md#find-an-exact-git-object-in-history[exact object history evidence]. See xref:../reports/repository-commit-search.md#find-changes-by-added-or-removed-lines[changed-lines history evidence]. REQ-WEB-078 retries this exact query after a transient failure. REQ-WEB-237 preserves the same retry for unavailable history inputs and checks the shared feed traversal. Each feed poll captures the current branch. See xref:../reports/repository-commit-search.md[limits and evidence].
 |P2
 |Query/performance/SLO decision.
 
@@ -701,8 +701,8 @@ Tree/file/history resources advertise only `self`, `code-tree`, and `commits`; P
 |GitLab repository graph visualizes branches and merges. `sources/SRC-2026-08-22-026`
 |Understand topology.
 |Adjacent Graph destination.
-|*absent* — no graph projection/view.
-|Define bounded graph window, ref selection, merge lanes, large-history degradation and accessibility alternative.
+|*validated* for the captured history window. `REQ-WEB-154` draws the in-page Git parent connections, retains exact parent links outside the page, and preserves the captured tip and cursor across Graph and Commits.
+|The drawing admits six concurrent lanes. Wider graphs use the same semantic commit and parent list. Git history work limits and current READ apply to each page and retry. xref:../reports/repository-commit-graph.md[Verification and limits].
 |P3
 |Rebuildable projection; performance and non-visual equivalent.
 
@@ -710,8 +710,8 @@ Tree/file/history resources advertise only `self`, `code-tree`, and `commits`; P
 |GitLab contributor analytics charts member commits by branch/time. `sources/SRC-2026-08-23-017`
 |Discover contributors/activity.
 |About link; full Analyze page.
-|*planned-inert* — Contributors/membership runway has no relation or count.
-|Separate Git author attribution from project membership; add bounded/fresh analytics and member-source transparency.
+|*partial* — REQ-WEB-185 provides a dated report for up to 128 reachable commits at the selected revision. REQ-WEB-186 adds twelve UTC weeks of activity with per-author filtering from the same Git sample. xref:../reports/repository-commit-authors.md[Author report evidence].
+|The report uses the captured revision's tracked mailmap and current repository READ. REQ-WEB-187 adds a dedicated Analytics destination for Git data. REQ-WEB-240 withholds the captured author report when a required Git commit, tree or recorded mailmap is unavailable. Project membership remains open.
 |P2
 |Identity ACL, email privacy, membership domain decision.
 
@@ -719,8 +719,8 @@ Tree/file/history resources advertise only `self`, `code-tree`, and `commits`; P
 |GitLab repository analytics includes languages and recent commit distributions with async freshness. `sources/SRC-2026-08-23-018`
 |Understand codebase shape and cadence.
 |Analyze destination; tiny summary optional.
-|*absent* — no analytics projection/job/links.
-|Define source branch, refresh lag, bounds, authorization, recompute/failure and truthful “not initialized” state.
+|*implemented-and-validated* for the local web. REQ-WEB-187 combines the language distribution and captured activity. REQ-WEB-188 adds bounded background measurement of recently read default branches and automatic Languages refresh in the open Analytics page. xref:../reports/repository-analytics.md[Analytics source, freshness and recovery].
+|The worker probes current authorized default refs and discards expired measurements. An HTTP read checks the current Git inventory. Logged failures, recovery, an unborn default, and current permission denial have explicit browser outcomes. REQ-WEB-240 verifies the default language measurement when a history-only Git object is missing. REQ-WEB-241 preserves the captured author selection when Languages retries its default inventory.
 |P3
 |Projection/read model; background scheduling.
 
@@ -728,8 +728,8 @@ Tree/file/history resources advertise only `self`, `code-tree`, and `commits`; P
 |GitLab project activity separates pushes, merges, issues, comments, designs and membership events. `sources/SRC-2026-08-23-001`
 |See recent project change.
 |Adjacent Activity destination.
-|*absent* — repository pulse is three bounded counts, not an activity feed.
-|Define admitted event sources, retention, authorization/redaction, pagination and distinction from audit evidence.
+|*partial* — Activity separates recorded SSH branch and tag changes (REQ-WEB-189) from recorded pull request openings, comments, closures and merge completions (REQ-WEB-190–192). Both sources support paged browsing. xref:../reports/repository-push-activity.md[Pushes]. xref:../reports/repository-review-activity.md[Reviews].
+|Git Repository limits recorded push activity to 64 retained entries per repository under current READ. Code Review additionally requires current collection and individual view access. Legacy terminal rows with no recorded time supply their other review events. Issue, design and membership activity still need admitted source contracts.
 |P2
 |Outbox only if delivery guarantee selected; projection not event sourcing.
 
@@ -753,7 +753,7 @@ Tree/file/history resources advertise only `self`, `code-tree`, and `commits`; P
 |Move from code to current review work.
 |Primary Pull requests tab + pulse.
 |*validated* — current open IDs, list/detail, source/target refs/tips/title/status and return-to-Code are live. `sources/SRC-2026-08-23-028` `sources/SRC-2026-08-23-033`
-|Preserve current exact repository context; no gap for bounded read navigation.
+|Paged navigation is implemented-and-validated. Desktop and mobile clients show each ref with the recorded commit and preserve the repository and cursor across detail, Back and reload. See xref:../reports/pull-request-read-boundary.md[Code Review evidence]. Closed and merged reviews are discoverable under current collection and individual view grants. See xref:../reports/closed-pull-requests.md[Closed collection evidence]. Title search spans the selected collection and preserves the exact search and page when navigating back from a review. REQ-WEB-278 adds a Merged collection with title search under current grants. See xref:../reports/closed-pull-requests.md#find-only-merged-pull-requests[Merged collection evidence]. See xref:../reports/pull-request-title-search.md[title search evidence].
 |P1
 |Existing Code Review read authorization.
 
@@ -761,10 +761,10 @@ Tree/file/history resources advertise only `self`, `code-tree`, and `commits`; P
 |GitLab MR workspace includes commits/diffs, comments/threads, reviewers, approvals, mergeability and checks. `sources/SRC-2026-08-22-033`
 |Complete code review.
 |MR destination, not overview rail.
-|*partial* — domain/application lifecycle exists and web read detail exists; no production web write, diff/review/approval/check depth.
-|Resolve current PullRequest aggregate-shape issue, then add write API/UI, exact diff/review threads and approval/check projections.
+|*partial*. The application and web support open lists, exact detail and a paged conversation with development-web comment submission. The browser displays the stored comment author, body and timestamp for an open or closed viewable PR. The development operator can add a comment on an open review. An authorized operator can open a same-repository review and compare its recorded commits. The operator can annotate a changed line on either side of the recorded diff. Replies and resolution are available per discussion, including after both recorded branch tips move. The Review status panel shows current, stale, unverified or unavailable approval and check evidence for this review. Checks has its own bounded pages with the tested commit and reporter. See xref:../reports/review-checks.md[recorded checks evidence]. See xref:../reports/pull-request-conversation.md[conversation evidence]. An admitted development operator can close a viewable review under its current close grant and confirm closure after a lost response. See xref:../reports/development-review-closing.md[close action evidence].
+|The aggregate now preserves repository-scoped identity and supplied creation time. Comment append checks the committed view grant and lifecycle under a database write reservation. The browser write contract, catalog grant reservation and exact retry result are validated. Opening captures both commits together and links to the existing comparison. The development launcher can now provision its scoped repository grant from the installation owner’s terminal. See xref:../reports/development-review-enablement.md[local enablement]. Changed-line anchors, bounded inline comment pages, exact retries and read access after closure are validated. An inline comment links from Conversation to its exact recorded line, including in a later file window. See xref:../reports/recorded-review-comment-location.md[comment location evidence]. The focused discussion can assess a unique same-path line in the observed current comparison and opens the exact grouped Compare file page only for a visible changed row. See xref:../reports/current-review-line-location.md[current line evidence]. It also follows a uniquely verified Git rename on the same diff side. A retained original path takes precedence, and competing rename candidates produce an ambiguous result. See xref:../reports/renamed-review-line-location.md[rename evidence]. Files changed now offers later windows for the recorded comparison, with comments scoped to each window. REQ-WEB-280 adds Split with the same exact comments and persisted layout in the file-page address. See xref:../reports/recorded-review-file-pages.md#annotate-a-split-recorded-diff[Split evidence]. See xref:../reports/recorded-review-file-pages.md[file page evidence]. Each populated file page offers the complete bounded recorded Git patch under current admission. REQ-WEB-279 offers its exact text line totals on demand from each populated file page. See xref:../reports/recorded-review-patch.md#read-the-recorded-patch-totals[recorded line totals evidence]. File rows now advertise their recorded merge-base and source Git entries under the same review grant. See xref:../reports/recorded-review-file-pages.md#open-the-recorded-file-versions[file-version evidence]. See xref:../reports/recorded-review-patch.md[patch evidence]. The recorded source-only commits now have their own paged view inside the review with exact object inspection. See xref:../reports/recorded-review-commits.md[recorded commit evidence]. Overview, Conversation, Commits and Files changed now share a review header and authorization-scoped navigation. See xref:../reports/review-workspace-navigation.md[workspace navigation evidence]. Optional plain-text opening context now appears above the conversation. See xref:../reports/review-opening-description.md[description evidence]. Thread replies, resolution, reopening and stale-version conflicts are validated in the development browser. The operator can approve an exact source and target pair and report a check against its tested source. When their approval becomes stale, the browser offers separate direct Git comparisons for each changed branch tip. See xref:../reports/review-evidence.md#compare-changes-since-your-approval[approval comparison evidence]. Protected merge execution filters these observations against the proposed commits. The development web projects required approvals and checks for an exact governed target and reports no policy for vanilla repositories. A direct link now opens the xref:../reports/dedicated-review-workspace.md[dedicated review workspace] with the review title, lifecycle and requirements above the fold on both tested viewports. The parent tab opens a newly authorized first list page. The xref:../reports/review-merge-assessment.md[governed merge assessment] reads the current actor grant, pinned strategies and exact Git pair. The preview lists bounded conflicting paths from that pair and offers native Git commands for resolving them in a local worktree. SQLite completion now preserves the submitted commits and audits the ref update. The xref:../reports/web-opened-protected-merge.md[protected merge of a web-opened review] shares the web lifecycle and fences both branch tips at publication. The command now recovers an interrupted publication from its exact Git witness. The development browser confirms or recovers a governed merge under execution-time catalog, review and policy authorization. The owner can now grant or revoke merge permission per governed repository using the xref:../reports/local-development-merge-permission.md[development launcher]. The xref:../reports/development-review-sample.md[protected development sample] prepares a governed target and a contribution in a fresh installation. The source and target appear under the review title. After the operator approves, the summary identifies their current approval and explains when another reviewer is required. The xref:../reports/development-check-reporting.md[development check report] carries the observed source into a native linked worktree and uses that same commit and the selected check in the stopped-service launcher. Both sample checks were exercised with merge permission granted and a clean Git assessment. The remaining merge prerequisite in that installation was a second eligible reviewer. See xref:../reports/development-web-merge.md[browser and authority evidence]. See xref:../reports/protected-merge-recovery.md[recovery evidence]. See xref:../reports/review-merge-requirements.md[merge requirements in the development web]. See xref:../reports/review-evidence.md[commit-bound review evidence]. See xref:../reports/review-discussions.md[discussion evidence]. See xref:../reports/inline-review-comments.md[inline comment evidence]. See xref:../reports/review-opening.md[opening and comparison]. See xref:../reports/development-review-comment-submission.md[submission evidence]. See xref:../reports/pull-request-comment-admission.md[write-boundary evidence].
 |P1
-|`DOMAIN_MODEL_INCONSISTENCY`; Story BDD + Code Review DDD.
+|Recorded opening commits for inline threads. Current hosted commits, reviewer eligibility and check provenance for merge decisions.
 
 |`ORV-048`
 |GitLab Issues plan/track/discuss project work and can link/close through code flow. `sources/SRC-2026-08-22-030`
@@ -798,7 +798,7 @@ Tree/file/history resources advertise only `self`, `code-tree`, and `commits`; P
 |Know whether exact commit passed required checks.
 |Commit/header/MR summary + external deep link.
 |*external-integration* — planned External checks is inert; no provider/check relation. `sources/SRC-2026-08-23-024`
-|Integration Hub must project provider/context/attempt/exact OID/status/time/safe link, staleness and outage; Jenkins-like system owns execution/logs.
+|Integration Hub must project provider/context/attempt/exact OID/status/time/safe link, staleness and outage; Jenkins-like system owns execution/logs. Branches is blocked on the provider admission decision below.
 |P1
 |Signed/idempotent delivery, secret custody, outage/override policy, outbox+WAL.
 
@@ -851,8 +851,8 @@ Tree/file/history resources advertise only `self`, `code-tree`, and `commits`; P
 |GitLab overview supplies project ID/canonical links and discovery surfaces. `sources/SRC-2026-08-23-001`
 |Share/bookmark the exact repository or snapshot.
 |Header action menu.
-|*absent* — browser deep links work, but no explicit copy/share action or visibility-aware public contract.
-|Define copy repository URL vs immutable snapshot permalink, access disclosure and safe external sharing behavior.
+|*partial* — REQ-WEB-193 adds header Share for the current repository and a verified Git commit. Both URLs use the configured origin and the current recipient READ. xref:../reports/repository-share-links.md[Browser and native Git evidence].
+|The validated development path copies stable repository and snapshot URLs and supports a manual fallback. Public repository visibility and external access management remain separate admission decisions.
 |P2
 |`ORV-005`, `ORV-030`; public-origin correctness.
 
@@ -929,7 +929,7 @@ Tree/file/history resources advertise only `self`, `code-tree`, and `commits`; P
 |GitLab distinguishes repository/project storage, limits and destructive maintenance. `sources/SRC-2026-08-23-020`
 |Avoid failed pushes and recover storage.
 |Quota summary; maintenance in Settings.
-|*absent* — no open-view quota/size/health relation.
+|*partial*. The open view measures hosted Git file lengths on demand. Project quotas, storage health and maintenance remain open. See xref:../reports/hosted-repository-storage.md[measurement scope].
 |Define authoritative measurements, lag, thresholds, operation restrictions, maintenance jobs, backup prerequisite, progress/failure and audit.
 |P1
 |Operations/SLO/backup decisions; never run maintenance from adapter.
@@ -938,8 +938,8 @@ Tree/file/history resources advertise only `self`, `code-tree`, and `commits`; P
 |GitLab empty projects guide users to create README/default branch or push existing content. `sources/SRC-2026-08-22-025` `sources/SRC-2026-08-22-027`
 |Turn an empty repository into usable code.
 |Replace empty Code workbench with authorized choices.
-|*partial* — real empty SSH clone/push works and empty collections are truthfully representable; open view has no initialization/clone guidance. `sources/SRC-2026-08-23-037`
-|Detect unborn HEAD separately from unavailable; show relation-backed clone/push instructions and optional create-file only when admitted.
+|*validated* for relation-backed SSH initialization in local development. The browser distinguishes an unborn default branch from unavailable storage and from an unborn HEAD with another ref. Native Git first push and fresh clone verify the actual branch and resulting repository. xref:../reports/repository-first-push.md#evidence[First-push and clone checks].
+|Browser editing has its own admission and security decisions under the editing rows.
 |P1
 |`ORV-011`, actual symbolic HEAD, editor decision.
 
@@ -947,10 +947,10 @@ Tree/file/history resources advertise only `self`, `code-tree`, and `commits`; P
 |GitLab docs expose state-specific troubleshooting, while Magrathea baseline explicitly requires loading/unavailable/degraded truth. `sources/SRC-2026-08-23-020` `sources/SRC-2026-08-23-021`
 |Retry without stale/fake values.
 |In-place replacement + page alert.
-|*partial* — projection clears stale data and live check checks unavailable behavior; requirement remains partial and remediation is generic. `sources/SRC-2026-08-23-022` `sources/SRC-2026-08-23-028`
-|Preserve last safe context but no value; map typed backend reason to accessible retry/correlation/help without leaking internals.
+|*validated* for the packaged no-login repository workspace.
+|Package evidence covers 72 repository cases, 64 first-window collaboration cases, and 128 continued-window cases. A stricter pass rechecks all 64 delayed responses for active selection and focus. Eight additional checks return to the first page while the denied branch or commit cursor stays concealed. xref:../reports/repository-read-recovery.md#check-error-recovery-in-the-packaged-development-web[Repository errors], xref:../reports/repository-read-recovery.md#check-collaboration-recovery-in-the-packaged-development-web[Collaboration], xref:../reports/repository-read-recovery.md#check-continued-windows-and-late-responses[Continued windows].
 |P0
-|Error taxonomy and manual acceptance.
+|Current admission and truthful scoped reads. REQ-WEB-245 verifies that a superseded Code response starts no further reads and that returning to Code uses the current default. xref:../reports/repository-read-recovery.md#leave-code-while-the-default-root-is-loading[Code response ordering]. Operator health stays in `ORV-067`, and the assistive-technology target stays in `ORV-069`.
 
 |`ORV-067`
 |GitLab archive/maintenance/troubleshooting distinguish inactive and operational failures. `sources/SRC-2026-08-23-001` `sources/SRC-2026-08-23-020`
@@ -975,7 +975,7 @@ Tree/file/history resources advertise only `self`, `code-tree`, and `commits`; P
 |Complete repository tasks without pointer/large screen.
 |Every active/open state.
 |*partial* — current V9 desktop/mobile, keyboard, focus, contrast and 44px automated checks are green, but manual assistive-technology acceptance and the broader tasks do not exist. `sources/SRC-2026-08-23-022` `sources/SRC-2026-08-23-028`
-|Repeat semantic/manual AT validation for clone/ref/tree/history/diff/settings additions; select WCAG/browser matrix.
+|The recorded-review location check retains visible keyboard focus while waiting, suppresses duplicate activation and exposes the verified comparison as the next Tab destination. xref:../reports/renamed-review-line-location.md#keyboard-navigation-while-checking[Keyboard evidence]. Broader manual assistive-technology coverage and the WCAG/browser matrix remain open.
 |P0
 |`HUMAN_DECISION_REQUIRED` for WCAG/manual acceptance target.
 
@@ -989,16 +989,16 @@ Tree/file/history resources advertise only `self`, `code-tree`, and `commits`; P
 |Rows
 
 |validated
-|7
+|21
 
 |partial
-|12
+|17
 
 |planned-inert
-|9
+|4
 
 |absent
-|30
+|16
 
 |deliberate-difference
 |4
@@ -1031,9 +1031,9 @@ A coherent Magrathea open-repository page should preserve the current strong spi
 . *State replacement* — loading, empty/unborn, unauthorized concealment, archived/read-only, too-large/truncated, concurrent, storage-unavailable and recovery-required states replace affected data without retaining stale values.
 . *Authorized settings adjacency* — one link to settings; destructive/lifecycle/mirror/import/maintenance operations stay off the primary work surface.
 
-== Top 15 immediately visible current gaps
+== Top 15 visible gaps at the original audit
 
-These are capability gaps visible in or inferable directly from the current 1440×900 live screen, not cosmetic requests:
+The original audit recorded the following gaps on the 1440×900 repository screen. Later increments are recorded below.
 
 . No authorized clone relation, URL, copy action or key/known-host guidance despite working SSH transport.
 . `main` is displayed from a hard-coded default rather than an advertised actual symbolic default-branch contract.
@@ -1046,23 +1046,150 @@ These are capability gaps visible in or inferable directly from the current 1440
 . Commit destination has no full metadata, changed files or diff.
 . Compare, file history and blame are absent.
 . Releases is an inert runway row with no collection/latest release.
-. Contributors/membership is an inert row; languages and activity analytics are absent.
+. Contributors and membership remain an inert row. ORV-008 now supplies language shares. Activity analytics remain absent.
 . Fork, star and watch/notification affordances are absent.
 . Governance/settings is inert; protected state, quota, archive/read-only and recovery status are not exposed.
 . Issues plus exact external check/artifact summaries are absent; Jenkins/Nexus execution/bytes must remain external.
 
+== ORV-REFS update (2026-11-19)
+
+The bounded read-selection continuation now has real HTTP/Git/packaged-browser
+evidence: branch and typed-tag choices, 64-entry windows, immutable commit
+selection across Code/directory/README/file/history, canonical reload and
+Back/Forward, and failure/revocation cleanup. Earlier screen inventories with an
+absent selector describe the audit snapshot before this increment. Ref mutations,
+matching-window pagination and complete large-page UI remain separate.
+See xref:../reports/repository-revision-selection.md[verification and remaining limits].
+
+REQ-WEB-084 adds a literal branch and tag name search in Code and its directory
+view. It filters before forming windows, reports overflow and uses the same
+stable UUID READ boundary. See xref:../reports/repository-ref-name-search.md[verification].
+
+REQ-WEB-085 adds full-hash navigation from Code and directories. It uses the
+existing exact-commit route and current repository READ boundary. See
+xref:../reports/repository-commit-hash-navigation.md[verification].
+
+REQ-WEB-086 adds forward and backward pages to name search. Each link binds the
+UUID, exact query, window limits and matching Git ref generation. Changed refs
+require a new search. See xref:../reports/repository-ref-search-pagination.md[verification].
+
+REQ-WEB-087 opens a dedicated Branches view from Code. Its branch-only cursor
+uses the existing Git proof and READ boundary. Each row opens the captured
+commit or compares it against the captured default.
+
+REQ-WEB-088 opens a dedicated Tags view from Code. It shows the outer annotated
+tag object and the final peeled object independently. Tag continuation uses
+matching tag evidence, and commit targets open a pinned Code view. See
+xref:../reports/repository-tag-inventory.md[verification and remaining limits].
+
+REQ-WEB-089 follows the existing source archive relations from a commit tag.
+ZIP and TAR.GZ use the captured peeled commit and current READ, even when the
+tag name points elsewhere by the time the browser requests the file.
+See xref:../reports/repository-source-archives.md#download-source-from-tags[download evidence].
+
+REQ-WEB-090 discloses recognized signature data on the directly referenced
+annotated tag as unverified. The fact describes the outer object independently
+of every nested target. See xref:../reports/repository-tag-inventory.md#signature-data-on-annotated-tags[signature disclosure evidence].
+
+REQ-WEB-095 discloses the current direct push decision on exact tag refs.
+Repository Governance applies its verified profile through the shared
+receive-pack evaluator after current repository READ. This evidence covers
+the browser and HAL read in open development and LOCAL modes.
+See xref:../reports/repository-tag-inventory.md#inspect-current-tag-protection[protection evidence].
+
+REQ-WEB-091 adds inline branch distances from the captured default in
+Branches. Git shares the existing Compare graph traversal and bounds work
+per distinct tip and per page. See
+xref:../reports/repository-branch-inventory.md#inline-distances-from-the-default[graph evidence].
+
+== ORV-HISTORY update (2026-11-19)
+
+REQ-WEB-036 validates history metadata, shared direct commit links and bounded
+parent-relative diffs in the login-free development browser. The dated gap list
+above describes the original audit. ORV-038 through ORV-040 now identify the
+remaining gaps. The subsequent comparison increment is recorded below. See xref:../reports/repository-commit-inspection.md[scope and evidence].
+
+== ORV-023 comparison update (2026-11-19)
+
+The Commits destination now opens a same-repository revision comparison. Exact
+base, head and method survive reload and Back. The direct method works for
+unrelated histories. A missing or ambiguous merge base is explicit. The graph
+ceiling can suppress counts and the merge-base diff, while the direct bounded
+tree diff remains available. The file-history continuation is recorded below.
+See xref:../reports/repository-revision-comparison.md[evidence and limits].
+
+REQ-WEB-181 adds Split to the same-repository comparison. It preserves the exact pair, comparison method and page in the address, and a numbered line opens the corresponding Git file at the effective base or head. Commit Split shares the same line navigation. Each file page keeps its unified text wherever the split budget is exceeded. See xref:../reports/repository-revision-comparison.md#follow-a-line-from-split-compare[evidence and limits].
+
+REQ-WEB-182 applies a literal file or directory scope before changing file pages or producing the complete download at the pinned pair. Both comparison methods and optional Git copy detection honor the scope. See xref:../reports/repository-revision-comparison.md#compare-a-file-or-folder[evidence and limits].
+
+REQ-WEB-289 marks equivalent patches from Git across the two captured comparison sides. Commit order and counts, file pages and the downloadable patch retain their existing meaning. See xref:../reports/repository-revision-comparison.md#mark-equivalent-patches-in-compare[native Git evidence].
+
+== ORV-031 file history update (2026-11-19)
+
+The file-adjacent History link traces one path from an authorized immutable commit.
+A path-identical merge parent preserves the lineage. A merge that changes the
+file against all parents traverses both sides. Detected renames carry the earlier
+path into the graph and the historical blob link. Date filters and cursors survive
+reload. Reaching the read ceiling is visible, and each page requires current
+permission. REQ-WEB-039 subsequently delivered ORV-032. See xref:../reports/repository-file-history.md[evidence and limits].
+
 == Smallest coherent delivery sequence
 
 . *Foundation continuation:* retain ADR-0017's settled aggregate and the implemented pure domain. The subordinate kind, name, authorization-target, and fail-closed legacy contracts are approved; `REQ-SQLITE-005` supplies only the unclassified-legacy block, `REQ-SQLITE-006` only direct row constraints, `REQ-SQLITE-007` only bounded `RECOVERY_REQUIRED` current-state/route-projection behavior, `REQ-SQLITE-008` only bounded validation of the existing mismatch-rejection branch, `REQ-SQLITE-009` only one exact positive legacy VANILLA admission/replay, `REQ-SQLITE-010` only direct stable-ID grant-table/port migration, `REQ-SQLITE-011/012` only the online begin/replay/conflict boundary, and `REQ-REPO-005` only one uninterrupted success completion, while `REQ-REPO-007` implements-and-validates exact completed replay at its bounded read-only scope, `REQ-SSH-SVC-007` only authoritative route/direct-READ admission, and `REQ-SSH-SVC-008` only one external empty clone with server-authoritative unborn `main`. Remaining migration/admission, negative matrices, GOVERNED admission, completed-replay failure/restart/reconciliation behavior and endpoint problem mapping, online-authoritative push/restart, broader protocol/client behavior, and API/browser replacement remain required before treating the aggregate as integrated. Default-branch visibility, nonempty-repository behavior, and clone disclosure remain decisions. `REQ-WEB-003` is now source-declared `@implemented-and-validated` only for the separate V9 common-axis contract after the premature promotion was corrected, the independent PRE-PROMOTION review passed at the clean revision still-`@partial`, and canonical promotion followed. Do not infer any absent opened-repository capability or final review from that status; the fresh final independent same-revision post-promotion review remains pending.
++
+`REQ-WEB-281` adds no-login evidence for mixed offline and online repositories, shared sibling conflicts, and native Git reads after restart. See xref:../reports/open-development-web-access.md#browse-an-offline-provisioned-repository[Git and browser evidence]. Production historical reservation reconciliation remains open.
++
+`REQ-WEB-286` verifies Git clone and push before the stable web parent exists. The exact-match parent brings the original UUID into the no-login browser after restart. See xref:../reports/open-development-web-access.md#open-an-offline-repository-after-creating-its-web-namespace[Concealed web read and native Git evidence].
++
+`REQ-WEB-287` enrolls the initialized LOCAL administrator key through the stopped-service command. A fresh no-login browser creates the first repository, and native Git pushes using its current grants and the advertised SSH URL. See xref:../reports/open-development-web-access.md#enroll-the-local-administrators-ssh-key-before-the-first-push[Enrollment evidence].
++
+`REQ-WEB-288` composes stopped-service enrollment and the persistent host key in one explicit development launcher invocation. Native Git verifies the first push and the strict clone after restart on the advertised loopback address. See xref:../reports/open-development-web-access.md#start-the-no-login-web-and-git-ssh-together[launcher evidence].
++
+`REQ-SSH-SVC-011` adds authoritative online push and restart evidence for a published non-default branch. It carries the unborn symbolic target and real branch together through protocol-v2 clone and verifies filtered listing and fetch after restart. See xref:../reports/repository-first-push.md#clone-a-repository-with-an-unborn-default-and-published-refs[native Git evidence].
++
+`REQ-SSH-SVC-014` validates shallow clone, absolute depth and complete fetch from the no-login browser’s advertised SSH URL. `REQ-SSH-SVC-013` validates native relative deepening over the same authorized SSH route before and after restart. See xref:../reports/repository-first-push.md#clone-shallow-and-fetch-complete-history[native Git and packaged evidence].
++
+`REQ-SSH-SVC-012` verifies the production runtime stage over a rootless Podman bridge with trusted HTTPS, a stable advertised SSH address, exact replay, and native Git across container replacement. See xref:../reports/open-development-web-access.md#verify-the-rootless-container-bridge[container bridge evidence]. Docker Engine bridge validation remains open.
++
+`REQ-WEB-283` adds the packaged LOCAL browser, current-grant catalog creation, native Git push and exact-commit reopening to the foundation evidence. See xref:../reports/browser-catalog-bearer.md#sign-in-to-the-packaged-local-browser[packaged LOCAL browser and Git evidence]. A separate packaged story exercises forward recovery.
++
+`REQ-WEB-284` verifies that a hosted storage failure leaves one recoverable creation. The replacement JVM completes it from retained state before the browser replays the original command. Native Git and the browser then read the same commit. See xref:../reports/browser-catalog-bearer.md#recover-an-interrupted-packaged-local-creation[packaged recovery evidence].
++
+`REQ-WEB-023` validates deep creation in the no-login development web. Namesakes in different stable parent scopes retain their repository UUIDs and exact Git addresses through a replacement JVM. See xref:../reports/open-development-web-access.md#verify-deep-repository-placement[catalog, browser and Git evidence].
++
+`REQ-WEB-298` protects creation retries in the no-login browser after a wrong-parent receipt. The original request still returns its exact result after restart and the switched parent receives a conflict. See xref:../reports/open-development-web-access.md#retain-the-key-until-a-creation-receipt-matches[creation receipt evidence].
++
+`REQ-WEB-299` restores an unconfirmed creation after reloading the development tab. Resubmission uses the original stable parent and key, and confirmation clears the stored attempt. See xref:../reports/open-development-web-access.md#restore-an-unconfirmed-creation-after-reload[browser reload evidence].
 . `ORV-ACCESS-*` read slice: advertise one current-authorized SSH clone document from configured public SSH address, fixed username `git`, stable repository identity and availability; render copy/help from that relation. Do not add HTTPS or key administration.
 . `ORV-REFS-*` read slice: expose symbolic HEAD/default branch plus bounded branch/tag/OID catalog; select an exact OID and preserve it across Code/Commits/file deep links. No branch/tag mutations yet.
-. `ORV-HISTORY-*` read slice: add commit metadata and exact commit detail/diff, then compare, file history and blame with explicit bounds. Keep Jenkins statuses a separate typed projection.
+. `ORV-HISTORY-*` read slice: retain commit inspection, same-repository revision comparison and file history, and bounded line attribution. ORV-041 now provides pinned commit filters, cursor paging and branch RSS. Keep Jenkins statuses a separate typed projection.
++
+`REQ-WEB-296` adds the native ancestry path to the pinned two-dot history range in the no-login web. Descendant selection, result ordering and composition with traversal, path history and commit type follow native Git. See xref:../reports/repository-commit-search.md#follow-the-git-ancestry-path[native Git and browser evidence].
 . `ORV-PROFILE-*` slice: after authoritative aggregate persistence/application cutover and a Repository Profile ownership decision, add description, visibility/status and topics; derive languages/statistics asynchronously with freshness labels.
 . `ORV-COLLAB-*` slice: deepen existing PR read behavior, then separately admit Issues and Forge Releases. Add summaries only when complete/current sources exist.
 . `ORV-INTEGRATION-*` slice: project exact-commit Jenkins-like checks and digest-bound Nexus-like artifact links via Integration Hub; no internal CI executor, logs proxy, registry bytes or package protocols.
 . `ORV-LIFECYCLE-*` later: archive/read-only, mirror, import/export, quotas and maintenance only after lifecycle, security, backup/recovery and operator decisions.
 
 Each behavior with living-documentation value belongs to Story BDD/Cucumber, starts RED, and uses backend-advertised behavior. Pure value/policy invariants, if admitted, belong to javaspec through `spec-driven`; no hand-created domain skeleton is authorized by this analysis.
+
+[[orv-profile-prerequisite]]
+=== Repository Profile prerequisite after ORV-041 (2026-11-19)
+
+`REQ-WEB-042` delivers the Git document provenance part of `ORV-003` in open development browsing. Namespace Catalog owns the repository lifecycle, Git owns these bytes and Web Experience presents the excerpt.
+
+`REQ-WEB-043` delivers the read-only default-branch language projection independently of maintained profile metadata. Git supplies tracked content facts. Repository Analytics owns classification and freshness. The project profile editing decision remains open.
+
+`REQ-WEB-044` delivers the Git-owned portion of ORV-007. It requires no profile editing decision. The remaining counters depend on the owning collaboration and integration contexts.
+
+The creation date in ORV-009 belongs to Namespace Catalog. The authorized Git Repository Service measures local hosted file bytes for the same repository UUID and timestamps each completed scan. The project-wide total and quota administration remain open.
+
+*Actionable.* The existing stable-parent creation writer authorizes `CREATE_REPOSITORY` and returns a specific durable creation result. Git push authorizes a ref update. Neither contract establishes who may edit descriptions or topics. The profile editor needs an explicit editing permission decision in addition to the ownership decision.
+
+`REQ-SQLITE-015` validates the prerequisite for admitting a legacy VANILLA repository under its stable parent. Five ambiguous or invalid parent fixtures produce a typed refusal before any write. Restoring the exact original mapping permits admission in `RECOVERY_REQUIRED`. See xref:../reports/legacy-repository-parent-admission.md[verification].
+
+`REQ-WEB-205` validates the existing Git default-branch write admission. The Git Repository application requests Catalog admission at the stable repository UUID. Namespace Catalog requires an authoritative `READY` VANILLA row and current READ and direct PUSH grants. A legacy-only repository with both grants can still supply detail and Git tree reads. Its branch inventory omits the write relation, and a direct request returns HTTP 403. An absent UUID receives HTTP 404. The rejected requests preserve hosted Git refs and create no authoritative catalog rows. See xref:../reports/repository-default-branch-setting.md#validate-the-ready-write-boundary-for-the-about-prerequisite[validation].
+
+*Blocked.* The profile story still needs an ownership and editorial permission decision. `RepositoryCurrentStateQueryRepository.reloadRecoveryRequired` reconstructs recovery-required state. Profile admission needs the authoritative lifecycle and the permission defined for the editorial operation. Git default-branch admission establishes the lifecycle distinction for the existing Git command.
 
 == Items not appropriate on the primary open view
 
@@ -1084,10 +1211,17 @@ The primary view may contain a concise status/link, but not the full operation f
 == Typed stops and required human decisions
 
 * *`IMPLEMENTATION_INCOMPLETE`* — ADR-0017 remains Accepted and authoritative; the pure catalog `Repository` implements stable `RepositoryId`, immutable parent/name/kind, `RECOVERY_REQUIRED`/`READY`, exact readiness transition, typed mismatch rejection, and replay. `REQ-SQLITE-005` adds only complete-table schema application plus fail-closed unclassified-legacy mutation blocking; `REQ-SQLITE-006` adds only direct complete/immutable/forward-only row constraints; `REQ-SQLITE-007` adds only bounded `RECOVERY_REQUIRED` current-state/dual-read behavior with no new legacy writes; validation-only `REQ-SQLITE-008` confirms only the existing typed mismatch branch; `REQ-SQLITE-009` validates only one exact positive legacy VANILLA admission/replay with one-snapshot validation, atomic two-row commit, post-commit `ADMITTED`, zero-DML `REPLAYED`, unchanged sources, and no grant/key/Git/readiness/`READY` interaction. `REQ-SQLITE-010` validates only transactional/idempotent direct-grant rebuild, exact tuple/schema/PK/index retention, legacy-FK removal, integrity/full rollback, and authoritative-only stable-ID READ/PUSH round trip without a legacy-row write. `REQ-SQLITE-011/012` validate only begin/replay/conflict. `REQ-REPO-005` validates one success completion through ID-only Git readiness and atomic aggregate/WAL READY, without listener/REST/replay/failure/reconciliation. `REQ-REPO-007` implements-and-validates reconstructed completed replay, and `REQ-WEB-022` now consumes it through one bounded production in-process success/replay route; neither makes an actual-restart, failure-recovery, reconciliation, or public-deployment claim. `REQ-SSH-SVC-008` separately validates one existing-empty-store listener clone; it supplies no REST, push/restart, negative, nonempty, or broader protocol evidence. Do not attach aggregate invariants to `RepositoryCatalogDetail`/`RepositoryRow`, select another aggregate, or request another ADR. Use Story BDD to implement and validate remaining migration/admission, negative matrices, GOVERNED admission, changed-principal/changed-parent public variants, anonymous/body/name/malformed-route handling, sibling/parent/infrastructure problems, completed-replay failure/restart/reconciliation behavior, external publication, residual legacy authority removal and replacement public REST/HAL/browser behavior; preserve current external behavior and do not introduce event sourcing.
-* *`DOMAIN_MODEL_INCONSISTENCY`* — broad PR review/diff expansion remains checkd by the previously identified aggregate-record/ambient-time issue; current read adjacency can remain as-is, but new review lifecycle behavior must resolve it.
+* *`DOMAIN_MODEL_INCONSISTENCY`* — the PR aggregate shape and supplied time are validated for opening and comment admission. Opening and comparing the exact Git head and base are validated. Inline discussions and revision-bound local evidence are validated. Shared-user reviewer eligibility, external check provenance and admission for a web merge still need evidence.
 * *`SPECIFICATION_AMBIGUITY`* — `Repository` remains the settled aggregate term. Decide whether maintained description/topics/visibility/settings form a separate `Repository Profile` or aggregate-owned metadata; also decide actual default-branch ownership, total-vs-bounded counters, and selected collaboration breadth.
-* *`SECURITY_DECISION_REQUIRED`* — approve visibility/existence disclosure, clone URL/credential guidance, rich markup and remote assets, web editing, badge/external-link allowlists, mirror credentials/SSRF/host-key policy, Jenkins/Nexus secrets/callbacks, and notification privacy.
+* *`SECURITY_DECISION_REQUIRED`* — approve visibility/existence disclosure beyond the current local clone contract, public credential guidance, rich markup and remote assets, web editing, badge/external-link allowlists, mirror credentials/SSRF/host-key policy, Jenkins/Nexus secrets/callbacks, and notification privacy.
 * *`HUMAN_DECISION_REQUIRED`* — decide whether a later milestone changes ADR 0017's immutable v0.1 lifecycle, whether smart HTTP/public social features are desired, which GitLab paid/enterprise behaviors are deliberately unnecessary, and the WCAG/browser/manual-AT target.
+
+The first ORV-051 Branches consumer is `blocked` on selecting how to admit CI
+reports. Signed provider callbacks and a read-only provider API each require
+an authentication and credential decision. Current Code Review observations
+cover a review and its recorded source commit. External run provenance
+belongs to Integration Hub. A Branches result uses the exact repository UUID
+and captured tip after current read admission.
 
 These stops block implementation, not this completed research inventory.
 
@@ -1144,10 +1278,10 @@ No Gherkin is written or approved here. The broader backlog remains xref:appendi
 |Git service owns objects/refs; web/client receives translated values, never JGit objects/path.
 
 |*BranchRef / TagRef catalog — Git Repository Service*
-|Only current ref string and governance-specific tag effects exist.
+|The authorized ref selector and inventories publish bounded, typed Git facts. Tags links to Code and archives at the captured peeled commit.
 |Immutable value records and bounded projections; refs themselves remain Git authority.
 |Exact full ref name, object ID, peeled tag target/type; no embedded branch aggregate.
-|Repository Governance supplies protected/signature policy through ACL; Code Review consumes exact refs.
+|Repository Governance owns protection and trust policy. The authorized projection of those decisions is planned. Code Review consumes exact refs.
 
 |*BranchProtectionRule — Repository Governance/Administration decision*
 |Profile-specific policies exist, but no general forge rule document/view.
@@ -1204,7 +1338,7 @@ No Gherkin is written or approved here. The broader backlog remains xref:appendi
 |Consumes catalog lifecycle, Git storage health and integration states through ACL; operator details redacted from users.
 
 |*Contributor/LanguageAnalytics — Analytics*
-|Absent.
+|The language distribution is implemented as a read-only default-branch projection. Contributor identity and activity projections remain open.
 |Rebuildable projection records.
 |RepositoryId + source ref/OID + computed-at + algorithm version; stale/rebuildable, never write authority.
 |Consumes Git facts and Identity mapping through privacy-preserving ACL.
@@ -1260,6 +1394,23 @@ Each proposed durable mechanism has exactly one primary pattern:
 
 == Compact priority recommendation
 
+Use native Git behavior and repository formats as the acceptance reference for Git capabilities on this roadmap. Use the comparative UI observations to guide navigation and interaction.
+
 Preserve the validated exact-snapshot/UUID/HAL core. The highest-value next user-visible slice is *authorized SSH clone disclosure plus actual default-branch/ref discovery*, not more inert widgets or styling. Before adding profile/settings/lifecycle, realize ADR-0017's already settled catalog `Repository` aggregate and decide the subordinate kind/name/auth/migration and visibility semantics. Then deepen commit/file understanding. Add Issues/Releases/social features only as separate admitted contexts, and keep Jenkins execution and Nexus bytes outside Magrathea.
 
 Next owner: `bdd-java-planner`. Smallest admissible behavior: one Story-BDD family proving that a currently authorized user opens a repository, follows a server-advertised SSH clone document using fixed username `git`, copies the configured URI, receives explicit unavailable/revoked disclosure, and sees no HTTPS/key-management claim; pair it with actual symbolic-default-branch discovery before a general ref selector.
+
+== Implementation Overlay (2026-11-19)
+
+The first priority above now has bounded `REQ-WEB-030/033/034` evidence: authorized running-SSH
+clone disclosure, actual Git ref discovery, first-push instructions and actual unborn-default
+branch display without a fabricated commit. `REQ-ARCH-001/002` protect the corresponding
+stable-ID read application boundary. This does not implement a general ref selector or ref
+management. The roadmap remains the delivery direction; DDD improvements stay inside the
+capability being delivered. See xref:../reports/domain-driven-read-boundary.md[evidence and limits].
+
+R-108 now has a validated stopped-service diagnostic (`REQ-SQLITE-017`)
+and exact-key release (`REQ-SQLITE-018`). Namespace Catalog checks current
+ownership before deleting a compatibility row. The no-login browser reuses
+the released name, and native Git clones the exact earlier commit.
+Historical production reconciliation remains open. See xref:../reports/open-development-web-access.md#release-a-historical-sibling-reservation[packaged evidence].

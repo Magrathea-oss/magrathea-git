@@ -2,6 +2,7 @@ package works.magrathea.git.code.review.repository.application;
 
 import java.util.List;
 import java.util.Objects;
+import works.magrathea.git.code.review.domain.PullRequestStatus;
 import works.magrathea.git.repository.governance.domain.merge.MergeStrategy;
 
 /** Current persisted pull-request facts used for execution-time merge revalidation. */
@@ -15,7 +16,7 @@ public record PullRequestMergeState(
         int currentApprovals,
         List<String> successfulChecks,
         MergeStrategy chosenStrategy,
-        Status status) {
+        PullRequestStatus status) {
 
     public PullRequestMergeState {
         repositoryId = requireText(repositoryId, "repositoryId");
@@ -35,8 +36,6 @@ public record PullRequestMergeState(
         Objects.requireNonNull(chosenStrategy, "chosenStrategy");
         Objects.requireNonNull(status, "status");
     }
-
-    public enum Status { OPEN, MERGED }
 
     private static String requireText(String value, String name) {
         Objects.requireNonNull(value, name);

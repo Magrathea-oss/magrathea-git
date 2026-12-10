@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { readFile } from 'node:fs/promises';
 import { renderRepositoriesView } from './views/repositories.js';
 
@@ -24,7 +24,7 @@ const EXPECTED_TOOLBAR = [
   ['planned-tags-destination', 'Tags', 'Absent'],
   ['planned-go-to-file', 'Go to file', 'No browser'],
   ['planned-add-file', 'Add file', 'No write'],
-  ['planned-code', 'Code', 'No link'],
+  ['code-clone', 'Code', 'SSH'],
 ];
 
 const EXPECTED_SIDEBAR = [
@@ -194,7 +194,11 @@ function createState(section = 'code') {
     treePath: '',
     entries: [
       { path: 'pom.xml', kind: 'BLOB' },
-      { path: 'project.md', kind: 'FILE' },
+      { path: 'project.md', kind: 'BLOB', _links: {
+        'urn:magrathea-git:rel:file': {
+          href: `/api/repositories/${REPOSITORY_ID}/file?commitId=${COMMIT_ID}&path=project.md`, templated: false,
+        },
+      } },
       { path: 'src', kind: 'TREE' },
     ],
     page: { complete: true, truncated: false },
@@ -321,7 +325,9 @@ function iconIn(node) {
 describe('V8 repository semantic composition', () => {
   beforeEach(() => {
     globalThis.document = { createElement: (tagName) => new TestElement(tagName) };
+    vi.stubGlobal('location', { origin: 'https://forge.test' });
   });
+  afterEach(() => vi.unstubAllGlobals());
 
   it('renders the approved content-first grid from current projection data', () => {
     const { region } = render();
@@ -369,12 +375,12 @@ describe('V8 repository semantic composition', () => {
     ))).toBe(false);
   });
 
-  it('renders six toolbar and four sidebar disclosures in exact order with inert semantics', () => {
+  it('renders five planned toolbar controls, unavailable SSH, and four sidebar disclosures in exact order with inert semantics', () => {
     const { region } = render();
     const planned = widgetNodes(region).filter(
       (node) => node.getAttribute('data-widget-status') === 'planned',
     );
-    expect(planned).toHaveLength(10);
+    expect(planned).toHaveLength(9);
 
     const toolbar = byClass(region, 'repository-toolbar')[0];
     const toolbarControls = allElements(toolbar).filter((node) => (
@@ -386,7 +392,7 @@ describe('V8 repository semantic composition', () => {
     for (const [id, label, reason] of [...EXPECTED_TOOLBAR, ...EXPECTED_SIDEBAR]) {
       const root = widget(region, id);
       expect(root.textContent).toContain(label);
-      expect(root.textContent).toContain('Planned');
+      expect(root.textContent).toContain(id === 'code-clone' ? 'Unavailable' : 'Planned');
       expect(root.textContent).toContain(reason);
       expect(root.textContent).not.toMatch(/\d/);
       expect(root.getAttribute('aria-disabled')).toBe('true');
@@ -405,7 +411,7 @@ describe('V8 repository semantic composition', () => {
     expect(sidebarControls.map((node) => node.getAttribute('data-widget-id')))
       .toEqual(EXPECTED_SIDEBAR.map(([id]) => id));
 
-    const code = widget(region, 'planned-code');
+    const code = widget(region, 'code-clone');
     const surface = byClass(code, 'control-shape--primary')[0];
     expect(surface.children.map((node) => (
       node.getAttribute('data-primary-label') != null
@@ -555,7 +561,7 @@ describe('V8 repository semantic composition', () => {
     ))).toEqual([
       'planned-branch-selector',
       'planned-add-file',
-      'planned-code',
+      'code-clone',
     ]);
 
     const css = await readFile(new URL('../../style.css', import.meta.url), 'utf8');
@@ -610,9 +616,21 @@ describe('V8 repository semantic composition', () => {
     expect(widget(region, 'file-workbench').textContent).not.toContain('pom.xml');
     expect(widget(region, 'about-summary').textContent)
       .not.toContain('Magrathea Git is a local-first Git forge.');
+    expect(descendants(widget(region, 'about-summary')).some((node) => node.tagName === 'A')).toBe(false);
     expect(widget(region, 'project-document').textContent).not.toContain('Second paragraph.');
     expect(widget(region, 'planned-branch-selector').textContent).toContain('Current ref');
     expect(region.textContent).not.toContain(COMMIT_ID);
+  });
+
+  it('identifies a heading-only source document without presenting an empty excerpt', () => {
+    const state = createState();
+    state.projectDescription.representation.content = btoa('# Heading only\n');
+    const about = widget(render(state).region, 'about-summary');
+    expect(byClass(about, 'about-copy')).toHaveLength(0);
+    expect(about.textContent).toContain('Source document');
+    const link = descendants(about).find((node) => node.tagName === 'A');
+    expect(link.getAttribute('href')).toBe(`#/repositories/${REPOSITORY_ID}/blob/${COMMIT_ID}/project.md`);
+    expect(link.getAttribute('aria-label')).toBe(`Open project.md at commit ${COMMIT_ID}`);
   });
 
   it('preserves canonical collection, commit, file, directory, PR, and tab navigation', () => {
@@ -641,8 +659,10 @@ describe('V8 repository semantic composition', () => {
     expect(project.getAttribute('href'))
       .toBe(`#/repositories/${REPOSITORY_ID}/blob/${COMMIT_ID}/project.md`);
     project.dispatch('click');
-    expect(router.openFile).toHaveBeenCalledWith('project.md');
-    expect(directory.tagName).toBe('BUTTON');
+    expect(router.openFile).toHaveBeenCalledWith('project.md',
+      `https://forge.test/api/repositories/${REPOSITORY_ID}/file?commitId=${COMMIT_ID}&path=project.md`);
+    expect(directory.tagName).toBe('A');
+    expect(directory.getAttribute('href')).toBe(`#/repositories/${REPOSITORY_ID}/tree/${COMMIT_ID}/src`);
     directory.dispatch('click');
     expect(router.openDirectory).toHaveBeenCalledWith('src');
 

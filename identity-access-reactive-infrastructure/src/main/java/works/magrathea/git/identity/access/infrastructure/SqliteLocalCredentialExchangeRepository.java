@@ -25,12 +25,14 @@ import reactor.core.scheduler.Schedulers;
 import works.magrathea.git.identity.access.domain.LocalLoginAttemptKey;
 import works.magrathea.git.identity.access.domain.LocalLoginRollingLimiter;
 import works.magrathea.git.identity.access.repository.application.LocalBearerPrincipalRepository;
+import works.magrathea.git.identity.access.repository.application.LocalAdministratorPrincipalRepository;
 import works.magrathea.git.identity.access.repository.application.LocalCredentialExchangeRepository;
 import works.magrathea.git.identity.access.repository.application.LocalCredentialRecord;
 
 /** Owner-only SQLite credential lookup and durable exact-pair rolling limiter adapter. */
 public final class SqliteLocalCredentialExchangeRepository
-        implements LocalCredentialExchangeRepository, LocalBearerPrincipalRepository, AutoCloseable {
+        implements LocalCredentialExchangeRepository, LocalBearerPrincipalRepository,
+                LocalAdministratorPrincipalRepository, AutoCloseable {
 
     private static final Duration WINDOW = Duration.ofMinutes(15);
     private static final Set<PosixFilePermission> OWNER_FILE_PERMISSIONS = Set.of(
@@ -49,7 +51,7 @@ public final class SqliteLocalCredentialExchangeRepository
         Path directory = OwnerOnlyInstallationLock.validateDirectory(dataDirectory);
         databasePath = directory.resolve(SqliteLocalAdministratorRepository.DATABASE_FILENAME);
         validateDatabaseFile();
-        jdbcUrl = "jdbc:sqlite:" + databasePath;
+        jdbcUrl = "jdbc:sqlite:" + databasePath.toUri().toASCIIString();
         scheduler = Schedulers.newBoundedElastic(
                 threadCap, queueCap, "local-login-sqlite");
     }
@@ -63,6 +65,40 @@ public final class SqliteLocalCredentialExchangeRepository
     public Mono<Optional<UUID>> findActiveImmutableAdministrator(UUID claimedPrincipalId) {
         return Mono.fromCallable(() -> findAdministrator(claimedPrincipalId))
                 .subscribeOn(scheduler);
+    }
+
+    @Override
+    public Mono<UUID> findActiveSingletonAdministrator() {
+        return Mono.fromCallable(this::findSingletonAdministrator)
+                .subscribeOn(scheduler)
+                .flatMap(Mono::justOrEmpty);
+    }
+
+    /** Synchronous pre-listener validation on the bootstrap thread, never on an event loop. */
+    public void requireInitializedAdministratorForStartup() {
+        if (findSingletonAdministrator().isEmpty()) {
+            throw new IllegalStateException("Open web access requires one initialized local administrator");
+        }
+    }
+
+    private Optional<UUID> findSingletonAdministrator() {
+        validateDatabaseFile();
+        try (Connection connection = open();
+                PreparedStatement statement = connection.prepareStatement("""
+                        SELECT principal.principal_id
+                        FROM local_principal principal
+                        JOIN local_login login ON login.principal_id = principal.principal_id
+                        WHERE principal.installation_slot = 1
+                          AND principal.principal_kind = 'LOCAL_ADMIN'
+                        """);
+                ResultSet result = statement.executeQuery()) {
+            if (!result.next()) return Optional.empty();
+            UUID principal = UUID.fromString(result.getString("principal_id"));
+            if (result.next()) throw new LocalAdministratorInfrastructureException();
+            return Optional.of(principal);
+        } catch (SQLException | IllegalArgumentException failure) {
+            throw new LocalAdministratorInfrastructureException(failure);
+        }
     }
 
     @Override

@@ -3,7 +3,7 @@
 ## Status
 Proposed — Needs Review
 
-Decision lifecycle status remains Proposed — Needs Review. At full, the bounded in-process vanilla Git-over-SSH slice in [REQ-SSH-SVC-005 and REQ-SSH-SVC-006](../../src/test/resources/features/vanilla-git-over-ssh.feature) is **implemented-and-validated** at the production Spring/host-socket and graceful-restart boundaries. The Docker image is **implemented-not-e2e-validated** at its external bridge boundary. The unresolved acceptance and security checks below prevent this evidence from promoting the ADR lifecycle status.
+Decision lifecycle status remains Proposed — Needs Review. At full, the bounded in-process vanilla Git-over-SSH slice in [REQ-SSH-SVC-005 and REQ-SSH-SVC-006](../../src/test/resources/features/vanilla-git-over-ssh.feature) is **implemented-and-validated** at the production Spring/host-socket and graceful-restart boundaries. REQ-SSH-SVC-012 validates a published rootless Podman bridge over an isolated installation. Docker Engine bridge validation remains open. The unresolved acceptance and security checks below prevent this evidence from promoting the ADR lifecycle status.
 
 ## Context
 The SSH endpoint must integrate public-key identity, authorization, canonical namespace resolution, restricted Git service dispatch, and bounded repository execution. An embedded Java SSH library could keep these integrations in process, but Spring Boot 4/Java 21 compatibility, security behavior, and operational isolation have not been demonstrated.
@@ -44,3 +44,27 @@ Background architecture references:
 
 - [C4 workspace](../c4/workspace.dsl)
 - domain research and MVP model analysis (internal)
+
+## Development web integration (2026-11-18)
+
+The existing running listener's advertised URI is now projected into authorized
+repository-detail HAL as `urn:magrathea-git:rel:clone-ssh`. The web Code control
+copies its SSH URL or a quoted clone command. Git-authoritative empty-state
+instructions support first push without changing SSH authentication, key custody,
+transport username, authorization, quarantine, or ref-update policy. A web login-free
+posture does not grant key-free SSH access. See [REQ-WEB-033/034 evidence and
+verification status](../reports/repository-first-push.md).
+
+The running listener reports the SHA256 fingerprint of its loaded public host key in the local startup log, together with the advertised host and port. Code points the operator to that independent copy before the first SSH connection. The existing client establishes trust through its normal known-host verification. [REQ-WEB-150 evidence](../reports/repository-first-push.md#verify-the-ssh-host-before-cloning).
+
+## Relative shallow fetch
+
+`REQ-SSH-SVC-013` adds native Git upload-pack behind the same bounded SSH worker for the negotiated protocol-v2 relative-depth request. The embedded listener and application authorization remain in process. The child starts directly with server-controlled arguments in the already admitted repository and releases the upload slot when the client disconnects. A rootless runtime using UID 10001 and Git 2.53.0 verifies the current JAR over loopback. The decision lifecycle remains Proposed — Needs Review. [Native and packaged evidence](../reports/repository-first-push.md#deepen-an-existing-shallow-clone).
+
+## Exact Unix storage modes
+
+`REQ-SSH-SVC-016/017` cover the installation storage lifecycle of the
+embedded listener. Startup rejects special permission bits. On Unix, each
+pass reads UID and full mode together without following links. Post-request
+maintenance repairs drift and performs a separate complete verification.
+[Packaged storage evidence](../reports/historical-graphical-cutover.md#validate-exact-unix-storage-modes).

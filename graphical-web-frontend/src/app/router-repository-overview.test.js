@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { createRepositoryCodeOverview } from './repository-code-overview.js';
 import { createRouter } from './router.js';
 
@@ -24,6 +24,7 @@ function repository({ id, path, self = true }) {
     _links: {
       ...(self ? { self: { href: `/api/repositories/${id}` } } : {}),
       [CODE_TREE_REL]: { href: `/api/repositories/${id}/tree` },
+      'urn:magrathea-git:rel:file': { href: `/api/repositories/${id}/file{?commitId,path}`, templated: true },
       [COMMITS_REL]: { href: `/api/repositories/${id}/commits` },
       [PULL_REQUESTS_REL]: { href: `/api/repositories/${id}/pull-requests` },
     },
@@ -31,10 +32,14 @@ function repository({ id, path, self = true }) {
 }
 
 describe('repository-first router overview (BL-REQWEB-FORGE-UX-STRUCTURE-v1)', () => {
+  afterEach(() => vi.unstubAllGlobals());
+
   it('loads the root tree and bounded commits before fetching the deterministic description file with exact identity', async () => {
+    vi.stubGlobal('location', { origin: 'https://forge.test' });
     const id = '11111111-2222-3333-4444-555555555555';
     const detail = repository({ id, path: 'engineering/platform/road-runner' });
     const tree = {
+      repositoryId: id,
       ref: 'refs/heads/main',
       commitId: 'abc123',
       treePath: '',
@@ -51,6 +56,7 @@ describe('repository-first router overview (BL-REQWEB-FORGE-UX-STRUCTURE-v1)', (
       page: { truncated: false },
     };
     const descriptionFile = {
+      repositoryId: id,
       path: 'README.md',
       commitId: 'abc123',
       content: 'Um9hZCBSdW5uZXIgcHJvamVjdA==',
@@ -110,6 +116,7 @@ describe('repository-first router overview (BL-REQWEB-FORGE-UX-STRUCTURE-v1)', (
   });
 
   it('ignores a stale description response after navigation to a different repository', async () => {
+    vi.stubGlobal('location', { origin: 'https://forge.test' });
     const first = repository({
       id: 'aaaaaaaa-2222-3333-4444-555555555555',
       path: 'engineering/platform/first',
@@ -126,6 +133,7 @@ describe('repository-first router overview (BL-REQWEB-FORGE-UX-STRUCTURE-v1)', (
       fetchTree: async (href) => {
         const isFirst = href.includes(first.repositoryId);
         return {
+          repositoryId: isFirst ? first.repositoryId : second.repositoryId,
           ref: 'refs/heads/main',
           commitId: isFirst ? 'first-tip' : 'second-tip',
           treePath: '',
@@ -146,6 +154,7 @@ describe('repository-first router overview (BL-REQWEB-FORGE-UX-STRUCTURE-v1)', (
           return staleFile.promise;
         }
         return {
+          repositoryId,
           path,
           commitId,
           content: 'U2Vjb25kIHJlcG9zaXRvcnk=',
@@ -165,6 +174,7 @@ describe('repository-first router overview (BL-REQWEB-FORGE-UX-STRUCTURE-v1)', (
 
     await router.goRepository(second, null, []);
     staleFile.resolve({
+      repositoryId: first.repositoryId,
       path: 'README.md',
       commitId: 'first-tip',
       content: 'U3RhbGUgZmlyc3QgcmVwb3NpdG9yeQ==',

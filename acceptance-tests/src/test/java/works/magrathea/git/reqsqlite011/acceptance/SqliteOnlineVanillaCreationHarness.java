@@ -248,7 +248,7 @@ final class SqliteOnlineVanillaCreationHarness implements AutoCloseable {
                         < firstRecording.firstIndex(JdbcOperationKind.AUTHORIZATION_RESOLVED)
                         && firstRecording.firstIndex(JdbcOperationKind.AUTHORIZATION_RESOLVED)
                                 < firstRecording.firstIndex(
-                                        JdbcOperationKind.AUTO_COMMIT_DISABLED),
+                                        JdbcOperationKind.TRANSACTION_BEGIN),
                 "Current production authorization did not resolve before the writer transaction");
     }
 
@@ -404,7 +404,7 @@ final class SqliteOnlineVanillaCreationHarness implements AutoCloseable {
                         .equals(startedResult.repositoryId().value().toString().toLowerCase()),
                 "The allocated RepositoryId is not canonical lowercase UUID text");
         require(firstRecording.connectionCount() == 1
-                        && firstRecording.autoCommitDisabled() == 1
+                        && firstRecording.transactionsBegun() == 1
                         && firstRecording.commits() == 1
                         && firstRecording.rollbacks() == 0,
                 "Fresh begin did not use exactly one committed SQLite transaction");
@@ -582,7 +582,7 @@ final class SqliteOnlineVanillaCreationHarness implements AutoCloseable {
                         < replayRecording.firstIndex(JdbcOperationKind.AUTHORIZATION_RESOLVED)
                         && replayRecording.firstIndex(JdbcOperationKind.AUTHORIZATION_RESOLVED)
                                 < replayRecording.firstIndex(
-                                        JdbcOperationKind.AUTO_COMMIT_DISABLED),
+                                        JdbcOperationKind.TRANSACTION_BEGIN),
                 "Replay production authorization did not resolve before the SQLite snapshot");
     }
 
@@ -608,7 +608,7 @@ final class SqliteOnlineVanillaCreationHarness implements AutoCloseable {
 
     void requireOneReplaySnapshot() {
         require(replayRecording.connectionCount() == 1
-                        && replayRecording.autoCommitDisabled() == 1
+                        && replayRecording.transactionsBegun() == 1
                         && replayRecording.commits() == 1
                         && replayRecording.rollbacks() == 0,
                 "Exact replay did not validate through one SQLite snapshot transaction");
@@ -621,7 +621,7 @@ final class SqliteOnlineVanillaCreationHarness implements AutoCloseable {
             require(replayRecording.readsTable(table),
                     "Exact replay did not validate " + table);
         }
-        require(replayRecording.firstIndex(JdbcOperationKind.AUTO_COMMIT_DISABLED)
+        require(replayRecording.firstIndex(JdbcOperationKind.TRANSACTION_BEGIN)
                         < replayRecording.firstReadIndex()
                         && replayRecording.lastReadIndex()
                                 < replayRecording.firstIndex(JdbcOperationKind.COMMIT),
@@ -1240,7 +1240,7 @@ final class SqliteOnlineVanillaCreationHarness implements AutoCloseable {
         FINGERPRINT,
         ALLOCATION,
         CONNECTION_OPEN,
-        AUTO_COMMIT_DISABLED,
+        TRANSACTION_BEGIN,
         READ,
         INSERT,
         UPDATE,
@@ -1274,8 +1274,8 @@ final class SqliteOnlineVanillaCreationHarness implements AutoCloseable {
             return dml().stream().map(JdbcOperation::connectionId).distinct().count();
         }
 
-        long autoCommitDisabled() {
-            return count(JdbcOperationKind.AUTO_COMMIT_DISABLED);
+        long transactionsBegun() {
+            return count(JdbcOperationKind.TRANSACTION_BEGIN);
         }
 
         long commits() {
@@ -1494,7 +1494,7 @@ final class SqliteOnlineVanillaCreationHarness implements AutoCloseable {
                 }
                 if (name.equals("setAutoCommit") && arguments != null
                         && arguments.length == 1 && Boolean.FALSE.equals(arguments[0])) {
-                    record(connectionId, JdbcOperationKind.AUTO_COMMIT_DISABLED, null);
+                    record(connectionId, JdbcOperationKind.TRANSACTION_BEGIN, null);
                 } else if (name.equals("commit")) {
                     record(connectionId, JdbcOperationKind.COMMIT, null);
                 } else if (name.equals("rollback")) {
@@ -1540,6 +1540,15 @@ final class SqliteOnlineVanillaCreationHarness implements AutoCloseable {
 
         private static JdbcOperationKind classify(String sql) {
             String normalized = sql.stripLeading().toUpperCase();
+            if (normalized.equals("BEGIN IMMEDIATE")) {
+                return JdbcOperationKind.TRANSACTION_BEGIN;
+            }
+            if (normalized.equals("COMMIT")) {
+                return JdbcOperationKind.COMMIT;
+            }
+            if (normalized.equals("ROLLBACK")) {
+                return JdbcOperationKind.ROLLBACK;
+            }
             if (normalized.startsWith("SELECT") || normalized.startsWith("WITH")) {
                 return JdbcOperationKind.READ;
             }

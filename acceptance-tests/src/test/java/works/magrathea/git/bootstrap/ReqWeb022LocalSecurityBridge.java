@@ -20,8 +20,8 @@ import works.magrathea.git.identity.access.repository.application.LocalAdministr
 import works.magrathea.git.namespace.catalog.application.GroupCatalogAuthorizationPort;
 
 /**
- * Test-only bridge to the exact production LOCAL bearer chain and namespace
- * authorization ACL used by the in-process REQ-WEB-022 acceptance boundary.
+ * Test-only bridge to the production LOCAL bearer chain and the role-based
+ * fixture for the in-process REQ-WEB-022 acceptance boundary.
  */
 public final class ReqWeb022LocalSecurityBridge {
 
@@ -97,7 +97,7 @@ public final class ReqWeb022LocalSecurityBridge {
                         configuration.localBearerTokenConverter(),
                         configuration.localBearerAuthenticationEntryPoint());
         GroupCatalogAuthorizationPort authorization =
-                configuration.groupCatalogAuthorizationPort(principalRepository);
+                new LocalGroupCatalogAuthorizationPort(principalRepository);
         return new RuntimeSurface(
                 security,
                 authorization,

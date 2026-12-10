@@ -377,7 +377,7 @@ public final class ReqWeb003RepositoryFirstSteps {
         harness.assertNoDashboardHeroRunwayOrFullWidthToolbar();
     }
 
-    @Then("the primary-column toolbar presents these eventual forms in order:")
+    @Then("the primary-column toolbar presents these current and planned forms in order:")
     public void toolbarPresentsEventualFormsInOrder(DataTable table) {
         harness.assertV8ToolbarFormsInOrder(table.asMaps(String.class, String.class));
     }
@@ -529,9 +529,8 @@ public final class ReqWeb003RepositoryFirstSteps {
     }
 
     @Then(
-            "the unboxed sidebar uses ordinary headings and one-pixel separators, shows only current"
-                    + " real response content under About, and reserves these compact eventual"
-                    + " positions:")
+            "the unboxed sidebar shows the measured Languages section, ordinary headings, one-pixel separators"
+                    + " and current About content, and reserves these compact eventual positions:")
     public void sidebarIsUnboxedCurrentAndCompact(DataTable table) {
         harness.assertV8UnboxedSidebar(table.asMaps(String.class, String.class));
     }

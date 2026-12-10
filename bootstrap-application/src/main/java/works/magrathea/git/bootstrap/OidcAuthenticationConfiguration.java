@@ -1,13 +1,12 @@
 package works.magrathea.git.bootstrap;
 
-import java.net.URI;
 import java.nio.charset.StandardCharsets;
 import java.time.Clock;
 import java.time.Duration;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
-import java.util.Set;
+import java.util.Optional;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
@@ -39,9 +38,9 @@ import works.magrathea.git.identity.access.infrastructure.BlockingWorkScheduler;
 import works.magrathea.git.identity.access.infrastructure.OidcAccessTokenDecoder;
 import works.magrathea.git.identity.access.infrastructure.SqliteExternalPrincipalBindingRepository;
 import works.magrathea.git.identity.access.infrastructure.TrustedOidcIssuerClient;
+import works.magrathea.git.web.experience.adapter.AssignedReviewHttp;
 import works.magrathea.git.web.experience.adapter.OidcApiHttpAdapter;
-import works.magrathea.git.web.experience.adapter.RestApiAuthorizationPort;
-import works.magrathea.git.web.experience.adapter.RestApiRootHandler;
+import works.magrathea.git.web.experience.adapter.PullRequestRestHandler;
 
 /** Production OIDC-only WebFlux resource-server assembly for REQ-AUTH-004. */
 @Configuration(proxyBeanMethods = false)
@@ -186,36 +185,13 @@ public class OidcAuthenticationConfiguration {
     }
 
     @Bean
-    RestApiAuthorizationPort restApiAuthorizationPort() {
-        // Placeholder: returns empty capabilities until a real implementation
-        // is wired that delegates to identity and permission ports.
-        return principalId -> Mono.just(Set.of());
-    }
-
-    @Bean
-    RestApiRootHandler restApiRootHandler(
-            RestApiAuthorizationPort restApiAuthorizationPort) {
-        // OIDC mode uses the request host as public origin; for bean construction
-        // use a default placeholder that will be resolved at request time.
-        return new RestApiRootHandler(
-                URI.create("https://git.example.test"),
-                restApiAuthorizationPort);
-    }
-
-    @Bean
-    RouterFunction<ServerResponse> restApiRootRoutes(
-            RestApiRootHandler handler) {
-        return handler.routes();
-    }
-
-    @Bean
     OidcApiHttpAdapter oidcApiHttpAdapter() {
         return new OidcApiHttpAdapter();
     }
 
     @Bean
     RouterFunction<ServerResponse> oidcApiRoutes(OidcApiHttpAdapter adapter) {
-        return adapter.routes();
+        return adapter.authenticatedRoot().and(adapter.routes());
     }
 
     @Bean
@@ -224,8 +200,13 @@ public class OidcAuthenticationConfiguration {
             ReactiveAuthenticationManager oidcBearerAuthenticationManager,
             ServerAuthenticationConverter oidcBearerTokenConverter,
             ServerAuthenticationEntryPoint oidcAuthenticationEntryPoint,
-            ServerAccessDeniedHandler oidcAccessDeniedHandler) {
-        return http.authorizeExchange(exchanges -> exchanges
+            ServerAccessDeniedHandler oidcAccessDeniedHandler,
+            Optional<AssignedReviewHttp> assignedReviews) {
+        return http.authorizeExchange(exchanges -> {
+                    assignedReviews.ifPresent(routes -> exchanges.pathMatchers(HttpMethod.PUT,
+                                    PullRequestRestHandler.APPROVAL_ROUTE)
+                            .hasAuthority(OidcBearerAuthenticationManager.BOUND_PRINCIPAL_AUTHORITY));
+                    exchanges
                         .pathMatchers(
                                 HttpMethod.GET,
                                 OidcApiHttpAdapter.SHELL_PATH,
@@ -235,7 +216,8 @@ public class OidcAuthenticationConfiguration {
                         .pathMatchers(HttpMethod.GET, OidcApiHttpAdapter.API_PATH)
                         .hasAuthority(OidcBearerAuthenticationManager.BOUND_PRINCIPAL_AUTHORITY)
                         .anyExchange()
-                        .denyAll())
+                        .denyAll();
+                })
                 .oauth2ResourceServer(resourceServer -> resourceServer
                         .bearerTokenConverter(oidcBearerTokenConverter)
                         .authenticationEntryPoint(oidcAuthenticationEntryPoint)

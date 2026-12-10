@@ -1,7 +1,11 @@
 package works.magrathea.git.namespace.catalog.repository.application;
 
+import java.util.Objects;
+import java.util.Optional;
 import reactor.core.publisher.Flux;
 import works.magrathea.git.namespace.catalog.domain.GroupId;
+import works.magrathea.git.namespace.catalog.domain.RepositoryId;
+import works.magrathea.git.namespace.catalog.domain.RepositoryName;
 
 /** Query port for bounded authoritative-plus-legacy Repository route projections. */
 public interface RepositoryRouteProjectionQueryRepository {
@@ -16,5 +20,18 @@ public interface RepositoryRouteProjectionQueryRepository {
      * @param limit positive maximum number of emitted projections
      * @return zero to {@code limit} immutable projections
      */
-    Flux<RepositoryRouteProjection> findByParent(GroupId parentGroupId, int limit);
+    default Flux<RepositoryRouteProjection> findByParent(GroupId parentGroupId, int limit) {
+        return findByParent(parentGroupId, Optional.empty(), limit);
+    }
+
+    /** Projects the ordered window strictly after the given name and stable identity. */
+    Flux<RepositoryRouteProjection> findByParent(GroupId parentGroupId, Optional<After> after, int limit);
+
+    /** Position in the current one-group projection, ordered by repository name and ID. */
+    record After(RepositoryName name, RepositoryId repositoryId) {
+        public After {
+            Objects.requireNonNull(name, "name");
+            Objects.requireNonNull(repositoryId, "repositoryId");
+        }
+    }
 }

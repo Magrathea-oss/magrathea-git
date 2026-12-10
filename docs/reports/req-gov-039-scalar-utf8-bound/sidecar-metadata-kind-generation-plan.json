@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "outcome": "PLANNED",
+  "exitCode": 1,
+  "proceed": false,
+  "actions": [
+    {"kind": "SPEC_SUPPORT", "path": "spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationSidecarMetadataKindSpecSupport.java", "status": "PROPOSED"},
+    {"kind": "TYPE_SKELETON", "path": "works/magrathea/git/repository/governance/domain/CanonicalExplanationSidecarMetadataKind.java", "status": "PROPOSED"}
+  ],
+  "appliedWrites": 0,
+  "pendingGenerationWork": 2,
+  "pendingStubs": []
+}

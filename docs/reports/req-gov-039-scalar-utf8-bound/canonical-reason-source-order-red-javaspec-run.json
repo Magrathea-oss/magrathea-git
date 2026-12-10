@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "metadata": {
+    "timestamp": "2026-10-24T11:38:40.830476718Z",
+    "hostname": "ade63c21e6e6",
+    "time": 0,
+    "properties": {
+      "javaspec.report.schemaVersion": "1",
+      "javaspec.report.tool": "javaspec"
+    }
+  },
+  "summary": {
+    "total": 1,
+    "passed": 0,
+    "failed": 1,
+    "broken": 0,
+    "skipped": 0,
+    "pending": 0,
+    "successful": false
+  },
+  "specs": [
+    {
+      "name": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationReasonSourceSpec",
+      "id": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationReasonSourceSpec",
+      "stableId": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationReasonSourceSpec",
+      "sourceFile": "src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationReasonSourceSpec.java",
+      "executable": true,
+      "notExecutableReason": "",
+      "summary": {
+        "total": 1,
+        "passed": 0,
+        "failed": 1,
+        "broken": 0,
+        "skipped": 0,
+        "pending": 0,
+        "successful": false
+      },
+      "examples": [
+        {
+          "specName": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationReasonSourceSpec",
+          "id": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationReasonSourceSpec#it_orders_platform_before_profile_independent_of_input_order",
+          "stableId": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationReasonSourceSpec#it_orders_platform_before_profile_independent_of_input_order",
+          "fullName": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationReasonSourceSpec#it_orders_platform_before_profile_independent_of_input_order",
+          "method": "it_orders_platform_before_profile_independent_of_input_order",
+          "displayName": "it orders platform before profile independent of input order",
+          "sourceOrderIndex": 1,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationReasonSourceSpec.java",
+            "line": 23
+          },
+          "status": "FAILED",
+          "detail": "Assertion failed",
+          "failure": {
+            "throwableClassName": "java.lang.AssertionError",
+            "message": "Expected equality([PLATFORM, PROFILE]) but got [ClassCastException]",
+            "stackTrace": [
+              "io.github.jvmspec.matcher.Matchable.assertPassed(Matchable.java:475)",
+              "io.github.jvmspec.matcher.Matchable.shouldEqual(Matchable.java:54)",
+              "io.github.jvmspec.api.AssertionDispatcher.shouldEqual(AssertionDispatcher.java:63)",
+              "io.github.jvmspec.api.ObjectBehavior.shouldEqual(ObjectBehavior.java:428)",
+              "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationReasonSourceSpec.it_orders_platform_before_profile_independent_of_input_order(CanonicalExplanationReasonSourceSpec.java:24)",
+              "java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)",
+              "java.base/java.lang.reflect.Method.invoke(Method.java:580)",
+              "io.github.jvmspec.runner.SpecRunner.invoke(SpecRunner.java:385)",
+              "io.github.jvmspec.runner.SpecRunner.runExample(SpecRunner.java:193)",
+              "io.github.jvmspec.runner.SpecRunner.runSpec(SpecRunner.java:106)",
+              "io.github.jvmspec.runner.SpecRunner.run(SpecRunner.java:63)",
+              "io.github.jvmspec.cli.RunCommandHandler.executePipeline(RunCommandHandler.java:261)",
+              "io.github.jvmspec.cli.RunCommandHandler.execute(RunCommandHandler.java:50)",
+              "io.github.jvmspec.cli.Main.run(Main.java:67)",
+              "io.github.jvmspec.cli.Main.main(Main.java:25)"
+            ]
+          },
+          "exampleDataRows": []
+        }
+      ]
+    }
+  ]
+}

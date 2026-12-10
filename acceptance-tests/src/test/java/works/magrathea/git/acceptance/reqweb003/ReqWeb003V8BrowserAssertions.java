@@ -18,21 +18,20 @@ import java.util.regex.Pattern;
 final class ReqWeb003V8BrowserAssertions {
 
     private static final List<String> TOOLBAR_IDS = List.of(
-            "planned-branch-selector",
+            "revision-selector",
             "planned-branches-destination",
             "planned-tags-destination",
-            "planned-go-to-file",
+            "go-to-file",
             "planned-add-file",
-            "planned-code");
+            "code-clone");
     private static final List<String> TOOLBAR_LABELS = List.of(
             "main", "Branches", "Tags", "Go to file", "Add file", "Code");
     private static final List<String> TOOLBAR_REASONS = List.of(
-            "No selection", "Absent", "Absent", "No browser", "No write", "No link");
+            "Fixed commit", "Browse", "Browse", "Selected commit", "No write", "SSH");
     private static final List<String> SIDEBAR_IDS = List.of(
             "planned-releases",
             "planned-packages-artifacts",
-            "planned-contributors",
-            "planned-languages");
+            "planned-contributors");
     private static final String MOBILE_OVERFLOW_LABEL =
             "Planned controls · swipe horizontally";
     private static final Pattern NUMBER = Pattern.compile(".*[0-9].*", Pattern.DOTALL);
@@ -254,16 +253,16 @@ final class ReqWeb003V8BrowserAssertions {
                 "current local ref selector showing \"main\"",
                 "Branches destination",
                 "Tags destination",
-                "Go to file input silhouette",
+                "Go to file link",
                 "Add file dropdown silhouette",
                 "final Code primary silhouette");
         List<String> disclosures = List.of(
-                "Planned · No selection",
-                "Planned · Absent",
-                "Planned · Absent",
-                "Planned · No browser",
+                "Ready · Fixed commit",
+                "Ready · Browse",
+                "Ready · Browse",
+                "Ready · Selected commit",
                 "Planned · No write",
-                "Planned · No link");
+                "Unavailable · SSH");
         for (int index = 0; index < TOOLBAR_IDS.size(); index++) {
             expectedRows.add(Map.of(
                     "position", String.valueOf(index + 1),
@@ -275,12 +274,12 @@ final class ReqWeb003V8BrowserAssertions {
         List<Map<String, Object>> controls = mapList(browser.evaluate("""
                 (() => {
                   const ids = [
-                    'planned-branch-selector',
+                    'revision-selector',
                     'planned-branches-destination',
                     'planned-tags-destination',
-                    'planned-go-to-file',
+                    'go-to-file',
                     'planned-add-file',
-                    'planned-code'
+                    'code-clone'
                   ];
                   const byId = (id) => document.querySelector(
                     `[data-control-id="${id}"],[data-widget-id="${id}"]`);
@@ -289,11 +288,11 @@ final class ReqWeb003V8BrowserAssertions {
                     const label = node?.querySelector('[data-primary-label]');
                     const status = node?.querySelector(
                       '.control-meta strong,.planned-status,.planned-badge');
-                    const reason = node?.querySelector('.planned-reason');
+                    const reason = node?.querySelector('.planned-reason,.revision-reason');
                     return {
                       id,
                       present: Boolean(node),
-                      label: label?.textContent.trim() ?? '',
+                      label: node?.querySelector('select')?.selectedOptions[0]?.textContent.trim() ?? label?.textContent.trim() ?? '',
                       status: status?.textContent.trim() ?? '',
                       reason: reason?.textContent.trim() ?? '',
                       inToolbar: Boolean(node?.closest('.repository-toolbar')),
@@ -317,25 +316,44 @@ final class ReqWeb003V8BrowserAssertions {
                     "Missing V8 toolbar form " + TOOLBAR_IDS.get(index) + "; observed=" + control);
             requireEquals(TOOLBAR_LABELS.get(index), control.get("label"),
                     "V8 toolbar primary label " + TOOLBAR_IDS.get(index));
-            requireEquals("Planned", control.get("status"),
-                    "V8 toolbar planned status " + TOOLBAR_IDS.get(index));
+            requireEquals(index < 4 ? "Ready" : index == 5 ? "Unavailable" : "Planned", control.get("status"),
+                    "V8 toolbar availability status " + TOOLBAR_IDS.get(index));
             requireEquals(TOOLBAR_REASONS.get(index), control.get("reason"),
                     "V8 toolbar reason " + TOOLBAR_IDS.get(index));
             require(number(control, "position") == index,
                     "V8 toolbar order changed at " + TOOLBAR_IDS.get(index)
                             + "; observed=" + controls);
         }
+        require(Boolean.TRUE.equals(browser.evaluate("(() => { const node=document.querySelector('[data-control-id=\"revision-selector\"] select'); return !!node && !node.disabled && node.getAttribute('aria-label')==='Select revision' && node.tabIndex>=0 && [...node.querySelectorAll('optgroup option')].some(option => !option.disabled && option.dataset.commitId?.length===40); })()")),
+                "The live revision control lacks its native accessible commit choices");
+        require(Boolean.TRUE.equals(browser.evaluate("""
+                (() => {
+                  const link = document.querySelector('[data-control-id="go-to-file"] a[data-go-to-file]');
+                  return !!link && link.tabIndex >= 0 && /^#\\/repositories\\/[^/]+\\/file-search\\/[0-9a-f]{40}$/.test(link.hash);
+                })()
+                """)), "The file finder lacks a native link to the captured commit");
+        require(Boolean.TRUE.equals(browser.evaluate("""
+                (() => {
+                  return ['branches', 'tags'].every(destination => {
+                    const link = document.querySelector(`[data-${destination}-link]`);
+                    return !!link && link.tabIndex >= 0 && link.hash.endsWith(`/${destination}`)
+                      && /^#\\/repositories\\/[^/]+\\/(branches|tags)$/.test(link.hash);
+                  });
+                })()
+                """)), "An authorized ref inventory control lacks a native canonical link");
         toolbarChecked = true;
     }
 
     void assertToolbarFormsAreNumberFreeInertAndReasoned() {
-        List<Map<String, Object>> controls = toolbarSemantics();
+        List<Map<String, Object>> controls = toolbarSemantics().stream()
+                .filter(control -> !Set.of("revision-selector", "planned-branches-destination", "planned-tags-destination",
+                        "go-to-file").contains(control.get("id"))).toList();
         for (Map<String, Object> control : controls) {
             String id = string(control, "id");
             require(!NUMBER.matcher(string(control, "text")).matches(),
                     "Unavailable toolbar form contains a number: " + control);
-            requireEquals("Planned", control.get("status"),
-                    "visible planned status " + id);
+            requireEquals(id.equals("code-clone") ? "Unavailable" : "Planned", control.get("status"),
+                    "visible availability status " + id);
             require(!string(control, "reason").isBlank(),
                     "Unavailable toolbar form lacks a concise reason: " + control);
             require(booleanValue(control.get("metaOutsideLabel")),
@@ -349,7 +367,9 @@ final class ReqWeb003V8BrowserAssertions {
     }
 
     void assertToolbarFormsHaveNoInteractionSemantics() {
-        List<Map<String, Object>> controls = toolbarSemantics();
+        List<Map<String, Object>> controls = toolbarSemantics().stream()
+                .filter(control -> !Set.of("revision-selector", "planned-branches-destination", "planned-tags-destination",
+                        "go-to-file").contains(control.get("id"))).toList();
         String initialHash = String.valueOf(browser.evaluate("location.hash"));
         for (Map<String, Object> control : controls) {
             String id = string(control, "id");
@@ -395,8 +415,8 @@ final class ReqWeb003V8BrowserAssertions {
         Map<String, Object> code = browser.evaluateMap("""
                 (() => {
                   const root = document.querySelector(
-                    '[data-control-id="planned-code"],'
-                    + '[data-widget-id="planned-code"]');
+                    '[data-control-id="code-clone"],'
+                    + '[data-widget-id="code-clone"]');
                   const surface = root?.querySelector('[data-control-surface]');
                   const label = root?.querySelector('[data-primary-label]');
                   const icons = [...(surface?.querySelectorAll('[data-icon-id]') ?? [])];
@@ -462,16 +482,16 @@ final class ReqWeb003V8BrowserAssertions {
     }
 
     void assertFinalCodeDisclosure(String expectedDisclosure) {
-        requireEquals("Planned · No link", expectedDisclosure,
+        requireEquals("Unavailable · SSH", expectedDisclosure,
                 "approved final Code disclosure");
         Map<String, Object> disclosure = browser.evaluateMap("""
                 (() => {
                   const root = document.querySelector(
-                    '[data-control-id="planned-code"],'
-                    + '[data-widget-id="planned-code"]');
+                    '[data-control-id="code-clone"],'
+                    + '[data-widget-id="code-clone"]');
                   const status = root?.querySelector(
                     '.control-meta strong,.planned-status,.planned-badge');
-                  const reason = root?.querySelector('.planned-reason');
+                  const reason = root?.querySelector('.planned-reason,.revision-reason');
                   const meta = status?.closest('.control-meta') ?? status?.parentElement;
                   const visible = (node) => {
                     if (!node) return false;
@@ -491,9 +511,9 @@ final class ReqWeb003V8BrowserAssertions {
                   };
                 })()
                 """);
-        requireEquals("Planned", disclosure.get("status"),
+        requireEquals("Unavailable", disclosure.get("status"),
                 "final Code visible planned state");
-        requireEquals("No link", disclosure.get("reason"),
+        requireEquals("SSH", disclosure.get("reason"),
                 "final Code visible missing-link reason");
         require(booleanValue(disclosure.get("visible"))
                         && booleanValue(disclosure.get("outsidePrimaryLabel"))
@@ -560,7 +580,7 @@ final class ReqWeb003V8BrowserAssertions {
                         "target morphology", "31 pixel visible controls, 1 pixel borders, 6 pixel"
                                 + " radii, compact gaps, and sentence-case labels",
                         "alignment contract", "toolbar and file-frame left and right edges coincide;"
-                                + " control edges and planned-reason baselines align"),
+                                + " control edges and secondary text baselines align"),
                 Map.of(
                         "functional zone", "commit row",
                         "target morphology", "47 pixel integrated row",
@@ -1051,8 +1071,10 @@ final class ReqWeb003V8BrowserAssertions {
                   }));
                 })()
                 """));
-        require(planned.size() == TOOLBAR_IDS.size() + SIDEBAR_IDS.size(),
-                "The complete ten-item V8 planned inventory is absent; observed=" + planned);
+        var expected = new ArrayList<>(SIDEBAR_IDS);
+        expected.addFirst("planned-add-file");
+        requireEquals(expected, planned.stream().map(item -> string(item, "id")).toList(),
+                "The planned toolbar and sidebar inventory");
         for (Map<String, Object> item : planned) {
             require(!NUMBER.matcher(string(item, "text")).matches(),
                     "A planned disclosure contains a number: " + item);
@@ -1073,18 +1095,14 @@ final class ReqWeb003V8BrowserAssertions {
                         "truthful missing-data reason", "Package or artifact relation unavailable"),
                 Map.of(
                         "sidebar disclosure", "Contributors",
-                        "truthful missing-data reason", "Contributor relation unavailable"),
-                Map.of(
-                        "sidebar disclosure", "Languages",
-                        "truthful missing-data reason", "Language data unavailable"));
+                        "truthful missing-data reason", "Contributor relation unavailable"));
         requireEquals(expected, rows, "approved V8 sidebar disclosure table");
         Map<String, Object> sidebar = browser.evaluateMap("""
                 (() => {
                   const ids = [
                     'planned-releases',
                     'planned-packages-artifacts',
-                    'planned-contributors',
-                    'planned-languages'
+                    'planned-contributors'
                   ];
                   const root = document.querySelector('.repository-sidebar');
                   const about = root?.querySelector(
@@ -1155,6 +1173,8 @@ final class ReqWeb003V8BrowserAssertions {
                             && within(numberValue(item.get("separator")), 1, 0.25),
                     "V8 sidebar order/separator changed: " + item);
         }
+        browser.waitForExpression("document.querySelector('[aria-label=\"Repository languages\"] time[datetime]') !== null",
+                "Languages shows its measured, dated default-branch result");
         sidebarChecked = true;
     }
 
@@ -1264,7 +1284,7 @@ final class ReqWeb003V8BrowserAssertions {
                         && "page".equals(states.get("selectionState")),
                 "Selection is not conveyed by text and state; observed=" + states);
         List<String> planned = stringList(states.get("planned"));
-        require(planned.size() == 10
+        require(planned.size() == 1 + SIDEBAR_IDS.size()
                         && planned.stream().allMatch(text -> text.contains("Planned")),
                 "A planned state is communicated only by icon/color; observed=" + planned);
         require(stringList(states.get("failures")).stream().allMatch(text -> !text.isBlank()),
@@ -1477,12 +1497,12 @@ final class ReqWeb003V8BrowserAssertions {
         return mapList(browser.evaluate("""
                 (() => {
                   const ids = [
-                    'planned-branch-selector',
+                    'revision-selector',
                     'planned-branches-destination',
                     'planned-tags-destination',
-                    'planned-go-to-file',
+                    'go-to-file',
                     'planned-add-file',
-                    'planned-code'
+                    'code-clone'
                   ];
                   const byId = (id) => document.querySelector(
                     `[data-control-id="${id}"],[data-widget-id="${id}"]`);
@@ -1561,7 +1581,7 @@ final class ReqWeb003V8BrowserAssertions {
                     '.repository-readme-content');
                   const sidebar = document.querySelector('.repository-sidebar');
                   const toolbarItems = [...document.querySelectorAll(
-                    '[data-planned-location="toolbar"]')].filter(visible);
+                    '.repository-toolbar [data-control-id]')].filter(visible);
                   const repositoryTabs = [...document.querySelectorAll(
                     '.repository-tab')].filter(visible);
                   const identityControls = [...document.querySelectorAll(
@@ -2036,12 +2056,12 @@ final class ReqWeb003V8BrowserAssertions {
         return """
                 (() => {
                   const ids = [
-                    'planned-branch-selector',
+                    'revision-selector',
                     'planned-branches-destination',
                     'planned-tags-destination',
-                    'planned-go-to-file',
+                    'go-to-file',
                     'planned-add-file',
-                    'planned-code'
+                    'code-clone'
                   ];
                   const byId = (id) => document.querySelector(
                     `[data-control-id="${id}"],[data-widget-id="${id}"]`);
@@ -2065,7 +2085,7 @@ final class ReqWeb003V8BrowserAssertions {
                   const controls = ids.map((id) => {
                     const root = byId(id);
                     const surface = root?.querySelector('[data-control-surface]');
-                    const reason = root?.querySelector('.planned-reason');
+                    const reason = root?.querySelector('.planned-reason,.revision-reason');
                     const box = rect(surface);
                     const style = getComputedStyle(surface);
                     const range = document.createRange();
@@ -2089,7 +2109,7 @@ final class ReqWeb003V8BrowserAssertions {
                   const commitBox = rect(commit);
                   const rowBoxes = fileRows.map(rect);
                   const goToFile = controls.find((control) =>
-                    control.id === 'planned-go-to-file');
+                    control.id === 'go-to-file');
                   const code = controls.at(-1);
                   const add = controls.at(-2);
                   const tops = controls.map((control) => control.top);
@@ -2191,7 +2211,7 @@ final class ReqWeb003V8BrowserAssertions {
                     canonicalPathVisible: textVisible(
                       '.repository-identity', 'engineering/platform/road-runner'),
                     selectedRefVisible: textVisible(
-                      '[data-control-id="planned-branch-selector"],'
+                      '[data-control-id="revision-selector"],'
                       + '[data-widget-id="current-ref"]', 'main'),
                     currentSectionVisible: textVisible(
                       '[data-widget-id="code-navigation"],'

@@ -54,7 +54,7 @@ final class SqliteSshRepositoryRouteResolver {
                         claims.legacy().size(),
                         claims.legacyProvisioning().size(),
                         Source.NONE);
-                String repositoryId = selectRepositoryId(canonicalPath, claims);
+                String repositoryId = selectRepositoryId(connection, canonicalPath, claims);
                 Source selectedSource = repositoryId == null
                         ? Source.NONE
                         : claims.authoritative().isEmpty()
@@ -408,8 +408,9 @@ final class SqliteSshRepositoryRouteResolver {
     }
 
     private static String selectRepositoryId(
+            Connection connection,
             String canonicalPath,
-            RouteClaims claims) {
+            RouteClaims claims) throws SQLException {
         claims.authoritative().forEach(claim -> validateAuthoritativeClaim(
                 canonicalPath, claim));
         claims.legacy().forEach(claim -> validateLegacyClaim(canonicalPath, claim));
@@ -473,11 +474,14 @@ final class SqliteSshRepositoryRouteResolver {
                     yield null;
                 }
                 case "READY" -> {
+                    boolean historical = legacyProvisioning != null && hasHistoricalReadiness(connection, authoritative);
                     if (creationWal == null) {
-                        throw integrity();
+                        if (!historical) throw integrity();
+                    } else {
+                        if (historical) throw integrity();
+                        requireWalIdentityMatch(authoritative, creationWal);
+                        requireCompletedReadyWal(creationWal);
                     }
-                    requireWalIdentityMatch(authoritative, creationWal);
-                    requireCompletedReadyWal(creationWal);
                     yield canonicalRepositoryId(authoritative.repositoryId())
                             .value()
                             .toString();
@@ -486,6 +490,28 @@ final class SqliteSshRepositoryRouteResolver {
             };
             default -> throw integrity();
         };
+    }
+
+    private static boolean hasHistoricalReadiness(Connection connection, AuthoritativeClaim authoritative) throws SQLException {
+        try (var schema = connection.prepareStatement("SELECT type FROM sqlite_schema WHERE name='legacy_repository_readiness'");
+                var row = schema.executeQuery()) {
+            if (!row.next()) return false;
+            if (!"table".equals(row.getString(1))) throw integrity();
+        }
+        try (var query = connection.prepareStatement("""
+                SELECT 1 FROM legacy_repository_readiness admission
+                JOIN namespace_stable_sibling_reservation claim ON claim.parent_group_id=admission.parent_group_id
+                    AND claim.admitted_name=admission.repository_name
+                    AND claim.owner_type='REPOSITORY' AND claim.owner_id=admission.repository_id
+                WHERE admission.repository_id=? AND admission.parent_group_id=?
+                    AND admission.repository_name=? AND admission.repository_kind='VANILLA'
+                LIMIT 2
+                """)) {
+            query.setString(1, authoritative.repositoryId());
+            query.setString(2, authoritative.parentGroupId());
+            query.setString(3, authoritative.repositoryName());
+            try (var rows = query.executeQuery()) { return rows.next() && !rows.next(); }
+        }
     }
 
     private static void requireExactOverlap(

@@ -16,18 +16,18 @@ Ability: Discover and use the REST API through authorized HAL affordances
     And the client can discover repository navigation by following links without constructing a path outside "/api"
     And repeated discovery in the same authorization state returns the same relation targets
 
-  @REQ-API-002 @functional-requirement @non-functional-requirement @not-implemented
-  Scenario: Reauthorize a followed mutation after its advertised affordance becomes stale
-    Given authenticated principal "alice" received a HAL mutation link for repository "engineering/platform/road-runner"
-    And the link was only an authorized affordance, not an authorization grant
-    And "alice" loses the required permission before following the link
-    When "alice" follows the previously returned mutation link with her current bearer access token
-    Then the server authenticates the current request again
-    And it resolves "alice" to her immutable local principal ID
-    And it reauthorizes the mutation against the current repository and policy state at execution time
-    And the mutation is denied without changing the repository
-    And authorization is enforced identically when a request is made without first obtaining a link
-    And omitting a link never acts as the enforcement boundary
+  @REQ-API-002 @functional-requirement @non-functional-requirement @implemented-and-validated
+  Scenario: Reauthorize repository creation after its advertised affordance becomes stale
+    Given the LOCAL administrator holds the current creation grant for a readable repository collection
+    And an authenticated client retains the advertised repository creation link
+    Then following that link without a bearer requires fresh authentication
+    When the administrator loses the creation grant for that stable group
+    Then following the retained link with the valid LOCAL bearer is denied
+    And a client that skipped discovery receives the same safe denial
+    And fresh collection and repository responses remain readable and omit the stale creation link
+    And the rejected requests leave the catalog and native Git state unchanged
+    When the creation grant is restored for the same immutable principal and group
+    Then the retained command can create exactly one ready bare Git repository
 
   @REQ-API-003 @functional-requirement @non-functional-requirement @implemented-and-validated
   Scenario Outline: Return stable safe RFC 9457 problems at the responsible boundary

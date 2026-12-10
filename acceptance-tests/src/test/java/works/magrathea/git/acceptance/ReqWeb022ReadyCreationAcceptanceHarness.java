@@ -1724,8 +1724,10 @@ final class ReqWeb022ReadyCreationAcceptanceHarness implements AutoCloseable {
         Map<String, Long> actual = new LinkedHashMap<>();
         actual.put("READY Repository aggregate",
                 (long) afterReplay.repositories().size());
-        actual.put("stable sibling reservation",
-                (long) afterReplay.reservations().size());
+        actual.put("stable Repository sibling reservation",
+                afterReplay.reservations().stream().filter(row -> row.get(2).equals("REPOSITORY")).count());
+        actual.put("existing stable Group sibling reservation",
+                afterReplay.reservations().stream().filter(row -> row.get(2).equals("GROUP")).count());
         actual.put("direct REPOSITORY_READ and REPOSITORY_PUSH grant pair",
                 afterReplay.grants().size() == 2 ? 1L : 0L);
         actual.put("COMPLETED revision-2 creation WAL",
@@ -1883,13 +1885,11 @@ final class ReqWeb022ReadyCreationAcceptanceHarness implements AutoCloseable {
                         "READY")),
                 snapshot.repositories(),
                 "The exact READY aggregate state changed");
-        requireEqual(List.of(List.of(
-                        EXPECTED_PARENT_ID,
-                        EXPECTED_NAME,
-                        "REPOSITORY",
-                        EXPECTED_REPOSITORY_ID.toString())),
+        requireEqual(List.of(
+                        List.of(EXPECTED_PARENT_ID, EXPECTED_NAME, "REPOSITORY", EXPECTED_REPOSITORY_ID.toString()),
+                        List.of(EXPECTED_ROOT_ID, "platform", "GROUP", EXPECTED_PARENT_ID)),
                 snapshot.reservations(),
-                "The exact stable sibling reservation changed");
+                "The exact Repository and pre-existing Group sibling reservations changed");
         requireEqual(Set.of(
                         List.of(ADMINISTRATOR_ID.toString(),
                                 EXPECTED_REPOSITORY_ID.toString(), "REPOSITORY_READ"),

@@ -93,9 +93,9 @@ import works.magrathea.git.web.experience.adapter.OidcApiHttpAdapter;
  * namespace-catalog adapter (starting empty), and the real LOCAL security chain
  * ({@link ReqWeb020SecurityBridge#local}) are served through one reactor-netty
  * HTTP socket alongside the packaged SPA static shell. The labelled test-only
- * bearer substitution is injected only into Chrome's served copy of the bundle
- * (in JavaScript process memory); the packaged production bundle bytes are
- * unchanged. A dependency-free Chrome DevTools Protocol client drives the real
+ * bearer enters through the ephemeral startup bootstrap on explicitly prepared
+ * documents. Chrome receives the exact packaged script bytes. A dependency-free
+ * Chrome DevTools Protocol client drives the real
  * create forms and asserts the live listings after each create.</p>
  *
  * <p>The {@code publicOrigin} the real handler advertises links at is the local
@@ -244,10 +244,9 @@ final class ReqWeb020ManagementAcceptanceHarness implements AutoCloseable {
         // through the advertised create-root-group/create-subgroup/create-repository
         // affordances, reloading the live listing after each create.
         require(runtimeOrigin != null, "The live same-origin socket was not started");
-        browser = CdpBrowser.launch(sha256(packagedBundle));
-        browser.setBearerInjection(true);
+        browser = CdpBrowser.launch(runtimeOrigin.resolve(scriptPath), sha256(packagedBundle));
         browser.setViewport(1440, 900, false);
-        browser.navigate(runtimeOrigin + "/", "No live groups");
+        browser.navigateWithTestBearer(runtimeOrigin, "No live groups");
         browser.openCreateDisclosure("Groups");
         Map<String, Object> home = browser.snapshot();
         require(string(home, "bodyText").contains("No live groups")
@@ -535,7 +534,7 @@ final class ReqWeb020ManagementAcceptanceHarness implements AutoCloseable {
     void assertTruthfulStates() {
         // loading: explicit progress indication during a slow fetch.
         slowMode = true;
-        browser.reload();
+        browser.reloadWithTestBearer(runtimeOrigin);
         browser.waitFor(() -> Boolean.TRUE.equals(browser.hasText("Updating")),
                 "loading progress indication");
         Map<String, Object> loading = browser.snapshot();
@@ -553,11 +552,10 @@ final class ReqWeb020ManagementAcceptanceHarness implements AutoCloseable {
         // offline: reload without the memory bearer -> no protected request is
         // made and the shell shows a safe retryable message without sample data.
         int beforeOffline = apiRequestCount();
-        browser.setBearerInjection(false);
         browser.reload();
         browser.waitForText("Live catalog unavailable");
         require(apiRequestCount() == beforeOffline,
-                "Reload without module-local injection still made a protected API request");
+                "Reload without a fresh bootstrap made a protected API request");
         Map<String, Object> offline = browser.snapshot();
         require(string(offline, "bodyText").contains("No sample catalog is shown")
                         && number(offline, "retryButtons") == 1,
@@ -566,8 +564,7 @@ final class ReqWeb020ManagementAcceptanceHarness implements AutoCloseable {
         evidence.put("offlineState", true);
 
         // Restore the memory bearer and return to the canonical root catalog online.
-        browser.setBearerInjection(true);
-        browser.navigate(runtimeOrigin + "/", "engineering");
+        browser.navigateWithTestBearer(runtimeOrigin, "engineering");
 
         // truncated: seed a bounded page over the real page-limit under engineering
         // and assert the explicit indication that more live items remain.
@@ -612,7 +609,7 @@ final class ReqWeb020ManagementAcceptanceHarness implements AutoCloseable {
         // Navigate to the engineering page where a child-group navigation link
         // (platform) is exposed, then verify landmarks, contrast, heading order,
         // visible keyboard focus, and Enter-driven keyboard navigation.
-        browser.navigate(runtimeOrigin + "/", "engineering");
+        browser.navigateWithTestBearer(runtimeOrigin, "engineering");
         browser.clickEntity("engineering");
         browser.waitForText("platform");
         Map<String, Object> page = browser.snapshot();
@@ -654,7 +651,7 @@ final class ReqWeb020ManagementAcceptanceHarness implements AutoCloseable {
                 "Desktop layout lost local labels, canonical identity, or repository content");
 
         browser.setViewport(390, 844, true);
-        browser.navigate(runtimeOrigin + "/", "engineering");
+        browser.navigateWithTestBearer(runtimeOrigin, "engineering");
         browser.clickEntity("engineering");
         browser.waitForText("platform");
         browser.clickEntity("platform");
@@ -701,11 +698,8 @@ final class ReqWeb020ManagementAcceptanceHarness implements AutoCloseable {
     }
 
     void assertMemoryOnlyAuthorizationBearer() {
-        require(browser.injectedResponseCount() > 0
-                        && browser.injectionCount() == browser.injectedResponseCount(),
-                "The labelled module-local bearer injection was not exactly one replacement per served bundle");
-        requireEquals(sha256(packagedBundle), browser.lastOriginalBundleSha256(),
-                "Chrome injection did not begin from the current packaged bundle bytes");
+        require(browser.packagedBundleResponses() > 0, "Chrome did not receive the exact packaged script");
+        browser.assertTestBootstrapCleared();
         require(!new String(packagedBundle, StandardCharsets.UTF_8).contains(TEST_BEARER),
                 "The test-only bearer is embedded in the packaged production bundle");
         List<BrowserRequest> staticRequests = browser.requests().stream()
@@ -751,10 +745,10 @@ final class ReqWeb020ManagementAcceptanceHarness implements AutoCloseable {
         // reflects the actual fresh run rather than only the final offline process.
         apiRequestTotal += apiRequestCount();
         browser.close();
-        browser = CdpBrowser.launch(sha256(packagedBundle));
-        browser.setBearerInjection(false);
+        browser = CdpBrowser.launch(runtimeOrigin.resolve(scriptPath), sha256(packagedBundle));
         browser.setViewport(1440, 900, false);
         browser.navigate(runtimeOrigin + "/", "Live catalog unavailable");
+        require(apiRequestCount() == 0, "A fresh browser sent a protected request without the test bootstrap");
         Map<String, Object> fresh = browser.snapshot();
         require(!string(fresh, "bodyText").contains("engineering")
                         && !string(fresh, "bodyText").contains("road-runner")
@@ -1304,16 +1298,12 @@ final class ReqWeb020ManagementAcceptanceHarness implements AutoCloseable {
 
     /**
      * Dependency-free Chrome DevTools Protocol client used only by acceptance.
-     * The labelled test-only bearer substitution is applied only to Chrome's
-     * served copy of the bundle (in JavaScript process memory); production
-     * packaged bundle bytes are unchanged.
+     * The labelled bearer is scoped to the next top-level test document. The
+     * network observer verifies the production script body.
      */
     private static final class CdpBrowser implements WebSocket.Listener, AutoCloseable {
 
-        private static final String TOKEN_MARKER =
-                "var e=null;function t(){return e}";
-        private static final String TOKEN_REPLACEMENT =
-                "var e=\"" + TEST_BEARER + "\";function t(){return e}";
+        private static final String TEST_BOOTSTRAP_PROPERTY = "__MAGRATHEA_TEST_BEARER__";
         private static final Duration COMMAND_TIMEOUT = Duration.ofSeconds(15);
         private static final String SNAPSHOT_EXPRESSION = """
                 (async () => {
@@ -1451,8 +1441,10 @@ final class ReqWeb020ManagementAcceptanceHarness implements AutoCloseable {
         private final int debuggingPort;
         private final String targetId;
         private final String product;
+        private final String expectedBundleUrl;
         private final String expectedBundleSha256;
         private final AtomicLong ids = new AtomicLong();
+        private final Object sendLock = new Object();
         private final Map<Long, CompletableFuture<Map<String, Object>>> pending =
                 new ConcurrentHashMap<>();
         private final List<String> failures = new CopyOnWriteArrayList<>();
@@ -1463,13 +1455,8 @@ final class ReqWeb020ManagementAcceptanceHarness implements AutoCloseable {
         private final ExecutorService events = Executors.newVirtualThreadPerTaskExecutor();
         private final StringBuilder fragmentedText = new StringBuilder();
         private volatile WebSocket socket;
-        private volatile boolean injectBearer;
         private volatile boolean setCookieObserved;
-        private volatile boolean lastBundleResponseInjected;
-        private volatile int injectedResponseCount;
-        private volatile int exactResponseCount;
-        private volatile int injectionCount;
-        private volatile String lastOriginalBundleSha256;
+        private final AtomicLong packagedBundleResponses = new AtomicLong();
 
         private CdpBrowser(
                 Process process,
@@ -1477,16 +1464,18 @@ final class ReqWeb020ManagementAcceptanceHarness implements AutoCloseable {
                 int debuggingPort,
                 String targetId,
                 String product,
+                URI expectedBundleUrl,
                 String expectedBundleSha256) {
             this.process = process;
             this.profile = profile;
             this.debuggingPort = debuggingPort;
             this.targetId = targetId;
             this.product = product;
+            this.expectedBundleUrl = expectedBundleUrl.toString();
             this.expectedBundleSha256 = expectedBundleSha256;
         }
 
-        static CdpBrowser launch(String expectedBundleSha256) {
+        static CdpBrowser launch(URI expectedBundleUrl, String expectedBundleSha256) {
             Path profile = null;
             Process process = null;
             try {
@@ -1530,6 +1519,7 @@ final class ReqWeb020ManagementAcceptanceHarness implements AutoCloseable {
                         port,
                         String.valueOf(target.get("id")),
                         String.valueOf(version.get("Browser")),
+                        expectedBundleUrl,
                         expectedBundleSha256);
                 browser.socket = http.newWebSocketBuilder()
                         .connectTimeout(Duration.ofSeconds(10))
@@ -1576,10 +1566,6 @@ final class ReqWeb020ManagementAcceptanceHarness implements AutoCloseable {
             pending.values().forEach(future -> future.completeExceptionally(error));
         }
 
-        void setBearerInjection(boolean enabled) {
-            injectBearer = enabled;
-        }
-
         void setViewport(int width, int height, boolean mobile) {
             command("Emulation.setDeviceMetricsOverride", Map.of(
                     "width", width,
@@ -1591,18 +1577,61 @@ final class ReqWeb020ManagementAcceptanceHarness implements AutoCloseable {
         }
 
         void navigate(String url, String readyText) {
-            command("Page.navigate", Map.of("url", url));
-            waitFor(() -> Boolean.TRUE.equals(evaluate("document.readyState === 'complete'")),
-                    "document readiness");
+            loadDocument(() -> {
+                var navigation = command("Page.navigate", Map.of("url", url));
+                require(navigation.get("errorText") == null, "Chrome could not navigate to " + url);
+                if (!navigation.containsKey("loaderId")) command("Page.reload", Map.of("ignoreCache", true));
+            });
             if (readyText != null && readyText.length() > 0) {
                 waitForText(readyText);
             }
         }
 
         void reload() {
-            command("Page.reload", Map.of("ignoreCache", true));
-            waitFor(() -> Boolean.TRUE.equals(evaluate("document.readyState === 'complete'")),
-                    "document reload");
+            loadDocument(() -> command("Page.reload", Map.of("ignoreCache", true)));
+        }
+
+        void navigateWithTestBearer(URI origin, String readyText) {
+            withTestBearer(origin, () -> navigate(origin.resolve("/").toString(), readyText));
+        }
+
+        void reloadWithTestBearer(URI origin) {
+            withTestBearer(origin, this::reload);
+        }
+
+        private void withTestBearer(URI origin, Runnable load) {
+            String source = """
+                    if (window === window.top && location.origin === %s) {
+                      Object.defineProperty(window, %s, { value: %s, configurable: true });
+                    }
+                    """.formatted(JSON.writeValueAsString(origin.toString()),
+                            JSON.writeValueAsString(TEST_BOOTSTRAP_PROPERTY),
+                            JSON.writeValueAsString(TEST_BEARER));
+            var registration = command("Page.addScriptToEvaluateOnNewDocument", Map.of("source", source));
+            try {
+                load.run();
+                assertTestBootstrapCleared();
+            } finally {
+                command("Page.removeScriptToEvaluateOnNewDocument", Map.of("identifier", registration.get("identifier")));
+            }
+        }
+
+        void assertTestBootstrapCleared() {
+            require(Boolean.TRUE.equals(evaluate("!Object.hasOwn(window, " + JSON.writeValueAsString(TEST_BOOTSTRAP_PROPERTY) + ")")),
+                    "Chrome retained the test bootstrap value after startup");
+        }
+
+        private void loadDocument(Runnable load) {
+            Object previous = evaluate("performance.timeOrigin");
+            long earlierResponses = packagedBundleResponses();
+            load.run();
+            require(waitFor(() -> !Objects.equals(previous, evaluate("performance.timeOrigin"))
+                            && Boolean.TRUE.equals(evaluate("document.readyState === 'complete'")),
+                    "new document readiness"), "Chrome did not finish loading a new document");
+            require(waitFor(() -> {
+                assertHealthy();
+                return packagedBundleResponses() > earlierResponses;
+            }, "packaged script response"), "Chrome did not receive the packaged script for the new document");
         }
 
         void waitForText(String text) {
@@ -1823,20 +1852,8 @@ final class ReqWeb020ManagementAcceptanceHarness implements AutoCloseable {
             return setCookieObserved;
         }
 
-        boolean lastBundleResponseInjected() {
-            return lastBundleResponseInjected;
-        }
-
-        int injectedResponseCount() {
-            return injectedResponseCount;
-        }
-
-        int injectionCount() {
-            return injectionCount;
-        }
-
-        String lastOriginalBundleSha256() {
-            return lastOriginalBundleSha256;
+        long packagedBundleResponses() {
+            return packagedBundleResponses.get();
         }
 
         @Override
@@ -1866,10 +1883,6 @@ final class ReqWeb020ManagementAcceptanceHarness implements AutoCloseable {
             command("Runtime.enable", Map.of());
             command("Network.enable", Map.of());
             command("Network.setCacheDisabled", Map.of("cacheDisabled", true));
-            command("Fetch.enable", Map.of("patterns", List.of(Map.of(
-                    "urlPattern", "*/app/assets/*.js",
-                    "resourceType", "Script",
-                    "requestStage", "Response"))));
         }
 
         private void handleMessage(String raw) {
@@ -1888,8 +1901,6 @@ final class ReqWeb020ManagementAcceptanceHarness implements AutoCloseable {
                 Map<String, Object> params = message.get("params") instanceof Map<?, ?>
                         ? map(message.get("params")) : Map.of();
                 switch (method) {
-                    case "Fetch.requestPaused" -> events.submit(
-                            () -> handlePausedResponse(params));
                     case "Network.requestWillBeSent" -> recordRequest(params);
                     case "Network.responseReceived" -> recordResponse(params);
                     case "Network.loadingFinished" -> events.submit(
@@ -1901,74 +1912,6 @@ final class ReqWeb020ManagementAcceptanceHarness implements AutoCloseable {
                 }
             } catch (Exception failure) {
                 failures.add("CDP message failure: " + failure.getClass().getSimpleName());
-            }
-        }
-
-        private void handlePausedResponse(Map<String, Object> params) {
-            String requestId = String.valueOf(params.get("requestId"));
-            try {
-                Map<String, Object> request = map(params.get("request"));
-                String url = String.valueOf(request.get("url"));
-                Number status = (Number) params.get("responseStatusCode");
-                Map<String, Object> bodyResult = command(
-                        "Fetch.getResponseBody", Map.of("requestId", requestId));
-                String encodedBody = String.valueOf(bodyResult.get("body"));
-                boolean base64Encoded = Boolean.TRUE.equals(bodyResult.get("base64Encoded"));
-                byte[] original = base64Encoded
-                        ? Base64.getDecoder().decode(encodedBody)
-                        : encodedBody.getBytes(StandardCharsets.UTF_8);
-                lastOriginalBundleSha256 = sha256(original);
-                requireEquals(expectedBundleSha256, lastOriginalBundleSha256,
-                        "Chrome intercepted another JavaScript bundle than the packaged resource");
-
-                byte[] served = original;
-                int replacements = 0;
-                if (injectBearer) {
-                    String source = new String(original, StandardCharsets.UTF_8);
-                    int first = source.indexOf(TOKEN_MARKER);
-                    int last = source.lastIndexOf(TOKEN_MARKER);
-                    require(first >= 0 && first == last,
-                            "The current bundle lacks exactly one module-local bearer marker");
-                    served = source.replace(TOKEN_MARKER, TOKEN_REPLACEMENT)
-                            .getBytes(StandardCharsets.UTF_8);
-                    replacements = 1;
-                    injectedResponseCount++;
-                    injectionCount++;
-                    lastBundleResponseInjected = true;
-                } else {
-                    exactResponseCount++;
-                    lastBundleResponseInjected = false;
-                }
-
-                List<Map<String, Object>> headers = new ArrayList<>();
-                for (Object rawHeader : list(params.get("responseHeaders"))) {
-                    Map<String, Object> header = map(rawHeader);
-                    String name = String.valueOf(header.get("name"));
-                    if (!name.equalsIgnoreCase(HttpHeaders.CONTENT_LENGTH)
-                            && !name.equalsIgnoreCase(HttpHeaders.CONTENT_ENCODING)
-                            && !name.equalsIgnoreCase(HttpHeaders.TRANSFER_ENCODING)) {
-                        headers.add(Map.of("name", name,
-                                "value", String.valueOf(header.get("value"))));
-                    }
-                }
-                headers.add(Map.of("name", HttpHeaders.CONTENT_LENGTH,
-                        "value", String.valueOf(served.length)));
-                command("Fetch.fulfillRequest", Map.of(
-                        "requestId", requestId,
-                        "responseCode", status == null ? 200 : status.intValue(),
-                        "responseHeaders", headers,
-                        "body", Base64.getEncoder().encodeToString(served)));
-                require(replacements == 0 || replacements == 1,
-                        "Unexpected bearer replacement count");
-            } catch (Exception failure) {
-                failures.add("Bundle interception failed: " + failure.getMessage());
-                try {
-                    command("Fetch.failRequest", Map.of(
-                            "requestId", requestId,
-                            "errorReason", "Failed"));
-                } catch (Exception ignored) {
-                    // The original interception failure is the acceptance finding.
-                }
             }
         }
 
@@ -2017,19 +1960,30 @@ final class ReqWeb020ManagementAcceptanceHarness implements AutoCloseable {
             BrowserRequest request = requests.stream()
                     .filter(candidate -> candidate.requestId().equals(requestId))
                     .findFirst().orElse(null);
-            if (response == null || request == null
-                    || !request.path().startsWith("/api/")) {
-                return;
-            }
+            if (response == null || request == null) return;
+            boolean packagedScript = expectedBundleUrl.equals(request.url());
+            if (!packagedScript && !request.path().startsWith("/api/")) return;
             try {
                 Map<String, Object> bodyResult = command(
                         "Network.getResponseBody", Map.of("requestId", requestId));
                 String body = String.valueOf(bodyResult.getOrDefault("body", ""));
-                response.body = Boolean.TRUE.equals(bodyResult.get("base64Encoded"))
-                        ? new String(Base64.getDecoder().decode(body), StandardCharsets.UTF_8)
-                        : body;
+                byte[] bytes = Boolean.TRUE.equals(bodyResult.get("base64Encoded"))
+                        ? Base64.getDecoder().decode(body) : body.getBytes(StandardCharsets.UTF_8);
+                if (packagedScript) {
+                    if (response.status != 200 || !expectedBundleSha256.equals(sha256(bytes))) {
+                        failures.add("Chrome received unexpected packaged script bytes");
+                    } else {
+                        packagedBundleResponses.incrementAndGet();
+                    }
+                } else {
+                    response.body = new String(bytes, StandardCharsets.UTF_8);
+                }
             } catch (Exception failure) {
-                response.body = "<unavailable: " + failure.getMessage() + ">";
+                if (packagedScript) {
+                    failures.add("Chrome could not read the packaged script body: " + failure.getMessage());
+                } else {
+                    response.body = "<unavailable: " + failure.getMessage() + ">";
+                }
             }
         }
 
@@ -2087,7 +2041,11 @@ final class ReqWeb020ManagementAcceptanceHarness implements AutoCloseable {
                 message.put("id", id);
                 message.put("method", method);
                 message.put("params", params);
-                socket.sendText(JSON.writeValueAsString(message), true);
+                String payload = JSON.writeValueAsString(message);
+                // Finish one WebSocket text send before another thread writes. Responses can arrive out of order.
+                synchronized (sendLock) {
+                    socket.sendText(payload, true).get(COMMAND_TIMEOUT.toMillis(), TimeUnit.MILLISECONDS);
+                }
                 Map<String, Object> result = future.get(COMMAND_TIMEOUT.toSeconds(),
                         TimeUnit.SECONDS);
                 if (result.containsKey("error")) {
@@ -2104,6 +2062,8 @@ final class ReqWeb020ManagementAcceptanceHarness implements AutoCloseable {
                 throw new IllegalStateException("CDP " + method + " failed", failure.getCause());
             } catch (Exception failure) {
                 throw new IllegalStateException("CDP " + method + " failed", failure);
+            } finally {
+                pending.remove(id);
             }
         }
 

@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "metadata": {
+    "timestamp": "2026-10-24T10:38:57.673608104Z",
+    "hostname": "40150468ff71",
+    "time": 0,
+    "properties": {
+      "javaspec.report.schemaVersion": "1",
+      "javaspec.report.tool": "javaspec"
+    }
+  },
+  "summary": {
+    "total": 1,
+    "passed": 0,
+    "failed": 1,
+    "broken": 0,
+    "skipped": 0,
+    "pending": 0,
+    "successful": false
+  },
+  "specs": [
+    {
+      "name": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationOrdinalSpec",
+      "id": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationOrdinalSpec",
+      "stableId": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationOrdinalSpec",
+      "sourceFile": "src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationOrdinalSpec.java",
+      "executable": true,
+      "notExecutableReason": "",
+      "summary": {
+        "total": 1,
+        "passed": 0,
+        "failed": 1,
+        "broken": 0,
+        "skipped": 0,
+        "pending": 0,
+        "successful": false
+      },
+      "examples": [
+        {
+          "specName": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationOrdinalSpec",
+          "id": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationOrdinalSpec#it_enforces_the_registered_scalar_utf_8_byte_bound",
+          "stableId": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationOrdinalSpec#it_enforces_the_registered_scalar_utf_8_byte_bound",
+          "fullName": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationOrdinalSpec#it_enforces_the_registered_scalar_utf_8_byte_bound",
+          "method": "it_enforces_the_registered_scalar_utf_8_byte_bound",
+          "displayName": "it enforces the registered scalar utf 8 byte bound",
+          "sourceOrderIndex": 1,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationOrdinalSpec.java",
+            "line": 26
+          },
+          "status": "FAILED",
+          "detail": "Assertion failed",
+          "failure": {
+            "throwableClassName": "java.lang.AssertionError",
+            "message": "Expected an invalid canonical explanation ordinal error.",
+            "stackTrace": [
+              "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationOrdinalSpec.constructionFailure(CanonicalExplanationOrdinalSpec.java:45)",
+              "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationOrdinalSpec.it_enforces_the_registered_scalar_utf_8_byte_bound(CanonicalExplanationOrdinalSpec.java:35)",
+              "java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)",
+              "java.base/java.lang.reflect.Method.invoke(Method.java:580)",
+              "io.github.jvmspec.runner.SpecRunner.invoke(SpecRunner.java:385)",
+              "io.github.jvmspec.runner.SpecRunner.runExample(SpecRunner.java:193)",
+              "io.github.jvmspec.runner.SpecRunner.runSpec(SpecRunner.java:106)",
+              "io.github.jvmspec.runner.SpecRunner.run(SpecRunner.java:63)",
+              "io.github.jvmspec.cli.RunCommandHandler.executePipeline(RunCommandHandler.java:261)",
+              "io.github.jvmspec.cli.RunCommandHandler.execute(RunCommandHandler.java:50)",
+              "io.github.jvmspec.cli.Main.run(Main.java:67)",
+              "io.github.jvmspec.cli.Main.main(Main.java:25)"
+            ]
+          },
+          "exampleDataRows": []
+        }
+      ]
+    }
+  ]
+}

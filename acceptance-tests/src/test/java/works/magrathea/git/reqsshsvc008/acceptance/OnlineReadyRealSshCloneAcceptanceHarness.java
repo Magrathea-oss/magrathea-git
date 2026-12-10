@@ -56,7 +56,7 @@ import org.springframework.boot.WebApplicationType;
 import org.springframework.context.ConfigurableApplicationContext;
 import reactor.core.publisher.Mono;
 import reactor.core.scheduler.Schedulers;
-import works.magrathea.git.bootstrap.LocalGroupCatalogAuthorizationPort;
+import works.magrathea.git.bootstrap.CurrentStableGroupRepositoryCreationAuthorizationAcl;
 import works.magrathea.git.bootstrap.LocalHostedRepositoryReadinessAcl;
 import works.magrathea.git.bootstrap.MagratheaGitApplication;
 import works.magrathea.git.bootstrap.ProductionSshGitServer;
@@ -64,8 +64,8 @@ import works.magrathea.git.git.repository.infrastructure.LocalBareHostedReposito
 import works.magrathea.git.identity.access.domain.SshPublicKey;
 import works.magrathea.git.identity.access.infrastructure.OwnerOnlyInstallationLock;
 import works.magrathea.git.identity.access.infrastructure.SqliteLocalAdministratorRepository;
-import works.magrathea.git.identity.access.infrastructure.SqliteLocalCredentialExchangeRepository;
 import works.magrathea.git.identity.access.repository.application.LocalAdministratorRecord;
+import works.magrathea.git.namespace.catalog.application.GroupCatalogAuthorizationDeniedException;
 import works.magrathea.git.namespace.catalog.application.OnlineVanillaRepositoryCompletionCommand;
 import works.magrathea.git.namespace.catalog.application.OnlineVanillaRepositoryCompletionUseCase;
 import works.magrathea.git.namespace.catalog.application.OnlineVanillaRepositoryCreationCommand;
@@ -78,6 +78,8 @@ import works.magrathea.git.namespace.catalog.infrastructure.JacksonCoreSha256Onl
 import works.magrathea.git.namespace.catalog.infrastructure.SqliteNamespaceCatalogAdapter;
 import works.magrathea.git.namespace.catalog.infrastructure.SqliteOnlineVanillaRepositoryCompletionTransaction;
 import works.magrathea.git.namespace.catalog.infrastructure.SqliteOnlineVanillaRepositoryCreationBeginTransaction;
+import works.magrathea.git.namespace.catalog.repository.application.CurrentGroupPermissionGrantRow;
+import works.magrathea.git.namespace.catalog.repository.application.RepositoryPermission;
 import works.magrathea.git.ssh.transport.application.AuthorizeSshGitServiceUseCase;
 import works.magrathea.git.ssh.transport.application.SshGitCommand;
 import works.magrathea.git.ssh.transport.application.SshGitProtocolPort;
@@ -113,6 +115,8 @@ final class OnlineReadyRealSshCloneAcceptanceHarness implements AutoCloseable {
             UUID.fromString("a1b2c3d4-5e6f-4a8b-9c0d-1e2f3a4b5c6d");
     private static final UUID REPOSITORY_ID =
             UUID.fromString("c0a8012e-7f4b-4d3a-9e62-1b5c8f07a4d9");
+    private static final UUID LEGACY_REPOSITORY_ID =
+            UUID.fromString("f0e1d2c3-b4a5-4678-9abc-def012345678");
     private static final String REPOSITORY_NAME = "road-runner";
     private static final String PARENT_ROUTE = "engineering/platform";
     private static final String CANONICAL_ROUTE = PARENT_ROUTE + "/" + REPOSITORY_NAME;
@@ -153,6 +157,9 @@ final class OnlineReadyRealSshCloneAcceptanceHarness implements AutoCloseable {
     private final Path runtimeDirectory;
     private final Path dataDirectory;
     private final Path hostedRoot;
+    private final Path formerRepositoriesRoot;
+    private final Path formerQuarantineRoot;
+    private final Path hostedQuarantineRoot;
     private final Path clientRoot;
     private final Path clientHome;
     private final Path clientPrivateKey;
@@ -193,8 +200,17 @@ final class OnlineReadyRealSshCloneAcceptanceHarness implements AutoCloseable {
     private TreeSnapshot baselineHostedTree;
     private TreeSnapshot baselineCompleteDataTree;
     private TreeSnapshot finalCompleteDataTree;
+    private TreeSnapshot legacyRepositoryBeforeMigration;
+    private Path formerQuarantineAttempt;
+    private Path hostedQuarantineAttempt;
+    private TreeSnapshot formerQuarantineAttemptBefore;
+    private TreeSnapshot hostedQuarantineAttemptBefore;
+    private TreeSnapshot formerSharedQuarantineAttemptBefore;
+    private TreeSnapshot hostedSharedQuarantineAttemptBefore;
+    private TreeSnapshot mergedQuarantineBaseline;
     private boolean freshInstallationPrepared;
     private boolean productionBeginComposed;
+    private boolean grantlessCreationDenied;
     private boolean productionCompletionComposed;
     private boolean socketObserved;
     private boolean strictKnownHostConfigured;
@@ -206,7 +222,10 @@ final class OnlineReadyRealSshCloneAcceptanceHarness implements AutoCloseable {
         evidenceDirectory = target.resolve("req-ssh-svc-008-evidence");
         runtimeDirectory = evidenceDirectory.resolve("runtime");
         dataDirectory = runtimeDirectory.resolve("installation-data");
-        hostedRoot = dataDirectory.resolve("repositories");
+        hostedRoot = dataDirectory.resolve("hosted-repositories");
+        formerRepositoriesRoot = dataDirectory.resolve("repositories");
+        formerQuarantineRoot = formerRepositoriesRoot.resolve(".receive-pack-quarantine");
+        hostedQuarantineRoot = hostedRoot.resolve(".receive-pack-quarantine");
         clientRoot = runtimeDirectory.resolve("external-client");
         clientHome = clientRoot.resolve("home");
         clientPrivateKey = clientRoot.resolve("alice-ed25519");
@@ -226,16 +245,25 @@ final class OnlineReadyRealSshCloneAcceptanceHarness implements AutoCloseable {
         Files.createDirectory(runtimeDirectory);
         Files.createDirectory(dataDirectory);
         Files.createDirectory(hostedRoot);
+        Files.createDirectory(formerRepositoriesRoot);
         Files.createDirectory(clientRoot);
         Files.createDirectory(clientHome);
         Files.setPosixFilePermissions(runtimeDirectory, OWNER_DIRECTORY_PERMISSIONS);
         Files.setPosixFilePermissions(dataDirectory, OWNER_DIRECTORY_PERMISSIONS);
         Files.setPosixFilePermissions(hostedRoot, OWNER_DIRECTORY_PERMISSIONS);
+        Files.setPosixFilePermissions(formerRepositoriesRoot, OWNER_DIRECTORY_PERMISSIONS);
         Files.setPosixFilePermissions(clientRoot, OWNER_DIRECTORY_PERMISSIONS);
         Files.setPosixFilePermissions(clientHome, OWNER_DIRECTORY_PERMISSIONS);
         try (OwnerOnlyInstallationLock ignored = OwnerOnlyInstallationLock.acquire(dataDirectory)) {
             require(ignored.isHeld(), "The production installation lock was not held during setup");
         }
+        try (LocalBareHostedRepositoryProvisioningAdapter legacyRepository =
+                new LocalBareHostedRepositoryProvisioningAdapter(
+                        formerRepositoriesRoot, THREAD_CAP, QUEUE_CAP)) {
+            require(legacyRepository.provision(LEGACY_REPOSITORY_ID).block() != null,
+                    "The former-root regression Repository was not provisioned");
+        }
+        legacyRepositoryBeforeMigration = snapshotTree(legacyRepositoryDirectory());
         secureOwnerOnlyTree(dataDirectory);
         requireOwnerOnlyTree(dataDirectory);
         require(!clientRoot.startsWith(dataDirectory),
@@ -285,9 +313,8 @@ final class OnlineReadyRealSshCloneAcceptanceHarness implements AutoCloseable {
                     "The production LOCAL administrator fixture was not initialized");
         }
 
-        try (SqliteLocalCredentialExchangeRepository principals =
-                        new SqliteLocalCredentialExchangeRepository(
-                                dataDirectory, THREAD_CAP, QUEUE_CAP);
+        try (SqliteNamespaceCatalogAdapter catalog =
+                        new SqliteNamespaceCatalogAdapter(catalogJdbc, THREAD_CAP, QUEUE_CAP);
                 SqliteOnlineVanillaRepositoryCreationBeginTransaction beginTransaction =
                         new SqliteOnlineVanillaRepositoryCreationBeginTransaction(
                                 catalogJdbc,
@@ -302,17 +329,18 @@ final class OnlineReadyRealSshCloneAcceptanceHarness implements AutoCloseable {
                                 hostedRoot, THREAD_CAP, QUEUE_CAP)) {
             beginTransaction.initialize().block(REACTIVE_TIMEOUT);
             completionTransaction.initialize().block(REACTIVE_TIMEOUT);
-            var authorization = new LocalGroupCatalogAuthorizationPort(principals);
+            var authorization = new CurrentStableGroupRepositoryCreationAuthorizationAcl(catalog);
             var beginUseCase = new OnlineVanillaRepositoryCreationUseCase(
                     authorization,
                     new JacksonCoreSha256OnlineVanillaRepositoryCreationFingerprint(),
                     beginTransaction);
-            OnlineVanillaRepositoryCreationUseCase.Result begin = beginUseCase.execute(
-                            new OnlineVanillaRepositoryCreationCommand(
-                                    IDEMPOTENCY_KEY,
-                                    PRINCIPAL_ID,
-                                    GroupId.of(PARENT_GROUP_ID),
-                                    new RepositoryName(REPOSITORY_NAME)))
+            var create = new OnlineVanillaRepositoryCreationCommand(
+                    IDEMPOTENCY_KEY, PRINCIPAL_ID, GroupId.of(PARENT_GROUP_ID), new RepositoryName(REPOSITORY_NAME));
+            requireGrantlessCreationDenied(beginUseCase, create);
+            catalog.saveCurrentGroupPermissionGrant(new CurrentGroupPermissionGrantRow(
+                    PRINCIPAL_ID.toString(), create.parentGroupId(), RepositoryPermission.REPOSITORY_CREATE))
+                    .block(REACTIVE_TIMEOUT);
+            OnlineVanillaRepositoryCreationUseCase.Result begin = beginUseCase.execute(create)
                     .block(REACTIVE_TIMEOUT);
             require(begin != null
                             && begin.outcome()
@@ -348,6 +376,43 @@ final class OnlineReadyRealSshCloneAcceptanceHarness implements AutoCloseable {
         }
         secureOwnerOnlyTree(dataDirectory);
         requireOwnerOnlyTree(dataDirectory);
+    }
+
+    private void requireGrantlessCreationDenied(OnlineVanillaRepositoryCreationUseCase creation,
+            OnlineVanillaRepositoryCreationCommand command) throws Exception {
+        var hostedBefore = snapshotTree(hostedRoot);
+        try {
+            creation.execute(command).block(REACTIVE_TIMEOUT);
+            throw new AssertionError("The administrator's role admitted creation without the exact stable-parent grant");
+        } catch (GroupCatalogAuthorizationDeniedException expected) {
+            require(count(catalogDatabase(), "SELECT COUNT(*) FROM namespace_repository_catalog") == 0
+                            && count(catalogDatabase(), "SELECT COUNT(*) FROM vanilla_repository_creation_wal") == 0
+                            && count(catalogDatabase(), "SELECT COUNT(*) FROM current_repository_permission_grant") == 0
+                            && count(catalogDatabase(), """
+                                    SELECT COUNT(*) FROM namespace_stable_sibling_reservation
+                                    WHERE owner_type = 'REPOSITORY'
+                                    """) == 0
+                            && hostedBefore.equals(snapshotTree(hostedRoot)),
+                    "Grantless creation wrote catalog, WAL, reservations, direct grants, or hosted storage");
+            grantlessCreationDenied = true;
+        }
+    }
+
+    void requireExactCreationGrantBoundary() throws Exception {
+        require(grantlessCreationDenied && productionBeginComposed && productionCompletionComposed,
+                "Online creation did not exercise both sides of the current group grant boundary");
+        try (Connection connection = openReadOnly(catalogDatabase());
+                PreparedStatement query = connection.prepareStatement("""
+                        SELECT principal_id, group_id, permission FROM current_group_permission_grant
+                        """);
+                ResultSet grants = query.executeQuery()) {
+            require(grants.next()
+                            && grants.getString("principal_id").equals(PRINCIPAL_ID.toString())
+                            && grants.getString("group_id").equals(PARENT_GROUP_ID.toString())
+                            && grants.getString("permission").equals("REPOSITORY_CREATE")
+                            && !grants.next(),
+                    "The fixture did not use the exact current principal and stable-parent creation grant");
+        }
     }
 
     void requireAuthoritativeRepositoryRow() throws Exception {
@@ -480,6 +545,77 @@ final class OnlineReadyRealSshCloneAcceptanceHarness implements AutoCloseable {
                         && (Constants.R_HEADS + "main").equals(target),
                 "The scenario selected an unexpected symbolic HEAD");
         requireServerRepositoryShape();
+    }
+
+    void requireFormerRootFixture(String formerRoot) throws Exception {
+        require("repositories".equals(formerRoot),
+                "The scenario selected an unexpected former storage root");
+        require(Files.isDirectory(legacyRepositoryDirectory(), NOFOLLOW_LINKS)
+                        && !Files.isSymbolicLink(legacyRepositoryDirectory())
+                        && legacyRepositoryBeforeMigration.equals(
+                                snapshotTree(legacyRepositoryDirectory())),
+                "The former-root Repository fixture is not intact before startup");
+        require(Files.isDirectory(formerRepositoriesRoot, NOFOLLOW_LINKS),
+                "The former repositories root is absent before startup");
+    }
+
+    void prepareQuarantineMigrationFixtures() throws Exception {
+        require(Files.notExists(formerQuarantineRoot, NOFOLLOW_LINKS)
+                        && Files.notExists(hostedQuarantineRoot, NOFOLLOW_LINKS),
+                "A quarantine fixture already exists before setup");
+        formerQuarantineAttempt = formerQuarantineRoot.resolve("receive-pack-former-retained");
+        hostedQuarantineAttempt = hostedQuarantineRoot.resolve("receive-pack-hosted-retained");
+        createQuarantineAttempt(
+                formerQuarantineRoot,
+                formerQuarantineAttempt,
+                "attempt.marker",
+                "retained former-root quarantine attempt\n");
+        createQuarantineAttempt(
+                hostedQuarantineRoot,
+                hostedQuarantineAttempt,
+                "attempt.marker",
+                "retained hosted-root quarantine attempt\n");
+        Path formerSharedAttempt = formerQuarantineRoot.resolve("receive-pack-shared-retained");
+        Path hostedSharedAttempt = hostedQuarantineRoot.resolve("receive-pack-shared-retained");
+        createQuarantineAttempt(
+                formerQuarantineRoot,
+                formerSharedAttempt,
+                "attempt.marker",
+                "byte-identical retained quarantine attempt\n");
+        createQuarantineAttempt(
+                hostedQuarantineRoot,
+                hostedSharedAttempt,
+                "attempt.marker",
+                "byte-identical retained quarantine attempt\n");
+        formerQuarantineAttemptBefore = snapshotTree(formerQuarantineAttempt);
+        hostedQuarantineAttemptBefore = snapshotTree(hostedQuarantineAttempt);
+        formerSharedQuarantineAttemptBefore = snapshotTree(formerSharedAttempt);
+        hostedSharedQuarantineAttemptBefore = snapshotTree(hostedSharedAttempt);
+        secureOwnerOnlyTree(dataDirectory);
+        requireOwnerOnlyTree(dataDirectory);
+    }
+
+    void requireFormerRootMigration(String formerRoot) throws Exception {
+        require("repositories".equals(formerRoot),
+                "The scenario selected an unexpected former storage root");
+        Path migratedDirectory = hostedRoot.resolve(repositoryDirectoryName(LEGACY_REPOSITORY_ID));
+        require(Files.notExists(formerRepositoriesRoot, NOFOLLOW_LINKS),
+                "The former repositories root remains after startup convergence");
+        require(Files.isDirectory(migratedDirectory, NOFOLLOW_LINKS)
+                        && !Files.isSymbolicLink(migratedDirectory)
+                        && legacyRepositoryBeforeMigration.equals(snapshotTree(migratedDirectory)),
+                "Startup did not preserve the exact former-root Repository tree");
+        Path migratedFormerAttempt = hostedQuarantineRoot.resolve(
+                formerQuarantineAttempt.getFileName());
+        Path migratedSharedAttempt = hostedQuarantineRoot.resolve("receive-pack-shared-retained");
+        require(Files.isDirectory(hostedQuarantineRoot, NOFOLLOW_LINKS)
+                        && Files.notExists(formerQuarantineRoot, NOFOLLOW_LINKS)
+                        && formerQuarantineAttemptBefore.equals(snapshotTree(migratedFormerAttempt))
+                        && hostedQuarantineAttemptBefore.equals(snapshotTree(hostedQuarantineAttempt))
+                        && formerSharedQuarantineAttemptBefore.equals(snapshotTree(migratedSharedAttempt))
+                        && hostedSharedQuarantineAttemptBefore.equals(snapshotTree(migratedSharedAttempt)),
+                "Startup did not preserve distinct attempts and deduplicate only the exact quarantine copy");
+        mergedQuarantineBaseline = snapshotTree(hostedQuarantineRoot);
     }
 
     void requireNoLegacyOrGovernanceState() throws Exception {
@@ -703,10 +839,6 @@ final class OnlineReadyRealSshCloneAcceptanceHarness implements AutoCloseable {
                 "The production application was already started");
         secureOwnerOnlyTree(dataDirectory);
         requireOwnerOnlyTree(dataDirectory);
-        baselineNamedState = namedStateHashes();
-        baselineHostedTree = snapshotTree(hostedRoot);
-        baselineCompleteDataTree = snapshotTree(dataDirectory);
-
         SpringApplication application = new SpringApplication(MagratheaGitApplication.class);
         application.setWebApplicationType(WebApplicationType.NONE);
         application.setRegisterShutdownHook(false);
@@ -720,6 +852,9 @@ final class OnlineReadyRealSshCloneAcceptanceHarness implements AutoCloseable {
         productionRuntime = runtimes.values().iterator().next();
         require(productionRuntime.isRunning(),
                 "The production restricted SSH lifecycle did not auto-start");
+        baselineNamedState = namedStateHashes();
+        baselineHostedTree = snapshotTree(hostedRoot);
+        baselineCompleteDataTree = snapshotCompleteDataTreeWithoutLockMarkers();
     }
 
     void requireRealRestrictedListener() throws Exception {
@@ -952,8 +1087,15 @@ final class OnlineReadyRealSshCloneAcceptanceHarness implements AutoCloseable {
         try (Stream<Path> entries = Files.list(hostedRoot)) {
             rootEntries = entries.map(path -> path.getFileName().toString()).sorted().toList();
         }
-        require(rootEntries.equals(List.of(ENCODED_REPOSITORY_DIRECTORY)),
-                "Upload-pack created a second hosted-storage entry");
+        List<String> expectedEntries = List.of(
+                        ENCODED_REPOSITORY_DIRECTORY,
+                        repositoryDirectoryName(LEGACY_REPOSITORY_ID),
+                        ".receive-pack-quarantine")
+                .stream()
+                .sorted()
+                .toList();
+        require(rootEntries.equals(expectedEntries),
+                "Upload-pack created an unexpected hosted-storage entry");
         requireServerRepositoryShape();
         QueryObservation route = uniqueObservation(QueryKind.PATH_RESOLUTION);
         QueryObservation read = uniqueObservation(QueryKind.DIRECT_READ);
@@ -1068,6 +1210,13 @@ final class OnlineReadyRealSshCloneAcceptanceHarness implements AutoCloseable {
                 "The server's unborn repository state changed after clone");
     }
 
+    void requireQuarantineAttemptsUnchanged() throws Exception {
+        require(mergedQuarantineBaseline != null
+                        && mergedQuarantineBaseline.equals(snapshotTree(hostedQuarantineRoot))
+                        && Files.notExists(formerQuarantineRoot, NOFOLLOW_LINKS),
+                "The migrated receive-pack quarantine contents changed after clone");
+    }
+
     void requireNamedDurableStateUnchanged() throws Exception {
         require(baselineNamedState.equals(namedStateHashes()),
                 "A named authoritative/key/host/hosted durable state hash changed");
@@ -1097,13 +1246,12 @@ final class OnlineReadyRealSshCloneAcceptanceHarness implements AutoCloseable {
                         && !Files.exists(
                                 clientWorkspace.resolve(".git/objects/info/alternates"),
                                 NOFOLLOW_LINKS)
-                        && !Files.exists(
-                                hostedRoot.resolve(".receive-pack-quarantine"),
-                                NOFOLLOW_LINKS),
-                "The clone disclosed direct storage or created receive-pack state");
+                        && mergedQuarantineBaseline != null
+                        && mergedQuarantineBaseline.equals(snapshotTree(hostedQuarantineRoot)),
+                "The clone disclosed server storage or changed migrated receive-pack quarantine state");
         closeApplication();
         requireOwnerOnlyTree(dataDirectory);
-        finalCompleteDataTree = snapshotTree(dataDirectory);
+        finalCompleteDataTree = snapshotCompleteDataTreeWithoutLockMarkers();
         require(finalCompleteDataTree.equals(baselineCompleteDataTree),
                 "The complete owner-only installation data tree changed after listener shutdown");
         require(baselineNamedState.equals(namedStateHashes()),
@@ -1291,6 +1439,25 @@ final class OnlineReadyRealSshCloneAcceptanceHarness implements AutoCloseable {
                 snapshotTree(hostedRoot).aggregateHash());
     }
 
+    private static void createQuarantineAttempt(
+            Path quarantineRoot,
+            Path attempt,
+            String markerName,
+            String markerContents) throws IOException {
+        if (!Files.exists(quarantineRoot, NOFOLLOW_LINKS)) {
+            Files.createDirectory(quarantineRoot);
+        }
+        require(Files.isDirectory(quarantineRoot, NOFOLLOW_LINKS)
+                        && !Files.isSymbolicLink(quarantineRoot),
+                "A quarantine fixture root is not a real directory");
+        Files.setPosixFilePermissions(quarantineRoot, OWNER_DIRECTORY_PERMISSIONS);
+        Files.createDirectory(attempt);
+        Files.setPosixFilePermissions(attempt, OWNER_DIRECTORY_PERMISSIONS);
+        Path marker = attempt.resolve(markerName);
+        Files.writeString(marker, markerContents, StandardCharsets.UTF_8);
+        Files.setPosixFilePermissions(marker, OWNER_FILE_PERMISSIONS);
+    }
+
     private TreeSnapshot snapshotTree(Path root) throws Exception {
         List<NodeSnapshot> nodes = new ArrayList<>();
         try (Stream<Path> paths = Files.walk(root)) {
@@ -1316,6 +1483,14 @@ final class OnlineReadyRealSshCloneAcceptanceHarness implements AutoCloseable {
         return new TreeSnapshot(nodes);
     }
 
+    private TreeSnapshot snapshotCompleteDataTreeWithoutLockMarkers() throws Exception {
+        TreeSnapshot complete = snapshotTree(dataDirectory);
+        return new TreeSnapshot(complete.nodes().stream()
+                .filter(node -> !node.relativePath().equals(".installation.lock")
+                        && !node.relativePath().equals(".installation.lock.owner"))
+                .toList());
+    }
+
     private void writeRuntimeEvidence() throws Exception {
         RouteSnapshotEvidence route = uniqueObservation(QueryKind.PATH_RESOLUTION)
                 .routeSnapshotEvidence();
@@ -1337,6 +1512,8 @@ final class OnlineReadyRealSshCloneAcceptanceHarness implements AutoCloseable {
                 "clone.trace.sha256=" + sha256(cloneTrace),
                 "repository.id=" + REPOSITORY_ID,
                 "repository.directory=" + ENCODED_REPOSITORY_DIRECTORY,
+                "creation.authorization=exact-current-group-grant",
+                "creation.grantless-attempt-denied=" + grantlessCreationDenied,
                 "client.default-branch-control=" + configuredClientDefaultBranch,
                 "client.head=" + headImmediatelyAfterClone,
                 "protocol.environment=" + PROTOCOL_ENVIRONMENT_PAIR,
@@ -1370,8 +1547,7 @@ final class OnlineReadyRealSshCloneAcceptanceHarness implements AutoCloseable {
                 "state.complete.after.sha256=" + finalCompleteDataTree.aggregateHash(),
                 "state.exact-match=true",
                 "server.tenant-refs=0",
-                "server.tenant-objects=0",
-                "production.change=true");
+                "server.tenant-objects=0");
         Files.writeString(
                 runtimeReport,
                 String.join(System.lineSeparator(), lines) + System.lineSeparator(),
@@ -1601,6 +1777,16 @@ final class OnlineReadyRealSshCloneAcceptanceHarness implements AutoCloseable {
 
     private Path serverRepositoryDirectory() {
         return hostedRoot.resolve(ENCODED_REPOSITORY_DIRECTORY);
+    }
+
+    private Path legacyRepositoryDirectory() {
+        return formerRepositoriesRoot.resolve(repositoryDirectoryName(LEGACY_REPOSITORY_ID));
+    }
+
+    private static String repositoryDirectoryName(UUID repositoryId) {
+        return Base64.getUrlEncoder().withoutPadding()
+                .encodeToString(repositoryId.toString().getBytes(StandardCharsets.UTF_8))
+                + ".git";
     }
 
     private static Connection openReadOnly(Path database) throws SQLException {

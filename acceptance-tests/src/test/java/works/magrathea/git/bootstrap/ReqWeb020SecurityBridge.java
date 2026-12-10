@@ -43,7 +43,7 @@ public final class ReqWeb020SecurityBridge {
                 authenticationManager,
                 configuration.oidcBearerTokenConverter(),
                 configuration.oidcAuthenticationEntryPoint(),
-                configuration.oidcAccessDeniedHandler());
+                configuration.oidcAccessDeniedHandler(), java.util.Optional.empty());
         return new RuntimeSurface(adapter, routes, security);
     }
 

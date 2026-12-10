@@ -3,6 +3,8 @@ package works.magrathea.git.repository.governance.domain;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
+import java.util.Set;
+import java.util.stream.Collectors;
 import works.magrathea.git.repository.governance.domain.bootstrap.AtomicityRequirement;
 import works.magrathea.git.repository.governance.domain.bootstrap.BootstrapConformance;
 import works.magrathea.git.repository.governance.domain.bootstrap.BootstrapDeclaration;
@@ -365,6 +367,17 @@ public final class CompiledPolicy {
 
     public Evaluation evaluate(InputFacts facts) {
         return ExactRulePolicy.evaluate(snapshot.canonicalRules(), facts);
+    }
+
+    public Set<String> permittedWithoutPath(Set<String> exactNames) {
+        var byName = snapshot.canonicalRules().stream()
+                .filter(rule -> exactNames.contains(rule.matcher().branch()))
+                .collect(Collectors.groupingBy(rule -> rule.matcher().branch()));
+        return byName.entrySet().stream()
+                .filter(entry -> ExactRulePolicy.evaluate(entry.getValue(), new InputFacts(entry.getKey(), Optional.empty()))
+                        .decision() == Decision.ALLOW)
+                .map(java.util.Map.Entry::getKey)
+                .collect(Collectors.toUnmodifiableSet());
     }
 
     public PullRequestMergeAuthorization authorizePullRequestMerge(Optional<PullRequestMergeFacts> suppliedFacts) {

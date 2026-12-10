@@ -3,7 +3,7 @@
 ## Status
 Accepted
 
-Architecture evidence state: Implementation-informed for the named security slices. This LATE evidence refresh leaves the Accepted decision unchanged. [REQ-AUTH-002 through REQ-AUTH-005](../../src/test/resources/features/stateless-local-and-oidc-security.feature) provide implemented-and-validated production evidence for LOCAL credential exchange, LOCAL and OIDC stateless bearer admission, and the bounded offline LOCAL recovery and fail-closed runtime boundary described below. [REQ-SEC-001 and REQ-REACTIVE-001](../../src/test/resources/features/stateless-local-and-oidc-security.feature) now also provide implemented-and-validated evidence at their declared 12-example pre-bind mode/transport/TLS/issuer boundary and three-work-type held-work/event-loop/saturation boundary. Normal signing-key rotation policy, external-binding enrollment operations, broader current-state authorization, and broader operations/cancellation/load evidence remain planned.
+Architecture evidence state: Implementation-informed for the named security slices. This LATE evidence refresh leaves the Accepted decision unchanged. [REQ-AUTH-002 through REQ-AUTH-005](../../src/test/resources/features/stateless-local-and-oidc-security.feature) provide implemented-and-validated production evidence for LOCAL credential exchange, LOCAL and OIDC stateless bearer admission, and the bounded offline LOCAL recovery and fail-closed runtime boundary described below. [REQ-SEC-001 and REQ-REACTIVE-001](../../src/test/resources/features/stateless-local-and-oidc-security.feature) now also provide implemented-and-validated evidence: REQ-SEC-001's 12-row validator matrix plus a real production startup-refusal case, and REQ-REACTIVE-001's three-work-type held-work/event-loop/saturation boundary. The current startup hook rejects `NONE` plus cleartext `0.0.0.0` before HTTP bind; Java 21 packaged LOCAL loopback API+SSH behavior is recorded in the R-101 report. `OidcPreBindValidator` checks URI/audience/host consistency but does not fetch OIDC metadata/JWKS before bind. Normal signing-key rotation policy, external-binding enrollment operations, broader current-state authorization, and broader operations/cancellation/load evidence remain planned.
 
 ## Context
 Magrathea Git needs a secure default for a single self-hosted installation and an external identity-provider option without combining incompatible trust roots. A session-based browser login, disabled-security mode, or partially configured resource server would make authentication behavior dependent on deployment accidents rather than one explicit security contract.
@@ -13,7 +13,14 @@ OIDC identity tokens describe authentication to an OAuth client; they are not AP
 ## Decision
 Configure exactly one case-sensitive mode: `LOCAL` or `OIDC`. `LOCAL` is the default. The modes are mutually exclusive in configuration and runtime behavior. There is no `NONE`, disabled-security, mixed local-plus-OIDC, session, cookie, trusting-forwarded-HTTP, or fallback mode.
 
-The API is stateless. Every protected request presents a bearer access token, and the complete token profile is validated on every request before principal admission. Security context is request-scoped and non-persistent. Do not create an `HttpSession`, authentication cookie, refresh token, or server-side bearer-token session. After authentication, resolve an immutable local principal ID and authorize against current application and resource state. Token claims and hypermedia links do not grant repository actions; mutations are reauthorized at execution time.
+ADR-0018 adds one explicitly enabled, separately acknowledged single-operator open-web
+posture for development. It shares LOCAL identity custody and current grant authorization,
+but does not compose credential exchange or bearer admission. It is never a missing-mode
+fallback and cannot be combined with enabled LOCAL bearer or OIDC authentication.
+`REQ-AUTH-007` and `REQ-SEC-003` validate this bounded exception; see
+[open-development evidence](../reports/open-development-web-access.md).
+
+The API is stateless. In the authenticated postures, every protected request presents a bearer access token, and the complete token profile is validated on every request before principal admission. Security context is request-scoped and non-persistent. Do not create an `HttpSession`, authentication cookie, refresh token, or server-side bearer-token session. After authentication, resolve an immutable local principal ID and authorize against current application and resource state. Token claims and hypermedia links do not grant repository actions; mutations are reauthorized at execution time.
 
 ### `LOCAL` mode
 
@@ -64,7 +71,7 @@ The LOCAL slice implements and validates credential exchange, token issuance, th
 
 REQ-AUTH-005 additionally implements and validates the packaged stopped-service LOCAL recovery boundary, full-lifecycle installation locking, incomplete-recovery refusal before listener bind, old-token invalidation, and the continued absence of online recovery routes. The detailed credential, P-256 replacement, crash-resume, audit, and non-leakage evidence is recorded in ADR 0013.
 
-`REQ-SEC-001` separately implements and validates its declared exact-mode and cross-mode rejection, loopback-cleartext/non-loopback-direct-TLS checks, TLS material/version checks, OIDC issuer validation, and pre-bind outcome boundary. `REQ-REACTIVE-001` separately implements and validates its declared three held-work executor, same-event-loop heartbeat, controlled queue-exhaustion, and safe-completion cases. These bounded requirements do not establish broader deployment/TLS operations or generalized cancellation/load/capacity behavior. Normal signing-key rotation, broader current-state authorization, and operational external-binding enrollment remain gaps; operator preparation of the binding database is acceptance-fixture setup, not an enrollment UI or CLI.
+`REQ-SEC-001` separately implements and validates its 12-row exact-mode/transport/TLS/OIDC validator matrix plus one real production failure-before-bind scenario. The production hook also passes a Java 21 LOCAL loopback packaged runtime. The pre-bind OIDC validator currently checks HTTPS URI shape, audience, and host consistency only; live metadata/JWKS acquisition before bind, successful non-loopback TLS deployment, and broader operations remain unvalidated. `REQ-REACTIVE-001` separately implements and validates its declared three held-work executor, same-event-loop heartbeat, controlled queue-exhaustion, and safe-completion cases. These bounded requirements do not establish broader deployment/TLS operations or generalized cancellation/load/capacity behavior. Normal signing-key rotation, broader current-state authorization, and operational external-binding enrollment remain gaps; operator preparation of the binding database is acceptance-fixture setup, not an enrollment UI or CLI.
 
 ## Alternatives Considered
 - A `NONE` or disabled-security mode: rejected because it creates an unauthenticated production path.
@@ -125,3 +132,7 @@ Implementation evidence refreshed and checked on 2026-07-17:
 - [ADR 0005](0005-restrict-ssh-to-public-key-git-service-dispatch.md)
 - [ADR 0011](0011-adopt-strict-webflux-hypermedia-and-problem-transport-boundary.md)
 - [ADR 0013](0013-enroll-and-recover-the-local-administrator-offline.md)
+
+### External identity administration
+
+The OS owner manages the current external binding with the packaged `oidc-binding` command. An exact pair keeps its assigned UUID across disable and restore. The OIDC reader checks current state on every request. Code Review and Namespace Catalog retain responsibility for their resource permissions. [Operator workflow and evidence](../reports/external-reviewer-identity.md).

@@ -2,7 +2,7 @@ package works.magrathea.git.code.review.repository.application;
 
 import reactor.core.publisher.Mono;
 
-/** Resolves whether a principal may read a given branch in a repository. */
+/** Resolves a principal's current repository-level Code Review listing grant. */
 @FunctionalInterface
 public interface ResolvePrincipalReadPermissionPort {
 

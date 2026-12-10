@@ -1,6 +1,7 @@
 package works.magrathea.git.ssh.transport.infrastructure;
 
 import java.io.IOException;
+import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -18,6 +19,8 @@ import org.eclipse.jgit.lib.Repository;
 import org.eclipse.jgit.revwalk.ObjectWalk;
 import org.eclipse.jgit.revwalk.RevObject;
 import org.eclipse.jgit.storage.file.FileRepositoryBuilder;
+import org.eclipse.jgit.transport.GitProtocolConstants;
+import org.eclipse.jgit.transport.ProtocolV2Hook;
 import org.eclipse.jgit.transport.ReceiveCommand;
 import org.eclipse.jgit.transport.ReceivePack;
 import org.eclipse.jgit.transport.UploadPack;
@@ -34,7 +37,7 @@ import works.magrathea.git.ssh.transport.application.SshReceivePackPolicyPort.Pr
 import works.magrathea.git.ssh.transport.application.SshReceivePackPolicyPort.StaleExpectedOldRejection;
 
 /**
- * JGit SSH protocol adapter for existing local bare hosted repositories.
+ * SSH Git protocol adapter for existing local bare hosted repositories.
  *
  * <p>Stable repository identities use the same Base64 URL-safe, no-padding directory mapping as
  * the hosted bootstrap and raw receive-pack mutation adapters. Lookup never initializes storage.
@@ -134,15 +137,37 @@ public final class LocalBareSshGitProtocolAdapter implements SshGitProtocolPort 
     }
 
     private void upload(Repository repository, Request request) throws IOException {
-        if (EmptyRepositoryUnbornHeadV2Responder.supports(
-                repository, request.protocolParameters())) {
-            EmptyRepositoryUnbornHeadV2Responder.respond(
-                    request.input(), request.output());
+        boolean protocolV2 = request.protocolParameters().equals(List.of(GitProtocolConstants.VERSION_2_REQUEST));
+        if (!repository.getObjectDatabase().getShallowCommits().isEmpty()) {
+            NativeUploadPack.serve(repository, request.input(), request.output(), protocolV2);
             return;
         }
-        UploadPack uploadPack = new UploadPack(repository);
-        uploadPack.setExtraParameters(request.protocolParameters());
-        uploadPack.upload(request.input(), request.output(), request.error());
+        var unbornTarget = EmptyRepositoryUnbornHeadV2Responder.unbornTarget(repository, request.protocolParameters());
+        if (unbornTarget.isPresent()) {
+            EmptyRepositoryUnbornHeadV2Responder.respond(
+                    request.input(), request.output(), unbornTarget.orElseThrow());
+            return;
+        }
+        var input = RelativeDepthUploadPack.appliesTo(repository, request.protocolParameters())
+                ? new RelativeDepthUploadPack.Requests(request.input()) : request.input();
+        ProtocolV2Hook hook = input instanceof RelativeDepthUploadPack.Requests relative ? relative : ProtocolV2Hook.DEFAULT;
+        try (UploadPack uploadPack = new UploadPack(repository)) {
+            uploadPack.setExtraParameters(request.protocolParameters());
+            OutputStream output = request.output();
+            if (protocolV2) {
+                var symbolicRefs = new SymbolicRefsUploadPack(uploadPack, repository, output, hook);
+                output = symbolicRefs;
+                hook = symbolicRefs;
+            }
+            if (UnbornHeadUploadPack.appliesTo(repository, request.protocolParameters())) {
+                UnbornHeadUploadPack.upload(uploadPack, repository, input, output, request.error(), hook);
+            } else {
+                uploadPack.setProtocolV2Hook(hook);
+                uploadPack.upload(input, output, request.error());
+            }
+        } catch (RelativeDepthUploadPack.Handoff relative) {
+            NativeUploadPack.resumeV2(repository, relative.input(), request.output());
+        }
     }
 
     private void receive(Repository target, Request request) throws IOException {

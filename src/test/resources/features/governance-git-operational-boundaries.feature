@@ -12,21 +12,31 @@ Business Need: Preserve repository governance authority in private durable stora
     And it deterministically rebuilds the projections from the authoritative records
     And repositories retain their exact profile versions, hashes, and binding revisions
 
-  @REQ-GOV-019 @functional-requirement @non-functional-requirement @not-implemented
+  @REQ-GOV-019 @functional-requirement @non-functional-requirement @partial
   Scenario Outline: Governance Git is never exposed as a hosted repository
+    Live development examples use a published policy, the web API, and native Git over SSH.
+    The webhook, import, and mirror examples await those integrations.
     Given the private Governance Git store has no hosted-repository identity or Namespace Catalog entry
     When a tenant attempts to discover it through <surface>
     Then no Governance Git repository, path, ref, or clone location is disclosed
     And the request cannot read or mutate governance authority
 
-    Examples:
-      | surface                         |
-      | repository listing              |
-      | SSH upload-pack                  |
-      | SSH receive-pack                 |
-      | a web repository route           |
-      | pull requests or webhooks        |
-      | import, mirror, or clone tooling |
+    @live-governance-isolation
+    Examples: Live repository surfaces
+      | surface                |
+      | repository listing     |
+      | SSH upload-pack        |
+      | SSH receive-pack       |
+      | a web repository route |
+      | pull requests          |
+      | native clone tooling   |
+
+    @pending-governance-isolation
+    Examples: Integration surfaces awaiting delivery
+      | surface   |
+      | webhooks  |
+      | import    |
+      | mirror    |
 
   @REQ-GOV-020 @functional-requirement @non-functional-requirement @partial
   Scenario Outline: Quarantine receive-pack when pinned governance authority cannot be verified

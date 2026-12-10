@@ -5,9 +5,11 @@ import java.security.Principal;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
 import java.util.function.Supplier;
+import java.util.function.Function;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.web.reactive.function.server.RouterFunction;
@@ -23,7 +25,6 @@ import works.magrathea.git.namespace.catalog.application.GroupPage;
 import works.magrathea.git.namespace.catalog.application.OnlineVanillaRepositoryCreationCommand;
 import works.magrathea.git.namespace.catalog.application.OnlineVanillaRepositoryReadyCreationPort;
 import works.magrathea.git.namespace.catalog.application.OnlineVanillaRepositoryReadyCreationPort.Result;
-import works.magrathea.git.namespace.catalog.application.RepositoryCatalogDetail;
 import works.magrathea.git.namespace.catalog.application.RepositoryPage;
 import works.magrathea.git.namespace.catalog.domain.Group;
 import works.magrathea.git.namespace.catalog.domain.GroupId;
@@ -33,6 +34,7 @@ import works.magrathea.git.namespace.catalog.domain.RepositoryName;
 import works.magrathea.git.namespace.catalog.domain.SubgroupScope;
 import works.magrathea.git.namespace.catalog.repository.application.OnlineVanillaRepositoryCreationIntegrityException;
 import works.magrathea.git.namespace.catalog.repository.application.OnlineVanillaRepositoryCreationIntegrityException.Reason;
+import works.magrathea.git.web.experience.application.ReadRepositoryWebDetail;
 
 /**
  * Thin WebFlux RouterFunction adapter for the namespace-catalog group REST API.
@@ -130,9 +132,11 @@ public final class NamespaceCatalogRestHandler {
 
     private final URI publicOrigin;
     private final GroupCatalogService service;
+    private final ReadRepositoryWebDetail repositoryDetails;
     private final OnlineVanillaRepositoryReadyCreationPort readyCreation;
     private final int pageLimit;
     private final Supplier<UUID> problemInstanceIds;
+    private final Function<String, Optional<URI>> sshCloneLink;
 
     /** Read-only compatibility constructor; Repository creation fails closed. */
     public NamespaceCatalogRestHandler(
@@ -140,6 +144,12 @@ public final class NamespaceCatalogRestHandler {
             GroupCatalogService service) {
         this(publicOrigin, service, unavailableReadyCreation(),
                 DEFAULT_PAGE_LIMIT, UUID::randomUUID);
+    }
+
+    public NamespaceCatalogRestHandler(URI publicOrigin, GroupCatalogService service,
+            ReadRepositoryWebDetail repositoryDetails) {
+        this(publicOrigin, service, unavailableReadyCreation(), DEFAULT_PAGE_LIMIT, UUID::randomUUID,
+                canonicalPath -> Optional.empty(), repositoryDetails);
     }
 
     /** Production constructor with the authoritative READY-creation application boundary. */
@@ -192,11 +202,37 @@ public final class NamespaceCatalogRestHandler {
             OnlineVanillaRepositoryReadyCreationPort readyCreation,
             int pageLimit,
             Supplier<UUID> problemInstanceIds) {
+        this(publicOrigin, service, readyCreation, pageLimit, problemInstanceIds,
+                canonicalPath -> Optional.empty());
+    }
+
+    /** Maps an already authorized canonical route to the running transport's advertised URI. */
+    public NamespaceCatalogRestHandler(
+            URI publicOrigin,
+            GroupCatalogService service,
+            OnlineVanillaRepositoryReadyCreationPort readyCreation,
+            int pageLimit,
+            Supplier<UUID> problemInstanceIds,
+            Function<String, Optional<URI>> sshCloneLink) {
+        this(publicOrigin, service, readyCreation, pageLimit, problemInstanceIds, sshCloneLink,
+                new ReadRepositoryWebDetail(service, (principal, repository) -> Mono.just(false)));
+    }
+
+    public NamespaceCatalogRestHandler(
+            URI publicOrigin,
+            GroupCatalogService service,
+            OnlineVanillaRepositoryReadyCreationPort readyCreation,
+            int pageLimit,
+            Supplier<UUID> problemInstanceIds,
+            Function<String, Optional<URI>> sshCloneLink,
+            ReadRepositoryWebDetail repositoryDetails) {
         this.publicOrigin = Objects.requireNonNull(publicOrigin, "publicOrigin");
         this.service = Objects.requireNonNull(service, "service");
+        this.repositoryDetails = Objects.requireNonNull(repositoryDetails, "repositoryDetails");
         this.readyCreation = Objects.requireNonNull(readyCreation, "readyCreation");
         this.problemInstanceIds = Objects.requireNonNull(
                 problemInstanceIds, "problemInstanceIds");
+        this.sshCloneLink = Objects.requireNonNull(sshCloneLink, "sshCloneLink");
         if (!publicOrigin.isAbsolute() || publicOrigin.getHost() == null) {
             throw new IllegalArgumentException(
                     "An absolute public origin URI is required");
@@ -301,9 +337,14 @@ public final class NamespaceCatalogRestHandler {
         return principalId(request)
                 .flatMap(principalId -> {
                     GroupId parentId = groupId(request);
-                    return service.listRepositories(principalId, parentId)
+                    var params = request.queryParams().get("after");
+                    if (params != null && params.size() != 1) {
+                        throw new IllegalArgumentException("Expected one repository page cursor");
+                    }
+                    var after = params == null ? Optional.<String>empty() : Optional.of(params.getFirst());
+                    return service.listRepositories(principalId, parentId, after)
                             .map(result -> repositoryPageRepresentation(
-                                    parentId, result.page(), result.capabilities()));
+                                    parentId, result.page(), result.capabilities(), after));
                 })
                 .flatMap(body -> ServerResponse.ok()
                         .contentType(HAL_JSON)
@@ -338,9 +379,8 @@ public final class NamespaceCatalogRestHandler {
 
     private Mono<ServerResponse> fetchRepository(ServerRequest request) {
         return principalId(request)
-                .flatMap(principalId -> service.findRepositoryDetail(
-                        principalId, repositoryId(request))
-                        .map(detail -> repositoryDetailRepresentation(detail, true)))
+                .flatMap(principalId -> repositoryDetails.read(principalId, repositoryId(request)))
+                .map(this::repositoryDetailRepresentation)
                 .flatMap(body -> ServerResponse.ok()
                         .contentType(APPLICATION_JSON)
                         .bodyValue(body))
@@ -362,20 +402,25 @@ public final class NamespaceCatalogRestHandler {
 
     /**
      * Bounded one-level repository listing representation with authorization-
-     * filtered HATEOAS {@code _links}: self, plus a {@code create-repository}
+     * filtered HATEOAS links for page navigation and a {@code create-repository}
      * mutation affordance only when the principal may create repositories.
      */
     private Map<String, Object> repositoryPageRepresentation(
             GroupId parentGroupId,
             RepositoryPage page,
-            Set<String> capabilities) {
+            Set<String> capabilities,
+            Optional<String> after) {
+        String listing = REPOSITORY_LISTING_TEMPLATE.formatted(parentGroupId.value());
         HalRepresentation hal = HalRepresentation.atOrigin(publicOrigin)
-                .self(URI.create(String.format(REPOSITORY_LISTING_TEMPLATE,
-                        parentGroupId.value().toString())));
+                .self(URI.create(after.map(token -> listing + "?after=" + token).orElse(listing)));
+        if (after.isPresent()) {
+            hal = hal.link("first", URI.create(listing));
+        }
+        if (page.nextCursor().isPresent()) {
+            hal = hal.link("next", URI.create(listing + "?after=" + page.nextCursor().orElseThrow()));
+        }
         if (capabilities.contains(CAPABILITY_CREATE_REPOSITORY)) {
-            hal = hal.urnLink("create-repository",
-                    URI.create(String.format(REPOSITORY_LISTING_TEMPLATE,
-                            parentGroupId.value().toString())));
+            hal = hal.urnLink("create-repository", URI.create(listing));
         }
         Map<String, Object> built = hal.build();
         @SuppressWarnings("unchecked")
@@ -401,12 +446,8 @@ public final class NamespaceCatalogRestHandler {
      * never acts as the enforcement boundary.
      */
     private Map<String, Object> repositoryDetailRepresentation(
-            RepositoryCatalogDetail detail) {
-        return repositoryDetailRepresentation(detail, false);
-    }
-
-    private Map<String, Object> repositoryDetailRepresentation(
-            RepositoryCatalogDetail detail, boolean fetchedAfterCurrentRepositoryAcl) {
+            ReadRepositoryWebDetail.Detail projection) {
+        var detail = projection.repository();
         Set<String> capabilities = detail.capabilities();
         HalRepresentation hal = HalRepresentation.atOrigin(publicOrigin)
                 .self(URI.create(String.format(REPOSITORY_FETCH_TEMPLATE,
@@ -424,25 +465,80 @@ public final class NamespaceCatalogRestHandler {
                     URI.create(String.format(REPOSITORY_LISTING_TEMPLATE,
                             detail.parentGroupId().value().toString())));
         }
-        // Repository code-view navigation affordances (REQ-WEB-001): a principal
-        // who may READ_REPOSITORY may navigate from the repository page to the
-        // code file-tree, commits, and pull-requests sections. Each advertised
-        // link points to a repository code-view surface; omitting a link never
-        // acts as the enforcement boundary.
+        // The application projection supplies Code Review navigation separately from Git reads.
         if (capabilities.contains(CAPABILITY_READ_REPOSITORY)) {
             String repositoryId = detail.repositoryId().toString();
             hal = hal.urnLink("code-tree",
                     URI.create(String.format(REPOSITORY_CODE_TREE_TEMPLATE, repositoryId)))
                     .urnLink("commits",
                             URI.create(String.format(REPOSITORY_COMMITS_TEMPLATE, repositoryId)))
-                    .urnLink("pull-requests",
-                            URI.create(String.format(REPOSITORY_PULL_REQUESTS_TEMPLATE, repositoryId)));
-            if (fetchedAfterCurrentRepositoryAcl) {
-                hal = hal.urnTemplateLink(
-                        "repository-refs",
-                        URI.create(String.format(REPOSITORY_REFS_TEMPLATE, repositoryId)),
-                        "branchLimit",
-                        "tagLimit");
+                    .urnLink("repository-web-shell", URI.create("/"));
+            if (projection.reviewNavigationAvailable()) {
+                var reviews = REPOSITORY_PULL_REQUESTS_TEMPLATE.formatted(repositoryId);
+                hal = hal.urnLink("pull-requests", URI.create(reviews))
+                        .urnLink("closed-pull-requests", URI.create(reviews + "?state=closed"))
+                        .urnLink("merged-pull-requests", URI.create(reviews + "?state=merged"))
+                        .urnTemplateLink("search-pull-requests", URI.create(reviews), "state", "q", "cursor")
+                        .urnTemplateLink("review-activity",
+                                URI.create(PullRequestRestHandler.REVIEW_ACTIVITY_TEMPLATE.formatted(repositoryId)), "before");
+            }
+            hal = hal.urnTemplateLink("file",
+                    URI.create(String.format(RepositoryBrowsingRestHandler.FILE_TEMPLATE, repositoryId)),
+                    "commitId", "path");
+            hal = hal.urnTemplateLink("submodule",
+                    URI.create(RepositoryBrowsingRestHandler.SUBMODULE_TEMPLATE.formatted(repositoryId)), "commitId", "path");
+            hal = hal.urnTemplateLink("symlink",
+                    URI.create(RepositoryBrowsingRestHandler.SYMLINK_TEMPLATE.formatted(repositoryId)), "commitId", "path");
+            hal = hal.urnLink("statistics", URI.create("/api/repositories/" + repositoryId + "/statistics"));
+            hal = hal.urnLink("languages", URI.create("/api/repositories/" + repositoryId + "/languages"));
+            hal = hal.urnTemplateLink("commit-lookup",
+                    URI.create(RepositoryBrowsingRestHandler.COMMIT_LOOKUP_TEMPLATE.formatted(repositoryId)), "prefix");
+            hal = hal.urnTemplateLink("commit-authors",
+                    URI.create(RepositoryCommitAuthorsRestHandler.TEMPLATE.formatted(repositoryId)), "commitId");
+            hal = hal.urnTemplateLink("push-activity",
+                    URI.create(RepositoryPushActivityRestHandler.TEMPLATE.formatted(repositoryId)), "before");
+            hal = hal.urnTemplateLink(
+                    "repository-refs",
+                    URI.create(String.format(REPOSITORY_REFS_TEMPLATE, repositoryId)),
+                    "branchLimit",
+                    "tagLimit");
+            hal = hal.urnTemplateLink("repository-branches",
+                    URI.create(String.format(RepositoryRefRestHandler.BRANCHES_TEMPLATE, repositoryId)),
+                    "branchLimit", "q", "activity", "cursor", "activityAsOf", "integration");
+            hal = hal.urnTemplateLink("repository-tags",
+                    URI.create(String.format(RepositoryRefRestHandler.TAGS_TEMPLATE, repositoryId)),
+                    "tagLimit", "q", "cursor", "order", "mergedInto", "pointsAt");
+            hal = hal.urnTemplateLink("branch-feed", URI.create(String.format("/api/repositories/%s/branch-feed", repositoryId)), "ref");
+            hal = hal.urnTemplateLink("file-search", URI.create("/api/repositories/" + repositoryId + "/file-search"),
+                    "commitId", "q", "path", "page");
+            hal = hal.urnTemplateLink("code-search", URI.create("/api/repositories/" + repositoryId + "/code-search"),
+                    "commitId", "q", "path", "match");
+            hal = hal.urnTemplateLink("commit-search", URI.create(String.format("/api/repositories/%s/commit-search", repositoryId)),
+                    "commitId", "author", "message", "since", "until", "traversal", "cursor", "path", "changedText",
+                    "patchPattern", "changedObject", "commitType", "excludeCommit", "pathHistory", "ancestryPath");
+            hal = hal.urnTemplateLink("blame", URI.create(String.format("/api/repositories/%s/blame", repositoryId)),
+                    "commitId", "path", "start", "mode", "movement", "whitespace", "traversal");
+            hal = hal.urnTemplateLink("file-raw", URI.create("/api/repositories/" + repositoryId + "/file-raw"),
+                    "commitId", "path");
+            hal = hal.urnTemplateLink("source-archive",
+                    URI.create("/api/repositories/" + repositoryId + "/source-archive"), "commitId", "path");
+            hal = hal.urnTemplateLink("source-archive-tar-gz",
+                    URI.create("/api/repositories/" + repositoryId + "/source-archive-tar-gz"), "commitId", "path");
+            hal = hal.urnTemplateLink("file-download", URI.create("/api/repositories/" + repositoryId + "/file-download"),
+                    "commitId", "path");
+            hal = hal.urnTemplateLink("file-history",
+                    URI.create(String.format("/api/repositories/%s/file-history", repositoryId)),
+                    "commitId", "path", "since", "until", "cursor", "traversal");
+            hal = hal.urnTemplateLink("compare",
+                    URI.create(String.format("/api/repositories/%s/compare", repositoryId)),
+                    "base", "head", "method", "commitPage", "filePage", "copies", "path", "whitespace", "context",
+                    "commitSide", "ancestor", "patchEquivalence", "renames");
+            hal = hal.urnTemplateLink("commit-detail",
+                    URI.create(String.format("/api/repositories/%s/commit", repositoryId)),
+                    "commitId", "parentId", "whitespace", "filePage", "fileFilter", "copies", "context");
+            Optional<URI> cloneUri = sshCloneLink.apply(detail.canonicalPath());
+            if (cloneUri.isPresent()) {
+                hal = hal.urnLink("clone-ssh", cloneUri.orElseThrow());
             }
         }
         Map<String, Object> built = hal.build();
@@ -452,6 +548,7 @@ public final class NamespaceCatalogRestHandler {
         result.put("repositoryId", detail.repositoryId().toString());
         result.put("name", detail.name());
         result.put("canonicalPath", detail.canonicalPath());
+        detail.createdAt().ifPresent(instant -> result.put("createdAt", instant.toString()));
         if (detail.parentGroupId() != null) {
             result.put("parentGroupId", detail.parentGroupId().value().toString());
         }

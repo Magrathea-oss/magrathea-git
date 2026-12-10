@@ -36,7 +36,7 @@ public final class LocalAdministratorRecoveryState {
         }
         requireOwnerOnlyRegularFile(database);
 
-        try (Connection connection = DriverManager.getConnection("jdbc:sqlite:" + database)) {
+        try (Connection connection = DriverManager.getConnection("jdbc:sqlite:" + database.toUri().toASCIIString() + "?mode=ro")) {
             if (tableExists(connection, CrashSafeLocalAdministratorRecoveryRepository.INTENT_TABLE)
                     && CrashSafeLocalAdministratorRecoveryRepository.readIntent(connection)
                             .isPresent()) {

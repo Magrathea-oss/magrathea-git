@@ -76,6 +76,7 @@ Feature: Use a provisioned vanilla Git repository over restricted SSH
     And the production online creation path specified by REQ-SQLITE-011 followed by the production completion path specified by REQ-REPO-005 has created exactly one Repository with these facts
       | principal ID                         | RepositoryId                         | stable parent GroupId                 | exact RepositoryName | canonical route                   | RepositoryKind | RepositoryState |
       | 86bbc59a-fdb8-47f7-9254-ece0389a637d | c0a8012e-7f4b-4d3a-9e62-1b5c8f07a4d9 | a1b2c3d4-5e6f-4a8b-9c0d-1e2f3a4b5c6d | road-runner          | engineering/platform/road-runner | VANILLA        | READY           |
+    And the administrator could create it only with the current creation grant for that stable parent group
     And namespace_repository_catalog contains exactly that complete authoritative Repository row
     And vanilla_repository_creation_wal contains its exact frozen request and result with status "COMPLETED", result RepositoryState "READY", contract version 1, revision 2, and SQL NULL blocked reason
     And current_repository_permission_grant contains exactly these current direct grants for that RepositoryId
@@ -84,6 +85,8 @@ Feature: Use a provisioned vanilla Git repository over restricted SSH
       | 86bbc59a-fdb8-47f7-9254-ece0389a637d | REPOSITORY_PUSH |
     And UUID-addressed hosted storage already contains only derived directory "YzBhODAxMmUtN2Y0Yi00ZDNhLTllNjItMWI1YzhmMDdhNGQ5.git" under the configured hosted-storage root, exactly URL-safe Base64 without padding of the RepositoryId UUID text plus ".git"
     And that existing directory is a non-symlink bare format-version-1 reftable repository with symbolic "HEAD" targeting "refs/heads/main" and zero tenant refs and objects
+    And the former "repositories" storage root contains one distinct owner-only bare repository whose exact directory tree must be preserved
+    And both storage roots contain different owner-only receive-pack quarantine attempts and one exactly matching attempt
     And catalog_repository and vanilla_repository_provisioning contain zero rows, and no governance profile, binding, metadata, or state exists
     And accepted-key identity immutably maps the exact active public key from "alice-ed25519.pub" to principal ID "86bbc59a-fdb8-47f7-9254-ece0389a637d"
     And the installation data contains a persistent SSH host key
@@ -94,27 +97,114 @@ Feature: Use a provisioned vanilla Git repository over restricted SSH
     And no server data path, object alternate, or other direct access to the installation data or hosted-storage root is supplied to that client
     When the application starts against that installation data
     Then the real restricted SSH listener binds and advertises the captured loopback endpoint
+    And startup migrates the former "repositories" repository and merges the receive-pack quarantine subtrees into hosted storage, deduplicating only byte-identical same-name attempts while preserving every other path, byte, and mode before removing the former root
     And the exact advertised clone URI uses scheme "ssh", fixed username "git", that endpoint, and URI path "/~/engineering/platform/road-runner.git"
     When the external client runs "git clone" from that exact advertised URI
     Then the exact clone invocation contains no "--initial-branch" and no branch-selection option or per-invocation configuration that selects "main"
     And the standard Git/OpenSSH client requests Git protocol v2 by negotiating the exact SSH environment pair "GIT_PROTOCOL=version=2"
-    And the restricted listener accepts only that supported exact environment pair, propagates only "version=2" to JGit UploadPack, and never accepts or propagates arbitrary environment content
+    And the restricted listener passes only "version=2" to the Git protocol adapter and ignores other environment entries
     And the clone crosses the advertised TCP socket and SSH transport and succeeds as an empty clone
     And public-key authentication identifies immutable principal ID "86bbc59a-fdb8-47f7-9254-ece0389a637d" from the accepted active key
     And restricted command parsing accepts only the complete request "git-upload-pack '~/engineering/platform/road-runner.git'" for this clone
     And one query-only authoritative route snapshot derives canonical route "engineering/platform/road-runner" from the current parent route and exact RepositoryName, matches the complete "VANILLA" and "READY" Repository row with its exact "COMPLETED" and "READY" WAL corroboration, and returns RepositoryId "c0a8012e-7f4b-4d3a-9e62-1b5c8f07a4d9"
     And only after that unique resolution a separate fresh query-only current-permission lookup authorizes the principal's direct "REPOSITORY_READ" grant by that exact RepositoryId
     And upload-pack opens only the already-established hosted repository for that RepositoryId without provisioning, repairing, or resolving any storage path supplied by the client
-    And through that protocol-v2 session JGit UploadPack advertises remote "HEAD" as unborn with symref target "refs/heads/main"
+    And through that protocol-v2 session the listener advertises remote "HEAD" as unborn with symref target "refs/heads/main"
     And runtime query evidence reports resolution source "AUTHORITATIVE", zero legacy route or identity claims, zero legacy selection or fallback, and zero governance queries
     And the local clone's symbolic "HEAD" branch is "main"
     And no hook, fixture, or post-clone command rewrites the local symbolic "HEAD"
     And that "main" branch is selected despite the isolated client's verified "init.defaultBranch=master" negative control, proving the server's protocol-v2 unborn "HEAD" symref advertisement is authoritative
     And the local clone's "origin" points to the exact advertised clone URI
     And the server repository remains unborn with symbolic "HEAD" targeting "refs/heads/main" and zero tenant refs and objects
+    And both migrated receive-pack quarantine attempts remain unchanged after the clone
     And the complete authoritative catalog, creation WAL, direct grants, accepted-key mapping, persistent host key, and hosted repository state remain unchanged
     And no SQLite write, hosted-storage mutation, receive-pack, shell, or server filesystem path disclosure occurs
     And push, process restart, REST behavior, and branch-listing or tag-listing API behavior remain outside this requirement
+
+  @REQ-SSH-SVC-011 @functional-requirement @non-functional-requirement @implemented-and-validated
+  Scenario: Clone an online-created repository whose symbolic default is still unborn
+    Given an initialized single-operator installation explicitly enables and acknowledges open web access
+    When a clean browser opens the packaged application without a bearer through its shell entry paths
+    And the operator creates a root group, subgroup, and repository through the browser
+    And a native SSH push publishes a first commit on a branch other than the unborn default
+    Then protocol-v2 clone keeps the native unborn default and downloads the pushed branch
+    And filtered ref listing and native Git fetch still retrieve the exact branch after restart
+
+  @REQ-SSH-SVC-018 @functional-requirement @non-functional-requirement @implemented-and-validated
+  Scenario Outline: Discover archived symbolic refs using native Git over restricted SSH
+    Given the packaged installation hosts archived symbolic refs with the default branch <default>
+    When native Git lists the archive through its advertised SSH address
+    Then protocol v2 advertises the exact resolved symbolic targets and object IDs that native Git advertises
+    And each listing in one v2 session includes symbolic targets only when requested
+    And upload-pack hidden refs and legacy protocol behavior follow native Git
+    And a native clone fetches the selected history and leaves the hosted refs and objects unchanged
+
+    Examples:
+      | default |
+      | born    |
+      | unborn  |
+
+  @REQ-SSH-SVC-015 @functional-requirement @implemented-and-validated
+  Scenario: Keep a repository name ending in .git distinct at its advertised SSH address
+    Given a packaged development installation with the administrator's SSH key enrolled
+    When the operator creates sibling VANILLA repositories named "upstream-objects" and "upstream-objects.git"
+    Then native Git publishes and clones a different commit through each advertised SSH address
+
+  @REQ-SSH-SVC-013 @functional-requirement @non-functional-requirement @implemented-and-validated
+  Scenario: Deepen a native shallow clone relative to its existing boundary
+    Given an initialized single-operator installation explicitly enables and acknowledges open web access
+    When a clean browser opens the packaged application without a bearer through its shell entry paths
+    And the operator creates a root group, subgroup, and repository through the browser
+    And native Git publishes a default and a topic history to the SSH address shown in Code
+    Then relative fetch moves the existing shallow boundary by one commit like native Git
+    When the development service restarts before Git removes the shallow boundary
+    Then a further relative fetch advances the same boundary by one more commit
+    And disconnecting during relative negotiation releases the upload slot
+    And current READ still gates relative fetch and denial preserves both histories
+
+  @REQ-SSH-SVC-014 @functional-requirement @non-functional-requirement @implemented-and-validated
+  Scenario: Clone a shallow branch and recover its complete history through restricted SSH
+    Given an initialized single-operator installation explicitly enables and acknowledges open web access
+    When a clean browser opens the packaged application without a bearer through its shell entry paths
+    And the operator creates a root group, subgroup, and repository through the browser
+    And native Git publishes a default and a topic history to the SSH address shown in Code
+    Then a depth-one clone and an absolute depth-two fetch retain the exact default-branch shallow boundaries
+    And cloning the topic at depth one selects only its published branch
+    When the development service restarts before Git removes the shallow boundary
+    Then unshallow fetch and the no-login web read the same complete default history
+    And the read operations preserve the hosted graph and current READ still gates fetch
+
+  @REQ-SSH-SVC-019 @functional-requirement @non-functional-requirement @implemented-and-validated
+  Scenario Outline: Clone a hosted shallow archive with a detached HEAD over restricted SSH
+    Given the packaged installation hosts a shallow archive with only a detached HEAD
+    When native Git clones the archive using protocol version <version> through its advertised SSH address
+    Then the clone matches the native control's detached HEAD, shallow boundary and reachable objects
+    And the archive retains its exact Git objects, unnamed tip and shallow boundary
+    When the current SSH principal loses repository READ
+    Then the same Git transport refuses another read of the archive
+
+    Examples:
+      | version |
+      | 0       |
+      | 2       |
+
+  @REQ-SSH-SVC-012 @functional-requirement @non-functional-requirement @implemented-and-validated
+  Scenario: Use an online-created repository through a rootless container bridge after restart
+    Given the packaged runtime image provisions an isolated owner-only installation and SSH key
+    When the development runtime starts as its non-root user with bridge-published HTTPS and SSH ports
+    And the no-login HTTPS catalog creates a ready VANILLA repository beside the offline one
+    Then native Git clones and pushes through the advertised bridge port with strict host verification
+    And the runtime records JGit filesystem attributes in private container storage
+    When a replacement container starts on the same installation and bridge ports
+    Then repeating the original creation request returns the exact retained result
+    And the same native Git clients clone, push and fast-forward to the exact commit after restart
+    And the runtime records JGit filesystem attributes in private container storage
+
+  @REQ-SSH-SVC-010 @functional-requirement @non-functional-requirement @implemented-and-validated
+  Scenario: Refuse conflicting hosted trees without losing either repository copy
+    Given the isolated production SSH runtime has different owner-only bare trees with the same RepositoryId in both storage roots and one unrelated later-sorted legacy repository
+    When the production SSH runtime starts against those conflicting storage roots
+    Then startup refuses the exact storage conflict before binding and preserves both roots and both conflicting trees for a safe retry
 
   @REQ-SSH-SVC-005 @functional-requirement @non-functional-requirement @implemented-and-validated
   Scenario: Standard Git clients exchange commits through the real restricted SSH endpoint
@@ -162,3 +252,32 @@ Feature: Use a provisioned vanilla Git repository over restricted SSH
     And a workspace of that same external Git client retained from before the restart executes "git pull --ff-only"
     Then the retained workspace fast-forwards to commit "Verify graceful restart"
     And the post-restart clone, pull, and push each use the unchanged host key, accepted public-key identity, and current direct repository grants
+
+  @REQ-SSH-SVC-009 @functional-requirement @non-functional-requirement @implemented-and-validated
+  Scenario: Online hosted repository storage keeps the owner-only installation layout
+    Given an installation data directory "homelab" holding no hosted repository storage
+    When the online path provisions bare hosted storage for repository "road-runner-repository"
+    Then the hosted repositories root and its provisioned repository tree are owner-only for their node type
+    And the provisioned repository is a bare format-version-one reftable store whose HEAD targets refs/heads/main
+    And its reftable markers allow native Git to discover the same symbolic HEAD
+    Given the hosted repository tree of repository "road-runner-repository" has directory permissions "rwxr-xr-x" and file permissions "rw-r--r--"
+    And the hosted repository still uses its original reftable layout without discovery markers
+    When the online path provisions bare hosted storage for repository "road-runner-repository"
+    Then the hosted repositories root and its provisioned repository tree are owner-only for their node type
+    And provisioning creates no ref and writes no tenant object
+    And its reftable markers allow native Git to discover the same symbolic HEAD
+
+  @REQ-SSH-SVC-016 @functional-requirement @non-functional-requirement @implemented-and-validated
+  Scenario: Apply exact owner-only permissions efficiently after an SSH Git request
+    Given a running packaged SSH Git installation with compliant entries and permission drift
+    When native Git lists the empty repository through its advertised SSH address
+    Then the installation has exact owner-only modes and retains the original compliant change timestamps
+
+  @REQ-SSH-SVC-017 @functional-requirement @non-functional-requirement @implemented-and-validated
+  Scenario: Validate and repair a large SSH installation with bounded heap
+    Given an isolated owner-only SSH installation contains 196608 private files
+    When the production storage layout opens and maintains the installation in a Java process with a 24 MiB heap
+    Then it repairs broadened permissions and validates the complete tree
+    And repair restores a private directory's read permission before enumerating its children
+    And it refuses a symlink without changing the external target
+    And startup refuses special permission bits on private files and directories without changing their modes

@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "outcome": "FAILED",
+  "exitCode": 1,
+  "proceed": true,
+  "actions": [
+    {"kind": "SPEC_SUPPORT", "path": "spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationRevisionSpecSupport.java", "status": "APPLIED"},
+    {"kind": "TYPE_SKELETON", "path": "works/magrathea/git/repository/governance/domain/CanonicalExplanationRevision.java", "status": "APPLIED"}
+  ],
+  "appliedWrites": 2,
+  "pendingGenerationWork": 0,
+  "pendingStubs": []
+}

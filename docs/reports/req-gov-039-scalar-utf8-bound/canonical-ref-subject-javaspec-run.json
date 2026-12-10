@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "metadata": {
+    "timestamp": "2026-10-24T11:20:12.602590741Z",
+    "hostname": "e35220773dd0",
+    "time": 0,
+    "properties": {
+      "javaspec.report.schemaVersion": "1",
+      "javaspec.report.tool": "javaspec"
+    }
+  },
+  "summary": {
+    "total": 3,
+    "passed": 3,
+    "failed": 0,
+    "broken": 0,
+    "skipped": 0,
+    "pending": 0,
+    "successful": true
+  },
+  "specs": [
+    {
+      "name": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationRefSpec",
+      "id": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationRefSpec",
+      "stableId": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationRefSpec",
+      "sourceFile": "src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationRefSpec.java",
+      "executable": true,
+      "notExecutableReason": "",
+      "summary": {
+        "total": 3,
+        "passed": 3,
+        "failed": 0,
+        "broken": 0,
+        "skipped": 0,
+        "pending": 0,
+        "successful": true
+      },
+      "examples": [
+        {
+          "specName": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationRefSpec",
+          "id": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationRefSpec#it_preserves_exact_full_ref_names_without_normalizing_unicode",
+          "stableId": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationRefSpec#it_preserves_exact_full_ref_names_without_normalizing_unicode",
+          "fullName": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationRefSpec#it_preserves_exact_full_ref_names_without_normalizing_unicode",
+          "method": "it_preserves_exact_full_ref_names_without_normalizing_unicode",
+          "displayName": "it preserves exact full ref names without normalizing unicode",
+          "sourceOrderIndex": 0,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationRefSpec.java",
+            "line": 8
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        },
+        {
+          "specName": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationRefSpec",
+          "id": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationRefSpec#it_rejects_ref_names_outside_the_exact_full_ref_grammar",
+          "stableId": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationRefSpec#it_rejects_ref_names_outside_the_exact_full_ref_grammar",
+          "fullName": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationRefSpec#it_rejects_ref_names_outside_the_exact_full_ref_grammar",
+          "method": "it_rejects_ref_names_outside_the_exact_full_ref_grammar",
+          "displayName": "it rejects ref names outside the exact full ref grammar",
+          "sourceOrderIndex": 1,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationRefSpec.java",
+            "line": 30
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        },
+        {
+          "specName": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationRefSpec",
+          "id": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationRefSpec#it_enforces_the_registered_unescaped_utf_8_scalar_bound",
+          "stableId": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationRefSpec#it_enforces_the_registered_unescaped_utf_8_scalar_bound",
+          "fullName": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationRefSpec#it_enforces_the_registered_unescaped_utf_8_scalar_bound",
+          "method": "it_enforces_the_registered_unescaped_utf_8_scalar_bound",
+          "displayName": "it enforces the registered unescaped utf 8 scalar bound",
+          "sourceOrderIndex": 2,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationRefSpec.java",
+            "line": 67
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        }
+      ]
+    }
+  ]
+}

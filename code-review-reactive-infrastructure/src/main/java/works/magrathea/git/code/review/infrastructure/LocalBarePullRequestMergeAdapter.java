@@ -10,6 +10,7 @@ import java.util.Base64;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.UUID;
 import java.util.TreeMap;
 import org.eclipse.jgit.dircache.DirCache;
 import org.eclipse.jgit.dircache.DirCacheBuilder;
@@ -19,6 +20,7 @@ import org.eclipse.jgit.lib.Constants;
 import org.eclipse.jgit.lib.FileMode;
 import org.eclipse.jgit.lib.ObjectId;
 import org.eclipse.jgit.lib.ObjectInserter;
+import org.eclipse.jgit.lib.NullProgressMonitor;
 import org.eclipse.jgit.lib.PersonIdent;
 import org.eclipse.jgit.lib.RefUpdate;
 import org.eclipse.jgit.lib.Repository;
@@ -26,10 +28,12 @@ import org.eclipse.jgit.merge.ResolveMerger;
 import org.eclipse.jgit.revwalk.RevCommit;
 import org.eclipse.jgit.revwalk.RevWalk;
 import org.eclipse.jgit.storage.file.FileRepositoryBuilder;
+import org.eclipse.jgit.transport.ReceiveCommand;
 import org.eclipse.jgit.treewalk.TreeWalk;
 import reactor.core.publisher.Mono;
 import reactor.core.scheduler.Scheduler;
 import reactor.core.scheduler.Schedulers;
+import works.magrathea.git.code.review.repository.application.CompletePullRequestMergePort.Publication;
 import works.magrathea.git.code.review.repository.application.ExecuteValidatedPullRequestMergePort;
 import works.magrathea.git.repository.governance.domain.merge.MergeStrategy;
 
@@ -37,18 +41,33 @@ import works.magrathea.git.repository.governance.domain.merge.MergeStrategy;
 public final class LocalBarePullRequestMergeAdapter
         implements ExecuteValidatedPullRequestMergePort, AutoCloseable {
 
+    private final PublicationGuard guard;
     private final Path root;
     private final Scheduler scheduler;
     private final Object repositoryCreationLock = new Object();
 
     public LocalBarePullRequestMergeAdapter(Path root) {
+        this(root, null);
+    }
+
+    public LocalBarePullRequestMergeAdapter(Path root, PublicationGuard guard) {
+        this.guard = guard;
         this.root = root;
         this.scheduler = Schedulers.newBoundedElastic(4, 128, "code-review-hosted-git");
     }
 
     @Override
-    public Mono<Result> execute(Command command) {
-        return blocking(() -> executeSynchronously(command));
+    public Mono<Prepared> prepare(Command command) {
+        return blocking(() -> {
+            Result candidate = prepareSynchronously(command);
+            return new Prepared() {
+                @Override public Result candidate() { return candidate; }
+                @Override public Mono<Result> publish(UUID publication) {
+                    if (guard == null) return blocking(() -> publishSynchronously(command, candidate, publication));
+                    return guard.publish(command, publication, () -> publishSynchronously(command, candidate, publication));
+                }
+            };
+        });
     }
 
     /** Acceptance/setup boundary for creating a real commit object without moving a ref. */
@@ -165,11 +184,11 @@ public final class LocalBarePullRequestMergeAdapter
         });
     }
 
-    private Result executeSynchronously(Command command) throws Exception {
+    private Result prepareSynchronously(Command command) throws Exception {
         if (command.strategy() != MergeStrategy.MERGE_COMMIT) {
             throw new IllegalArgumentException("Hosted adapter supports only an explicit merge-commit effect");
         }
-        try (Repository repository = open(command.repositoryId());
+        try (Repository repository = openExisting(command.repositoryId());
                 RevWalk walk = new RevWalk(repository);
                 ObjectInserter inserter = repository.newObjectInserter()) {
             ObjectId expectedSource = ObjectId.fromString(command.expectedSourceTip());
@@ -177,7 +196,7 @@ public final class LocalBarePullRequestMergeAdapter
             ObjectId currentSource = requiredRef(repository, command.sourceRef());
             ObjectId currentTarget = requiredRef(repository, command.targetRef());
             if (!currentSource.equals(expectedSource) || !currentTarget.equals(expectedTarget)) {
-                throw new IllegalStateException("Hosted source or target ref changed before merge execution");
+                throw new Rejected("Hosted source or target ref changed before merge execution");
             }
             RevCommit source = walk.parseCommit(currentSource);
             RevCommit target = walk.parseCommit(currentTarget);
@@ -203,12 +222,70 @@ public final class LocalBarePullRequestMergeAdapter
             if (!parents.equals(List.of(expectedTarget.name(), expectedSource.name()))) {
                 throw new IllegalStateException("Persisted merge result does not have the validated topology");
             }
-            updateRef(repository, command.targetRef(), expectedTarget, resultId);
-            if (!requiredRef(repository, command.targetRef()).equals(resultId)) {
-                throw new IllegalStateException("Target ref verification failed after compare-and-set");
-            }
             return new Result(command.targetRef(), expectedTarget.name(), resultId.name(), parents);
         }
+    }
+
+    private Result publishSynchronously(Command command, Result candidate, UUID publication) throws IOException {
+        try (var repository = openExisting(command.repositoryId()); var walk = new RevWalk(repository)) {
+            var expectedSource = ObjectId.fromString(command.expectedSourceTip());
+            var expectedTarget = ObjectId.fromString(command.expectedTargetTip());
+            var resultId = ObjectId.fromString(candidate.newObjectId());
+            var sourceGuard = new ReceiveCommand(expectedSource, expectedSource, command.sourceRef());
+            sourceGuard.disableRefLog();
+            var targetUpdate = new ReceiveCommand(expectedTarget, resultId, command.targetRef());
+            var refs = repository.getRefDatabase();
+            if (!refs.performsAtomicTransactions()) {
+                throw new Rejected("Hosted Git cannot compare-and-set both merge refs atomically");
+            }
+            var batch = refs.newBatchUpdate().setAtomic(true).setAllowNonFastForwards(false);
+            batch.setRefLogMessage(publicationMessage(publication), false).setForceRefLog(true);
+            batch.addCommand(sourceGuard, targetUpdate);
+            batch.execute(walk, NullProgressMonitor.INSTANCE);
+            if (sourceGuard.getResult() != ReceiveCommand.Result.OK || targetUpdate.getResult() != ReceiveCommand.Result.OK) {
+                String reason = "Hosted source and target compare-and-set failed: "
+                        + sourceGuard.getResult() + ", " + targetUpdate.getResult();
+                if (definitiveLockRefusal(sourceGuard) || definitiveLockRefusal(targetUpdate)) {
+                    throw new Rejected(reason);
+                }
+                throw new IllegalStateException(reason); // Other outcomes retain the durable reservation.
+            }
+            return candidate;
+        }
+    }
+
+    private static boolean definitiveLockRefusal(ReceiveCommand command) {
+        // Reftable also reports I/O exceptions as LOCK_FAILURE, with an attached diagnostic.
+        return command.getResult() == ReceiveCommand.Result.LOCK_FAILURE && command.getMessage() == null;
+    }
+
+    private static String publicationMessage(UUID publication) {
+        return "magrathea pull-request merge " + publication;
+    }
+
+    @Override
+    public Mono<Boolean> witnessed(Publication publication) {
+        return blocking(() -> {
+            var facts = publication.evidence();
+            try (var repository = openExisting(facts.repositoryId()); var walk = new RevWalk(repository)) {
+                var log = repository.getReflogReader(facts.targetRef());
+                if (log == null) return false;
+                var marker = publicationMessage(publication.id());
+                boolean published = log.getReverseEntries(128).stream().anyMatch(entry ->
+                        marker.equals(entry.getComment()) && entry.getOldId().name().equals(facts.oldTargetObjectId())
+                                && entry.getNewId().name().equals(facts.newTargetObjectId()));
+                if (!published) return false;
+                var commit = walk.parseCommit(ObjectId.fromString(facts.newTargetObjectId()));
+                return commit.getParentCount() == 2
+                        && commit.getParent(0).name().equals(facts.oldTargetObjectId())
+                        && commit.getParent(1).name().equals(facts.sourceTip());
+            }
+        });
+    }
+
+    private Repository openExisting(String repositoryId) throws IOException {
+        return new FileRepositoryBuilder().setGitDir(root.resolve(safe(repositoryId) + ".git").toFile())
+                .setBare().setMustExist(true).build();
     }
 
     private static CommitBuilder commitBuilder(

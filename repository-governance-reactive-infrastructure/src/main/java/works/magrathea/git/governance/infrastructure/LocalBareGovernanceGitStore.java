@@ -1,6 +1,12 @@
 package works.magrathea.git.governance.infrastructure;
 
 import java.io.IOException;
+import java.nio.channels.FileChannel;
+import java.nio.file.LinkOption;
+import java.nio.file.StandardOpenOption;
+import java.nio.file.attribute.PosixFilePermissions;
+import java.util.concurrent.Callable;
+import java.util.concurrent.ConcurrentHashMap;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -13,6 +19,7 @@ import java.util.Map;
 import java.util.Locale;
 import java.util.NoSuchElementException;
 import java.util.Set;
+import java.util.UUID;
 import org.eclipse.jgit.dircache.DirCache;
 import org.eclipse.jgit.dircache.DirCacheBuilder;
 import org.eclipse.jgit.dircache.DirCacheEntry;
@@ -43,6 +50,7 @@ import works.magrathea.git.governance.repository.application.ProfileCustomizatio
 import works.magrathea.git.governance.repository.application.PublishImmutableProfileVersionPort;
 import works.magrathea.git.governance.repository.application.PublishedProfileVersion;
 import works.magrathea.git.governance.repository.application.RepositoryProfileBinding;
+import works.magrathea.git.governance.repository.application.RequireNoLegacyGovernanceBindingPort;
 import works.magrathea.git.governance.repository.application.ResolveCurrentRepositoryProfileBindingPort;
 import works.magrathea.git.governance.repository.application.ResolveProfileCustomizationSourcePort;
 import works.magrathea.git.governance.repository.application.ProfilePreviewPort;
@@ -75,6 +83,7 @@ public final class LocalBareGovernanceGitStore implements
         AppendCompatibleUpgradeBindingPort,
         LoadGovernanceAuthorityForProjectionRebuildPort,
         VerifyRepositoryGovernanceAuthorityPort,
+        RequireNoLegacyGovernanceBindingPort,
         AutoCloseable {
 
     private static final String REF = "refs/heads/governance";
@@ -373,6 +382,32 @@ public final class LocalBareGovernanceGitStore implements
     }
 
     @Override
+    public Mono<Void> requireUnbound(String repositoryId) {
+        return blocking(() -> {
+            if (Files.notExists(gitDirectory, LinkOption.NOFOLLOW_LINKS)) return true;
+            try (Repository repository = openExistingRepository()) {
+                ObjectId head = repository.resolve(REF);
+                if (head == null) throw new IllegalStateException("Private binding authority cannot be inspected");
+                Map<String, StoredEntry> entries = readEntries(repository, head);
+                for (String path : entries.keySet()) {
+                    if (!path.startsWith("bindings/")) continue;
+                    String pinned = head.name();
+                    String manifest = readPinned(repository, entries, path, pinned, "LEGACY_KIND_VERIFICATION");
+                    var fields = decodeCanonical(manifest, pinned, "LEGACY_KIND_VERIFICATION");
+                    var binding = decodeBinding(manifest);
+                    String id = binding.repositoryId();
+                    if (!fields.keySet().equals(Set.of("repositoryId", "revision", "family", "version", "semanticHash"))
+                            || !UUID.fromString(id).toString().equals(id)
+                            || !path.equals(bindingRevisionPath(id, binding.revision())) || id.equals(repositoryId)) {
+                        throw new IllegalStateException("Private binding authority contradicts the historical claim or is invalid");
+                    }
+                }
+            }
+            return true;
+        }).then();
+    }
+
+    @Override
     public Mono<GovernanceAuthoritySnapshot> loadForProjectionRebuild() {
         return blocking(() -> {
             try (Repository repository = openRepository()) {
@@ -401,6 +436,48 @@ public final class LocalBareGovernanceGitStore implements
                 return new GovernanceAuthoritySnapshot(profiles, bindings);
             }
         });
+    }
+
+    /** Called inside an admitted bounded storage operation. Private authority writers take the same OS lock. */
+    public <T> T whileCurrentBinding(RepositoryProfileBinding expected, Callable<T> effect) throws Exception {
+        return withAuthorityLock(() -> {
+            if (!expected.equals(verifySynchronously(expected.repositoryId()).binding())) throw new BindingUnavailable();
+            return effect.call();
+        });
+    }
+
+    /** Reserves both the binding and the verified immutable profile while the admitted worker publishes. */
+    public <T> T whileCurrentProfile(VerifiedGovernanceAuthority expected, Callable<T> effect) throws Exception {
+        return withAuthorityLock(() -> {
+            var current = verifySynchronously(expected.binding().repositoryId());
+            if (!expected.binding().equals(current.binding()) || !expected.profile().equals(current.profile())) {
+                throw new BindingUnavailable();
+            }
+            return effect.call();
+        });
+    }
+
+    public static final class BindingUnavailable extends IllegalStateException {
+        public BindingUnavailable() { super("Governance binding changed or is being written"); }
+    }
+
+    // A second channel in the same JVM must not close a descriptor for a file already locked by this process.
+    private static final Set<Path> ACTIVE_AUTHORITY_LOCKS = ConcurrentHashMap.newKeySet();
+
+    @FunctionalInterface
+    private interface LockedOperation<T, E extends Exception> { T run() throws E; }
+
+    private <T, E extends Exception> T withAuthorityLock(LockedOperation<T, E> operation) throws IOException, E {
+        Path lockPath = gitDirectory.toRealPath().resolve("magrathea-binding.guard");
+        if (!ACTIVE_AUTHORITY_LOCKS.add(lockPath)) throw new BindingUnavailable();
+        try (var file = FileChannel.open(lockPath, Set.of(StandardOpenOption.WRITE, StandardOpenOption.CREATE, LinkOption.NOFOLLOW_LINKS),
+                    PosixFilePermissions.asFileAttribute(PosixFilePermissions.fromString("rw-------")));
+                var lock = file.tryLock()) {
+            if (lock == null) throw new BindingUnavailable();
+            return operation.run();
+        } finally {
+            ACTIVE_AUTHORITY_LOCKS.remove(lockPath);
+        }
     }
 
     private VerifiedGovernanceAuthority verifySynchronously(String repositoryId) {
@@ -709,14 +786,17 @@ public final class LocalBareGovernanceGitStore implements
             ObjectId commitId = inserter.insert(commit);
             inserter.flush();
 
-            RefUpdate update = repository.updateRef(REF);
-            update.setExpectedOldObjectId(expectedHead == null ? ObjectId.zeroId() : expectedHead);
-            update.setNewObjectId(commitId);
-            update.setRefLogMessage(message, false);
-            RefUpdate.Result result = update.update();
-            if (result != RefUpdate.Result.NEW && result != RefUpdate.Result.FAST_FORWARD) {
-                throw new IllegalStateException("Governance Git compare-and-set failed: " + result);
-            }
+            withAuthorityLock(() -> {
+                RefUpdate update = repository.updateRef(REF);
+                update.setExpectedOldObjectId(expectedHead == null ? ObjectId.zeroId() : expectedHead);
+                update.setNewObjectId(commitId);
+                update.setRefLogMessage(message, false);
+                RefUpdate.Result result = update.update();
+                if (result != RefUpdate.Result.NEW && result != RefUpdate.Result.FAST_FORWARD) {
+                    throw new IllegalStateException("Governance Git compare-and-set failed: " + result);
+                }
+                return null;
+            });
         }
     }
 

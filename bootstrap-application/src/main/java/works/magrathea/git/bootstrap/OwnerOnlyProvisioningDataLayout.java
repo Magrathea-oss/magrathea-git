@@ -19,7 +19,8 @@ final class OwnerOnlyProvisioningDataLayout {
 
     static final String CATALOG_DATABASE_FILENAME = "namespace-catalog.sqlite";
     static final String KEY_DATABASE_FILENAME = "ssh-public-keys.sqlite";
-    static final String HOSTED_REPOSITORIES_DIRECTORY = "repositories";
+    static final String HOSTED_REPOSITORIES_DIRECTORY = "hosted-repositories";
+    static final String FORMER_REPOSITORIES_DIRECTORY = "repositories";
 
     private static final Set<PosixFilePermission> OWNER_DIRECTORY_PERMISSIONS = Set.of(
             PosixFilePermission.OWNER_READ,
@@ -88,7 +89,16 @@ final class OwnerOnlyProvisioningDataLayout {
         }
     }
 
-    private static Path ensureRegularFile(Path path) throws IOException {
+    static String sqliteUrl(Path database) {
+        return "jdbc:sqlite:" + database.toUri().toASCIIString();
+    }
+
+    static String existingSqliteUrl(Path database) {
+        return sqliteUrl(database) + "?mode=rw";
+    }
+
+    /** Bootstrap callers must hold the installation lock before preparing durable files. */
+    static Path ensureRegularFile(Path path) throws IOException {
         if (Files.exists(path, NOFOLLOW_LINKS)) {
             requireRegularFile(path);
         } else {
@@ -112,7 +122,7 @@ final class OwnerOnlyProvisioningDataLayout {
         return path;
     }
 
-    private static void secureTree(Path root) throws IOException {
+    static void secureTree(Path root) throws IOException {
         PosixFileAttributes rootAttributes = attributes(root);
         if (!rootAttributes.isDirectory()) {
             throw new LocalAdministratorInfrastructureException();

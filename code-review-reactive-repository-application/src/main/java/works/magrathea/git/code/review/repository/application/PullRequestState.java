@@ -11,7 +11,13 @@ public record PullRequestState(
         String sourceTip,
         String targetTip,
         String status,
-        String title) {
+        String title,
+        String description) {
+
+    public PullRequestState(String repositoryId, String pullRequestId, String sourceRef, String targetRef,
+            String sourceTip, String targetTip, String status, String title) {
+        this(repositoryId, pullRequestId, sourceRef, targetRef, sourceTip, targetTip, status, title, "");
+    }
 
     public PullRequestState {
         repositoryId = requireText(repositoryId, "repositoryId");
@@ -22,6 +28,7 @@ public record PullRequestState(
         targetTip = requireText(targetTip, "targetTip");
         Objects.requireNonNull(status, "status");
         Objects.requireNonNull(title, "title");
+        Objects.requireNonNull(description, "description");
     }
 
     private static String requireText(String value, String name) {

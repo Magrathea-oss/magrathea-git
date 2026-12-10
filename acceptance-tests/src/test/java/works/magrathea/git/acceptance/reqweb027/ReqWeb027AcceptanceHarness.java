@@ -468,12 +468,11 @@ final class ReqWeb027AcceptanceHarness implements AutoCloseable {
         }
     }
 
-    void requireReadAffordances(String codeTree, String commits, String pullRequests) {
+    void requireReadAffordances(String codeTree, String commits) {
         for (Candidate candidate : candidates) {
             Map<String, Object> links = links(exchange("direct-reader", candidate.repositoryId()));
             require(links.containsKey(codeTree), "Missing code-tree affordance");
             require(links.containsKey(commits), "Missing commits affordance");
-            require(links.containsKey(pullRequests), "Missing pull-requests affordance");
         }
     }
 

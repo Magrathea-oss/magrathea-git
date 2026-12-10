@@ -123,7 +123,7 @@ final class RecordingSqliteDriver implements Driver, AutoCloseable {
                     && arguments != null
                     && arguments.length == 1
                     && Boolean.FALSE.equals(arguments[0])) {
-                record(connectionId, JdbcOperationKind.AUTO_COMMIT_DISABLED, null);
+                record(connectionId, JdbcOperationKind.TRANSACTION_BEGIN, null);
             } else if (name.equals("commit")) {
                 record(connectionId, JdbcOperationKind.COMMIT, null);
             } else if (name.equals("rollback")) {
@@ -175,6 +175,15 @@ final class RecordingSqliteDriver implements Driver, AutoCloseable {
 
     private static JdbcOperationKind classify(String sql) {
         String normalized = sql.stripLeading().toUpperCase();
+        if (normalized.equals("BEGIN IMMEDIATE")) {
+            return JdbcOperationKind.TRANSACTION_BEGIN;
+        }
+        if (normalized.equals("COMMIT")) {
+            return JdbcOperationKind.COMMIT;
+        }
+        if (normalized.equals("ROLLBACK")) {
+            return JdbcOperationKind.ROLLBACK;
+        }
         if (normalized.startsWith("SELECT") || normalized.startsWith("WITH")) {
             return JdbcOperationKind.READ;
         }
@@ -211,7 +220,7 @@ final class RecordingSqliteDriver implements Driver, AutoCloseable {
 
     enum JdbcOperationKind {
         CONNECTION_OPEN,
-        AUTO_COMMIT_DISABLED,
+        TRANSACTION_BEGIN,
         READ,
         INSERT,
         UPDATE,

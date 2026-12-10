@@ -1,0 +1,30 @@
+server:
+  address: 127.0.0.1
+  port: ${MAGRATHEA_DEV_PORT:8080}
+
+magrathea:
+  oidc-review:
+    data-directory: ${MAGRATHEA_DEV_DATA_DIRECTORY}
+  oidc-authentication:
+    enabled: true
+    mode: OIDC
+    issuer: ${MAGRATHEA_REVIEW_ISSUER}
+    audience: ${MAGRATHEA_REVIEW_AUDIENCE}
+    metadata-uri: ${MAGRATHEA_REVIEW_METADATA_URI}
+    trust-store: ${MAGRATHEA_REVIEW_TRUST_STORE}
+    trust-store-password: ${MAGRATHEA_REVIEW_TRUST_STORE_PASSWORD}
+    binding-database: ${MAGRATHEA_DEV_DATA_DIRECTORY}/oidc-bindings.sqlite
+    allowed-algorithms: [RS256, ES256]
+    maximum-access-token-lifetime: 60m
+    clock-skew: 30s
+    connect-timeout: 2s
+    response-timeout: 3s
+    max-decoded-body: 256KB
+    cache-ttl: 15m
+    refresh-window: 10s
+    network:
+      thread-cap: 2
+      queue-cap: 32
+    sqlite:
+      thread-cap: 2
+      queue-cap: 32

@@ -129,7 +129,7 @@ public final class SshGitProvisionCommand {
         return result.get();
     }
 
-    private static SshPublicKey readExactlyOneOpenSshPublicKey(Path publicKeyFile)
+    static SshPublicKey readExactlyOneOpenSshPublicKey(Path publicKeyFile)
             throws IOException, GeneralSecurityException {
         requireTrustedRegularFile(publicKeyFile);
         long size = Files.size(publicKeyFile);

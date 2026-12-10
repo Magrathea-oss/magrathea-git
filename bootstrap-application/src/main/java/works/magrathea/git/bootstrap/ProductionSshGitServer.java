@@ -12,6 +12,8 @@ import org.apache.sshd.common.channel.Channel;
 import org.apache.sshd.common.channel.ChannelFactory;
 import org.apache.sshd.common.channel.PtyMode;
 import org.apache.sshd.common.channel.RequestHandler;
+import org.apache.sshd.common.config.keys.KeyUtils;
+import org.apache.sshd.common.digest.BuiltinDigests;
 import org.apache.sshd.common.file.nonefs.NoneFileSystemFactory;
 import org.apache.sshd.common.keyprovider.FileKeyPairProvider;
 import org.apache.sshd.common.keyprovider.KeyPairProvider;
@@ -21,6 +23,8 @@ import org.apache.sshd.server.auth.password.PasswordAuthenticator;
 import org.apache.sshd.server.channel.ChannelSession;
 import org.apache.sshd.server.channel.ChannelSessionFactory;
 import org.apache.sshd.server.forward.RejectAllForwardingFilter;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.context.SmartLifecycle;
@@ -33,6 +37,8 @@ import works.magrathea.git.ssh.transport.application.AuthorizeSshGitServiceUseCa
 import works.magrathea.git.ssh.transport.application.SshGitProtocolPort;
 import works.magrathea.git.ssh.transport.application.SshPublicKeyAuthenticationService;
 import works.magrathea.git.ssh.transport.application.SshRepositoryPath;
+import works.magrathea.git.ssh.transport.application.SshReceivePackPolicyPort;
+import works.magrathea.git.git.repository.infrastructure.SqliteRepositoryPushActivity;
 import works.magrathea.git.ssh.transport.infrastructure.LocalBareSshGitProtocolAdapter;
 import works.magrathea.git.ssh.transport.infrastructure.MagratheaPublickeyAuthenticator;
 import works.magrathea.git.ssh.transport.infrastructure.SqliteSshPublicKeyRepository;
@@ -53,6 +59,8 @@ import works.magrathea.git.ssh.transport.infrastructure.SshGitCommandFactory;
         havingValue = "true")
 public final class ProductionSshGitServer implements SmartLifecycle {
 
+    private static final Logger LOGGER = LoggerFactory.getLogger(ProductionSshGitServer.class);
+
     private final SshGitServerProperties properties;
 
     private boolean startAttempted;
@@ -66,13 +74,16 @@ public final class ProductionSshGitServer implements SmartLifecycle {
     private SshServer server;
 
     private final ObjectProvider<OwnerOnlyInstallationLock> sharedInstallationLock;
+    private final ObjectProvider<SqliteRepositoryPushActivity> pushActivity;
 
     public ProductionSshGitServer(
             SshGitServerProperties properties,
-            ObjectProvider<OwnerOnlyInstallationLock> sharedInstallationLock) {
+            ObjectProvider<OwnerOnlyInstallationLock> sharedInstallationLock,
+            ObjectProvider<SqliteRepositoryPushActivity> pushActivity) {
         this.properties = Objects.requireNonNull(properties, "properties");
         this.sharedInstallationLock = Objects.requireNonNull(
                 sharedInstallationLock, "sharedInstallationLock");
+        this.pushActivity = Objects.requireNonNull(pushActivity, "pushActivity");
     }
 
     @Override
@@ -105,9 +116,14 @@ public final class ProductionSshGitServer implements SmartLifecycle {
             var authenticator = new MagratheaPublickeyAuthenticator(authenticationService);
             var authorizationUseCase = new AuthorizeSshGitServiceUseCase(
                     catalogAdapter, catalogAdapter);
+            SshReceivePackPolicyPort receivePolicy = catalogAdapter;
+            var store = pushActivity.getIfAvailable();
+            if (store != null && store.belongsTo(layout.catalogDatabase().getParent())) {
+                receivePolicy = new SshPushActivityRecorder(catalogAdapter, store, java.time.Clock.systemUTC());
+            }
             SshGitProtocolPort localProtocol = new LocalBareSshGitProtocolAdapter(
                     layout.hostedRepositories(),
-                    catalogAdapter,
+                    receivePolicy,
                     uploadPackScheduler,
                     receivePackScheduler);
             SshGitProtocolPort securedProtocol = request -> secureStorageAfter(
@@ -115,13 +131,16 @@ public final class ProductionSshGitServer implements SmartLifecycle {
             var commandFactory = new SshGitCommandFactory(
                     authorizationUseCase, securedProtocol, requestScheduler);
 
-            server = configuredServer(authenticator, commandFactory, loadPersistentHostKey(
-                    layout.hostKey()));
+            KeyPair hostKey = loadPersistentHostKey(layout.hostKey());
+            server = configuredServer(authenticator, commandFactory, KeyPairProvider.wrap(hostKey));
             server.start();
             if (server.getPort() != properties.bindPort()) {
                 throw new IllegalStateException("Restricted SSH Git listener bound an unexpected port");
             }
             running = true;
+            LOGGER.info("SSH Git host key for {} on port {} ({}): {}",
+                    properties.advertisedHost(), properties.advertisedPort(), KeyUtils.getKeyType(hostKey),
+                    KeyUtils.getFingerPrint(BuiltinDigests.sha256, hostKey.getPublic()));
         } catch (Throwable startupFailure) {
             RuntimeException cleanupFailure = closeResources(false);
             if (cleanupFailure != null) {
@@ -180,7 +199,7 @@ public final class ProductionSshGitServer implements SmartLifecycle {
     /** Safe advertised URI for one canonical virtual repository path. */
     public String advertisedCloneUri(String canonicalRepositoryPath) {
         requireRunning();
-        String path = SshRepositoryPath.from(canonicalRepositoryPath).value();
+        String path = new SshRepositoryPath(canonicalRepositoryPath).value();
         try {
             return new URI(
                     "ssh",
@@ -313,7 +332,7 @@ public final class ProductionSshGitServer implements SmartLifecycle {
                 capacity.threadCap(), capacity.queueCap(), name);
     }
 
-    private static KeyPairProvider loadPersistentHostKey(Path path) {
+    private static KeyPair loadPersistentHostKey(Path path) {
         try {
             FileKeyPairProvider persisted = new FileKeyPairProvider(path);
             List<KeyPair> keys = StreamSupport.stream(
@@ -325,7 +344,7 @@ public final class ProductionSshGitServer implements SmartLifecycle {
                 throw new IllegalStateException(
                         "Persistent SSH host-key file must contain exactly one key pair");
             }
-            return KeyPairProvider.wrap(keys);
+            return keys.getFirst();
         } catch (RuntimeException failure) {
             throw new IllegalStateException("Persistent SSH host key is unreadable", failure);
         }

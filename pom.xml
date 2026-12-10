@@ -33,6 +33,7 @@
     <module>code-review-reactive-infrastructure</module>
     <module>ssh-transport-reactive-application</module>
     <module>ssh-transport-reactive-infrastructure</module>
+    <module>repository-analytics-reactive-application</module>
     <module>web-experience-adapter</module>
     <module>bootstrap-application</module>
     <module>acceptance-tests</module>

@@ -1,5 +1,13 @@
 package works.magrathea.git.namespace.catalog.infrastructure;
 
+import works.magrathea.git.namespace.catalog.domain.RepositoryReadinessVerification;
+import works.magrathea.git.namespace.catalog.repository.application.VerifiedGovernedRepositoryAdmission;
+import java.nio.file.Files;
+import java.nio.file.LinkOption;
+import java.nio.file.Path;
+import java.nio.file.attribute.PosixFileAttributes;
+import java.nio.file.attribute.PosixFilePermission;
+import java.nio.file.attribute.PosixFilePermissions;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.PreparedStatement;
@@ -11,12 +19,22 @@ import java.util.Arrays;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Objects;
+import java.util.Optional;
+import java.util.Set;
 import java.util.UUID;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 import reactor.core.scheduler.Scheduler;
 import reactor.core.scheduler.Schedulers;
 import works.magrathea.git.namespace.catalog.application.CurrentRepositoryReadAuthorizationPort;
+import works.magrathea.git.namespace.catalog.application.VanillaRepositoryWriteAdmission;
+import works.magrathea.git.namespace.catalog.application.RepositoryReadAdmission;
+import works.magrathea.git.namespace.catalog.application.GovernedRepositoryAdmission;
+import works.magrathea.git.namespace.catalog.application.GovernedRepositoryWriteAdmission;
+import java.util.concurrent.Callable;
+import works.magrathea.git.namespace.catalog.application.GroupCatalogAuthorizationDeniedException;
+import works.magrathea.git.namespace.catalog.application.GroupCatalogResourceNotFoundException;
+import works.magrathea.git.namespace.catalog.application.GroupCatalogSiblingConflictException;
 import works.magrathea.git.namespace.catalog.application.NamespaceCatalogOperationalException;
 import works.magrathea.git.namespace.catalog.application.RepositoryDetailProjection;
 import works.magrathea.git.namespace.catalog.application.RepositoryDetailProjectionPort;
@@ -63,11 +81,12 @@ import works.magrathea.git.namespace.catalog.repository.application.RepositoryCu
 import works.magrathea.git.namespace.catalog.repository.application.RepositoryPermission;
 import works.magrathea.git.namespace.catalog.repository.application.RepositoryRouteProjection;
 import works.magrathea.git.namespace.catalog.repository.application.RepositoryRouteProjectionQueryRepository;
+import works.magrathea.git.namespace.catalog.repository.application.RepositoryRouteProjectionQueryRepository.After;
 import works.magrathea.git.namespace.catalog.repository.application.RepositoryRow;
 
 /** SQLite command/query adapter whose blocking JDBC work is isolated from event-loop threads. */
 public final class SqliteNamespaceCatalogAdapter
-        implements NamespaceCatalogCommandRepository,
+        implements VerifiedGovernedRepositoryAdmission, NamespaceCatalogCommandRepository,
                 NamespaceCatalogQueryRepository,
                 NamespaceGroupCatalogCommandRepository,
                 NamespaceGroupCatalogQueryRepository,
@@ -84,6 +103,10 @@ public final class SqliteNamespaceCatalogAdapter
                 RepositoryRouteProjectionQueryRepository,
                 RepositoryIdentityResolutionPort,
                 CurrentRepositoryReadAuthorizationPort,
+                RepositoryReadAdmission,
+                VanillaRepositoryWriteAdmission,
+                GovernedRepositoryAdmission,
+                GovernedRepositoryWriteAdmission,
                 RepositoryDetailProjectionPort,
                 AutoCloseable {
 
@@ -92,7 +115,21 @@ public final class SqliteNamespaceCatalogAdapter
     private static final int SQLITE_BUSY = 5;
     private static final int SQLITE_LOCKED = 6;
 
+    /**
+     * The installation data directory is service-owned and must stay owner-only.
+     * {@code OwnerOnlySshGitRuntimeLayout.validateTree} walks the whole tree and
+     * refuses to start the Git listener on any broader mode, so the boundary that
+     * admits the authoritative schema also leaves the database file exactly
+     * {@code rw-------} instead of inheriting the process file-creation mask.
+     */
+    private static final Set<PosixFilePermission> OWNER_FILE_PERMISSIONS = Set.of(
+            PosixFilePermission.OWNER_READ,
+            PosixFilePermission.OWNER_WRITE);
+
     private final String jdbcUrl;
+    private final Path databaseFile;
+    private final Object databaseLayoutLock = new Object();
+    private volatile boolean databaseSecured;
     private final int busyTimeoutMilliseconds;
     private final Scheduler blockingScheduler;
     private final SqliteRepositoryDetailAccess repositoryDetailAccess =
@@ -104,12 +141,23 @@ public final class SqliteNamespaceCatalogAdapter
         this(jdbcUrl, threadCap, queueCap, DEFAULT_BUSY_TIMEOUT_MILLISECONDS);
     }
 
+    /** A filesystem path retains its owner-only layout and is escaped before opening SQLite. */
+    public static SqliteNamespaceCatalogAdapter forFile(Path file, int threadCap, int queueCap) {
+        return new SqliteNamespaceCatalogAdapter("jdbc:sqlite:" + file.toUri().toASCIIString(),
+                file.toAbsolutePath().normalize(), threadCap, queueCap, DEFAULT_BUSY_TIMEOUT_MILLISECONDS);
+    }
+
     public SqliteNamespaceCatalogAdapter(
             String jdbcUrl,
             int threadCap,
             int queueCap,
             int busyTimeoutMilliseconds) {
-        this.jdbcUrl = Objects.requireNonNull(jdbcUrl, "jdbcUrl");
+        this(jdbcUrl, databaseFileOf(Objects.requireNonNull(jdbcUrl, "jdbcUrl")), threadCap, queueCap, busyTimeoutMilliseconds);
+    }
+
+    private SqliteNamespaceCatalogAdapter(String jdbcUrl, Path databaseFile, int threadCap, int queueCap, int busyTimeoutMilliseconds) {
+        this.jdbcUrl = jdbcUrl;
+        this.databaseFile = databaseFile;
         if (busyTimeoutMilliseconds <= 0) {
             throw new IllegalArgumentException("busyTimeoutMilliseconds must be positive");
         }
@@ -201,153 +249,13 @@ public final class SqliteNamespaceCatalogAdapter
                             SELECT RAISE(ABORT, 'lifetime governance family is immutable');
                         END
                         """);
-            statement.executeUpdate("""
-                        CREATE TABLE IF NOT EXISTS namespace_group_catalog (
-                            group_id TEXT PRIMARY KEY,
-                            slug TEXT NOT NULL,
-                            scope TEXT NOT NULL,
-                            parent_group_id TEXT,
-                            canonical_route TEXT NOT NULL,
-                            UNIQUE (scope, slug)
-                        )
-                        """);
-            statement.executeUpdate("""
-                        CREATE INDEX IF NOT EXISTS namespace_group_catalog_root_lookup
-                        ON namespace_group_catalog(scope, slug)
-                        """);
-            statement.executeUpdate("""
-                        CREATE INDEX IF NOT EXISTS namespace_group_catalog_parent_lookup
-                        ON namespace_group_catalog(parent_group_id, slug)
-                        """);
+            SqliteNamespaceGroupSchema.ensureGroups(statement);
             SqliteCurrentGroupPermissionGrantSchema.ensure(connection);
             SqliteCurrentRepositoryPermissionGrantSchema.ensure(connection);
-            // Complete-only Repository aggregate current state. Kind and state
-            // deliberately have no defaults, and no legacy row is backfilled by
-            // schema application: presence of this complete row is admission.
-            statement.executeUpdate("""
-                        CREATE TABLE IF NOT EXISTS namespace_repository_catalog (
-                            repository_id TEXT NOT NULL PRIMARY KEY
-                                CHECK (
-                                    length(repository_id) = 36
-                                    AND repository_id = lower(repository_id)
-                                    AND substr(repository_id, 9, 1) = '-'
-                                    AND substr(repository_id, 14, 1) = '-'
-                                    AND substr(repository_id, 19, 1) = '-'
-                                    AND substr(repository_id, 24, 1) = '-'
-                                    AND length(replace(repository_id, '-', '')) = 32
-                                    AND replace(repository_id, '-', '')
-                                        NOT GLOB '*[^0-9a-f]*'
-                                ),
-                            parent_group_id TEXT NOT NULL
-                                REFERENCES namespace_group_catalog(group_id)
-                                ON UPDATE RESTRICT ON DELETE RESTRICT,
-                            repository_name TEXT COLLATE BINARY NOT NULL
-                                CHECK (
-                                    length(repository_name) BETWEEN 1 AND 100
-                                    AND substr(repository_name, 1, 1)
-                                        GLOB '[A-Za-z0-9]'
-                                    AND repository_name
-                                        NOT GLOB '*[^A-Za-z0-9._-]*'
-                                ),
-                            repository_kind TEXT NOT NULL
-                                CHECK (repository_kind IN ('VANILLA', 'GOVERNED')),
-                            repository_state TEXT NOT NULL
-                                CHECK (repository_state IN (
-                                    'RECOVERY_REQUIRED',
-                                    'READY')),
-                            UNIQUE (parent_group_id, repository_name)
-                        )
-                        """);
-            statement.executeUpdate("""
-                        CREATE TRIGGER IF NOT EXISTS
-                            immutable_namespace_repository_catalog_facts
-                        BEFORE UPDATE OF
-                            repository_id,
-                            parent_group_id,
-                            repository_name,
-                            repository_kind
-                        ON namespace_repository_catalog
-                        BEGIN
-                            SELECT RAISE(ABORT,
-                                'Repository identity, parent, name, and kind are immutable');
-                        END
-                        """);
-            statement.executeUpdate("""
-                        CREATE TRIGGER IF NOT EXISTS
-                            forward_only_namespace_repository_catalog_state
-                        BEFORE UPDATE OF repository_state
-                        ON namespace_repository_catalog
-                        WHEN NOT (
-                            NEW.repository_state = OLD.repository_state
-                            OR (
-                                OLD.repository_state = 'RECOVERY_REQUIRED'
-                                AND NEW.repository_state = 'READY'
-                            )
-                        )
-                        BEGIN
-                            SELECT RAISE(ABORT,
-                                'Repository state may only replay or advance to READY');
-                        END
-                        """);
-            statement.executeUpdate("""
-                        CREATE TRIGGER IF NOT EXISTS
-                            no_delete_namespace_repository_catalog
-                        BEFORE DELETE ON namespace_repository_catalog
-                        BEGIN
-                            SELECT RAISE(ABORT,
-                                'Repository aggregate deletion is absent in v0.1');
-                        END
-                        """);
-            // Stable-ID sibling reservation authority for new aggregate writes.
-            // It is deliberately separate from the retained route-keyed
-            // namespace_sibling_reservation compatibility table below.
-            statement.executeUpdate("""
-                        CREATE TABLE IF NOT EXISTS namespace_stable_sibling_reservation (
-                            parent_group_id TEXT NOT NULL
-                                REFERENCES namespace_group_catalog(group_id)
-                                ON UPDATE RESTRICT ON DELETE RESTRICT,
-                            admitted_name TEXT COLLATE BINARY NOT NULL
-                                CHECK (
-                                    length(admitted_name) BETWEEN 1 AND 100
-                                    AND substr(admitted_name, 1, 1)
-                                        GLOB '[A-Za-z0-9]'
-                                    AND admitted_name
-                                        NOT GLOB '*[^A-Za-z0-9._-]*'
-                                ),
-                            owner_type TEXT NOT NULL
-                                CHECK (owner_type IN ('GROUP', 'REPOSITORY')),
-                            owner_id TEXT NOT NULL
-                                CHECK (
-                                    length(owner_id) = 36
-                                    AND owner_id = lower(owner_id)
-                                    AND substr(owner_id, 9, 1) = '-'
-                                    AND substr(owner_id, 14, 1) = '-'
-                                    AND substr(owner_id, 19, 1) = '-'
-                                    AND substr(owner_id, 24, 1) = '-'
-                                    AND length(replace(owner_id, '-', '')) = 32
-                                    AND replace(owner_id, '-', '')
-                                        NOT GLOB '*[^0-9a-f]*'
-                                ),
-                            PRIMARY KEY (parent_group_id, admitted_name),
-                            UNIQUE (owner_type, owner_id)
-                        )
-                        """);
-            // Shared sibling slug namespace: one reservation per parent scope
-            // so a child-group slug and a repository name cannot both exist
-            // under the same parent scope. Both group creation and repository
-            // creation insert here; UNIQUE(parent_scope, sibling_slug) is the
-            // cross-type collision guard that maps to HTTP 409.
-            statement.executeUpdate("""
-                        CREATE TABLE IF NOT EXISTS namespace_sibling_reservation (
-                            parent_scope TEXT NOT NULL,
-                            sibling_slug TEXT NOT NULL,
-                            UNIQUE (parent_scope, sibling_slug)
-                        )
-                        """);
-            statement.executeUpdate("""
-                        CREATE INDEX IF NOT EXISTS namespace_sibling_reservation_lookup
-                        ON namespace_sibling_reservation(parent_scope, sibling_slug)
-                        """);
+            SqliteNamespaceRepositorySchema.ensure(statement);
+            SqliteRepositoryCreationDateSchema.ensure(connection);
+            SqliteNamespaceGroupSchema.ensureStableReservations(statement);
+            SqliteNamespaceGroupSchema.ensureCompatibilityReservations(statement);
             // Legacy migration guard: a pre-upgrade catalog may already hold a
             // cross-type sibling collision (a child-group slug and a repository
             // name sharing the same parent scope). The backfill must fail closed
@@ -511,9 +419,8 @@ public final class SqliteNamespaceCatalogAdapter
     }
 
     /**
-     * Writes the subgroup row, its parent-scope sibling reservation, and, for
-     * the authorized path, the creator's current {@code REPOSITORY_CREATE} grant
-     * in one transaction.
+     * Writes the subgroup row, stable sibling reservation, legacy compatibility
+     * reservation, and optional creator grant in one transaction.
      */
     private Mono<NamespaceGroupRow> insertSubgroupGroup(NamespaceGroupRow subgroup,
             String creatorPrincipalId) {
@@ -545,6 +452,8 @@ public final class SqliteNamespaceCatalogAdapter
                         statement.setString(5, subgroup.route().canonicalPath());
                         statement.executeUpdate();
                     }
+                    insertStableSiblingReservation(connection, scope.parentId(), subgroup.slug().value(),
+                            "GROUP", subgroup.id().value());
                     insertSiblingReservation(connection, parentScope,
                             subgroup.slug().value());
                     if (creatorPrincipalId != null) {
@@ -782,6 +691,52 @@ public final class SqliteNamespaceCatalogAdapter
     }
 
     @Override
+    public Mono<Repository> admitVerifiedGoverned(String actor, RepositoryReadinessVerification verified, String policyFamily) {
+        if (verified.kind() != RepositoryKind.GOVERNED) {
+            return Mono.error(new IllegalArgumentException("Expected a governed repository"));
+        }
+        return blocking(() -> {
+            try (var db = open(); var tx = db.createStatement()) {
+                tx.execute("BEGIN IMMEDIATE");
+                var parent = verified.parentId();
+                if (groupPermissionAccess.findNearest(db, actor, parent, RepositoryPermission.REPOSITORY_CREATE) == null) {
+                    throw new SecurityException("Missing current parent creation grant");
+                }
+                String route = findParentRoute(db, parent);
+                Repository ready;
+                try (var select = db.prepareStatement("""
+                        SELECT r.repository_id, r.name
+                        FROM catalog_repository r
+                        JOIN repository_governance_metadata g ON g.repository_id=r.repository_id
+                        JOIN namespace_sibling_reservation s ON s.parent_scope=r.group_path AND s.sibling_slug=r.name
+                        WHERE r.repository_id=? AND r.group_path=? AND r.name=?
+                          AND r.canonical_path=r.group_path || '/' || r.name
+                          AND g.lifetime_governance_family=? AND g.write_state='GOVERNANCE_WRITABLE'
+                          AND NOT EXISTS (SELECT 1 FROM vanilla_repository_provisioning v
+                                          WHERE v.repository_id=r.repository_id OR v.canonical_path=r.canonical_path)
+                        """)) {
+                    select.setString(1, verified.repositoryId().value().toString());
+                    select.setString(2, route);
+                    select.setString(3, verified.name().value());
+                    select.setString(4, policyFamily);
+                    try (var rows = select.executeQuery()) {
+                        if (!rows.next()) throw new IllegalStateException("Verified governed catalog identity unavailable");
+                        var pending = Repository.admitRecoveryRequired(new RepositoryId(UUID.fromString(rows.getString(1))),
+                                parent, new RepositoryName(rows.getString(2)), RepositoryKind.GOVERNED);
+                        ready = pending.transitionToReady(verified);
+                        if (rows.next()) throw new IllegalStateException("Ambiguous governed catalog identity");
+                    }
+                }
+                insertAuthoritativeRepository(db, ready);
+                insertStableRepositoryReservation(db, ready);
+                requireNoMismatchingLegacyOverlap(db, parent, route);
+                tx.execute("COMMIT");
+                return ready;
+            }
+        });
+    }
+
+    @Override
     public Mono<Repository> reloadRecoveryRequired(RepositoryId repositoryId) {
         Objects.requireNonNull(repositoryId, "repositoryId");
         return blocking(() -> {
@@ -828,8 +783,9 @@ public final class SqliteNamespaceCatalogAdapter
     }
 
     @Override
-    public Flux<RepositoryRouteProjection> findByParent(GroupId parentGroupId, int limit) {
+    public Flux<RepositoryRouteProjection> findByParent(GroupId parentGroupId, Optional<After> after, int limit) {
         Objects.requireNonNull(parentGroupId, "parentGroupId");
+        Objects.requireNonNull(after, "after");
         if (limit <= 0) {
             throw new IllegalArgumentException("projection limit must be positive");
         }
@@ -846,9 +802,9 @@ public final class SqliteNamespaceCatalogAdapter
                             connection, parentGroupId, parentRoute);
                     List<RepositoryRouteProjection> projections = new ArrayList<>();
                     projections.addAll(readAuthoritativeProjections(
-                            connection, parentGroupId, parentRoute, limit));
+                            connection, parentGroupId, parentRoute, after, limit));
                     projections.addAll(readLegacyOnlyProjections(
-                            connection, parentGroupId, parentRoute, limit));
+                            connection, parentGroupId, parentRoute, after, limit));
                     projections.sort(Comparator
                             .comparing((RepositoryRouteProjection projection) ->
                                     projection.repositoryName().value())
@@ -1182,6 +1138,119 @@ public final class SqliteNamespaceCatalogAdapter
     }
 
     @Override
+    public <T> Mono<T> whileReadable(String principalId, UUID repositoryId, Callable<T> admittedWrite) {
+        return whileAdmitted(principalId, repositoryId, false, admittedWrite);
+    }
+
+    @Override
+    public <T> Mono<T> whileGovernedAndReadable(String principalId, UUID repositoryId, Callable<T> effect) {
+        return whileAdmitted(principalId, repositoryId, true, effect);
+    }
+
+    private <T> Mono<T> whileAdmitted(String principalId, UUID repositoryId, boolean requireGoverned, Callable<T> admittedWrite) {
+        return withRepositoryReaders(principalId, repositoryId, requireGoverned, readers -> admittedWrite.call());
+    }
+
+    @FunctionalInterface
+    public interface RepositoryReaders { boolean includes(String principal) throws SQLException; }
+    @FunctionalInterface
+    public interface AdmittedWork<T> { T apply(RepositoryReaders readers) throws Exception; }
+
+    public <T> Mono<T> withRepositoryReaders(String principalId, UUID repositoryId, boolean requireGoverned, AdmittedWork<T> work) {
+        return Mono.fromCallable(() -> {
+            try (var connection = open(); var reservation = connection.createStatement()) {
+                reservation.execute("BEGIN IMMEDIATE");
+                var resolved = requireReadable(connection, principalId, repositoryId, requireGoverned);
+                // Both the requesting operator and any candidate use this same catalog snapshot.
+                return Objects.requireNonNull(work.apply(candidate ->
+                        repositoryDetailAccess.authorizeRepositoryRead(connection, candidate, resolved) instanceof RepositoryReadDecision.Allowed));
+            }
+        }).subscribeOn(blockingScheduler);
+    }
+
+    private RepositoryId requireReadable(Connection connection, String principalId, UUID repositoryId, boolean requireGoverned) throws SQLException {
+        var resolved = repositoryDetailAccess.resolveRepositoryId(connection, repositoryId);
+        if (resolved == null || !(repositoryDetailAccess.authorizeRepositoryRead(connection, principalId, resolved)
+                instanceof RepositoryReadDecision.Allowed)) {
+            throw new GroupCatalogResourceNotFoundException("Repository is absent or unreadable");
+        }
+        if (requireGoverned && !repositoryDetailAccess.readyGovernedRepository(connection, resolved)) {
+            throw new GroupCatalogResourceNotFoundException("Ready governed repository is unavailable");
+        }
+        return resolved;
+    }
+
+    @Override
+    public Mono<Boolean> mayWriteReadyVanilla(String principal, UUID repository) {
+        return blocking(() -> {
+            try (var connection = open()) {
+                connection.setAutoCommit(false);
+                requireWritableVanilla(connection, principal, repository);
+                return true;
+            } catch (GroupCatalogResourceNotFoundException | GroupCatalogAuthorizationDeniedException denied) {
+                return false;
+            }
+        });
+    }
+
+    @Override
+    public <T> Mono<T> whileWritableVanilla(String principal, UUID repository, Callable<T> effect) {
+        return Mono.fromCallable(() -> {
+            try (var connection = open(); var reservation = connection.createStatement()) {
+                reservation.execute("BEGIN IMMEDIATE");
+                requireWritableVanilla(connection, principal, repository);
+                return Objects.requireNonNull(effect.call());
+            }
+        }).subscribeOn(blockingScheduler);
+    }
+
+    @Override
+    public <T> Mono<T> whileWritableGoverned(String principal, UUID repository, Callable<T> effect) {
+        return Mono.fromCallable(() -> {
+            try (var connection = open(); var reservation = connection.createStatement()) {
+                reservation.execute("BEGIN IMMEDIATE");
+                var id = requireReadable(connection, principal, repository, true);
+                if (!SqliteRepositoryDetailAccess.hasDirectRepositoryGrant(connection, principal, id, RepositoryPermission.REPOSITORY_PUSH)) {
+                    throw new GroupCatalogAuthorizationDeniedException("Ready GOVERNED repository push is unavailable");
+                }
+                return Objects.requireNonNull(effect.call());
+            }
+        }).subscribeOn(blockingScheduler);
+    }
+
+    private void requireWritableVanilla(Connection connection, String principal, UUID repository) throws SQLException {
+        var id = requireReadable(connection, principal, repository, false);
+        if (!repositoryDetailAccess.readyVanillaRepository(connection, id)
+                || !SqliteRepositoryDetailAccess.hasDirectRepositoryGrant(connection, principal, id, RepositoryPermission.REPOSITORY_PUSH)) {
+            throw new GroupCatalogAuthorizationDeniedException("Ready VANILLA repository push is unavailable");
+        }
+    }
+
+    /** Changes only the direct READ permission named by the installation owner. */
+    public Mono<Boolean> changeDirectReviewerRead(UUID owner, UUID reviewer, UUID repository, boolean enable) {
+        return blocking(() -> {
+            try (var connection = open(); var tx = connection.createStatement()) {
+                tx.execute("BEGIN IMMEDIATE");
+                if (enable) requireReadable(connection, owner.toString(), repository, true);
+                String sql = enable ? """
+                        INSERT INTO current_repository_permission_grant(principal_id,repository_id,permission)
+                        VALUES(?,?,'REPOSITORY_READ') ON CONFLICT(principal_id,repository_id,permission) DO NOTHING
+                        """ : """
+                        DELETE FROM current_repository_permission_grant
+                        WHERE principal_id=? AND repository_id=? AND permission='REPOSITORY_READ'
+                        """;
+                try (var statement = connection.prepareStatement(sql)) {
+                    statement.setString(1, reviewer.toString());
+                    statement.setString(2, repository.toString());
+                    boolean changed = statement.executeUpdate() == 1;
+                    tx.execute("COMMIT");
+                    return changed;
+                }
+            }
+        });
+    }
+
+    @Override
     public Mono<RepositoryReadDecision> authorizeRepositoryRead(
             String principalId, RepositoryId repositoryId) {
         Objects.requireNonNull(principalId, "principalId");
@@ -1367,20 +1436,27 @@ public final class SqliteNamespaceCatalogAdapter
 
     private static void insertStableRepositoryReservation(
             Connection connection, Repository repository) throws SQLException {
+        insertStableSiblingReservation(connection, repository.parentId(), repository.name().value(),
+                "REPOSITORY", repository.id().value());
+    }
+
+    private static void insertStableSiblingReservation(
+            Connection connection, GroupId parentId, String name, String ownerType, UUID ownerId)
+            throws SQLException {
         try (PreparedStatement statement = connection.prepareStatement("""
                 INSERT INTO namespace_stable_sibling_reservation(
                     parent_group_id, admitted_name, owner_type, owner_id)
-                VALUES (?, ?, 'REPOSITORY', ?)
+                VALUES (?, ?, ?, ?)
                 """)) {
-            statement.setString(1, repository.parentId().value().toString());
-            statement.setString(2, repository.name().value());
-            statement.setString(3, repository.id().value().toString());
+            statement.setString(1, parentId.value().toString());
+            statement.setString(2, name);
+            statement.setString(3, ownerType);
+            statement.setString(4, ownerId.toString());
             try {
                 statement.executeUpdate();
             } catch (SQLException failure) {
                 if (isUniqueConstraintViolation(failure)) {
-                    throw new works.magrathea.git.namespace.catalog.application
-                            .GroupCatalogSiblingConflictException(
+                    throw new GroupCatalogSiblingConflictException(
                             "A stable sibling reservation already owns that exact parent/name key");
                 }
                 throw failure;
@@ -1445,17 +1521,18 @@ public final class SqliteNamespaceCatalogAdapter
             Connection connection,
             GroupId parentGroupId,
             String parentRoute,
+            Optional<After> after,
             int limit) throws SQLException {
         List<RepositoryRouteProjection> projections = new ArrayList<>();
         try (PreparedStatement statement = connection.prepareStatement("""
                 SELECT repository_id, repository_name
                 FROM namespace_repository_catalog
-                WHERE parent_group_id = ?
+                WHERE parent_group_id = ? %s
                 ORDER BY repository_name, repository_id
                 LIMIT ?
-                """)) {
+                """.formatted(after.isPresent() ? "AND (repository_name, repository_id) > (?, ?)" : ""))) {
             statement.setString(1, parentGroupId.value().toString());
-            statement.setInt(2, limit);
+            bindProjectionWindow(statement, after, limit);
             try (ResultSet results = statement.executeQuery()) {
                 while (results.next()) {
                     RepositoryId repositoryId = new RepositoryId(UUID.fromString(
@@ -1478,6 +1555,7 @@ public final class SqliteNamespaceCatalogAdapter
             Connection connection,
             GroupId parentGroupId,
             String parentRoute,
+            Optional<After> after,
             int limit) throws SQLException {
         List<RepositoryRouteProjection> projections = new ArrayList<>();
         try (PreparedStatement statement = connection.prepareStatement("""
@@ -1488,12 +1566,12 @@ public final class SqliteNamespaceCatalogAdapter
                       SELECT 1
                       FROM namespace_repository_catalog authoritative
                       WHERE authoritative.repository_id = lower(legacy.repository_id)
-                  )
+                  ) %s
                 ORDER BY legacy.name, legacy.repository_id
                 LIMIT ?
-                """)) {
+                """.formatted(after.isPresent() ? "AND (legacy.name, legacy.repository_id) > (?, ?)" : ""))) {
             statement.setString(1, parentRoute);
-            statement.setInt(2, limit);
+            bindProjectionWindow(statement, after, limit);
             try (ResultSet results = statement.executeQuery()) {
                 while (results.next()) {
                     String legacyId = results.getString("repository_id");
@@ -1522,6 +1600,18 @@ public final class SqliteNamespaceCatalogAdapter
         return List.copyOf(projections);
     }
 
+    private static void bindProjectionWindow(PreparedStatement statement, Optional<After> after, int limit)
+            throws SQLException {
+        if (after.isPresent()) {
+            var position = after.orElseThrow();
+            statement.setString(2, position.name().value());
+            statement.setString(3, position.repositoryId().value().toString());
+            statement.setInt(4, limit);
+        } else {
+            statement.setInt(2, limit);
+        }
+    }
+
     @Override
     public Mono<GroupId> findCurrentPermissionGroup(
             String principalId,
@@ -1537,7 +1627,7 @@ public final class SqliteNamespaceCatalogAdapter
                     GroupId parentGroupId = repositoryDetailAccess
                             .resolveAuthorizationParent(
                                     connection, new RepositoryId(repositoryId));
-                    GroupId grantedGroupId = groupPermissionAccess.findNearest(
+                    GroupId grantedGroupId = parentGroupId == null ? null : groupPermissionAccess.findNearest(
                             connection, principalId, parentGroupId, permission);
                     connection.commit();
                     return grantedGroupId;
@@ -1640,13 +1730,18 @@ public final class SqliteNamespaceCatalogAdapter
             Connection connection,
             VanillaRepositoryProvisioningCatalogEntry requested) throws SQLException {
         try (PreparedStatement statement = connection.prepareStatement("""
-                SELECT repository_id
+                SELECT 1
                 FROM catalog_repository
                 WHERE canonical_path = ? OR repository_id = ?
+                UNION ALL
+                SELECT 1
+                FROM namespace_repository_catalog
+                WHERE repository_id = ?
                 LIMIT 1
                 """)) {
             statement.setString(1, requested.canonicalPath());
             statement.setString(2, requested.repositoryId().toString());
+            statement.setString(3, requested.repositoryId().toString());
             try (ResultSet result = statement.executeQuery()) {
                 if (result.next()) {
                     throw new VanillaRepositoryProvisioningCatalogConflictException();
@@ -1687,9 +1782,12 @@ public final class SqliteNamespaceCatalogAdapter
         int nameSeparator = requested.canonicalPath().lastIndexOf('/');
         String groupPath = requested.canonicalPath().substring(0, nameSeparator);
         String repositoryName = requested.canonicalPath().substring(nameSeparator + 1);
-        // Reserve the repository name in the shared sibling namespace so a
-        // group slug cannot later reuse it under the same parent scope.
-        insertSiblingReservation(connection, groupPath, repositoryName);
+        requireNoStableReservationForLegacyPath(connection, groupPath, repositoryName);
+        try {
+            insertSiblingReservation(connection, groupPath, repositoryName);
+        } catch (GroupCatalogSiblingConflictException conflict) {
+            throw new VanillaRepositoryProvisioningCatalogConflictException();
+        }
         try (PreparedStatement repository = connection.prepareStatement("""
                     INSERT INTO catalog_repository(
                         repository_id, group_path, name, canonical_path)
@@ -1728,6 +1826,26 @@ public final class SqliteNamespaceCatalogAdapter
         }
     }
 
+    private static void requireNoStableReservationForLegacyPath(
+            Connection connection, String groupPath, String repositoryName) throws SQLException {
+        try (PreparedStatement statement = connection.prepareStatement("""
+                SELECT 1
+                FROM namespace_group_catalog parent
+                JOIN namespace_stable_sibling_reservation sibling
+                    ON sibling.parent_group_id = parent.group_id
+                WHERE parent.canonical_route = ? AND sibling.admitted_name = ?
+                LIMIT 1
+                """)) {
+            statement.setString(1, groupPath);
+            statement.setString(2, repositoryName);
+            try (ResultSet result = statement.executeQuery()) {
+                if (result.next()) {
+                    throw new VanillaRepositoryProvisioningCatalogConflictException();
+                }
+            }
+        }
+    }
+
     private Connection open() throws SQLException {
         return open(true);
     }
@@ -1745,7 +1863,73 @@ public final class SqliteNamespaceCatalogAdapter
         return open(false);
     }
 
+    /**
+     * Derives the authoritative database file from a {@code jdbc:sqlite:} URL.
+     *
+     * <p>Only an absolute file URL has a layout to secure. A URL that denotes
+     * transient or in-memory state has no installation file and is reported as
+     * such by returning {@code null}, so the permission boundary is skipped
+     * rather than guessed.</p>
+     */
+    private static Path databaseFileOf(String jdbcUrl) {
+        String prefix = "jdbc:sqlite:";
+        if (!jdbcUrl.startsWith(prefix)) {
+            return null;
+        }
+        String target = jdbcUrl.substring(prefix.length());
+        if (target.isBlank() || target.startsWith(":") || !target.startsWith("/")) {
+            return null;
+        }
+        return Path.of(target);
+    }
+
+    /**
+     * Creates the authoritative database owner-only, or converges an existing
+     * file to owner-only, and then requires the exact mode. Runs once per adapter
+     * instance, which is the boundary a service restart crosses.
+     *
+     * <p>The read-only {@link #openExistingSchema()} seam stays passive: it
+     * admits no schema and touches no permissions, so exact current authorization
+     * never performs storage repair.</p>
+     */
+    private void secureDatabaseFile() {
+        Path file = databaseFile;
+        if (file == null || databaseSecured) {
+            return;
+        }
+        synchronized (databaseLayoutLock) {
+            if (databaseSecured) {
+                return;
+            }
+            try {
+                if (!Files.exists(file, LinkOption.NOFOLLOW_LINKS)) {
+                    Files.createFile(file,
+                            PosixFilePermissions.asFileAttribute(OWNER_FILE_PERMISSIONS));
+                } else {
+                    Files.setPosixFilePermissions(file, OWNER_FILE_PERMISSIONS);
+                }
+                PosixFileAttributes attributes = Files.readAttributes(
+                        file, PosixFileAttributes.class, LinkOption.NOFOLLOW_LINKS);
+                if (!attributes.isRegularFile()) {
+                    throw new IllegalStateException(
+                            "Namespace catalog database is not a regular file");
+                }
+                if (!attributes.permissions().equals(OWNER_FILE_PERMISSIONS)) {
+                    throw new IllegalStateException(
+                            "Namespace catalog database is not owner-only");
+                }
+                databaseSecured = true;
+            } catch (java.io.IOException | UnsupportedOperationException failure) {
+                throw new IllegalStateException(
+                        "Namespace catalog database could not be made owner-only", failure);
+            }
+        }
+    }
+
     private Connection open(boolean initializeSchema) throws SQLException {
+        if (initializeSchema) {
+            secureDatabaseFile();
+        }
         Connection connection = DriverManager.getConnection(jdbcUrl);
         boolean handedOff = false;
         Throwable pendingFailure = null;

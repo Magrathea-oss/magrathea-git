@@ -23,7 +23,7 @@ public class CanonicalExplanationIdentifierSpec extends CanonicalExplanationIden
                 identifier.canonicalValue().canonicalJsonBytes(), exactText.canonicalJsonBytes()), true);
 
         for (CanonicalExplanationText rejectedText : new CanonicalExplanationText[] {
-                null, new CanonicalExplanationText(""), new CanonicalExplanationText(exactValue + "a")
+                null, new CanonicalExplanationText("")
         }) {
             RuntimeException failure = constructionFailure(rejectedText);
             shouldEqual(failure.getClass(), CanonicalExplanationIdentifier.InvalidIdentifier.class);

@@ -8,6 +8,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import java.util.Objects;
+import works.magrathea.git.namespace.catalog.application.CurrentGroupPermissionGrantMigration.Outcome;
 import works.magrathea.git.namespace.catalog.application.CurrentGroupPermissionGrantMigrationException;
 
 /**
@@ -83,27 +84,56 @@ final class SqliteCurrentGroupPermissionGrantSchema {
     }
 
     static void ensure(Connection connection) {
+        admit(connection, true);
+    }
+
+    static Outcome migrateExisting(Connection connection) {
+        return admit(connection, false);
+    }
+
+    private static Outcome admit(Connection connection, boolean initializeAbsentTable) {
         Objects.requireNonNull(connection, "connection");
         try {
-            ensureChecked(connection);
+            requireMigrationAdmission(connection);
+            requireNoMigrationResidue(connection);
+            return switch (classifyTable(connection)) {
+                case ABSENT -> {
+                    if (!initializeAbsentTable) throw new SQLException("Expected existing Group grant authority");
+                    transactionally(connection, () -> createFreshStableTable(connection));
+                    yield Outcome.ALREADY_CURRENT;
+                }
+                case LEGACY -> {
+                    transactionally(connection, () -> migrateLegacyTable(connection));
+                    yield Outcome.MIGRATED;
+                }
+                case STABLE -> {
+                    requireStableShape(connection);
+                    requireDatabaseIntegrity(connection);
+                    yield Outcome.ALREADY_CURRENT;
+                }
+            };
         } catch (SQLException | RuntimeException failure) {
             // The public boundary deliberately carries no data-bearing cause or suppressed detail.
             throw new CurrentGroupPermissionGrantMigrationException();
         }
     }
 
-    private static void ensureChecked(Connection connection) throws SQLException {
-        requireMigrationAdmission(connection);
+    static boolean migrateWithGroupMappings(Connection connection) throws SQLException {
+        if (connection.getAutoCommit()) throw new SQLException("Expected the catalog migration transaction");
+        requireForeignKeysEnabled(connection);
         requireNoMigrationResidue(connection);
-        TableState state = classifyTable(connection);
-        switch (state) {
+        switch (classifyTable(connection)) {
             case ABSENT -> createFreshStableTable(connection);
-            case LEGACY -> migrateLegacyTable(connection);
+            case LEGACY -> {
+                migrateLegacyTable(connection);
+                return true;
+            }
             case STABLE -> {
                 requireStableShape(connection);
                 requireDatabaseIntegrity(connection);
             }
         }
+        return false;
     }
 
     private static TableState classifyTable(Connection connection)
@@ -140,46 +170,42 @@ final class SqliteCurrentGroupPermissionGrantSchema {
 
     private static void createFreshStableTable(Connection connection)
             throws SQLException {
-        transactionally(connection, () -> {
-            requireNoMigrationResidue(connection);
-            requireLookupIndexesAbsent(connection);
-            executeUpdate(connection, CREATE_CURRENT_TABLE);
-            executeUpdate(connection, CREATE_STABLE_INDEX);
-            requireStableShape(connection);
-            requireDatabaseIntegrity(connection);
-        });
+        requireNoMigrationResidue(connection);
+        requireLookupIndexesAbsent(connection);
+        executeUpdate(connection, CREATE_CURRENT_TABLE);
+        executeUpdate(connection, CREATE_STABLE_INDEX);
+        requireStableShape(connection);
+        requireDatabaseIntegrity(connection);
     }
 
     private static void migrateLegacyTable(Connection connection)
             throws SQLException {
-        transactionally(connection, () -> {
-            requireNoMigrationResidue(connection);
-            requireLegacyShape(connection);
-            requireDatabaseIntegrity(connection);
-            requireEveryScopeMapsExactlyOnce(connection);
+        requireNoMigrationResidue(connection);
+        requireLegacyShape(connection);
+        requireDatabaseIntegrity(connection);
+        requireEveryScopeMapsExactlyOnce(connection);
 
-            executeUpdate(connection, CREATE_MIGRATION_TABLE);
-            executeUpdate(connection, """
-                    INSERT INTO current_group_permission_grant_migration(
-                        principal_id, group_id, permission)
-                    SELECT source.principal_id,
-                           catalog.group_id,
-                           source.permission
-                    FROM current_group_permission_grant source
-                    JOIN namespace_group_catalog catalog
-                      ON catalog.canonical_route COLLATE BINARY =
-                         source.permission_scope COLLATE BINARY
-                    """);
-            requireExactMappedCopy(connection);
+        executeUpdate(connection, CREATE_MIGRATION_TABLE);
+        executeUpdate(connection, """
+                INSERT INTO current_group_permission_grant_migration(
+                    principal_id, group_id, permission)
+                SELECT source.principal_id,
+                       catalog.group_id,
+                       source.permission
+                FROM current_group_permission_grant source
+                JOIN namespace_group_catalog catalog
+                  ON catalog.canonical_route COLLATE BINARY =
+                     source.permission_scope COLLATE BINARY
+                """);
+        requireExactMappedCopy(connection);
 
-            executeUpdate(connection, "DROP TABLE " + TABLE);
-            executeUpdate(connection, "ALTER TABLE " + MIGRATION_TABLE
-                    + " RENAME TO " + TABLE);
-            executeUpdate(connection, CREATE_STABLE_INDEX);
-            requireStableShape(connection);
-            requireNoMigrationResidue(connection);
-            requireDatabaseIntegrity(connection);
-        });
+        executeUpdate(connection, "DROP TABLE " + TABLE);
+        executeUpdate(connection, "ALTER TABLE " + MIGRATION_TABLE
+                + " RENAME TO " + TABLE);
+        executeUpdate(connection, CREATE_STABLE_INDEX);
+        requireStableShape(connection);
+        requireNoMigrationResidue(connection);
+        requireDatabaseIntegrity(connection);
     }
 
     private static void requireLegacyShape(Connection connection)

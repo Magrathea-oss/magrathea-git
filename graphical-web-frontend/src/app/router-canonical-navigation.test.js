@@ -559,3 +559,344 @@ describe('canonical browser history and race safety', () => {
     expect(harness.current().title).toBe('magrathea');
   });
 });
+
+describe('direct commit inspection', () => {
+  const template = '/api/repositories/' + REPOSITORY_ID + '/commit{?commitId,parentId}';
+  const detail = { repositoryId: REPOSITORY_ID, objectId: COMMIT_ID, parents: [OTHER_COMMIT_ID],
+    base: OTHER_COMMIT_ID, message: 'Selected change', changes: [], truncated: false };
+
+  function inspectionHarness(fetchCommitDetail, advertised = template) {
+    const existing = createHalClient();
+    return createHarness(format({ kind: 'repository-code', repositoryId: REPOSITORY_ID }), {
+      async fetchHref(href) {
+        const value = await existing.fetchHref(href);
+        if (value !== repository) return value;
+        return { ...value, _links: { ...value._links, 'urn:magrathea-git:rel:commit-detail': { href: advertised, templated: true } } };
+      },
+      fetchCommitDetail,
+    });
+  }
+
+  it.each([{ repositoryId: OTHER_GROUP_ID }, { objectId: OTHER_COMMIT_ID }, { base: COMMIT_ID }])(
+    'conceals a mismatched detail even when the history already contains the requested commit (%j)', async override => {
+      const harness = inspectionHarness(async () => ({ ...detail, ...override }));
+      await harness.router.start();
+      await harness.router.goCommit(COMMIT_ID);
+      expect(harness.current().commitDetail).toMatchObject({ offline: true, representation: null });
+    });
+
+  it('ignores the late response when a second commit is selected', async () => {
+    const first = deferred();
+    const second = { ...detail, objectId: OTHER_COMMIT_ID, parents: [], base: undefined };
+    const harness = inspectionHarness((_, oid) => oid === COMMIT_ID ? first.promise : Promise.resolve(second));
+    await harness.router.start();
+    const initial = harness.router.goCommit(COMMIT_ID);
+    await harness.router.goCommit(OTHER_COMMIT_ID);
+    first.resolve(detail);
+    await initial;
+    expect(harness.current().commitDetail.representation).toEqual(second);
+  });
+
+  it.each([undefined, 'ignore-all'])('requires the returned whitespace selection to match the commit address (%s)', async returned => {
+    const harness = inspectionHarness(async (_template, objectId, parentId, whitespace) => {
+      expect([objectId, parentId, whitespace]).toEqual([COMMIT_ID, OTHER_COMMIT_ID, 'ignore-all']);
+      return { ...detail, whitespace: returned };
+    }, template.replace('parentId}', 'parentId,whitespace}'));
+    await harness.router.start();
+    await harness.router.goCommit(COMMIT_ID, OTHER_COMMIT_ID, 'ignore-all');
+    expect(harness.current().commitDetail.offline).toBe(returned === undefined);
+  });
+
+  it.each([1, 2])('matches an advertised commit file page against the selected location (%s)', async returned => {
+    const harness = inspectionHarness(async (_template, objectId, parentId, whitespace, filePage) => {
+      expect([objectId, parentId, whitespace, filePage]).toEqual([COMMIT_ID, OTHER_COMMIT_ID, undefined, 2]);
+      return { ...detail, filePage: returned, changedFilesTotal: 33, fileTraversalLimited: false, previousFilePage: 1,
+        changes: [{ path: 'later.txt' }] };
+    }, template.replace('parentId}', 'parentId,whitespace,filePage}'));
+    await harness.router.start();
+    await harness.router.goCommit(COMMIT_ID, OTHER_COMMIT_ID, undefined, 2);
+    expect(harness.current().commitDetail.offline).toBe(returned === 1);
+  });
+
+  it.each([undefined, 'docs/'])('checks the returned commit file filter against the address (%s)', async returned => {
+    const harness = inspectionHarness(async (_template, objectId, parentId, whitespace, filePage, fileFilter) => {
+      expect([objectId, parentId, whitespace, filePage, fileFilter]).toEqual([COMMIT_ID, OTHER_COMMIT_ID, undefined, undefined, 'docs/']);
+      return { ...detail, filePage: 1, changedFilesTotal: 0, fileTraversalLimited: false, fileFilter: returned };
+    }, template.replace('parentId}', 'parentId,whitespace,filePage,fileFilter}'));
+    await harness.router.start();
+    await harness.router.goCommit(COMMIT_ID, OTHER_COMMIT_ID, undefined, undefined, 'docs/');
+    expect(harness.current().commitDetail.offline).toBe(returned === undefined);
+  });
+});
+
+describe('revision comparison', () => {
+  const pair = { base: OTHER_COMMIT_ID, head: COMMIT_ID, method: 'direct' };
+  const value = { repositoryId: REPOSITORY_ID, ...pair, graphStatus: 'COMPLETE', diffBase: pair.base,
+    mergeBase: pair.base, commits: [{ objectId: COMMIT_ID }], changes: [], truncated: false, ahead: 1, behind: 0, commitPage: 1,
+    filePage: 1, fileTraversalLimited: false, changedFilesTotal: 0 };
+  const template = '/api/repositories/' + REPOSITORY_ID + '/compare{?base,head,method,commitPage,filePage,copies,path,whitespace}';
+  function comparisonHarness(fetchComparison) {
+    const existing = createHalClient();
+    return createHarness(format({ kind: 'repository-code', repositoryId: REPOSITORY_ID }), {
+      async fetchHref(href) {
+        const detail = await existing.fetchHref(href);
+        if (detail !== repository) return detail;
+        return { ...detail, _links: { ...detail._links, 'urn:magrathea-git:rel:compare': { href: template } } };
+      },
+      fetchComparison,
+    });
+  }
+
+  it.each([{ repositoryId: OTHER_GROUP_ID }, { head: OTHER_COMMIT_ID }, { base: COMMIT_ID },
+    { method: 'merge-base' }, { diffBase: COMMIT_ID }, { commitPage: 2 }, { nextCommitPage: 2 },
+    { filePage: 2 }, { nextFilePage: 2 }, { fileTraversalLimited: true }, { path: 'src' }])('conceals mismatched comparison %j', async override => {
+    const harness = comparisonHarness(async () => ({ ...value, ...override }));
+    await harness.router.start();
+    await harness.router.goCompare(pair);
+    expect(harness.current().comparison).toMatchObject({ offline: true, representation: null });
+  });
+
+  it('only publishes the literal path requested by the scoped comparison', async () => {
+    let requestedPath;
+    const harness = comparisonHarness(async (_template, _base, _head, _method, _commits, _files, _copies, path) => {
+      requestedPath = path;
+      return { ...value, path: 'another/path' };
+    });
+    await harness.router.start();
+    await harness.router.goCompare({ ...pair, path: 'src/[literal] # ü.txt' });
+    expect(requestedPath).toBe('src/[literal] # ü.txt');
+    expect(harness.current().comparison).toMatchObject({ offline: true, representation: null });
+  });
+
+  it('ignores a late commit page for the same pinned comparison', async () => {
+    const started = deferred();
+    const delayed = deferred();
+    const next = { ...value, ahead: 65, commitPage: 3, previousCommitPage: 2 };
+    const harness = comparisonHarness((_, base, head, method, page) => {
+      expect({ base, head, method }).toEqual(pair);
+      if (page === 3) return Promise.resolve(next);
+      started.resolve();
+      return delayed.promise;
+    });
+    await harness.router.start();
+    const second = harness.router.goCompare({ ...pair, commitPage: 2 });
+    await started.promise;
+    await harness.router.goCompare({ ...pair, commitPage: 3 });
+    delayed.resolve({ ...value, ahead: 65, commitPage: 2, previousCommitPage: 1, nextCommitPage: 3,
+      commits: Array.from({ length: 32 }, (_, index) => ({ objectId: index.toString(16).padStart(40, '0') })) });
+    await second;
+    expect(harness.current().comparison.representation).toEqual(next);
+  });
+
+  it('discards a late pair after the method has changed', async () => {
+    const started = deferred();
+    const delayed = deferred();
+    const next = { ...value, method: 'merge-base' };
+    const harness = comparisonHarness((_, base, head, method) => {
+      if (method === 'merge-base') return Promise.resolve(next);
+      started.resolve();
+      return delayed.promise;
+    });
+    await harness.router.start();
+    const first = harness.router.goCompare(pair);
+    await started.promise;
+    await harness.router.goCompare({ ...pair, method: 'merge-base' });
+    delayed.resolve(value);
+    await first;
+    expect(harness.current().comparison.representation).toEqual(next);
+  });
+});
+
+describe('file history windows', () => {
+  const route = { kind: 'repository-file-history', repositoryId: REPOSITORY_ID, commitId: COMMIT_ID,
+    pathSegments: ['notes + file.md'], since: '2025-01-01' };
+  const page = { repositoryId: REPOSITORY_ID, commitId: COMMIT_ID, path: 'notes + file.md',
+    since: route.since, status: 'COMPLETE', entries: [] };
+  function harnessFor(fetchFileHistory) {
+    const existing = createHalClient();
+    return createHarness(format(route), {
+      async fetchHref(href) {
+        const value = await existing.fetchHref(href);
+        if (value !== repository) return value;
+        return { ...value, _links: { ...value._links, 'urn:magrathea-git:rel:file-history': {
+          href: '/api/repositories/' + REPOSITORY_ID + '/file-history{?commitId,path,since,until,cursor}', templated: true,
+        } } };
+      }, fetchFileHistory,
+    });
+  }
+  it.each([{ repositoryId: OTHER_GROUP_ID }, { commitId: OTHER_COMMIT_ID }, { path: 'other.md' },
+    { since: undefined }, { cursor: 'wrong' }, { traversal: 'first-parent' }, { status: 'MORE' }, { entries: [{ path: '../other', change: 'ADD' }] }])(
+    'conceals a mismatched or malformed history page %j', async override => {
+      const harness = harnessFor(async () => ({ ...page, ...override }));
+      await harness.router.start();
+      expect(harness.current().fileHistory).toMatchObject({ offline: true, representation: null });
+    });
+  it('discards the old date range after a new query finishes', async () => {
+    const started = deferred();
+    const delayed = deferred();
+    const later = { ...page, since: '2025-02-01' };
+    const harness = harnessFor((_, query) => {
+      if (query.since === later.since) return Promise.resolve(later);
+      started.resolve();
+      return delayed.promise;
+    });
+    const first = harness.router.start();
+    await started.promise;
+    await harness.router.goFileHistory({ ...route, since: later.since });
+    delayed.resolve(page);
+    await first;
+    expect(harness.current().fileHistory.representation).toEqual(later);
+  });
+});
+
+describe('pinned blame responses', () => {
+  const route = { kind: 'repository-blame', repositoryId: REPOSITORY_ID, commitId: COMMIT_ID,
+    pathSegments: ['source.txt'], mode: 'repository', start: 1 };
+  const line = { number: 1, text: 'original text', objectId: COMMIT_ID, sourceLine: 3,
+    sourcePath: 'old.txt', ignored: false, unblamable: false };
+  const page = { repositoryId: REPOSITORY_ID, commitId: COMMIT_ID, path: 'source.txt', mode: 'repository',
+    start: 1, status: 'TEXT', totalLines: 1, lines: [line] };
+
+  function harnessFor(fetchBlame) {
+    const existing = createHalClient();
+    return createHarness(format(route), {
+      async fetchHref(href) {
+        const value = await existing.fetchHref(href);
+        if (value !== repository) return value;
+        return { ...value, _links: { ...value._links, 'urn:magrathea-git:rel:blame': {
+          href: `/api/repositories/${REPOSITORY_ID}/blame{?commitId,path,start,mode,movement}`, templated: true,
+        } } };
+      },
+      fetchBlame,
+    });
+  }
+
+  it.each([{ repositoryId: OTHER_GROUP_ID }, { commitId: OTHER_COMMIT_ID }, { path: 'other.txt' }, { mode: 'all' }, { movement: 'trace' },
+    { whitespace: 'ignore-all' }, { traversal: 'first-parent' }, { start: 65 }, { nextStart: 65 }, { lines: [{ ...line, number: 2 }] },
+    { lines: [{ ...line, previous: { objectId: COMMIT_ID, path: '../outside' } }] }, { status: 'BINARY' }])(
+    'conceals an inconsistent blame page %j', async override => {
+      const harness = harnessFor(async () => ({ ...page, ...override }));
+      await harness.router.start();
+      expect(harness.current().blame).toMatchObject({ offline: true, representation: null });
+    });
+
+  it('discards a delayed page after navigation to another attribution mode', async () => {
+    const started = deferred();
+    const delayed = deferred();
+    const ordinary = { ...page, mode: 'all' };
+    const harness = harnessFor((_, query) => {
+      if (query.mode === 'all') return Promise.resolve(ordinary);
+      started.resolve();
+      return delayed.promise;
+    });
+    const first = harness.router.start();
+    await started.promise;
+    harness.boundary.history.open(format({ ...route, mode: 'all' }));
+    await vi.waitFor(() => expect(harness.current().blame?.representation).toEqual(ordinary));
+    delayed.resolve(page);
+    await first;
+    expect(harness.current().blame.representation).toEqual(ordinary);
+  });
+});
+
+describe('limited file preview identity', () => {
+  const route = { kind: 'repository-blob', repositoryId: REPOSITORY_ID, commitId: COMMIT_ID, pathSegments: ['project.md'] };
+  const file = { repositoryId: REPOSITORY_ID, commitId: COMMIT_ID, path: 'project.md', blobId: OTHER_COMMIT_ID };
+
+  it.each([
+    [{}, OTHER_COMMIT_ID],
+    [{ repositoryId: OTHER_GROUP_ID }, undefined],
+    [{ commitId: OTHER_COMMIT_ID }, undefined],
+    [{ path: 'another.md' }, undefined],
+    [{ blobId: 'HEAD' }, undefined],
+  ])('uses the exact identity on a limited preview %j', async (override, expected) => {
+    const harness = createHarness(format(route), {
+      async fetchFile() {
+        throw Object.assign(new Error('Preview too large'), { status: 413, filePreview: { ...file, ...override } });
+      },
+    });
+    await harness.router.start();
+    expect(harness.current().blob.tooLarge).toBe(true);
+    expect(harness.current().blob.blobId).toBe(expected);
+  });
+});
+
+describe('commit search windows', () => {
+  const route = { kind: 'repository-commit-search', repositoryId: REPOSITORY_ID, commitId: COMMIT_ID, author: 'Ada' };
+  const page = { repositoryId: REPOSITORY_ID, commitId: COMMIT_ID, author: 'Ada',
+    commits: [{ objectId: COMMIT_ID, parents: [] }], status: 'COMPLETE' };
+  const template = '/api/repositories/' + REPOSITORY_ID + '/commit-search{?commitId,author,message,since,until,cursor}';
+  function harnessFor(fetchCommitSearch) {
+    const existing = createHalClient();
+    return createHarness(format(route), {
+      async fetchHref(href) {
+        const value = await existing.fetchHref(href);
+        if (value !== repository) return value;
+        return { ...value, _links: { ...value._links, 'urn:magrathea-git:rel:commit-search': { href: template, templated: true } } };
+      },
+      fetchCommitSearch,
+    });
+  }
+  it.each([{ repositoryId: OTHER_GROUP_ID }, { commitId: OTHER_COMMIT_ID }, { author: 'Grace' }, { message: 'foreign' },
+    { since: '2025-01-01' }, { traversal: 'first-parent' }, { path: 'docs' }, { changedText: '-Doption' },
+    { patchPattern: '^unexpected=' }, { changedObject: OTHER_COMMIT_ID }, { cursor: 'unexpected' }, { status: 'MORE' },
+    { commits: [page.commits[0], page.commits[0]] }])(
+    'conceals a mismatched or incomplete response %j', async change => {
+      const harness = harnessFor(async () => ({ ...page, ...change }));
+      await harness.router.start();
+      expect(harness.current().commitSearch).toMatchObject({ offline: true, representation: null });
+    });
+
+  it('discards the old query when its response arrives after a new search', async () => {
+    const started = deferred();
+    const delayed = deferred();
+    const next = { ...page, author: 'Grace' };
+    const harness = harnessFor((href, query) => {
+      expect(href).toBe(template);
+      if (query.author === 'Grace') return Promise.resolve(next);
+      started.resolve();
+      return delayed.promise;
+    });
+    const first = harness.router.start();
+    await started.promise;
+    await harness.router.goCommitSearch({ ...route, author: 'Grace' });
+    delayed.resolve(page);
+    await first;
+    expect(harness.current().commitSearch.representation).toEqual(next);
+  });
+});
+
+describe('review conversation navigation', () => {
+  it('discards a late comment page when another review with the same repository is opened', async () => {
+    const existing = createHalClient();
+    const started = deferred();
+    const delayed = deferred();
+    const route = { kind: 'repository-review-conversation', repositoryId: REPOSITORY_ID, pullRequestId: '42' };
+    const base = repository._links[PULL_REQUESTS_REL].href;
+    const harness = createHarness(format(route), {
+      async fetchPullRequest(_, pullRequestId) {
+        return { repositoryId: REPOSITORY_ID, pullRequestId, _links: {
+          'urn:magrathea-git:rel:conversation': { href: base + '/' + pullRequestId + '/conversation' },
+        } };
+      },
+      async fetchHref(href) {
+        if (href.endsWith('/42/conversation')) {
+          started.resolve();
+          return delayed.promise;
+        }
+        if (href.endsWith('/43/conversation')) return { repositoryId: REPOSITORY_ID, pullRequestId: '43', comments: [] };
+        return existing.fetchHref(href);
+      },
+    });
+    const first = harness.router.start();
+    await started.promise;
+    harness.boundary.history.open(format({ ...route, pullRequestId: '43' }));
+    await vi.waitFor(() => expect(harness.current()?.conversation?.page?.comments).toEqual([]));
+    delayed.resolve({ repositoryId: REPOSITORY_ID, pullRequestId: '42', comments: [
+      { id: '2', authorId: 'someone', body: 'Older review', createdAt: '2026-11-19T00:00:00Z' },
+    ] });
+    await first;
+    expect(harness.current().route.pullRequestId).toBe('43');
+    expect(harness.current().conversation.page.comments).toEqual([]);
+  });
+});

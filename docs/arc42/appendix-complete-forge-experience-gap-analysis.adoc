@@ -41,7 +41,7 @@ This analysis changes no requirement status.
 |Official Jenkins API, credentials, authentication, integration, fingerprint, status, and checks material plus official Sonatype Nexus Repository API, webhook, privilege, token, search, and lifecycle material captured 2026-08-22 in immutable source packets `SRC-2026-08-22-058` through `SRC-2026-08-22-071`. Product-specific APIs inform a generic Jenkins-like/Nexus-like boundary; no provider is selected here.
 
 |Executable inventory
-|xref:appendix-requirements.adoc[The executable-requirements appendix] owns the derived catalogue. at the clean revision pre-documentation requirements (`repository-creation-and-browsing.feature`), the reconciled source set contains 21 feature files, 142 repository-unique requirement IDs, and 216 concrete cases: 122 plain scenarios plus 94 Scenario Outline rows.
+|xref:appendix-requirements.adoc[The executable-requirements appendix] owns the derived catalogue. at the clean revision pre-documentation requirements (`repository-creation-and-browsing.feature`), the reconciled source set contains 22 feature files, 142 repository-unique requirement IDs, and 216 concrete cases: 122 plain scenarios plus 94 Scenario Outline rows.
 |===
 
 The 142 declared statuses are exactly:
@@ -102,10 +102,10 @@ There are no current `config-only` requirements in the reconciled status totals.
 |Capability family |Current requirement/evidence mapping |Disposition |Honest family verdict |Primary gap and candidate backlog |Priority / dependency
 
 |Identity, onboarding, and profile
-|`REQ-AUTH-001..006`, `REQ-SSH-ID-001..004`, `REQ-SEC-001`
+|`REQ-AUTH-001..008`, `REQ-SSH-ID-001..004`, `REQ-SEC-001`
 |`VK + NR`
 |Partial
-|Strong LOCAL/OIDC/SSH admission is bounded to current flows. Multi-user lifecycle, invitation/onboarding, browser sign-in, profile/contact/privacy, SSH-key administration, scoped token lifecycle, strong authentication, sessions/devices, and offboarding are absent. Candidate: `FORGE-ID-*`.
+|The installation owner can enroll, disable and restore exact external identities for OIDC admission. The owner can grant repository read and assign one PR for exact-revision approval through a separate development OIDC listener. See xref:../reports/assigned-pull-request-review.md[assigned review]. Multi-user lifecycle, invitations, browser sign-in, profile/contact/privacy, SSH-key administration, scoped token lifecycle, strong authentication, sessions/devices, and offboarding are absent. Candidate: `FORGE-ID-*`.
 |P0 admission; P1 delivery. Depends on account model and identity-binding decisions.
 
 |Organizations, groups, membership, roles, and visibility
@@ -126,14 +126,14 @@ There are no current `config-only` requirements in the reconciled status totals.
 |`REQ-REPO-002/003`, `REQ-WEB-001`
 |`VK + NR`
 |Partial
-|Bounded tree/blob/all-parent history exists. Commit detail and patches, blame, compare/ahead-behind, branch/tag selector, syntax highlighting, line anchors, raw/download, rich safe rendering, editing, and code navigation are absent. Candidate slices belong to `FORGE-REPO-*` and `FORGE-SEARCH-*`.
+|Bounded tree/blob/all-parent history, commit inspection, revision comparison, revision selection, file history, pinned text blame, filtered commit search and branch RSS have executable evidence (REQ-WEB-035 through REQ-WEB-041). The development web downloads an exact individual file (REQ-WEB-064). REQ-WEB-072 adds streaming and resumption up to 32 MiB. See xref:../reports/repository-file-download.md[file download verification]. REQ-WEB-065 adds immutable line and range links, including original Blame coordinates. See xref:../reports/repository-file-lines.md[source line verification]. REQ-WEB-066 restores nested directories, parents and files at a fixed commit, including empty and truncated levels. See xref:../reports/repository-directories.md[directory evidence]. REQ-WEB-067 adds exact-commit directory continuations at the root and nested levels. REQ-WEB-068 adds bounded filename and path search with exact-commit results. See xref:../reports/repository-file-finder.md[file finder evidence]. REQ-WEB-069 adds a lazy, keyboard-accessible file tree pinned to the same Git commit. See xref:../reports/repository-file-tree.md[file tree evidence]. REQ-WEB-070 adds sandboxed raw UTF-8 text up to 1 MiB. See xref:../reports/repository-raw-files.md[raw evidence]. REQ-WEB-071 and REQ-WEB-073 download the selected source revision or directory as a bounded ZIP or TAR.GZ. REQ-WEB-074 adds resumption in both formats. See xref:../reports/repository-source-archives.md[archive evidence]. REQ-WEB-075 explains failed Code reads and retries typed transient failures at the same location. See xref:../reports/repository-read-recovery.md[read recovery]. REQ-WEB-076 adds exact-window recovery to the expandable file tree and clears it after a denied read. See xref:../reports/repository-file-tree.md#recover-a-failed-window[file tree recovery]. REQ-WEB-077 adds exact-term recovery to Go to file and drops superseded or denied search results. See xref:../reports/repository-file-finder.md#recover-a-failed-search[search recovery]. REQ-WEB-078 retries a failed commit search at its original filters and history cursor. See xref:../reports/repository-commit-search.md#recover-a-failed-search-window[commit search recovery]. REQ-WEB-079 and REQ-WEB-080 add exact-window recovery in File history and Blame. See xref:../reports/repository-file-inspection-recovery.md[file inspection recovery]. REQ-WEB-081 and REQ-WEB-082 add exact retry for Compare and commit inspection. See xref:../reports/repository-patch-read-recovery.md[patch read recovery]. REQ-WEB-083 reads unqualified commit history from actual symbolic HEAD. See xref:../reports/repository-symbolic-default-history.md[default history]. Expanded syntax highlighting, larger transfers beyond the current bound, editing and symbol navigation remain open. Candidate slices belong to `FORGE-REPO-*` and `FORGE-SEARCH-*`.
 |P1 core browsing; P2 rich discovery. Depends on content-safety and resource limits.
 
 |Refs, tags, and rules
-|Selected `REQ-GOV-*` and `REQ-PUSH-*` exact ref effects
+|Selected `REQ-GOV-*` and `REQ-PUSH-*` exact ref effects, `REQ-WEB-087..088` and `REQ-WEB-093..095` inventory reads
 |`VK + LR + NR + DD`
 |Partial
-|Policy-specific exact ref behavior is not a general branch/tag management product. Branch/tag list/create/delete/restore, default-branch changes, ruleset administration, protected-tag policy, signed commit/tag verification, and user-visible bypass/override semantics are incomplete or absent. Candidate: `FORGE-REF-*`.
+|Branches and Tags offer bounded exact-ref inventories. The governed profile's direct push decision is visible for both, and Branches displays declared pull request merge requirements. Ref create/delete/restore, default-branch changes, ruleset administration, signed commit/tag verification, and user-visible bypass/override semantics remain incomplete or absent. Candidate: `FORGE-REF-*`. xref:../reports/repository-tag-inventory.md#inspect-current-tag-protection[Tag protection evidence].
 |P1. Depends on permission, signature-custody, and lifecycle decisions.
 
 |Forge Releases
@@ -151,11 +151,11 @@ There are no current `config-only` requirements in the reconciled status totals.
 |Issues P1; advanced planning P2. Depends on identity, visibility, audit, and notifications.
 
 |Pull requests, review, and merge
-|`REQ-PR-001..006`, `REQ-WEB-002`, `REQ-GOV-013`; selected checks are scenario facts only
+|`REQ-PR-001..010`, `REQ-WEB-002`, `REQ-WEB-047..057`, `REQ-GOV-013`. Development checks can be reported locally for an exact tested source.
 |`VK + NR`
 |Partial
-|Core application lifecycle and read navigation exist. Production write UI/API, commit/file diffs, review threads/suggestions, reviewer assignment, approval rules, Code Owners, exact external checks, merge methods/queue, conflict resolution, auto-merge, and fork PRs are absent. Candidate: `FORGE-REVIEW-*`.
-|P1. Blocked by Pull Request aggregate/time admission and role/check semantics.
+|The development web supports opening same-repository reviews, comparing their recorded commits, reading the conversation and commenting on added or removed lines in the recorded diff. See xref:../reports/inline-review-comments.md[inline comments]. The development operator can download the complete bounded recorded Git patch from any populated file page. See xref:../reports/recorded-review-patch.md[patch evidence]. Each line comment starts an independent discussion with paged replies, resolution and reopening. See xref:../reports/review-discussions.md[thread evidence]. The operator can inspect commit-bound approvals and reported check outcomes. See xref:../reports/review-evidence.md[commit-bound review evidence]. The development operator can request or withdraw an individual reviewer from the PR sidebar. See xref:../reports/development-reviewers-panel.md[graphical assignment]. Browser submission by the external reviewer, shared-user write access, suggestions, shared-user approval policy, Code Owners, external checks, merge queue, in-browser conflict editing, auto-merge and fork PRs remain open. The development preview offers local Git worktree conflict resolution for the assessed commits. See xref:../reports/review-opening.md[opening and comparison evidence].
+|P1. The xref:../reports/dedicated-review-workspace.md[dedicated review workspace] supports direct, reload and history navigation. The development PR shows required and outstanding evidence from the verified target declaration. See xref:../reports/review-merge-requirements.md[merge requirements in the development web]. The xref:../reports/review-merge-assessment.md[governed merge assessment] shows actor permission, policy strategies and bounded Git feasibility for a merge commit, including the paths reported as conflicts. The xref:../reports/web-opened-protected-merge.md[protected merge of a web-opened review] separates opening and submitted commits and guards both hosted refs. Web execution still needs publication recovery and current catalog admission. Shared-user review depends on reviewer roles and external check provenance.
 
 |Content, discussions, wiki, Pages, and snippets
 |PR comments and bounded plain blob presentation only
@@ -172,10 +172,10 @@ There are no current `config-only` requirements in the reconciled status totals.
 |P2. Depends on repository lifecycle, visibility, identity, and notifications.
 
 |Search and explore
-|Bounded catalogue listings and a disabled planned search field are not search
+|REQ-WEB-068 and REQ-WEB-175 cover paths. REQ-WEB-178 covers exact text and line links in one selected Git commit.
 |`NR`
-|Absent
-|Global/repository/code/issue/PR/user search, ACL-filtered indexing, ranking, qualifiers, autocomplete, explore/topics, reindex/recovery, stale-index disclosure, and privacy erasure are absent. Candidate: `FORGE-SEARCH-*`.
+|Partial
+|Bounded repository code search reads live Git objects with current READ. Global search, issue/PR/user search, ACL-filtered indexing, ranking, qualifiers, autocomplete, explore/topics, reindex/recovery, stale-index disclosure, and privacy erasure remain open. Candidate: `FORGE-SEARCH-*`. See xref:../reports/repository-file-finder.md#search-code-at-the-selected-commit[bounded Git scope].
 |P2. Depends on authoritative source events, visibility, quotas, and rebuild semantics.
 
 |Notifications and activity
@@ -207,7 +207,7 @@ There are no current `config-only` requirements in the reconciled status totals.
 |P2. Depends on lifecycle, identity mapping, permissions, and versioned manifests.
 
 |Public API, CLI, webhooks, and apps
-|`REQ-API-001/003` validated; `REQ-API-002` not implemented; selected REST routes and OS-local commands only
+|`REQ-API-001/003` validated at their focused boundaries. `REQ-API-002` validates current authorization for online VANILLA repository creation.
 |`VK + LR + NR`
 |Partial/absent
 |Complete versioned REST/OpenAPI, GraphQL decision, pagination/filtering, conditional/idempotent requests, scopes/rate limits, collaborator/admin CLI, signed webhooks, app installation/permission/token lifecycle, OAuth delegation decision, integration inheritance, delivery history/test/resend, and safe outbound URL policy are absent. Candidates: `FORGE-API-SEC-*` and `FORGE-EXT-*`.
@@ -394,10 +394,10 @@ P1 forms the smallest complete collaborative spine after P0 decisions.
 |Define personal versus organization namespace, role/permission catalogue, visibility values/inheritance/existence disclosure, sharing, owner continuity, rename/move/archive/delete/restore, and whether later scope reverses ADR-0017's immutable v0.1 paths.
 |Every actor-visible resource and migration policy.
 
-|Pull Request aggregate and time purity
-|`DOMAIN_MODEL_INCONSISTENCY`
-|Resolve the current record aggregate exception and ambient `Instant.now` factory. Prefer an identity-bearing final aggregate with supplied time unless an explicit exception is approved; define exact head/base snapshot and review consistency boundaries.
-|Broad reviews, approvals, Code Owners, merge queue, and external checks.
+|Pull Request aggregate and reviewed revisions
+|Original aggregate and time finding resolved for the current review lifecycle. Additional workflows require explicit admission.
+|Code Review now owns a final aggregate identified by repository and PR ID. The opening application service supplies its creation time. The protected sample records immutable revision pairs for independent approvals and rechecks current grants before merge. See xref:../reports/pull-request-comment-admission.md[aggregate identity and time], xref:../reports/assigned-pull-request-review.md[assigned review].
+|Code Owners, merge queues and external check ingestion still need their own requirements and consistency rules.
 
 |External integration security
 |`SECURITY_DECISION_REQUIRED`

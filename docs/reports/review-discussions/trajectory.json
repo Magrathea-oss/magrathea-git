@@ -1,0 +1,86 @@
+{
+  "tool": "JavaSpec 1.0.0-RC4-dev-f99233c",
+  "toolSha256": "3b19c60827779a0bbf534ee71918997e24f285d87a62da58213eaf2ef266d489",
+  "module": "code-review-domain",
+  "subject": "DiscussionProgress",
+  "constructorPolicy": "preserve",
+  "stages": [
+    {
+      "stage": "base",
+      "sourceSha256": "bda91a83b4767b32a709d2e79ed3bccb0892907b3ae6223bfeb63bd61a47dd24",
+      "specSha256": "df4211a8aea06a7074d74b06c80c7a147e0626fbdfcbbe70e2aed16722b5ba4c",
+      "planSha256": "503e67408b2ecc2c34d1123f33ce4b9ac66c1453c7a897fe102891fece34adc8",
+      "generationReportSha256": "edd08969fa72f1a4e21789d368f70576348f86531a1e879ac749244e3c9d1527",
+      "runReportSha256": "383895af59797a627ec0b123636d424b69e702a0ea8b1ffefa8567aadc66021d",
+      "results": {
+        "total": 1,
+        "passed": 1,
+        "failed": 0,
+        "broken": 0,
+        "skipped": 0,
+        "pending": 0,
+        "successful": true
+      }
+    },
+    {
+      "stage": "red",
+      "sourceSha256": "bda91a83b4767b32a709d2e79ed3bccb0892907b3ae6223bfeb63bd61a47dd24",
+      "specSha256": "3a532a37516877db5d06efd0cec3d2be4483f9afb8f7e2371de0afc857fe3fac",
+      "planSha256": "5c10dd2c75de5fcb8fef210118cdac1916c5d11988a80560ffbbf7e5c1d45fea",
+      "generationReportSha256": "5222bc82e15246b78c54b245e24f836d91dac160c9339e3d02d416eacfc5c265",
+      "runReportSha256": "4d4414b4859f9a2c6629ce7569a34508ada749f99b9af33bb8c27a7320a39023",
+      "results": {
+        "total": 2,
+        "passed": 1,
+        "failed": 1,
+        "broken": 0,
+        "skipped": 0,
+        "pending": 0,
+        "successful": false
+      }
+    },
+    {
+      "stage": "valid",
+      "sourceSha256": "c825a1036e707292406b4393a64fe406551070bc22f88050eeff5dfe5b12fb91",
+      "specSha256": "3a532a37516877db5d06efd0cec3d2be4483f9afb8f7e2371de0afc857fe3fac",
+      "planSha256": "13a1e31c44cb3a00748d6c83c47010e0333cec9e0f464932f14935d2da64bc6c",
+      "generationReportSha256": "d596c3144ff3947a5e49ff03241de3658898d5344070fc2de1723c1459cfe5c4",
+      "runReportSha256": "f8a8375020e1fc40d64521ffda14ba03116b21c6663d09c9d2065623951015b5",
+      "results": {
+        "total": 2,
+        "passed": 2,
+        "failed": 0,
+        "broken": 0,
+        "skipped": 0,
+        "pending": 0,
+        "successful": true
+      }
+    },
+    {
+      "stage": "contract",
+      "sourceSha256": "c825a1036e707292406b4393a64fe406551070bc22f88050eeff5dfe5b12fb91",
+      "specSha256": "e979cf3a62d2fe5cbf1eaaa73a249ef8de350d13a149217c5cce95342456d546",
+      "planSha256": "13a1e31c44cb3a00748d6c83c47010e0333cec9e0f464932f14935d2da64bc6c",
+      "generationReportSha256": "d07aac05b22d2fabd6256fc0ebb05870771436105e0274d220198ccd7e2f7112",
+      "outcome": "Missing transition methods at compilation",
+      "logSha256": "9c16b046ba2937ce9124509f69d653b1e72be5a1caff6511e4c5c40589b203ad"
+    },
+    {
+      "stage": "green",
+      "sourceSha256": "791e258b9aaffdd2b182e3f25b3a578b509ff0b5d8a1cda7b828bf12f5700a78",
+      "specSha256": "e979cf3a62d2fe5cbf1eaaa73a249ef8de350d13a149217c5cce95342456d546",
+      "planSha256": "13a1e31c44cb3a00748d6c83c47010e0333cec9e0f464932f14935d2da64bc6c",
+      "generationReportSha256": "d596c3144ff3947a5e49ff03241de3658898d5344070fc2de1723c1459cfe5c4",
+      "runReportSha256": "a93338f25bf37bb490ea76f46594394a9d0f52f398d5f746b4ea15d70d4b18b2",
+      "results": {
+        "total": 4,
+        "passed": 4,
+        "failed": 0,
+        "broken": 0,
+        "skipped": 0,
+        "pending": 0,
+        "successful": true
+      }
+    }
+  ]
+}

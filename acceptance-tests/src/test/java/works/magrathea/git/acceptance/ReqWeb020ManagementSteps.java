@@ -13,8 +13,8 @@ import io.cucumber.java.en.When;
  * <p>Every step drives the REAL Magrathea Git single-page application against the
  * REAL namespace-catalog REST backend served from one browser origin through
  * {@link ReqWeb020ManagementAcceptanceHarness}. The labelled test-only process-memory
- * bearer substitution is injected only into Chrome's served copy of the bundle
- * (in JavaScript process memory); the packaged production bundle bytes are unchanged.
+ * bearer goes through the browser's ephemeral test bootstrap. Chrome receives the
+ * exact packaged assets.
  * The feature file remains the single source of truth; this glue reuses the same
  * feature via the {@code @REQ-WEB-020} tag selected by {@code ReqWeb020AcceptanceTest}.</p>
  */
@@ -45,9 +45,7 @@ public final class ReqWeb020ManagementSteps {
             "^the principal is represented by a labelled test-only process-memory bearer substitution"
                     + " because login is excluded to speed up real local tests$")
     public void labelledTestOnlyBearer() {
-        // The labelled test-only bearer substitution is injected only into
-        // Chrome's served copy of the bundle (JavaScript process memory); it is
-        // never persisted or used as a login path. Verified in the bearer steps.
+        // The bearer steps verify the ephemeral bootstrap and the packaged assets.
     }
 
     @Given(
@@ -184,8 +182,8 @@ public final class ReqWeb020ManagementSteps {
     }
 
     @Then(
-            "^the browser retains the labelled test-only bearer substitution only in JavaScript process"
-                    + " memory and sends it only in the Authorization header as a bearer credential$")
+            "^Chrome executes the exact packaged script while retaining the test-only bearer in JavaScript"
+                    + " process memory and sending it only in the Authorization header$")
     public void browserRetainsBearerInMemory() {
         harness.assertMemoryOnlyAuthorizationBearer();
     }

@@ -2,7 +2,9 @@ package works.magrathea.git.governance.infrastructure;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.FileAlreadyExistsException;
 import java.nio.file.Files;
+import java.nio.file.LinkOption;
 import java.nio.file.Path;
 import java.nio.file.StandardOpenOption;
 import java.time.Instant;
@@ -173,6 +175,12 @@ public final class LocalBareHostedRepositoryBootstrapAdapter
                 return;
             }
             Files.createDirectories(gitDirectory);
+            // Native Git discovers a reftable repository through these format markers.
+            // The actual symbolic HEAD and branch tips live in the reftable.
+            Path refs = Files.createDirectories(gitDirectory.resolve("refs"));
+            if (!Files.isDirectory(refs, LinkOption.NOFOLLOW_LINKS)) throw new IOException("Invalid refs directory");
+            ensureFormatMarker(refs.resolve("heads"), "this repository uses the reftable format\n");
+            ensureFormatMarker(gitDirectory.resolve(Constants.HEAD), "ref: refs/heads/.invalid\n");
             Files.writeString(config, REFTABLE_CONFIG, StandardCharsets.UTF_8,
                     StandardOpenOption.CREATE_NEW, StandardOpenOption.WRITE);
             try (Repository repository = build(gitDirectory)) {
@@ -190,6 +198,17 @@ public final class LocalBareHostedRepositoryBootstrapAdapter
                         && result != org.eclipse.jgit.lib.RefUpdate.Result.NO_CHANGE) {
                     throw new IOException("Cannot initialize hosted repository HEAD: " + result);
                 }
+            }
+        }
+    }
+
+    private static void ensureFormatMarker(Path path, String content) throws IOException {
+        try {
+            Files.writeString(path, content, StandardCharsets.US_ASCII, StandardOpenOption.CREATE_NEW);
+        } catch (FileAlreadyExistsException existing) {
+            if (!Files.isRegularFile(path, LinkOption.NOFOLLOW_LINKS) || Files.size(path) != content.length()
+                    || !Files.readString(path, StandardCharsets.US_ASCII).equals(content)) {
+                throw new IOException("Unexpected file in the new reftable layout", existing);
             }
         }
     }

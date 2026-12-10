@@ -8,7 +8,7 @@ import java.util.UUID;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.boot.context.properties.bind.DefaultValue;
 
-/** Runtime assembly values for the explicitly enabled LOCAL authentication mode. */
+/** LOCAL identity/catalog settings, shared by bearer authentication and explicit open web access. */
 @ConfigurationProperties("magrathea.local-authentication")
 public record LocalAuthenticationProperties(
         boolean enabled,

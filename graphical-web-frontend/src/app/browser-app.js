@@ -26,13 +26,18 @@ export function createBrowserApplication({ document, window, halClient }) {
   });
 
   let router;
+  let renderedState;
 
   function render(state) {
-    renderBreadcrumbs(breadcrumbRegion, state.breadcrumbs ?? [], router);
+    const previousState = renderedState;
+    renderedState = state;
+    if (state.breadcrumbs !== previousState?.breadcrumbs) {
+      renderBreadcrumbs(breadcrumbRegion, state.breadcrumbs ?? [], router);
+    }
     if (state.kind === 'groups') {
       renderGroupsView({ region: viewRegion, state, router });
     } else {
-      renderRepositoriesView({ region: viewRegion, state, router });
+      renderRepositoriesView({ region: viewRegion, state, previousState, router });
     }
   }
 

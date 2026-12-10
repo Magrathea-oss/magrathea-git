@@ -3,6 +3,101 @@ Feature: Operate SQLite safely behind reactive application boundaries
   Local durable SQLite metadata simplifies single-node Phase 1 operation,
   but blocking database work and single-writer contention must remain explicit.
 
+  @REQ-SQLITE-024 @functional-requirement @non-functional-requirement @implemented-and-validated
+  Scenario: Inventory a stopped historical catalog in bounded UUID pages before admission
+    Given a stopped LOCAL installation has native Git history and exact legacy records for a VANILLA and a GOVERNED repository
+    When the operator inventories the legacy catalog one Repository UUID per page
+    Then the inventory returns each historical UUID once in order with its proven kind and admission eligibility
+    When the operator admits the GOVERNED repository and discovers missing VANILLA objects on the stopped installation
+    Then the inventory distinguishes the existing admission from unverified native Git authority without changing either source
+
+  @REQ-SQLITE-025 @functional-requirement @non-functional-requirement @implemented-and-validated
+  Scenario: Report a competing catalog claim and refuse inspection while the installation is running
+    Given a stopped legacy repository has conflicting VANILLA and GOVERNED claims
+    When the operator inventories the legacy catalog one Repository UUID per page
+    Then the inventory reports the unresolved catalog evidence and still includes the independent eligible repository
+    And the same inventory refuses a live LOCAL installation
+
+  @REQ-SQLITE-022 @functional-requirement @non-functional-requirement @implemented-and-validated
+  Scenario: Admit existing VANILLA and GOVERNED repositories from their separate historical evidence
+    Given a stopped LOCAL installation has native Git history and exact legacy records for a VANILLA and a GOVERNED repository
+    When the operator admits each legacy Repository UUID through the packaged command and repeats it
+    Then both repositories retain their parents and grants with exact stable reservations and verified READY state
+    And the migration records its historical evidence without writing an online creation WAL result
+    And the restarted application browses the original governed commit and native Git clones and pushes to the original VANILLA UUID
+
+  @REQ-SQLITE-023 @functional-requirement @non-functional-requirement @implemented-and-validated
+  Scenario Outline: Leave a historical repository unadmitted when its kind or hosted readiness cannot be proven
+    Given a stopped legacy repository has <fault>
+    When the operator attempts its packaged historical admission
+    Then the command refuses admission and preserves the original catalog and selected refs
+
+    Examples:
+      | fault                                    |
+      | no UUID-addressed hosted Git directory   |
+      | a hosted ref with missing objects        |
+      | conflicting VANILLA and GOVERNED claims  |
+      | an unavailable private governed binding |
+      | a private binding on a VANILLA claim     |
+
+  @REQ-SQLITE-020 @functional-requirement @non-functional-requirement @implemented-and-validated
+  Scenario: Migrate a legacy hierarchy and its current grants through the packaged command
+    Given a stopped installation has a path-only hierarchy, legacy Group grants, a hosted repository and an unrelated stable Group
+    When the operator runs the packaged legacy Group migration twice
+    Then stable Group IDs and exact parent links survive the retry with the same grants and sibling reservations
+    And the restarted application opens the original repository by its migrated parent and protects the occupied names
+    And native Git clones the original commit and pushes to the same hosted repository
+
+  @REQ-SQLITE-021 @functional-requirement @non-functional-requirement @implemented-and-validated
+  Scenario Outline: Leave the old catalog and grants intact if the Group migration cannot prove exact ownership
+    Given a stopped path-only catalog has <defect>
+    When the operator invokes the packaged Group migration on the rejected catalog
+    Then the command refuses the installation without changing its Group identities, grant schema or reservations
+
+    Examples:
+      | defect                                               |
+      | a legacy parent that disagrees with the child path    |
+      | a repository claiming the same sibling as a subgroup |
+      | an unsupported legacy grant table                    |
+
+  @REQ-SQLITE-019 @functional-requirement @non-functional-requirement @implemented-and-validated
+  Scenario: Restore a stopped LOCAL installation before a legacy catalog migration
+    Given the packaged LOCAL installation has a published policy and a VANILLA repository created through the catalog and populated by native Git
+    And the stopped installation has path-keyed Group grants committed in its SQLite WAL and the former hosted storage layout
+    When the operator copies the stopped installation and runs the packaged Group-grant migration on the disposable source
+    Then the packaged migration preserves the exact Group and Repository identities and current grants
+    When the operator restores the pre-migration copy into a fresh installation directory
+    Then the restored bytes include the committed WAL and the original native Git authority
+    And the packaged Group-grant migration runs before the restored installation opens the original collection and replays the exact creation receipt
+    And the migration command refuses a live installation and preserves the legacy grants of a separate installation with an unmapped Group scope
+    And the retained backup stays byte-identical after the restored installation accepts Git writes
+
+  @REQ-SQLITE-015 @functional-requirement @non-functional-requirement @implemented-and-validated
+  Scenario Outline: Admit a legacy VANILLA repository only when its stable parent is unambiguous
+    Given a real migrated file-backed SQLite catalog contains exactly this canonical legacy catalog_repository row whose canonical_path is exactly group_path/name
+      | repository_id                        | group_path           | name        | canonical_path                   |
+      | 6f73a6dd-9f4e-4b47-8615-e38b68d01a4c | engineering/platform | road-runner | engineering/platform/road-runner |
+    And that parent route maps to exactly one stable GroupId and has exactly one coherent route-keyed sibling reservation
+      | parent canonical route | stable parent GroupId                | reservation parent_scope | reservation sibling_slug |
+      | engineering/platform   | a1b2c3d4-5e6f-4a8b-9c0d-1e2f3a4b5c6d | engineering/platform     | road-runner              |
+    And exactly this one vanilla_repository_provisioning row agrees with the legacy RepositoryId and canonical path, with an exact nonblank principal_id and a 64-character lowercase-hex key_fingerprint
+      | repository_id                        | canonical_path                   | principal_id | key_fingerprint                                                  |
+      | 6f73a6dd-9f4e-4b47-8615-e38b68d01a4c | engineering/platform/road-runner | developer    | 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef |
+    And the legacy parent mapping has the defect "<defect>"
+    When vanilla admission is requested for the legacy repository
+    Then admission rejects the requested RepositoryId with LEGACY_VANILLA_EVIDENCE_INVALID
+    And the failed transaction preserves the source rows and writes no repository or sibling reservation
+    When the exact parent mapping is restored and vanilla admission is retried
+    Then the repository is admitted in recovery state under the original stable parent
+
+    Examples:
+      | defect                                         |
+      | no group at the parent route                   |
+      | parent row without an ID                       |
+      | noncanonical parent ID                         |
+      | two groups at the parent route                 |
+      | same parent UUID spelled differently elsewhere |
+
   @REQ-SQLITE-001 @non-functional-requirement @implemented-and-validated
   Scenario: A held SQLite metadata query leaves its reactive event loop available
     Given the production SQLite namespace catalog adapter uses the bounded database executor named "namespace-catalog-sqlite" with a thread cap of 1 and a queue capacity of 8
@@ -296,6 +391,23 @@ Feature: Operate SQLite safely behind reactive application boundaries
     And after each termination the database file is byte-for-byte identical to that fresh copy's pre-invocation snapshot
     And the original Repository aggregate, stable sibling reservation, two creator grants, and INTENT WAL row retain exactly their pre-invocation logical values and counts
     And no invocation follows a fallback path or generates, substitutes, or retries with a new idempotency key
+
+  # REQ-SQLITE-014 precedes the promoted REQ-SQLITE-013 scenario on purpose: that scenario's
+  # sealed promotion-evidence check binds its block to the end of this file, so newer scenarios
+  # are appended before it rather than after it.
+  @REQ-SQLITE-014 @functional-requirement @non-functional-requirement @implemented-and-validated
+  Scenario: The runtime admits the authoritative namespace catalog database owner-only
+    Given an installation data directory "homelab" holding no namespace catalog database
+    When the namespace catalog adapter admits its authoritative schema in that directory
+    Then the namespace catalog database file is a regular file readable and writable only by its owner
+    When the adapter creates root group "platform" and reads it back through the catalog query
+    Then the read-back reports exactly the root group "platform"
+    And the namespace catalog database file is a regular file readable and writable only by its owner
+    Given the namespace catalog database in that directory has permissions "rw-r--r--"
+    When the namespace catalog adapter admits its authoritative schema in that directory
+    Then the namespace catalog database file is a regular file readable and writable only by its owner
+    And root group "platform" is still readable through the catalog query
+    And the exact current authorization query never admits a schema or changes database permissions
 
   @REQ-SQLITE-013 @functional-requirement @non-functional-requirement @implemented-and-validated
   Scenario: Migrate current Group grants from canonical routes to stable GroupId authority

@@ -2,18 +2,17 @@ package works.magrathea.git.ssh.transport.infrastructure;
 
 import static java.nio.file.LinkOption.NOFOLLOW_LINKS;
 
+import java.io.EOFException;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.util.LinkedHashSet;
 import java.util.List;
-import java.util.Set;
+import java.util.Optional;
 import java.util.stream.Stream;
 import org.eclipse.jgit.errors.PackProtocolException;
 import org.eclipse.jgit.lib.Constants;
-import org.eclipse.jgit.lib.Ref;
 import org.eclipse.jgit.lib.Repository;
 import org.eclipse.jgit.transport.GitProtocolConstants;
 import org.eclipse.jgit.transport.PacketLineIn;
@@ -21,10 +20,10 @@ import org.eclipse.jgit.transport.PacketLineOut;
 import org.eclipse.jgit.transport.UserAgent;
 
 /**
- * Narrow Git protocol-v2 responder for an actually empty repository whose unborn HEAD is main.
+ * Narrow Git protocol-v2 responder for an actually empty repository with an unborn HEAD.
  *
  * <p>JGit 7.3 does not advertise the {@code ls-refs=unborn} capability. This responder handles
- * only the standard clone client's single {@code ls-refs} request for that empty shape. All other
+ * a single {@code ls-refs} request for that empty shape. All other
  * repositories and protocol paths remain owned by {@code UploadPack}.
  */
 final class EmptyRepositoryUnbornHeadV2Responder {
@@ -33,39 +32,38 @@ final class EmptyRepositoryUnbornHeadV2Responder {
     private static final String PEEL = "peel";
     private static final String SYMREFS = "symrefs";
     private static final String REF_PREFIX = "ref-prefix ";
-    private static final String EXPECTED_HEAD_TARGET = Constants.R_HEADS + "main";
-    private static final Set<String> EXPECTED_REF_PREFIXES = Set.of(
-            Constants.R_HEADS,
-            Constants.R_TAGS,
-            Constants.HEAD);
+    private static final int MAX_REQUEST_BYTES = 64 * 1024;
 
     private EmptyRepositoryUnbornHeadV2Responder() {
     }
 
-    static boolean supports(Repository repository, List<String> protocolParameters)
+    static Optional<String> unbornTarget(Repository repository, List<String> protocolParameters)
             throws IOException {
         if (!protocolParameters.equals(List.of(GitProtocolConstants.VERSION_2_REQUEST))) {
-            return false;
+            return Optional.empty();
         }
-        Ref head = repository.exactRef(Constants.HEAD);
-        return repository.isBare()
-                && head != null
-                && head.isSymbolic()
-                && head.getObjectId() == null
-                && EXPECTED_HEAD_TARGET.equals(head.getTarget().getName())
-                && repository.getRefDatabase().getRefsByPrefix(Constants.R_REFS).isEmpty()
-                && hasNoObjects(repository);
+        String target = UnbornHeadUploadPack.unbornBranch(repository.exactRef(Constants.HEAD));
+        if (!repository.isBare() || target == null
+                || !repository.getRefDatabase().getRefsByPrefix(Constants.R_REFS).isEmpty()
+                || !hasNoObjects(repository)) {
+            return Optional.empty();
+        }
+        return Optional.of(target);
     }
 
-    static void respond(InputStream input, OutputStream output) throws IOException {
-        PacketLineIn packetsIn = new PacketLineIn(input);
+    static void respond(InputStream input, OutputStream output, String target) throws IOException {
+        PacketLineIn packetsIn = new PacketLineIn(input, MAX_REQUEST_BYTES);
         PacketLineOut packetsOut = new PacketLineOut(output);
         advertiseCapabilities(packetsOut);
-        requireStandardLsRefsRequest(packetsIn);
-        packetsOut.writeString(
-                UNBORN + " " + Constants.HEAD + " "
-                        + GitProtocolConstants.REF_ATTR_SYMREF_TARGET
-                        + EXPECTED_HEAD_TARGET + "\n");
+        String command = packetsIn.readString();
+        if (PacketLineIn.isEnd(command)) return;
+        requireLine(command, "command=" + GitProtocolConstants.COMMAND_LS_REFS,
+                "Expected one protocol-v2 ls-refs command");
+        requireClientCapabilities(packetsIn);
+        if (requestsUnbornHead(packetsIn)) {
+            packetsOut.writeString(UNBORN + " " + Constants.HEAD + " "
+                    + GitProtocolConstants.REF_ATTR_SYMREF_TARGET + target + "\n");
+        }
         packetsOut.end();
         requireSessionEnd(packetsIn);
     }
@@ -77,17 +75,12 @@ final class EmptyRepositoryUnbornHeadV2Responder {
         packetsOut.end();
     }
 
-    private static void requireStandardLsRefsRequest(PacketLineIn packetsIn) throws IOException {
-        requireLine(
-                packetsIn.readString(),
-                "command=" + GitProtocolConstants.COMMAND_LS_REFS,
-                "Expected one protocol-v2 ls-refs command");
-        requireClientCapabilities(packetsIn);
-
+    private static boolean requestsUnbornHead(PacketLineIn packetsIn) throws IOException {
         boolean peel = false;
         boolean symrefs = false;
         boolean unborn = false;
-        Set<String> refPrefixes = new LinkedHashSet<>();
+        boolean hasPrefix = false;
+        boolean matchesHead = false;
         while (true) {
             String option = packetsIn.readString();
             if (PacketLineIn.isEnd(option)) {
@@ -104,16 +97,12 @@ final class EmptyRepositoryUnbornHeadV2Responder {
                     if (!option.startsWith(REF_PREFIX)) {
                         throw protocolFailure("Unsupported ls-refs option");
                     }
-                    String prefix = option.substring(REF_PREFIX.length());
-                    if (!EXPECTED_REF_PREFIXES.contains(prefix) || !refPrefixes.add(prefix)) {
-                        throw protocolFailure("Unsupported ls-refs ref-prefix");
-                    }
+                    hasPrefix = true;
+                    matchesHead |= Constants.HEAD.startsWith(option.substring(REF_PREFIX.length()));
                 }
             }
         }
-        if (!peel || !symrefs || !unborn || !refPrefixes.equals(EXPECTED_REF_PREFIXES)) {
-            throw protocolFailure("Incomplete standard empty-clone ls-refs request");
-        }
+        return unborn && (!hasPrefix || matchesHead);
     }
 
     private static void requireClientCapabilities(PacketLineIn packetsIn) throws IOException {
@@ -133,9 +122,6 @@ final class EmptyRepositoryUnbornHeadV2Responder {
             }
             agent = true;
         }
-        if (!agent) {
-            throw protocolFailure("Missing standard client agent capability");
-        }
     }
 
     private static boolean isSafeAgent(String capability) {
@@ -154,8 +140,12 @@ final class EmptyRepositoryUnbornHeadV2Responder {
     }
 
     private static void requireSessionEnd(PacketLineIn packetsIn) throws IOException {
-        if (!PacketLineIn.isEnd(packetsIn.readString())) {
-            throw protocolFailure("Only one empty-repository ls-refs command is supported");
+        try {
+            if (!PacketLineIn.isEnd(packetsIn.readString())) {
+                throw protocolFailure("Only one empty-repository ls-refs command is supported");
+            }
+        } catch (EOFException closed) {
+            // Protocol-v2 clients can also close after the completed response.
         }
     }
 

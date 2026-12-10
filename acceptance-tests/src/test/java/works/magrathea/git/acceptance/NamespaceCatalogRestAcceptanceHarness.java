@@ -5,6 +5,8 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.security.Principal;
+import java.sql.DriverManager;
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -300,6 +302,37 @@ final class NamespaceCatalogRestAcceptanceHarness implements AutoCloseable {
 
     ExchangeResult fetchAbsentRepository(String repositoryId) {
         return exchange(client.get().uri("/api/repositories/{repositoryId}", repositoryId));
+    }
+
+    void requireDurableRepositoryPlacement(String repositoryId, String parentId, String name, String route) throws SQLException {
+        try (var connection = DriverManager.getConnection("jdbc:sqlite:" + database.toUri().toASCIIString() + "?mode=ro");
+                var query = connection.prepareStatement("""
+                        SELECT repository.parent_group_id, repository.repository_name, repository.repository_kind,
+                               repository.repository_state, parent.canonical_route, reservation.owner_id,
+                               creation.status, creation.revision, creation.canonical_route
+                        FROM namespace_repository_catalog repository
+                        JOIN namespace_group_catalog parent ON parent.group_id = repository.parent_group_id
+                        JOIN namespace_stable_sibling_reservation reservation
+                          ON reservation.parent_group_id = repository.parent_group_id
+                         AND reservation.admitted_name = repository.repository_name
+                         AND reservation.owner_type = 'REPOSITORY'
+                        JOIN vanilla_repository_creation_wal creation
+                          ON creation.repository_id = repository.repository_id
+                         AND creation.parent_group_id = repository.parent_group_id
+                         AND creation.repository_name = repository.repository_name
+                        WHERE repository.repository_id = ?
+                        """)) {
+            query.setString(1, repositoryId);
+            try (var rows = query.executeQuery()) {
+                if (!rows.next() || !parentId.equals(rows.getString(1)) || !name.equals(rows.getString(2))
+                        || !"VANILLA".equals(rows.getString(3)) || !"READY".equals(rows.getString(4))
+                        || !route.equals(rows.getString(5) + "/" + name) || !repositoryId.equals(rows.getString(6))
+                        || !"COMPLETED".equals(rows.getString(7)) || rows.getInt(8) != 2
+                        || !route.equals(rows.getString(9)) || rows.next()) {
+                    throw new AssertionError("The catalog, stable sibling reservation and completed creation disagree on repository " + repositoryId);
+                }
+            }
+        }
     }
 
     /**

@@ -9,8 +9,10 @@ import org.apache.sshd.common.channel.Channel;
 import org.apache.sshd.common.channel.ChannelFactory;
 import org.apache.sshd.common.channel.PtyMode;
 import org.apache.sshd.common.channel.RequestHandler;
+import org.apache.sshd.common.kex.BuiltinDHFactories;
 import org.apache.sshd.common.keyprovider.KeyPairProvider;
 import org.apache.sshd.common.session.Session;
+import org.apache.sshd.server.ServerBuilder;
 import org.apache.sshd.server.SshServer;
 import org.apache.sshd.server.auth.password.PasswordAuthenticator;
 import org.apache.sshd.server.channel.ChannelSession;
@@ -44,6 +46,8 @@ public final class EmbeddedSshServerHarness implements AutoCloseable {
         this.server = SshServer.setUpDefaultServer();
         this.server.setHost("127.0.0.1");
         this.server.setPort(port);
+        // Keep command and identity acceptance focused on application behavior. The production server negotiates its own key exchange.
+        this.server.setKeyExchangeFactories(List.of(ServerBuilder.DH2KEX.apply(BuiltinDHFactories.dhg14_256)));
         this.server.setKeyPairProvider(generateHostKeyPair());
         this.server.setPublickeyAuthenticator(authenticator);
         this.server.setPasswordAuthenticator(rejectAllPassword());

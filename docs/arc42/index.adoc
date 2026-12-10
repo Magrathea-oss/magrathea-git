@@ -28,6 +28,8 @@ This index is the architecture hub for Magrathea Git. It links the ARC42 chapter
 
 The authoritative C4 model is xref:../c4/workspace.dsl[`docs/c4/workspace.dsl`]. Use the normal `edit -> validate -> review` workflow: validate the DSL with the installed Structurizr tooling, then open that workspace in Structurizr and review its default views. Generated exports and rendered images are derived artifacts and are not maintained in this repository. ARC42 chapters name the relevant default view instead of including a generated file.
 
+Structurizr 2026.06.28 parses the workspace and exports the complete JSON model. The `StableRepositoryBrowsing` and `StartupSecurityValidation` dynamic views export with five and three interactions. Full validation is *blocked* on fetching the externally configured default theme. See xref:../reports/repository-profile-source.md[commands and scope].
+
 == Specialist Sources and Evidence
 
 [cols="2,5",options="header"]
@@ -55,3 +57,320 @@ The authoritative C4 model is xref:../c4/workspace.dsl[`docs/c4/workspace.dsl`].
 |xref:../../security/reports/dependency-check/baseline-analysis.md[Dependency security baseline analysis]
 |Vulnerability-feed and scan evidence only. The authoritative baseline is currently *blocked*; incomplete-feed zero findings are not a clean security result.
 |===
+
+== Development First-Push Continuation (2026-11-19)
+
+`REQ-WEB-033/034` validate Code/SSH clipboard controls, empty-repository setup,
+actual first push, exact content browsing and read revocation. Production LOCAL/open
+browsing now delegates stable-ID context resolution and authorization to an application
+service. See xref:../reports/repository-first-push.md[evidence and remaining legacy debt].
+
+`REQ-WEB-150` adds host verification guidance beside the clone command. The native client checks the SHA256 fingerprint against the listener's local startup output. See xref:../reports/repository-first-push.md#verify-the-ssh-host-before-cloning[verification evidence].
+
+== Roadmap-Bound DDD Continuation (2026-11-19)
+
+The current increment displays the actual unborn default branch and removes the alternate
+route-based browsing HTTP composition. `REQ-ARCH-001/002` protect the touched read boundary.
+DDD applies incrementally in roadmap order; repository-wide conformance remains partial.
+See xref:../reports/domain-driven-read-boundary.md[evidence, commands and limits].
+
+`REQ-WEB-166` exercises the no-login browser creating a repository two subgroup levels deep. Web Experience retains the submitted name and pending key until it reads the receipt. Namespace Catalog authorizes the stable parent and replays its completed result after restart. See xref:../reports/open-development-web-access.md#retry-unconfirmed-repository-creation[creation recovery].
+
+`REQ-WEB-155` adds Closed to the development web. Current catalog, collection and individual review grants scope the paged terminal projection through Code Review. See xref:../reports/closed-pull-requests.md[browser, storage and architecture evidence].
+
+`REQ-WEB-156` uses the current repository, view and close grants to close an exact pull request in the development web. The SQLite write reservation protects an outstanding merge publication. See xref:../reports/development-review-closing.md[closure and retry evidence].
+
+`REQ-WEB-284` verifies durable creation recovery in the packaged LOCAL browser after a hosted storage failure and JVM replacement. See xref:../reports/browser-catalog-bearer.md#recover-an-interrupted-packaged-local-creation[packaged recovery evidence].
+
+`REQ-WEB-283` verifies LOCAL sign-in from the packaged browser and restoring an exact Git commit on the same link after restart. See xref:../reports/browser-catalog-bearer.md#sign-in-to-the-packaged-local-browser[packaged LOCAL browser and Git evidence].
+
+`REQ-SSH-SVC-012` validates published HTTPS and SSH through a rootless bridge and exact catalog and Git results after container replacement. See xref:../reports/open-development-web-access.md#verify-the-rootless-container-bridge[container bridge evidence].
+
+`REQ-SSH-SVC-011` aligns clone and fetch with native Git when an online repository has published refs and its default is still unborn. See xref:../reports/repository-first-push.md#clone-a-repository-with-an-unborn-default-and-published-refs[native Git evidence].
+
+`REQ-WEB-281` verifies a shared sibling namespace for offline provisioning and the no-login web, with native Git evidence after a restart. See xref:../reports/open-development-web-access.md#browse-an-offline-provisioned-repository[Git and browser evidence].
+
+`REQ-WEB-280` presents both recorded review sides in Split and preserves the original comment anchors. See xref:../reports/recorded-review-file-pages.md#annotate-a-split-recorded-diff[Git and browser evidence].
+
+`REQ-WEB-279` reads the exact complete patch totals from a recorded review file window under current access. See xref:../reports/recorded-review-patch.md#read-the-recorded-patch-totals[browser and native Git evidence].
+
+`REQ-WEB-278` adds the authorized Merged collection and title search within it. See xref:../reports/closed-pull-requests.md#find-only-merged-pull-requests[browser and storage evidence].
+
+`REQ-WEB-157` adds title search across the selected review lifecycle. Code Review validates the exact title query, current grants and visible cursor. See xref:../reports/pull-request-title-search.md[browser and boundary evidence].
+
+`REQ-WEB-158` pages the recorded pull-request comparison and scopes inline comments to the file window. Code Review rechecks the view grant and the exact numbered line on that window before a fresh write. See xref:../reports/recorded-review-file-pages.md[recorded file page evidence].
+
+`REQ-WEB-159` pages the recorded source-only commit range within the pull request. Code Review supplies the authorized opening pair. Git Repository traverses that exact pair's commit graph. See xref:../reports/recorded-review-commits.md[recorded commit evidence].
+
+`REQ-WEB-160` puts Overview, Conversation, Commits and Files changed in one authorized review workspace. Web Experience reuses the existing locations and Code Review relations. See xref:../reports/review-workspace-navigation.md[workspace navigation evidence].
+
+`REQ-WEB-161` captures optional plain-text opening context and presents it above the authorized conversation. Code Review includes the description in opening intent equality and exact replay. See xref:../reports/review-opening-description.md[description evidence].
+
+`REQ-WEB-162` adds Checks to the development review workspace. Code Review pages the recorded results independently of approvals and compares the tested source with the currently observed Git source. See xref:../reports/review-checks.md[checks evidence].
+
+`REQ-WEB-163` opens an inline discussion in the recorded file window reached from its conversation comment. Code Review admits the exact stored comment and Git Repository locates the changed path in the immutable opening comparison. See xref:../reports/recorded-review-comment-location.md[comment location evidence].
+
+`REQ-WEB-164` assesses the current position from the recorded discussion. Code Review reads its existing anchor under current grants. Git Repository supplies the bounded correspondence for the newly observed pair. See xref:../reports/current-review-line-location.md[current line evidence].
+
+`REQ-WEB-165` follows a unique Git rename on the same diff side. Git Repository checks competing paths in both directions before Code Review projects the new path under current admission. See xref:../reports/renamed-review-line-location.md[rename evidence].
+
+The Branches inventory now uses the Code Review application boundary to list
+authorized open reviews for a captured source. `REQ-ARCH-004` verifies the
+compiled adapter dependencies and the current admission on each subscription.
+See xref:../reports/repository-branch-inventory.md#open-pull-requests-at-the-captured-tip[branch review evidence].
+
+`REQ-WEB-117` keeps that capture and its cursor when retrying a busy review page. A retry revalidates the page and its current admission. See xref:../reports/repository-branch-inventory.md#retry-a-branch-review-page[branch recovery].
+
+`REQ-WEB-122` adds an operator reference for an unexpected failure on that captured page. See xref:../reports/repository-branch-inventory.md#find-an-unexpected-branch-review-error-in-the-server-log[branch review evidence].
+
+`REQ-WEB-093` delegates branch policy to Repository Governance after validating
+the exact Git ref window. The authorized governance query reads one verified
+binding and publishes the profile's push and merge rules. See
+xref:../reports/repository-branch-inventory.md#inspect-current-branch-protection[branch protection evidence].
+
+`REQ-WEB-094` keeps branch activity in Git Repository. The browser follows
+the same authorized window with name and activity filters and a pinned UTC
+date. See xref:../reports/repository-branch-inventory.md#filter-branch-activity[branch activity evidence].
+
+`REQ-WEB-276` resolves a unique abbreviated Git object ID to a full commit in the authorized repository. See xref:../reports/repository-commit-hash-navigation.md#resolve-an-abbreviated-commit-id[lookup evidence].
+
+`REQ-WEB-275` filters Branches by Git ancestry from the captured default and binds that selection to its continuation. See xref:../reports/repository-branch-inventory.md#filter-branches-by-integration[branch integration evidence].
+
+`REQ-WEB-274` orders the bounded Tags window by native Git version order and binds the order to its cursor. See xref:../reports/repository-tag-inventory.md#sort-tags-by-git-version[tag version evidence].
+
+`REQ-WEB-095` extends the same Governance boundary to exact tags after a current
+repository READ decision and a verified Git window. Tags displays the profile’s
+direct push decision for each ref. See xref:../reports/repository-tag-inventory.md#inspect-current-tag-protection[tag protection evidence].
+
+`REQ-WEB-096` keeps a failed branch or tag query and cursor within the current
+browser view. A typed storage outage offers explicit retry. The existing
+Git Repository application boundary checks current READ and the ref generation
+again. See xref:../reports/repository-read-recovery.md#recover-a-branch-or-tag-inventory-window[inventory recovery evidence].
+
+`REQ-WEB-239` covers a missing required Git object in ref discovery and keeps the same branch or tag window available for retry. See xref:../reports/repository-read-recovery.md#recover-an-inventory-with-an-unavailable-git-ref-object[evidence].
+
+`REQ-WEB-240` covers a missing required Git object in Commit authors and Statistics, with keyboard recovery at the open revision. See xref:../reports/repository-commit-authors.md#recover-analytics-with-an-unavailable-git-object[evidence].
+
+`REQ-WEB-241` covers unavailable default language inputs, with keyboard recovery in Code and Analytics and independent captured activity. See xref:../reports/repository-languages.md#recover-languages-with-an-unavailable-git-object[evidence].
+
+`REQ-WEB-242` recovers initial Code files and history at the same captured default commit after a required default object becomes readable. See xref:../reports/repository-read-recovery.md#recover-code-after-a-default-commit-becomes-readable[evidence].
+
+`REQ-WEB-243` preserves that captured commit across history links and reload. See xref:../reports/repository-read-recovery.md#follow-captured-history-from-recovered-code[evidence].
+
+`REQ-WEB-244` uses the readable Code root's Git commit for history when revision discovery is retryable. See xref:../reports/repository-read-recovery.md#keep-code-and-history-on-one-commit-during-ref-failure[evidence].
+
+`REQ-WEB-245` supersedes the pending Code root when the user opens standalone default Commits. Returning to Code captures the current Git default. See xref:../reports/repository-read-recovery.md#leave-code-while-the-default-root-is-loading[evidence].
+
+`REQ-WEB-246` opens headings in the Markdown project document at the captured Git revision. See xref:../reports/repository-profile-source.md#open-a-project-document-heading-at-its-git-commit[evidence].
+
+`REQ-WEB-247` opens Markdown file headings through the Git source line permalink at the captured commit and path. See xref:../reports/repository-file-lines.md#follow-a-markdown-file-heading[evidence].
+
+`REQ-WEB-248` searches the captured Git commit within a literal file or directory path and opens the original matching lines. See xref:../reports/repository-file-finder.md#search-a-literal-git-path[evidence].
+
+`REQ-WEB-264` applies the literal scope to filename searches from the captured directory. See xref:../reports/repository-file-finder.md#find-filenames-in-a-literal-directory[scoped filename evidence].
+
+`REQ-WEB-265` pages through ranked filename results at the same exact Git commit, term and scope. See xref:../reports/repository-file-finder.md#page-through-ranked-filename-results[filename paging evidence].
+
+`REQ-WEB-138` displays the matching log reference when an inventory read fails
+unexpectedly. It retries the same authorized window and clears the reference
+after recovery, cursor invalidation or denial. The mobile retry control has
+a target of at least 44 by 44 CSS pixels.
+See xref:../reports/repository-read-recovery.md#find-an-unexpected-ref-inventory-error-in-the-server-log[inventory operator reference].
+
+`REQ-WEB-139` keeps the submitted term and cursor when the combined branch and
+tag search needs a retry. A denied read clears the previous selector results
+from the same repository.
+See xref:../reports/repository-ref-search-pagination.md#recover-the-same-branch-and-tag-search-window[revision search recovery evidence].
+
+`REQ-WEB-140` retries the initial branch and tag window in Code or a pinned
+directory. The open tree keeps its captured commit as the revision choices
+refresh. See xref:../reports/repository-read-recovery.md#recover-the-initial-revision-selector[initial revision recovery evidence].
+
+`REQ-WEB-141` retries a logged repository detail failure from the catalog or a
+direct section. The requested section opens after current READ is confirmed.
+See xref:../reports/open-development-web-access.md#recover-a-repository-opening-failure[repository opening evidence].
+
+`REQ-WEB-146` resumes a failed repository breadcrumb read at the same
+Namespace Catalog group while the selected repository view stays open.
+See xref:../reports/open-development-web-access.md#recover-repository-namespace-context[namespace context evidence].
+
+`REQ-WEB-142` and `REQ-WEB-143` retry Statistics and Languages within the current
+Code view. Each panel shows its validated log reference on an unexpected read
+failure. See xref:../reports/repository-statistics.md#recover-the-statistics-panel[Statistics evidence] and xref:../reports/repository-languages.md#recover-the-languages-panel[Languages evidence].
+
+`REQ-WEB-144` retries Raw at the same commit and path. The no-login view offers
+the original plain-text response after a successful read.
+See xref:../reports/repository-raw-files.md#recover-the-raw-view[Raw recovery evidence].
+
+`REQ-WEB-145` retries the About excerpt at its captured Git source while the
+selected Code listing stays open.
+See xref:../reports/repository-profile-source.md#recover-the-about-excerpt[About recovery evidence].
+
+`REQ-WEB-147` reports and retries a failed binary download check at the same
+file or archive selection.
+See xref:../reports/repository-file-download-resume.md#recover-a-failed-download[download recovery evidence].
+
+`REQ-WEB-097` shows branches and recursively peeled tags at the inspected
+commit. Git Repository validates the ref generation while the commit and parent
+remain pinned. See xref:../reports/repository-commit-inspection.md#see-the-current-branches-and-tags-at-a-commit[commit reference evidence].
+
+`REQ-WEB-233` withholds partial Blame when native Git reports an unavailable attribution input and retries the exact lines and mode. See xref:../reports/repository-file-inspection-recovery.md#recover-blame-with-an-unavailable-object[evidence].
+
+`REQ-WEB-234` distinguishes an unavailable required history object from a missing selection in File history and Commits. Retry preserves the captured revision and window under current READ. See xref:../reports/repository-file-inspection-recovery.md#recover-history-with-an-unavailable-object[evidence].
+
+`REQ-WEB-251` follows the first parent recorded at each merge for a captured file, preserving detected historical paths and exact pagination. See xref:../reports/repository-file-history.md#follow-the-first-parent[first-parent file history evidence].
+
+`REQ-WEB-235` distinguishes an unavailable required diff object from a missing selection in Compare, Commit and its selected parent patch. Native Git checks the captured diff, and browser retry keeps the exact pair or parent. See xref:../reports/repository-patch-read-recovery.md#recover-a-diff-with-an-unavailable-git-object[evidence].
+
+`REQ-WEB-236` distinguishes unavailable required Git objects from empty results in filename and code search. The browser retries the same search term and commit under current READ. See xref:../reports/repository-file-finder.md#recover-a-search-with-an-unavailable-git-object[evidence].
+
+`REQ-WEB-267` adds optional whole-word fixed-string code search and retains the selected commit, path and mode. See xref:../reports/repository-file-finder.md#search-git-whole-words[whole-word search evidence].
+
+`REQ-WEB-237` reports unavailable required objects in history search and branch RSS. The search retry preserves the captured revision, submitted filters and continuation. See xref:../reports/repository-commit-search.md#recover-a-history-search-with-an-unavailable-git-object[evidence].
+
+`REQ-WEB-232` protects a scoped archive when native Git reports an applicable committed attributes blob missing despite successful export. See xref:../reports/repository-source-archives.md#require-the-captured-archive-attributes[evidence].
+
+`REQ-WEB-231` reports a required Git object that prevents a source archive from being built. The retry keeps the selected revision, directory and format. See xref:../reports/repository-source-archives.md#recover-an-archive-with-an-unavailable-git-object[evidence].
+
+`REQ-WEB-249` exports included Git submodules as empty directories in ZIP and TAR.GZ at the captured superproject commit. See xref:../reports/repository-source-archives.md#export-recorded-submodules[evidence].
+
+`REQ-WEB-230` identifies an unavailable required Git blob in Raw and Download file, with retry at the same revision and path. See xref:../reports/repository-file-download-resume.md#recover-raw-and-download-when-a-git-blob-is-unavailable[evidence].
+
+`REQ-WEB-229` distinguishes a missing required Git object from an absent file or directory and retries the captured Code selection. See xref:../reports/repository-read-recovery.md#recover-an-unavailable-git-snapshot-object[evidence].
+
+`REQ-WEB-228` applies one verified GOVERNED profile to both paths of an exact Git move. See xref:../reports/repository-governed-web-files.md#move-a-governed-file[evidence].
+
+`REQ-WEB-269` copies a readable GOVERNED source under the exact destination branch and path rules. See xref:../reports/repository-governed-web-files.md#copy-a-governed-file[evidence].
+
+`REQ-WEB-270` uploads several local files in one guarded VANILLA Git commit and opens the pinned directory. `REQ-WEB-271` admits that batch on a GOVERNED branch only when one verified profile permits every path and any new ref. See xref:../reports/repository-web-file-upload.md#upload-several-files-in-one-commit[VANILLA evidence] and xref:../reports/repository-governed-web-files.md#upload-several-governed-files[GOVERNED evidence].
+
+`REQ-WEB-227` moves a tracked regular or executable file to a distinct absent path in a single VANILLA web commit. Native Git verifies the resulting tree, blob and mode. See xref:../reports/repository-web-file-lifecycle.md#move-a-tracked-file[evidence].
+
+`REQ-WEB-268` copies a tracked regular or executable file to an absent exact path in the VANILLA development web. Native Git verifies the full tree and the preserved source. See xref:../reports/repository-web-file-lifecycle.md#copy-a-tracked-file[evidence].
+
+`REQ-WEB-226` opens Git's combined view of a captured merge and its ordered direct parents. See xref:../reports/repository-commit-inspection.md#inspect-a-combined-merge-diff[evidence].
+
+`REQ-WEB-238` withholds incomplete combined diffs when required Git objects or applicable attributes are unavailable. The same merge remains selected on retry. See xref:../reports/repository-commit-inspection.md#recover-a-combined-diff-with-an-unavailable-git-object[evidence].
+
+`REQ-WEB-224` finds local branches whose Git history contains the exact inspected commit. Each result opens its captured Code revision. See xref:../reports/repository-commit-inspection.md#find-branches-that-contain-a-commit[evidence].
+
+`REQ-WEB-255` finds lightweight and annotated tags whose commit history contains the inspected commit. See xref:../reports/repository-commit-inspection.md#find-tags-that-contain-a-commit[containing tag evidence].
+
+`REQ-WEB-256` pages through containing branches and tags from the commit view in Git refname order and reauthorizes each page. See xref:../reports/repository-commit-inspection.md#page-through-containing-refs[containment paging evidence].
+
+`REQ-WEB-098` follows an exact commit link to Code Review. Each page rechecks access and derives its matches from the review's recorded source and completed merge evidence. The disclosure keeps the pinned patch available during review errors. See xref:../reports/repository-commit-inspection.md#find-related-pull-requests-at-a-commit[commit review evidence].
+
+`REQ-WEB-118` adds retry of the original commit review cursor with current admission and keyboard focus restored. See xref:../reports/repository-commit-inspection.md#retry-related-reviews-at-a-commit[commit review recovery].
+
+`REQ-WEB-123` keeps the commit and patch visible and adds the matching log reference for an unexpected related review failure. See xref:../reports/repository-commit-inspection.md#find-an-unexpected-related-review-error-in-the-server-log[commit review evidence].
+
+`REQ-WEB-099` projects line counts from the selected parent comparison and marks incomplete coverage under the existing Git read limits. Both development access modes were verified with the executable JAR. See xref:../reports/repository-commit-inspection.md#read-line-counts-for-the-selected-parent[line count evidence].
+
+`REQ-WEB-100` adds the complete Git diff attachment for the exact commit and selected parent. The download gets fresh read admission and uses the same JGit serialization as revision comparison. Both development access modes were verified with the executable JAR. See xref:../reports/repository-commit-inspection.md#download-the-selected-parent-diff[diff download evidence].
+
+`REQ-WEB-257` adds the pinned whitespace-insensitive display to commit detail, with the original complete Git attachment. See xref:../reports/repository-commit-inspection.md#ignore-whitespace-in-a-commit[commit whitespace evidence].
+
+`REQ-WEB-258` adds addressable file pages to the exact parent-relative commit detail. See xref:../reports/repository-commit-inspection.md#page-through-changed-files-in-a-commit[commit file paging evidence].
+
+`REQ-WEB-259` adds literal name, path and extension filtering across those file pages. See xref:../reports/repository-commit-inspection.md#filter-changed-files-in-a-commit[commit file filter evidence].
+
+`REQ-WEB-260` makes the complete bounded diff available across the commit file pages and filters. See xref:../reports/repository-commit-inspection.md#download-the-complete-diff-across-commit-file-pages[complete commit attachment evidence].
+
+`REQ-WEB-261` adds optional Git copy detection to the exact selected parent. The source and destination can be opened at their captured revisions. See xref:../reports/repository-commit-inspection.md#inspect-git-copies-at-a-selected-commit-parent[commit copy evidence].
+
+`REQ-WEB-262` expands text diff context at a captured commit and parent. The exact attachment remains available under its own bounds. See xref:../reports/repository-commit-inspection.md#read-more-git-context-around-changes-in-the-selected-commit[commit context evidence].
+
+`REQ-WEB-263` applies the same display choice to a pinned direct or common-ancestor comparison. The complete patch remains eligible within its own bounds. See xref:../reports/repository-revision-comparison.md#read-more-context-in-a-pinned-revision-comparison[expanded comparison evidence].
+
+`REQ-WEB-148` uses the same exact attachment relation to recover from a logged
+failure or a typed temporary Git error. See xref:../reports/repository-commit-inspection.md#recover-a-selected-parent-diff-download[diff download recovery].
+
+`REQ-WEB-128` and `REQ-WEB-129` correlate an unexpected comparison or commit inspection error with its log entry. Retry preserves the selected Git request and rechecks READ permission. See xref:../reports/repository-patch-read-recovery.md#find-an-unexpected-patch-read-error-in-the-server-log[patch read evidence].
+
+`REQ-WEB-277` shows the text line totals of the complete downloadable comparison patch on every changed-file page. See xref:../reports/repository-revision-comparison.md#read-the-complete-patch-line-totals[patch line totals evidence].
+
+`REQ-WEB-273` lets the reader choose a best common ancestor for a pinned comparison with multiple Git merge bases. See xref:../reports/repository-revision-comparison.md#choose-a-best-common-ancestor[ancestor selection evidence].
+
+`REQ-WEB-272` adds bounded pages of commits exclusive to Base in Compare. Switching sides keeps the exact ordered pair and file diff. See xref:../reports/repository-revision-comparison.md#page-through-base-only-commits[base commit evidence].
+
+`REQ-WEB-151` adds bounded pages of commits exclusive to Head in Compare. Each page restores the exact pair and method, and retries require current READ. See xref:../reports/repository-revision-comparison.md#page-through-head-only-commits[comparison paging evidence].
+
+`REQ-WEB-152` adds changed-file pages for the same comparison and preserves the independent commit position. A bounded tree scan reports its limit without claiming an exact file total. See xref:../reports/repository-revision-comparison.md#page-through-changed-files[changed-file evidence].
+
+`REQ-WEB-153` adds downloadable comparison patches containing bounded binary changes. Native Git applied and reversed the exact captured patch. See xref:../reports/repository-revision-comparison.md#download-a-comparison-with-binary-changes[binary patch evidence].
+
+`REQ-WEB-101` uses the authorized Git comparison to present numbered changes in two columns. The packaged browser keeps the selected layout when changing the parent in both development access modes. See xref:../reports/repository-commit-inspection.md#read-the-selected-parent-side-by-side[split diff evidence].
+
+`REQ-WEB-102` reads both paths of a rename from the complete selected-parent Git comparison and uses the same paths in the attachment. Both development access modes were verified with the executable JAR. See xref:../reports/repository-commit-inspection.md#inspect-renamed-paths-at-the-selected-parent[rename evidence].
+
+`REQ-WEB-103` initially collapses generated patches when the applicable committed attributes mark the path. Both development access modes were verified with the executable JAR. See xref:../reports/repository-commit-inspection.md#identify-generated-paths-in-the-selected-comparison[attributes evidence].
+
+`REQ-WEB-104` places tag labels beside their exact commits in the history list and latest summary. The tag observation has its own reftable proof and leaves the authorized history window available if labels cannot be verified. Packaged Chromium verified desktop in open development and mobile in LOCAL. See xref:../reports/repository-commit-inspection.md#see-current-tags-beside-history-commits[history tag evidence].
+
+`REQ-WEB-105` retries the exact selected history request after a temporary Git failure. `REQ-WEB-106` adds shareable older and newer windows pinned to the captured commit. Git owns ordering and traversal limits, and Namespace Catalog checks current READ on each request. Packaged Chromium verified both development access modes. See xref:../reports/repository-read-recovery.md#recover-commit-history-for-the-selected-revision[retry evidence] and xref:../reports/repository-commit-inspection.md#page-through-history-for-the-captured-commit[pagination evidence].
+
+`REQ-WEB-130` and `REQ-WEB-131` show a logged operator reference for unexpected Code root, directory and history reads and retry the exact Git revision or continued window. See xref:../reports/repository-read-recovery.md#find-an-unexpected-code-or-history-error-in-the-server-log[read error evidence].
+
+`REQ-WEB-154` presents the captured history window as a commit graph. Each row retains exact parent links and wider windows use a semantic list. See xref:../reports/repository-commit-graph.md[commit graph evidence].
+
+`REQ-WEB-107` exposes concrete file links for readable entries in an authorized directory window. `REQ-WEB-108` presents plain repository section links on the exact file view and returns through Code to the captured root. File storage failures appear inside the selected panel. See xref:../reports/repository-directories.md#follow-the-advertised-file-link[exact links] and xref:../reports/repository-directories.md#navigate-sections-from-an-exact-file[section navigation].
+
+`REQ-WEB-109` gives the exact file its own view. The current read confirms the displayed commit, and direct entry loads the file after resolving repository context. The mobile view keeps the file content and its actions together. See xref:../reports/repository-directories.md#inspect-a-confirmed-file-revision[file revision evidence].
+
+`REQ-WEB-132` correlates a failed selected-file read to the server log and retries its exact relation. `REQ-WEB-133` applies the same operator control to an affected root or folder of the expandable tree. See xref:../reports/repository-directories.md#find-an-unexpected-selected-file-error-in-the-server-log[file evidence] and xref:../reports/repository-file-tree.md#find-an-unexpected-file-tree-error-in-the-server-log[tree evidence].
+
+`REQ-WEB-134` and `REQ-WEB-135` correlate unexpected file history and blame reads to the server log. Retry preserves the original dated continuation or attribution window. See xref:../reports/repository-file-inspection-recovery.md#find-an-unexpected-file-history-or-blame-error-in-the-server-log[file inspection evidence].
+
+`REQ-WEB-220` uses native Git to find original lines moved within a file or copied from another file. The pinned Blame view preserves the trace choice and links to the original Git line. See xref:../reports/repository-file-blame.md#trace-moved-and-copied-lines[evidence].
+
+`REQ-WEB-250` applies native Git whitespace-insensitive attribution at the captured Blame window and preserves the source text. See xref:../reports/repository-file-blame.md#ignore-whitespace-in-blame[whitespace attribution evidence].
+
+`REQ-WEB-266` follows Git's first-parent history in Blame and keeps the exact line window when switching traversal. See xref:../reports/repository-file-blame.md#follow-the-first-parent-in-blame[first-parent attribution evidence].
+
+`REQ-WEB-222` lets a ready VANILLA writer choose the initial branch name in Settings. Git redirects the unborn symbolic HEAD, and the next clone or first commit uses that name. See xref:../reports/repository-default-branch-setting.md#choose-the-first-branch-name[evidence].
+
+`REQ-WEB-223` lets Settings recover the default when a first SSH push lands on another branch. Git validates the captured existing tip before redirecting HEAD. See xref:../reports/repository-default-branch-setting.md#adopt-the-branch-from-the-first-push[evidence].
+
+`REQ-WEB-221` applies native Git history simplification to a literal file or directory at the selected revision. A folder opens the filtered window through History. See xref:../reports/repository-commit-search.md#search-the-history-of-a-file-or-directory[evidence].
+
+`REQ-WEB-225` uses native Git to find additions and removals of a literal in commit history. The browser keeps the term and captured window after branch moves. See xref:../reports/repository-commit-search.md#find-when-literal-text-changed[evidence].
+
+`REQ-WEB-252` uses native Git to find added and removed lines matching a regular expression at a captured revision. See xref:../reports/repository-commit-search.md#find-changes-by-added-or-removed-lines[changed-lines history evidence].
+
+`REQ-WEB-253` finds changes involving an exact object ID at the captured commit and exposes a shortcut from a recorded submodule. See xref:../reports/repository-commit-search.md#find-an-exact-git-object-in-history[exact object history evidence].
+
+`REQ-WEB-254` opens the same history from an admitted binary, text or preview-limited file, using its captured Git blob. xref:../reports/repository-commit-search.md#open-object-history-from-a-file[file object history evidence].
+
+`REQ-WEB-136` and `REQ-WEB-137` display a matching log reference and retry the exact file or commit search. See xref:../reports/repository-file-finder.md#find-an-unexpected-file-search-error-in-the-server-log[file search evidence] and xref:../reports/repository-commit-search.md#find-an-unexpected-commit-search-error-in-the-server-log[commit search evidence].
+
+`REQ-WEB-110` retries the exact open pull request page after Code Review storage contention. The browser clears earlier rows, preserves the current continuation and repeats the authorized collection read. List and individual review grants remain independent. See xref:../reports/pull-request-read-boundary.md#retry-a-busy-collection-page[collection recovery evidence].
+
+`REQ-WEB-120` uses the same continuation for retry after an unexpected collection failure and shows the matching operator log reference. See xref:../reports/pull-request-read-boundary.md#find-an-unexpected-collection-error-in-the-server-log[collection error evidence].
+
+`REQ-WEB-149` retains the first page's logged failure until explicit retry. The retry preserves the canonical location, refocuses the recovered collection and reapplies its current grant. See xref:../reports/pull-request-read-boundary.md#keep-the-first-page-failure-visible[first-page evidence].
+
+`REQ-WEB-111` retries the recorded diff and inline comment cursor from Files changed after a Git outage. The request goes through current repository and individual review admission. See xref:../reports/inline-review-comments.md#recover-the-recorded-comparison[comparison recovery evidence].
+
+`REQ-WEB-127` shows the matching log reference for an unexpected changed-files read and retries the same recorded pair and inline cursor. See xref:../reports/inline-review-comments.md#find-an-unexpected-changed-files-error-in-the-server-log[changed-files error reference].
+
+A denied retry under `REQ-WEB-111` or `REQ-WEB-127` conceals the selected review at the same destination and returns keyboard focus to its unavailable state. See xref:../reports/inline-review-comments.md#conceal-the-review-after-a-denied-files-read[review denial evidence].
+
+`REQ-WEB-112` keeps the selected conversation page when the Code Review store is temporarily busy. Retry follows the current conversation relation and reapplies the individual view grant. See xref:../reports/pull-request-conversation.md#retry-the-same-conversation-page[conversation recovery evidence].
+
+`REQ-WEB-121` shows the logged reference for an unexpected failure from the current comment page or its prerequisite review. See xref:../reports/pull-request-conversation.md#find-an-unexpected-conversation-error-in-the-server-log[conversation error reference].
+
+`REQ-WEB-113` retries the selected pull request under current individual access. The workspace owns the failure, and independent header metadata and late reads preserve keyboard focus and the current destination. See xref:../reports/dedicated-review-workspace.md#retry-the-selected-review[review detail recovery evidence].
+
+`REQ-WEB-119` lets the development operator copy the exact logged reference from an unexpected review read. See xref:../reports/dedicated-review-workspace.md#find-an-unexpected-pull-request-error-in-the-server-log[operator reference and verification].
+
+`REQ-WEB-114` retries the collapsed merge requirements summary or the selected evidence cursor after Code Review store contention. It clears previous evidence and reapplies current admission. See xref:../reports/review-merge-requirements.md#retry-review-evidence[review evidence recovery].
+
+`REQ-WEB-125` shows the logged operator reference in the collapsed merge requirements or expanded evidence and preserves the failed query for retry. See xref:../reports/review-merge-requirements.md#find-an-unexpected-evidence-error-in-the-server-log[evidence error reference].
+
+`REQ-WEB-115` retries the exact reply page under current Code Review admission. The browser retains the root and cursor when the operator closes and reopens the discussion. See xref:../reports/review-discussions.md#retry-the-same-discussion-page[discussion recovery].
+
+`REQ-WEB-126` shows and copies the logged reference for an unexpected reply read and retries the same root and reply cursor. See xref:../reports/review-discussions.md#find-an-unexpected-discussion-error-in-the-server-log[discussion error reference].
+
+`REQ-WEB-116` retries the same assignment page or exact candidate lookup under current review management admission. The selected review remains visible when its view permission still applies. See xref:../reports/development-reviewers-panel.md#retry-reviewer-reads[reviewer recovery].
+
+`REQ-WEB-124` correlates an unexpected assignment or search failure with its server log and keeps the exact read for retry. See xref:../reports/development-reviewers-panel.md#find-an-unexpected-reviewer-read-error-in-the-server-log[reviewer error evidence].

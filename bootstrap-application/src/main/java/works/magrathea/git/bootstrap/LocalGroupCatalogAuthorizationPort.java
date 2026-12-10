@@ -1,5 +1,6 @@
 package works.magrathea.git.bootstrap;
 
+import java.util.HashSet;
 import java.util.Set;
 import java.util.UUID;
 import reactor.core.publisher.Mono;
@@ -36,6 +37,24 @@ public final class LocalGroupCatalogAuthorizationPort
     public LocalGroupCatalogAuthorizationPort(
             LocalBearerPrincipalRepository principalRepository) {
         this.principalRepository = principalRepository;
+    }
+
+    /** Projects the same exact group creation grant that the online command rechecks. */
+    GroupCatalogAuthorizationPort withCurrentRepositoryCreation(
+            CurrentStableGroupRepositoryCreationAuthorizationAcl repositoryCreation) {
+        return (principalId, groupId) -> resolveCurrentPrincipalCapabilities(principalId, groupId)
+                .flatMap(localCapabilities -> {
+                    var capabilities = new HashSet<>(localCapabilities);
+                    capabilities.remove(CREATE_REPOSITORY);
+                    if (groupId == null || capabilities.isEmpty()) {
+                        return Mono.just(Set.copyOf(capabilities));
+                    }
+                    return repositoryCreation.resolveCurrentPrincipalCapabilities(principalId, groupId)
+                            .map(currentCreation -> {
+                                capabilities.addAll(currentCreation);
+                                return Set.copyOf(capabilities);
+                            });
+                });
     }
 
     @Override

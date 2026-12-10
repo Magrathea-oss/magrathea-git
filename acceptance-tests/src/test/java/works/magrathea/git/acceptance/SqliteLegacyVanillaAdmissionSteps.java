@@ -12,9 +12,39 @@ public final class SqliteLegacyVanillaAdmissionSteps {
     private final SqliteLegacyVanillaAdmissionHarness harness =
             new SqliteLegacyVanillaAdmissionHarness();
 
-    @After("@REQ-SQLITE-009")
+    @After("@REQ-SQLITE-009 or @REQ-SQLITE-015")
     public void closeResources() throws Exception {
         harness.close();
+    }
+
+    @Given("the legacy parent mapping has the defect {string}")
+    public void introduceParentDefect(String defect) throws Exception {
+        harness.introduceParentDefect(defect);
+    }
+
+    @When("vanilla admission is requested for the legacy repository")
+    public void requestParentAdmission() {
+        harness.requestParentAdmission();
+    }
+
+    @Then("admission rejects the requested RepositoryId with LEGACY_VANILLA_EVIDENCE_INVALID")
+    public void requireInvalidParentEvidence() {
+        harness.requireInvalidParentEvidence();
+    }
+
+    @Then("the failed transaction preserves the source rows and writes no repository or sibling reservation")
+    public void requireNoRejectedAdmissionWrites() throws Exception {
+        harness.requireNoRejectedAdmissionWrites();
+    }
+
+    @When("the exact parent mapping is restored and vanilla admission is retried")
+    public void restoreParentAndRetry() throws Exception {
+        harness.restoreParentAndRetry();
+    }
+
+    @Then("the repository is admitted in recovery state under the original stable parent")
+    public void requireRecoveredAdmission() {
+        harness.requireAdmittedResult("ADMITTED");
     }
 
     @Given("a real migrated file-backed SQLite catalog contains exactly this canonical legacy catalog_repository row whose canonical_path is exactly group_path\\/name")

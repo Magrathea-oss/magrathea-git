@@ -9,9 +9,12 @@ import java.net.http.HttpResponse;
 import java.net.http.WebSocket;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
+import java.nio.file.FileVisitResult;
+import java.nio.file.NoSuchFileException;
 import java.nio.file.Path;
+import java.nio.file.SimpleFileVisitor;
+import java.nio.file.attribute.BasicFileAttributes;
 import java.time.Duration;
-import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -68,6 +71,10 @@ final class ReqWeb003CdpBrowser implements WebSocket.Listener, AutoCloseable {
     }
 
     static ReqWeb003CdpBrowser launch() {
+        return launch(Map.of());
+    }
+
+    static ReqWeb003CdpBrowser launch(Map<String, String> environment) {
         Path profile = null;
         Process process = null;
         try {
@@ -77,7 +84,7 @@ final class ReqWeb003CdpBrowser implements WebSocket.Listener, AutoCloseable {
                     : System.getenv("CHROME_BIN");
             require(chrome != null && Files.isExecutable(Path.of(chrome)),
                     "Google Chrome is unavailable for REQ-WEB-003");
-            process = new ProcessBuilder(
+            var builder = new ProcessBuilder(
                     chrome,
                     "--headless=new",
                     "--no-sandbox",
@@ -96,8 +103,9 @@ final class ReqWeb003CdpBrowser implements WebSocket.Listener, AutoCloseable {
                     "--user-data-dir=" + profile,
                     "about:blank")
                     .redirectOutput(ProcessBuilder.Redirect.DISCARD)
-                    .redirectError(ProcessBuilder.Redirect.DISCARD)
-                    .start();
+                    .redirectError(ProcessBuilder.Redirect.DISCARD);
+            builder.environment().putAll(environment);
+            process = builder.start();
             int port = waitForDebuggingPort(profile, process);
             HttpClient http = HttpClient.newHttpClient();
             Map<String, Object> version = getJson(http,
@@ -180,6 +188,17 @@ final class ReqWeb003CdpBrowser implements WebSocket.Listener, AutoCloseable {
                 "Chrome did not finish navigation to " + url);
     }
 
+    void navigateWithStartupScript(String url, String source) {
+        var registration = command("Page.addScriptToEvaluateOnNewDocument", Map.of("source", source));
+        try {
+            navigate(url);
+            waitForExpression("location.href === " + quote(url) + " && document.readyState === 'complete'",
+                    "direct navigation to the requested document");
+        } finally {
+            command("Page.removeScriptToEvaluateOnNewDocument", Map.of("identifier", registration.get("identifier")));
+        }
+    }
+
     void reload() {
         command("Page.reload", Map.of("ignoreCache", true));
         require(waitFor(() -> Boolean.TRUE.equals(evaluate(
@@ -219,6 +238,14 @@ final class ReqWeb003CdpBrowser implements WebSocket.Listener, AutoCloseable {
         }
     }
 
+    void setFileInput(String selector, Path... files) {
+        var document = command("DOM.getDocument", Map.of("depth", 0));
+        var root = (Map<?, ?>) document.get("root");
+        var input = command("DOM.querySelector", Map.of("nodeId", root.get("nodeId"), "selector", selector));
+        command("DOM.setFileInputFiles", Map.of("nodeId", input.get("nodeId"),
+                "files", java.util.Arrays.stream(files).map(Path::toString).toList()));
+    }
+
     Object evaluate(String expression) {
         assertHealthy();
         Map<String, Object> result = command("Runtime.evaluate", Map.of(
@@ -231,6 +258,20 @@ final class ReqWeb003CdpBrowser implements WebSocket.Listener, AutoCloseable {
                     "Browser evaluation raised an exception: " + result.get("exceptionDetails"));
         }
         return map(result.get("result")).get("value");
+    }
+
+    void allowClipboard(String origin) {
+        command("Browser.grantPermissions", Map.of("origin", origin,
+                "permissions", List.of("clipboardReadWrite", "clipboardSanitizedWrite")));
+    }
+
+    void allowDownloads(Path directory) {
+        command("Browser.setDownloadBehavior", Map.of("behavior", "allow", "downloadPath", directory.toString()));
+    }
+
+    void screenshot(Path path) throws IOException {
+        var result = command("Page.captureScreenshot", Map.of("format", "png", "captureBeyondViewport", false));
+        Files.write(path, java.util.Base64.getDecoder().decode(String.valueOf(result.get("data"))));
     }
 
     @SuppressWarnings("unchecked")
@@ -247,8 +288,14 @@ final class ReqWeb003CdpBrowser implements WebSocket.Listener, AutoCloseable {
     }
 
     void pressKey(String key, String code, int virtualKeyCode, int modifiers) {
+        String text = modifiers == 0 ? switch (key) {
+            case "Enter" -> "\r";
+            case " " -> " ";
+            default -> "";
+        } : "";
         command("Input.dispatchKeyEvent", Map.of(
-                "type", "rawKeyDown",
+                "type", text.isEmpty() ? "rawKeyDown" : "keyDown",
+                "text", text,
                 "key", key,
                 "code", code,
                 "modifiers", modifiers,
@@ -276,13 +323,17 @@ final class ReqWeb003CdpBrowser implements WebSocket.Listener, AutoCloseable {
     }
 
     PointerActivation physicalClick(String targetExpression, String actionLabel) {
+        return physicalClick(targetExpression, actionLabel, 0);
+    }
+
+    PointerActivation physicalClick(String targetExpression, String actionLabel, int modifiers) {
         scrollTargetIntoViewport(targetExpression, actionLabel);
         String probe = "__reqWeb003Pointer" + interactionIds.incrementAndGet();
-        Map<String, Object> target = evaluateMap("""
+        String sampleUntilStable = """
                 (async () => {
                   const actionableSelector = [
                     'a[href]', 'button', 'input', 'select', 'textarea',
-                    '[role="button"]', '[role="link"]',
+                    '[role="button"]', '[role="link"]', '[role="treeitem"]',
                     '[tabindex]:not([tabindex="-1"])'
                   ].join(',');
                   const normalize = (value) => String(value ?? '')
@@ -381,11 +432,17 @@ final class ReqWeb003CdpBrowser implements WebSocket.Listener, AutoCloseable {
                     }
                   }
                   if (admitted == null) {
+                    const current = resolveTarget();
                     return {
-                      found: previous != null,
+                      found: current != null,
                       layoutStable: false,
                       stableSamples,
-                      ...(previous?.description ?? {})
+                      fontStatus: document.fonts?.status,
+                      visible: current?.visible ?? false,
+                      withinViewport: current?.withinViewport ?? false,
+                      box: current?.box.toJSON(),
+                      viewport: { width: innerWidth, height: innerHeight, scrollY },
+                      ...(current?.description ?? {})
                     };
                   }
 
@@ -433,9 +490,14 @@ final class ReqWeb003CdpBrowser implements WebSocket.Listener, AutoCloseable {
                         POINTER_LAYOUT_TIMEOUT.toMillis(),
                         POINTER_LAYOUT_SAMPLE.toMillis(),
                         POINTER_LAYOUT_STABLE_SAMPLES,
-                        quote(probe)));
+                        quote(probe));
+        Map<String, Object> target = evaluateMap(sampleUntilStable);
+        if (Boolean.TRUE.equals(target.get("visible")) && Boolean.FALSE.equals(target.get("withinViewport"))) {
+            scrollTargetIntoViewport(targetExpression, actionLabel);
+            target = evaluateMap(sampleUntilStable);
+        }
         require(Boolean.TRUE.equals(target.get("found")),
-                "Chrome could not find pointer target " + actionLabel);
+                "Chrome could not find pointer target " + actionLabel + ": " + target);
         require(Boolean.TRUE.equals(target.get("layoutStable")),
                 "Pointer target layout did not become stable for "
                         + actionLabel + ": " + target);
@@ -449,10 +511,10 @@ final class ReqWeb003CdpBrowser implements WebSocket.Listener, AutoCloseable {
         double y = number(target.get("y"));
         command("Input.dispatchMouseEvent", Map.of(
                 "type", "mousePressed", "x", x, "y", y,
-                "button", "left", "buttons", 1, "clickCount", 1));
+                "button", "left", "buttons", 1, "clickCount", 1, "modifiers", modifiers));
         command("Input.dispatchMouseEvent", Map.of(
                 "type", "mouseReleased", "x", x, "y", y,
-                "button", "left", "buttons", 0, "clickCount", 1));
+                "button", "left", "buttons", 0, "clickCount", 1, "modifiers", modifiers));
 
         String probeExpression = "window[" + quote(probe) + "] != null";
         require(waitFor(() -> Boolean.TRUE.equals(evaluate(probeExpression)),
@@ -784,7 +846,7 @@ final class ReqWeb003CdpBrowser implements WebSocket.Listener, AutoCloseable {
                     (() => {
                       const actionableSelector = [
                         'a[href]', 'button', 'input', 'select', 'textarea',
-                        '[role="button"]', '[role="link"]',
+                        '[role="button"]', '[role="link"]', '[role="treeitem"]',
                         '[tabindex]:not([tabindex="-1"])'
                       ].join(',');
                       const node = (%s);
@@ -964,19 +1026,31 @@ final class ReqWeb003CdpBrowser implements WebSocket.Listener, AutoCloseable {
     }
 
     private static void deleteRecursively(Path root) {
-        if (root == null || !Files.exists(root)) {
-            return;
-        }
-        try (var paths = Files.walk(root)) {
-            paths.sorted(Comparator.reverseOrder()).forEach(path -> {
-                try {
-                    Files.delete(path);
-                } catch (IOException ignored) {
-                    // Best-effort browser-profile cleanup.
+        if (root == null) return;
+        try {
+            Files.walkFileTree(root, new SimpleFileVisitor<>() {
+                @Override
+                public FileVisitResult visitFile(Path file, BasicFileAttributes attributes) throws IOException {
+                    Files.deleteIfExists(file);
+                    return FileVisitResult.CONTINUE;
+                }
+
+                @Override
+                public FileVisitResult visitFileFailed(Path file, IOException failure) throws IOException {
+                    // Chromium can unlink temporary files while its profile is being removed.
+                    if (failure instanceof NoSuchFileException) return FileVisitResult.CONTINUE;
+                    throw failure;
+                }
+
+                @Override
+                public FileVisitResult postVisitDirectory(Path directory, IOException failure) throws IOException {
+                    if (failure != null) throw failure;
+                    Files.deleteIfExists(directory);
+                    return FileVisitResult.CONTINUE;
                 }
             });
         } catch (IOException ignored) {
-            // Best-effort browser-profile cleanup.
+            // Browser-profile cleanup is best effort after the browser process exits.
         }
     }
 

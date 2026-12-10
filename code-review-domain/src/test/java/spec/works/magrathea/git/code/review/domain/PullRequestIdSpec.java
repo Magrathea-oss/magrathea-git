@@ -41,6 +41,20 @@ public class PullRequestIdSpec extends PullRequestIdSpecSupport {
         shouldEqual(id1.compareTo(id1), 0);
     }
 
+    public void it_restores_a_repository_local_textual_id_without_assigning_another_identity() {
+        PullRequestId restored;
+        try {
+            restored = PullRequestId.fromStored("42");
+        } catch (IllegalArgumentException failure) {
+            throw new AssertionError("Persisted review ID 42 must be admitted", failure);
+        }
+        shouldEqual(restored.toString(), "42");
+        shouldEqual(restored, PullRequestId.fromStored("42"));
+        shouldNotEqual(restored, PullRequestId.fromStored("042"));
+        var uuid = UUID.randomUUID();
+        shouldEqual(PullRequestId.fromStored(uuid.toString()), PullRequestId.of(uuid));
+    }
+
     public void it_returns_uuid_string_from_toString() {
         UUID uuid = UUID.randomUUID();
         PullRequestId id = PullRequestId.of(uuid);

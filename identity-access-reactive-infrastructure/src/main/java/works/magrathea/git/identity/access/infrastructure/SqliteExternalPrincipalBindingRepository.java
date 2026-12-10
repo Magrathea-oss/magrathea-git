@@ -21,7 +21,7 @@ import works.magrathea.git.identity.access.repository.application.ExternalPrinci
 public final class SqliteExternalPrincipalBindingRepository
         implements ExternalPrincipalBindingRepository, AutoCloseable {
 
-    private static final Set<PosixFilePermission> OWNER_FILE_PERMISSIONS = Set.of(
+    static final Set<PosixFilePermission> OWNER_FILE_PERMISSIONS = Set.of(
             PosixFilePermission.OWNER_READ,
             PosixFilePermission.OWNER_WRITE);
 
@@ -37,8 +37,8 @@ public final class SqliteExternalPrincipalBindingRepository
         Path candidate = databasePath.toAbsolutePath().normalize();
         OwnerOnlyInstallationLock.validateDirectory(candidate.getParent());
         this.databasePath = candidate;
-        validateDatabaseBoundary();
-        jdbcUrl = "jdbc:sqlite:" + candidate;
+        requireOwnerOnlyFile(candidate);
+        jdbcUrl = "jdbc:sqlite:" + candidate.toUri().toASCIIString() + "?mode=ro";
         scheduler = Schedulers.newBoundedElastic(
                 threadCap, queueCap, "oidc-binding-sqlite");
     }
@@ -52,13 +52,29 @@ public final class SqliteExternalPrincipalBindingRepository
                 .subscribeOn(scheduler);
     }
 
+    /** Confirms an operator-supplied immutable ID has a current external binding. */
+    public Mono<Boolean> hasActiveBinding(UUID principal) {
+        return Mono.fromCallable(() -> {
+            requireOwnerOnlyFile(databasePath);
+            try (var connection = DriverManager.getConnection(jdbcUrl)) { return hasActiveBinding(connection, principal); }
+        }).subscribeOn(scheduler);
+    }
+
+    static boolean hasActiveBinding(java.sql.Connection db, UUID principal) throws java.sql.SQLException {
+        try (var query = db.prepareStatement(
+                "SELECT 1 FROM oidc_principal_binding WHERE lower(principal_id)=? AND active=1 LIMIT 1")) {
+            query.setString(1, principal.toString());
+            try (var rows = query.executeQuery()) { return rows.next(); }
+        }
+    }
+
     @Override
     public void close() {
         scheduler.dispose();
     }
 
     private Optional<UUID> findExactActiveBinding(ExternalSubjectKey key) {
-        validateDatabaseBoundary();
+        requireOwnerOnlyFile(databasePath);
         try (var connection = DriverManager.getConnection(jdbcUrl);
                 var statement = connection.prepareStatement("""
                         SELECT principal_id
@@ -72,7 +88,7 @@ public final class SqliteExternalPrincipalBindingRepository
             statement.setString(2, key.subject());
             try (var rows = statement.executeQuery()) {
                 return rows.next()
-                        ? Optional.of(UUID.fromString(rows.getString("principal_id")))
+                        ? Optional.of(storedPrincipal(rows.getString("principal_id")))
                         : Optional.empty();
             }
         } catch (Exception failure) {
@@ -80,7 +96,15 @@ public final class SqliteExternalPrincipalBindingRepository
         }
     }
 
-    private void validateDatabaseBoundary() {
+    static UUID storedPrincipal(String stored) {
+        UUID principal = UUID.fromString(stored);
+        if (!principal.toString().equalsIgnoreCase(stored)) {
+            throw new IllegalArgumentException("Invalid stored principal UUID");
+        }
+        return principal;
+    }
+
+    static void requireOwnerOnlyFile(Path databasePath) {
         try {
             PosixFileAttributes attributes = Files.readAttributes(
                     databasePath, PosixFileAttributes.class, NOFOLLOW_LINKS);

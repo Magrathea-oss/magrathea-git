@@ -10,7 +10,8 @@ public record OpenPullRequestReceipt(
         String sourceRef,
         String targetRef,
         String status,
-        Instant createdAt) {
+        Instant createdAt,
+        String description) {
 
     public OpenPullRequestReceipt {
         Objects.requireNonNull(pullRequestId, "pullRequestId");
@@ -19,5 +20,6 @@ public record OpenPullRequestReceipt(
         Objects.requireNonNull(targetRef, "targetRef");
         Objects.requireNonNull(status, "status");
         Objects.requireNonNull(createdAt, "createdAt");
+        Objects.requireNonNull(description, "description");
     }
 }

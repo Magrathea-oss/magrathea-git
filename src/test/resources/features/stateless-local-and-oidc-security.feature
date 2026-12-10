@@ -23,7 +23,7 @@ Business Need: Protect each installation with one explicit stateless authenticat
     And username "local.admin" has a valid secret stored only as an Argon2id v19 PHC credential with a random 16-byte salt, 32-byte output, "m=65536", "t=3", and "p=1"
     When an anonymous client makes a real HTTP GET request to "/api"
     Then the successful response has media type "application/hal+json"
-    And its HAL links advertise one non-templated "urn:magrathea-git:rel:local-credential-exchange" relation at the configured public origin
+    And its HAL links contain self and one non-templated "urn:magrathea-git:rel:local-credential-exchange" relation at the configured public origin
     And the client can obtain the exchange target without constructing or already knowing its path
     When the client follows that exact target with a real HTTP POST whose media type is "application/json"
     And the JSON object contains string members "username" and "secret" carrying "local.admin" and that exact valid secret
@@ -119,6 +119,18 @@ Business Need: Protect each installation with one explicit stateless authenticat
       | signature and profile | unsigned tokens, tokens using an algorithm other than RS256 or ES256, tokens signed by an issuer-owned RSA key below 2048 bits, tokens not verifiable by a current configured-issuer key, or an ID token whose signature, issuer, and audience would otherwise validate | every request receives the generic 401 before binding resolution                                                                                                                  |
       | controlled key refresh | an otherwise valid token with an unknown "kid" and attacker-controlled "jku" and "x5u", where the cached configured JWKS and its refresh both omit that key                                                                              | the request receives the generic 401 after exactly one bounded real HTTPS refresh of the configured issuer JWKS, with zero requests to either token-provided trap endpoint         |
 
+  @REQ-AUTH-008 @functional-requirement @non-functional-requirement @implemented-and-validated
+  Scenario: Manage an independent reviewer's exact external identity from the installation owner command
+    Given an owner-only installation and a trusted HTTPS issuer for two external reviewers
+    When the owner enables the first reviewer's exact issuer and subject twice through the local command
+    Then both results identify the same generated principal and only the matching signed token is admitted
+    When the owner disables the first binding and repeats the operation
+    Then the same unexpired token is denied and disabling an unknown pair creates no binding
+    When the owner restores the first binding and enables the second reviewer
+    Then each signed token resolves to its own stable principal without granting review permission
+    And an installation lock held by another operation prevents a binding change
+    And owner commands preserve assigned legacy identities and reject malformed stored principal IDs atomically
+
   @REQ-AUTH-005 @functional-requirement @non-functional-requirement @implemented-and-validated
   Scenario: Recover the one local administrator offline and invalidate every predecessor credential and token
     Given the "LOCAL" service for owner-only, no-symlink data directory "/var/lib/magrathea-git" is stopped
@@ -183,6 +195,13 @@ Business Need: Protect each installation with one explicit stateless authenticat
       | either mode with unreadable TLS material on non-loopback address "192.0.2.10"                                    | fails closed                                     | no listener is bound                          |
       | "LOCAL" mode with a symlinked private key or permissions broader than owner-only                                  | fails closed                                     | no listener is bound                          |
       | "OIDC" mode with a non-HTTPS issuer, empty audience, or issuer metadata inconsistent with the configured issuer  | fails closed                                     | no listener is bound                          |
+
+  @REQ-SEC-002 @functional-requirement @non-functional-requirement @implemented-and-validated
+  Scenario: Production startup rejects missing security mode before binding the HTTP listener
+    Given the production HTTP runtime is configured for a cleartext all-interface bind with no enabled security mode
+    When the production HTTP application starts
+    Then startup fails with the aggregated security validation failure
+    And the configured HTTP port remains unbound
 
   @REQ-REACTIVE-001 @non-functional-requirement @implemented-and-validated
   Scenario Outline: Keep the reactive event loop available while sensitive blocking work is held

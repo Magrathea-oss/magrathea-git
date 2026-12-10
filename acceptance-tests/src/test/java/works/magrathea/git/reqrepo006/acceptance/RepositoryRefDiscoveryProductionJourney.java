@@ -1,5 +1,9 @@
 package works.magrathea.git.reqrepo006.acceptance;
 
+import works.magrathea.git.git.repository.application.GitSourceInventory;
+import works.magrathea.git.git.repository.application.GitRepositoryStatistics;
+import works.magrathea.git.git.repository.application.RepositoryBrowsingResults.CommitDetail;
+import java.util.Optional;
 import io.cucumber.datatable.DataTable;
 import java.io.IOException;
 import java.lang.reflect.Method;
@@ -15,6 +19,18 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
 import java.util.UUID;
+import works.magrathea.git.git.repository.application.RepositoryBrowsingResults.RevisionComparison;
+import works.magrathea.git.git.repository.application.RepositoryBrowsingResults.BlameQuery;
+import works.magrathea.git.git.repository.application.RepositoryBrowsingResults.BranchFeed;
+import works.magrathea.git.git.repository.application.RepositoryBrowsingResults.CommitSearchPage;
+import works.magrathea.git.git.repository.application.RepositoryBrowsingResults.CommitSearchQuery;
+import works.magrathea.git.git.repository.application.RepositoryBrowsingResults.FileBlame;
+import works.magrathea.git.git.repository.application.RepositoryBrowsingResults.FileHistoryPage;
+import works.magrathea.git.git.repository.application.RepositoryBrowsingResults.FileHistoryQuery;
+import works.magrathea.git.git.repository.application.RepositoryBrowsingResults.ComparisonCommitPage;
+import works.magrathea.git.git.repository.application.RepositoryBrowsingResults.ComparisonFilePage;
+import works.magrathea.git.git.repository.application.RepositoryBrowsingResults.ComparisonPath;
+import works.magrathea.git.git.repository.application.RepositoryBrowsingResults.ComparisonMethod;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicLong;
@@ -25,14 +41,19 @@ import works.magrathea.git.git.repository.application.RepositoryBrowsingExceptio
 import works.magrathea.git.git.repository.application.RepositoryBrowsingException.Reason;
 import works.magrathea.git.git.repository.application.RepositoryBrowsingResults.AnnotatedTarget;
 import works.magrathea.git.git.repository.application.RepositoryBrowsingResults.BornDefaultRef;
+import works.magrathea.git.git.repository.application.RepositoryBrowsingResults.DetachedHead;
 import works.magrathea.git.git.repository.application.RepositoryBrowsingResults.BoundedRefPage;
 import works.magrathea.git.git.repository.application.RepositoryBrowsingResults.FileSnapshot;
 import works.magrathea.git.git.repository.application.RepositoryBrowsingResults.GitObjectKind;
 import works.magrathea.git.git.repository.application.RepositoryBrowsingResults.HistorySnapshot;
 import works.magrathea.git.git.repository.application.RepositoryBrowsingResults.LightweightTarget;
 import works.magrathea.git.git.repository.application.RepositoryBrowsingResults.LocalBranchRef;
+import works.magrathea.git.git.repository.application.RefSearchCursor;
+import works.magrathea.git.git.repository.application.RepositoryBrowsingResults.RepositoryRefPage;
+import works.magrathea.git.git.repository.application.RepositoryBrowsingResults.RepositoryTagPage;
 import works.magrathea.git.git.repository.application.RepositoryBrowsingResults.RepositoryRefSnapshot;
 import works.magrathea.git.git.repository.application.RepositoryBrowsingResults.SymbolicDefaultRef;
+import works.magrathea.git.git.repository.application.RepositoryBrowsingResults.RepositoryHead;
 import works.magrathea.git.git.repository.application.RepositoryBrowsingResults.TagRef;
 import works.magrathea.git.git.repository.application.RepositoryBrowsingResults.TagTarget;
 import works.magrathea.git.git.repository.application.RepositoryBrowsingResults.TreeSnapshot;
@@ -370,9 +391,11 @@ final class RepositoryRefDiscoveryProductionJourney
         requireEqual(1, successfulCompletions.get(), "snapshot completion cardinality");
         require(RepositoryRefSnapshot.class.isRecord(), "snapshot is an immutable record");
         require(BornDefaultRef.class.isRecord(), "born default ref is an immutable record");
+        require(DetachedHead.class.isRecord(), "detached HEAD is an immutable record");
         require(LocalBranchRef.class.isRecord(), "branch projection is an immutable record");
         require(TagRef.class.isRecord(), "tag projection is an immutable record");
         require(SymbolicDefaultRef.class.isSealed(), "default ref hierarchy is sealed");
+        require(RepositoryHead.class.isSealed(), "captured HEAD hierarchy is sealed");
         require(TagTarget.class.isSealed(), "tag target hierarchy is sealed");
 
         List<LocalBranchRef> mutable = new ArrayList<>(snapshot.branches().items());
@@ -390,9 +413,9 @@ final class RepositoryRefDiscoveryProductionJourney
             String head,
             String rejectedHardcode) {
         requireEqual("HEAD", head, "symbolic default-ref source");
-        require(snapshot.symbolicDefaultRef() instanceof BornDefaultRef,
+        require(snapshot.head() instanceof BornDefaultRef,
                 "born symbolic default ref");
-        BornDefaultRef born = (BornDefaultRef) snapshot.symbolicDefaultRef();
+        BornDefaultRef born = (BornDefaultRef) snapshot.head();
         requireEqual(exactRef, born.exactRef(), "actual symbolic HEAD target");
         requireEqual(git.objectId("D"), born.targetObjectId(), "default target OID");
         require(!born.exactRef().equals(rejectedHardcode), "default ref is not hardcoded main");
@@ -402,7 +425,7 @@ final class RepositoryRefDiscoveryProductionJourney
     public void requireBranchWindow(DataTable expected) {
         List<Map<String, String>> rows = expected.asMaps(String.class, String.class);
         requireEqual(rows.size(), snapshot.branches().items().size(), "branch page size");
-        BornDefaultRef born = (BornDefaultRef) snapshot.symbolicDefaultRef();
+        BornDefaultRef born = (BornDefaultRef) snapshot.head();
         for (int index = 0; index < rows.size(); index++) {
             Map<String, String> row = rows.get(index);
             LocalBranchRef branch = snapshot.branches().items().get(index);
@@ -424,7 +447,7 @@ final class RepositoryRefDiscoveryProductionJourney
         require(snapshot.branches().hasMore(), "independent branch lookahead");
         requireEqual(2, snapshot.branches().configuredLimit(), "branch configured limit");
         require(snapshot.branches().items().stream().anyMatch(branch ->
-                        branch.exactRef().equals(snapshot.symbolicDefaultRef().exactRef())),
+                        branch.exactRef().equals(snapshot.head().symbolicBranch().orElseThrow())),
                 "default branch is present in bounded page");
     }
 
@@ -466,7 +489,7 @@ final class RepositoryRefDiscoveryProductionJourney
             exactFixtureIds.add(git.objectId(label));
         }
         List<String> returnedIds = new ArrayList<>();
-        BornDefaultRef born = (BornDefaultRef) snapshot.symbolicDefaultRef();
+        BornDefaultRef born = (BornDefaultRef) snapshot.head();
         returnedIds.add(born.targetObjectId());
         snapshot.branches().items().forEach(branch -> returnedIds.add(branch.targetObjectId()));
         snapshot.tags().items().forEach(tag -> {
@@ -481,7 +504,7 @@ final class RepositoryRefDiscoveryProductionJourney
 
     @Override
     public void requireNoTotals() {
-        requireEqual(List.of("repositoryId", "symbolicDefaultRef", "branches", "tags"),
+        requireEqual(List.of("repositoryId", "head", "branches", "tags"),
                 recordComponentNames(RepositoryRefSnapshot.class), "snapshot components without totals");
         requireEqual(List.of("items", "configuredLimit", "hasMore"),
                 recordComponentNames(BoundedRefPage.class), "bounded page components without totals");
@@ -615,6 +638,55 @@ final class RepositoryRefDiscoveryProductionJourney
     private HostedRepositoryReadPort monitored(HostedRepositoryReadPort delegate) {
         return new HostedRepositoryReadPort() {
             @Override
+            public Mono<GitRepositoryStatistics> statistics(UUID id) {
+                return delegate.statistics(id);
+            }
+            @Override
+            public Mono<GitSourceInventory> defaultBranchSource(UUID id) {
+                return delegate.defaultBranchSource(id);
+            }
+
+            public Mono<BranchFeed> branchFeed(UUID id, String ref) {
+                return delegate.branchFeed(id, ref);
+            }
+
+            @Override
+            public Mono<CommitSearchPage> searchCommits(UUID id, CommitSearchQuery query) {
+                return delegate.searchCommits(id, query);
+            }
+
+            @Override
+            public Mono<FileBlame> blame(UUID id, BlameQuery query) {
+                return delegate.blame(id, query);
+            }
+
+            @Override
+            public Mono<FileHistoryPage> fileHistory(UUID id, FileHistoryQuery query) {
+                return delegate.fileHistory(id, query);
+            }
+
+            @Override
+            public Mono<RevisionComparison> compare(UUID id, String base, String head, ComparisonMethod method,
+                    ComparisonCommitPage commitPage, ComparisonFilePage filePage, boolean detectCopies, Optional<ComparisonPath> path) {
+                return delegate.compare(id, base, head, method, commitPage, filePage, detectCopies, path);
+            }
+
+            @Override
+            public Mono<CommitDetail> inspectCommit(UUID id, String commit, Optional<String> parent) {
+                return delegate.inspectCommit(id, commit, parent);
+            }
+
+            @Override
+            public Mono<TreeSnapshot> browseTreeAtCommit(UUID id, String commit, String path, int limit) {
+                return delegate.browseTreeAtCommit(id, commit, path, limit);
+            }
+
+            @Override
+            public Mono<HistorySnapshot> browseHistoryAtCommit(UUID id, String commit, int limit) {
+                return delegate.browseHistoryAtCommit(id, commit, limit);
+            }
+
+            @Override
             public Mono<TreeSnapshot> browseTree(
                     UUID selectedRepositoryId,
                     String treePath,
@@ -641,16 +713,28 @@ final class RepositoryRefDiscoveryProductionJourney
             }
 
             @Override
-            public Mono<RepositoryRefSnapshot> discoverRefs(
+            public Mono<HistorySnapshot> browseDefaultHistory(UUID selectedRepositoryId, int commitLimit) {
+                return delegate.browseDefaultHistory(selectedRepositoryId, commitLimit);
+            }
+
+            @Override
+            public Mono<RepositoryRefPage> discoverRefs(
                     UUID selectedRepositoryId,
                     int branchLimit,
-                    int tagLimit) {
+                    int tagLimit, java.util.Optional<String> nameContains,
+                    java.util.Optional<RefSearchCursor> continuation, boolean branchesOnly) {
                 storageCalls.add(new StorageEvidence(
                         selectedRepositoryId,
                         branchLimit,
                         tagLimit,
                         eventSequence.incrementAndGet()));
-                return delegate.discoverRefs(selectedRepositoryId, branchLimit, tagLimit);
+                return delegate.discoverRefs(selectedRepositoryId, branchLimit, tagLimit, nameContains, continuation, branchesOnly);
+            }
+
+            @Override
+            public Mono<RepositoryTagPage> discoverTags(UUID id, int limit, java.util.Optional<String> term,
+                    java.util.Optional<RefSearchCursor> continuation) {
+                return delegate.discoverTags(id, limit, term, continuation);
             }
         };
     }
@@ -869,6 +953,7 @@ final class RepositoryRefDiscoveryProductionJourney
         for (Class<?> type : List.of(
                 RepositoryRefSnapshot.class,
                 BornDefaultRef.class,
+                DetachedHead.class,
                 LocalBranchRef.class,
                 TagRef.class,
                 LightweightTarget.class,

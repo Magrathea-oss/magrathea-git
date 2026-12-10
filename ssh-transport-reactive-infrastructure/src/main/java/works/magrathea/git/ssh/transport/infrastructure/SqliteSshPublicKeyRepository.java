@@ -7,6 +7,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 import java.util.Objects;
+import java.util.UUID;
 import reactor.core.publisher.Mono;
 import reactor.core.scheduler.Scheduler;
 import reactor.core.scheduler.Schedulers;
@@ -104,6 +105,45 @@ public final class SqliteSshPublicKeyRepository
             }
             return null;
         }).then();
+    }
+
+    @Override
+    public Mono<Boolean> enrollActive(SshPublicKey key, UUID principalId) {
+        Objects.requireNonNull(key, "key");
+        String principal = Objects.requireNonNull(principalId, "principalId").toString();
+        return blocking(() -> {
+            try (Connection connection = open(); PreparedStatement insert = connection.prepareStatement("""
+                    INSERT INTO ssh_public_key (fingerprint, algorithm, key_bytes, principal, active)
+                    VALUES (?, ?, ?, ?, 1)
+                    ON CONFLICT(fingerprint) DO NOTHING
+                    """)) {
+                connection.setAutoCommit(false);
+                String fingerprint = key.fingerprint().hex();
+                insert.setString(1, fingerprint);
+                insert.setString(2, key.algorithm());
+                insert.setBytes(3, key.keyBytes());
+                insert.setString(4, principal);
+                boolean accepted = insert.executeUpdate() == 1 || hasExactActiveBinding(connection, key, fingerprint, principal);
+                connection.commit();
+                return accepted;
+            }
+        });
+    }
+
+    private static boolean hasExactActiveBinding(Connection connection, SshPublicKey key, String fingerprint, String principal)
+            throws SQLException {
+        try (PreparedStatement statement = connection.prepareStatement("""
+                SELECT 1 FROM ssh_public_key
+                WHERE fingerprint = ? AND algorithm = ? AND key_bytes = ? AND principal = ? AND active = 1
+                """)) {
+            statement.setString(1, fingerprint);
+            statement.setString(2, key.algorithm());
+            statement.setBytes(3, key.keyBytes());
+            statement.setString(4, principal);
+            try (ResultSet result = statement.executeQuery()) {
+                return result.next();
+            }
+        }
     }
 
     @Override

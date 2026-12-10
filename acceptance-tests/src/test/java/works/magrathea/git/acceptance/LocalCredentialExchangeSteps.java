@@ -54,7 +54,7 @@ public final class LocalCredentialExchangeSteps {
     }
 
     @Then(
-            "its HAL links advertise one non-templated {string} relation at the configured public"
+            "its HAL links contain self and one non-templated {string} relation at the configured public"
                     + " origin")
     public void halLinksAdvertiseCredentialExchange(String relation) {
         harness.assertDiscoveryRelation(relation);

@@ -75,7 +75,7 @@ public final class CrashSafeLocalAdministratorRecoveryRepository
             throw new LocalAdministratorInfrastructureException();
         }
         signingKeyStore = new InstallationSigningKeyStore(this.dataDirectory);
-        jdbcUrl = "jdbc:sqlite:" + databasePath;
+        jdbcUrl = "jdbc:sqlite:" + databasePath.toUri().toASCIIString();
         scheduler = Schedulers.newBoundedElastic(
                 threadCap, queueCap, "local-admin-recovery");
     }

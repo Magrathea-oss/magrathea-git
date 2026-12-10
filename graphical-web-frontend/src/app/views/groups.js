@@ -22,6 +22,7 @@ import { format } from '../route-codec.js';
 
 const GROUP_LABEL_UNAVAILABLE = 'Group label unavailable';
 const REPOSITORY_NAME_UNAVAILABLE = 'Repository name unavailable';
+const UNCONFIRMED_REPOSITORY_CREATION = 'Creation could not be confirmed. Retry with the same name.';
 
 function hasOwn(object, key) {
   return Object.prototype.hasOwnProperty.call(object ?? {}, key);
@@ -343,6 +344,9 @@ function repositoryCollection(state, representation) {
       unavailable: false,
     };
   }
+  if (state.route?.after != null) {
+    return { items: [], page: null, unavailable: state.loading !== true };
+  }
   if (Array.isArray(representation.repositories)) {
     return {
       items: representation.repositories,
@@ -354,6 +358,30 @@ function repositoryCollection(state, representation) {
     return { items: [], page: null, unavailable: true };
   }
   return { items: [], page: null, unavailable: false };
+}
+
+function repositoryPageResource(state, relation) {
+  const link = state.repositories?._links?.[relation];
+  return link?.templated === true ? null : link?.href;
+}
+
+function createRepositoryPageNavigation(state, router) {
+  const navigation = createViewElement('nav', {
+    className: 'catalog-pagination', attributes: { 'aria-label': 'Repository pages' },
+  });
+  for (const [relation, text] of [['first', 'First page'], ['next', 'Next page']]) {
+    const resource = repositoryPageResource(state, relation);
+    const href = router?.groupRepositoryPageHref?.(resource);
+    if (href == null) continue;
+    const link = createViewElement('a', { text, attributes: { href, ['data-group-repository-' + relation]: '' } });
+    link.addEventListener('click', event => {
+      if (!isUnmodifiedPrimaryActivation(event)) return;
+      event.preventDefault();
+      void router.goGroupRepositoryPage(resource);
+    });
+    appendViewChildren(navigation, link);
+  }
+  return navigation.children.length > 0 ? navigation : null;
 }
 
 // contextualizeCreateForm — retain the shared, fully functional form while
@@ -385,6 +413,7 @@ function createFormsSection({ state, representation, router }) {
   const groupHref = advertisedHref(representation);
 
   const forms = [];
+  let pendingName;
   if (typeof rootAffordance === 'string' && rootAffordance.trim()) {
     forms.push(createEntityForm({
       affordance: rootAffordance,
@@ -410,14 +439,26 @@ function createFormsSection({ state, representation, router }) {
     }));
   }
   if (typeof repositoryAffordance === 'string' && repositoryAffordance.trim() && groupHref != null) {
+    pendingName = router?.pendingRepositoryName?.(repositoryAffordance);
     forms.push(createEntityForm({
       affordance: repositoryAffordance,
       headingLabel: 'Create repository',
       fieldLabel: 'Repository name',
       fieldName: 'name',
       placeholder: 'repository-name',
+      initialValue: pendingName,
+      submissionFeedback: {
+        initial: pendingName ? UNCONFIRMED_REPOSITORY_CREATION : undefined,
+        pending: 'Creating repository…',
+        failure(error) {
+          if (error?.status === 403 || error?.status === 404) return 'Repository creation is unavailable in this group.';
+          if (error?.status === 400 || error?.status === 422) return 'Check the repository name and try again.';
+          if (error?.status === 409) return 'Repository creation conflicts with existing catalog state.';
+          return UNCONFIRMED_REPOSITORY_CREATION;
+        },
+      },
       onSubmit: typeof router?.createRepository === 'function'
-        ? (name) => { void router.createRepository(repositoryAffordance, name); }
+        ? (name) => router.createRepository(repositoryAffordance, name)
         : null,
     }));
   }
@@ -440,6 +481,7 @@ function createFormsSection({ state, representation, router }) {
     attributes: {
       'data-contextual-action': 'create',
       'aria-label': 'Create in this collection',
+      ...(pendingName ? { open: '' } : {}),
     },
   });
   appendViewChildren(disclosure, createViewElement('summary', {
@@ -630,6 +672,8 @@ export function renderGroupsView({ state, region, router }) {
       variant: 'repositories',
       renderItem: (repository) => createRepositoryItem({ repository, router, trail: nextTrail }),
     });
+    const repositoryPages = createRepositoryPageNavigation(state, router);
+    appendViewChildren(repositoriesSection, repositoryPages);
 
     const liveGrid = createViewElement('div', { className: 'live-content-grid' });
     appendViewChildren(liveGrid, childrenSection, repositoriesSection);

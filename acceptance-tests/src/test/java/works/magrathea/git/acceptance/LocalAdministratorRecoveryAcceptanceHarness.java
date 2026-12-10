@@ -1029,6 +1029,7 @@ final class LocalAdministratorRecoveryAcceptanceHarness implements AutoCloseable
 
     private Map<String, Object> localRuntimeProperties(Path directory, int port) {
         return Map.ofEntries(
+                Map.entry("server.address", "127.0.0.1"),
                 Map.entry("server.port", Integer.toString(port)),
                 Map.entry("spring.main.banner-mode", "off"),
                 Map.entry("logging.level.root", "OFF"),

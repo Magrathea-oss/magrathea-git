@@ -148,3 +148,71 @@ remains an explicit integration boundary owned outside this build scaffold.
 Java routes, security wiring, Maven packaging, and Cucumber glue remain owned by
 their respective backend and acceptance-test lanes. They must consume the
 `classpath:/graphical-web/` contract before packaged serving can be claimed.
+
+## Explicit development access without login
+
+The production runtime now supports ADR-0018's opt-in open posture. From the repository root,
+run `bash scripts/dev-web.sh --acknowledge-single-operator` after packaging the executable.
+Open `http://127.0.0.1:8080`; no bearer injection or visual-preview proxy is needed.
+The server emits a non-secret shell marker and the normal bundle selects a same-origin,
+credential-free transport. The header shows `Development · No login`.
+Normal LOCAL/OIDC shells retain the strict bearer transport. Server authorization still uses
+current grants. See [runtime instructions](../README.md#development-web-access-without-login)
+and [browser/SSH evidence](../docs/reports/open-development-web-access.md).
+
+## Clone and first-push workflow
+
+Code uses the authorized `clone-ssh` HAL link for its SSH URL and clone command,
+with explicit copy feedback and selectable text if the clipboard is unavailable.
+Without a running SSH endpoint it shows `Unavailable · SSH`. Nine other toolbar
+and sidebar capabilities remain planned. The client never fetches an SSH URI.
+
+The advertised bounded ref-discovery template supplies the actual default branch.
+When no captured tree/history ref exists, the header displays that current branch
+and labels an unborn target without inventing a commit. Non-live or mismatched
+ref responses cannot populate this display.
+An unborn HEAD with complete empty branch/tag windows enables new-project and
+existing-project POSIX shell commands. Reload after push restores the normal
+file tree, README, exact file and history views. Current Git data, not a failed
+HTTP read, determines emptiness. See [behavior and evidence](../docs/reports/repository-first-push.md).
+
+## Current revision selection (2026-11-19)
+
+REQ-WEB-035 adds an accessible native selector from the advertised ref catalogue.
+It displays at most 64 branches and 64 typed tags, labels truncation, and disables
+non-commit tags. `repository-revisions.js` validates the presentation projection.
+Canonical `/revision/{OID}/code` and `/revision/{OID}/commits` locations pin the
+selected commit; blob restoration also pins surrounding Code/history. Nested
+directory reads display their actual entries and provide Back to Code.
+
+Revision-selection checkpoint: 29 files / 266 tests, plus real packaged
+Chrome selection/reload/Back/Forward and revocation evidence. Earlier counts and
+deployment reports above remain historical, with their original scope. See
+[revision-selection evidence](../docs/reports/repository-revision-selection.md)
+for commands, backend evidence, explicit large-page/window limits and the full reactor result.
+
+## Commit inspection
+
+The Commits view displays Git titles, names and dates. An advertised commit-detail
+link opens the exact commit, including a root outside the current history page.
+A merge initially compares against its first parent. Each alternative parent
+has a shareable browser address. The view shows unified text hunks, reasons for
+omitted patches and a notice when the changed-path list is incomplete.
+See [browser and HTTP evidence](../docs/reports/repository-commit-inspection.md).
+
+## Compare revisions
+
+Open **Commits → Compare revisions**. The base and head fields accept a suggested
+branch, a commit-bearing tag or a full commit ID. The canonical location
+`#/repositories/{id}/compare/{base}/{head}/{method}` restores an immutable pair.
+The default method is `merge-base`. The alternative `direct` compares both tip
+trees. Graph limits and unresolved common ancestors have explicit states.
+See [comparison behavior and verification](../docs/reports/repository-revision-comparison.md).
+
+## File history
+
+The file view advertises **History** for a selected commit and path. When file bytes exceed the preview ceiling, the same history action remains available. A historical row links to the commit detail and to the file under its name at that commit. The URL pins the file, date bounds and continuation. UTC day filters start a new window. The browser discards responses for a different query and marks an incomplete traversal explicitly. See [file history and browser evidence](../docs/reports/repository-file-history.md).
+
+Select **Blame** in a file view to inspect up to 64 lines, grouped by source commit. The current path, commit, first line and ignore mode are part of the browser address. **Before this change** opens the earlier commit and path recorded by Git. [Browser evidence](../docs/reports/repository-file-blame.md)
+
+In **Commits**, **Search history** supports author name, literal commit-message text, inclusive UTC committer dates and reloadable pages. **Branch feed** provides an RSS link after choosing a local branch. [Browser and HTTP verification](../docs/reports/repository-commit-search.md)

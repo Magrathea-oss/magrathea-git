@@ -498,7 +498,7 @@ final class CompletedOnlineVanillaRepositoryCreationReplayHarness implements Aut
                                 < replayRecording.firstIndex(JdbcOperationKind.FINGERPRINT)
                         && replayRecording.firstIndex(JdbcOperationKind.FINGERPRINT)
                                 < replayRecording.firstIndex(
-                                        JdbcOperationKind.AUTO_COMMIT_DISABLED),
+                                        JdbcOperationKind.TRANSACTION_BEGIN),
                 "Current authorization did not resolve before fingerprint and replay decision");
     }
 
@@ -532,7 +532,7 @@ final class CompletedOnlineVanillaRepositoryCreationReplayHarness implements Aut
                         "immutable stable sibling reservation")),
                 "The completed replay evidence declaration differs");
         require(replayRecording.connectionCount() == 1
-                        && replayRecording.autoCommitDisabled() == 1
+                        && replayRecording.transactionsBegun() == 1
                         && replayRecording.commits() == 1
                         && replayRecording.rollbacks() == 0
                         && replayRecording.readsTable("vanilla_repository_creation_wal")
@@ -541,7 +541,7 @@ final class CompletedOnlineVanillaRepositoryCreationReplayHarness implements Aut
                         && replayRecording.readsTable(
                                 "namespace_stable_sibling_reservation")
                         && replayRecording.firstIndex(
-                                        JdbcOperationKind.AUTO_COMMIT_DISABLED)
+                                        JdbcOperationKind.TRANSACTION_BEGIN)
                                 < replayRecording.firstReadIndex()
                         && replayRecording.lastReadIndex()
                                 < replayRecording.firstIndex(JdbcOperationKind.COMMIT),
@@ -1206,7 +1206,7 @@ final class CompletedOnlineVanillaRepositoryCreationReplayHarness implements Aut
         FINGERPRINT,
         ALLOCATION,
         CONNECTION_OPEN,
-        AUTO_COMMIT_DISABLED,
+        TRANSACTION_BEGIN,
         READ,
         INSERT,
         UPDATE,
@@ -1236,8 +1236,8 @@ final class CompletedOnlineVanillaRepositoryCreationReplayHarness implements Aut
                     .count();
         }
 
-        long autoCommitDisabled() {
-            return count(JdbcOperationKind.AUTO_COMMIT_DISABLED);
+        long transactionsBegun() {
+            return count(JdbcOperationKind.TRANSACTION_BEGIN);
         }
 
         long commits() {
@@ -1417,7 +1417,7 @@ final class CompletedOnlineVanillaRepositoryCreationReplayHarness implements Aut
                         && arguments != null
                         && arguments.length == 1
                         && Boolean.FALSE.equals(arguments[0])) {
-                    record(connectionId, JdbcOperationKind.AUTO_COMMIT_DISABLED, null);
+                    record(connectionId, JdbcOperationKind.TRANSACTION_BEGIN, null);
                 } else if (name.equals("commit")) {
                     record(connectionId, JdbcOperationKind.COMMIT, null);
                 } else if (name.equals("rollback")) {
@@ -1469,6 +1469,15 @@ final class CompletedOnlineVanillaRepositoryCreationReplayHarness implements Aut
 
         private static JdbcOperationKind classify(String sql) {
             String normalized = sql.stripLeading().toUpperCase();
+            if (normalized.equals("BEGIN IMMEDIATE")) {
+                return JdbcOperationKind.TRANSACTION_BEGIN;
+            }
+            if (normalized.equals("COMMIT")) {
+                return JdbcOperationKind.COMMIT;
+            }
+            if (normalized.equals("ROLLBACK")) {
+                return JdbcOperationKind.ROLLBACK;
+            }
             if (normalized.startsWith("SELECT") || normalized.startsWith("WITH")) {
                 return JdbcOperationKind.READ;
             }

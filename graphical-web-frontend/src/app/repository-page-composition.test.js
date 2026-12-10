@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { renderRepositoriesView } from './views/repositories.js';
 
 const SELF_REL = 'self';
@@ -105,7 +105,11 @@ function repositoryState(section = 'code') {
     commitId,
     treePath: '',
     entries: [
-      { path: 'README.md', kind: 'FILE' },
+      { path: 'README.md', kind: 'BLOB', _links: {
+        'urn:magrathea-git:rel:file': {
+          href: `/api/repositories/${repositoryId}/file?commitId=${commitId}&path=README.md`, templated: false,
+        },
+      } },
       { path: 'src', kind: 'TREE' },
     ],
     page: { complete: true, truncated: false },
@@ -211,7 +215,9 @@ function render(section = 'code') {
 describe('repository-first V8 page composition', () => {
   beforeEach(() => {
     globalThis.document = { createElement: (tagName) => new TestElement(tagName) };
+    vi.stubGlobal('location', { origin: 'https://forge.test' });
   });
+  afterEach(() => vi.unstubAllGlobals());
 
   it('orders compact local identity, navigation, toolbar, current files, and unboxed sidebar', () => {
     const { region } = render('code');
@@ -275,14 +281,14 @@ describe('repository-first V8 page composition', () => {
 
     const toolbarIds = allElements(byClass(region, 'repository-toolbar')[0])
       .map((node) => node.getAttribute('data-widget-id'))
-      .filter((id) => id?.startsWith('planned-'));
+      .filter((id) => id?.startsWith('planned-') || id === 'code-clone');
     expect(toolbarIds).toEqual([
       'planned-branch-selector',
       'planned-branches-destination',
       'planned-tags-destination',
       'planned-go-to-file',
       'planned-add-file',
-      'planned-code',
+      'code-clone',
     ]);
     expect(toolbarIds.every((id) => {
       const node = elements.find((candidate) => candidate.getAttribute('data-widget-id') === id);

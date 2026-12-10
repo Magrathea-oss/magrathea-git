@@ -120,6 +120,20 @@ function allKeys(value, result = []) {
 }
 
 describe('V8 repository truth projection (BL-REQWEB-V8-PRODUCTION-COMPLETION-v1)', () => {
+  it('offers a language disclosure only for an admitted report from the advertised repository', () => {
+    const source = repository();
+    source._links['urn:magrathea-git:rel:languages'] = { href: '/api/repositories/current/languages' };
+    const snapshot = {
+      algorithm: 'language-bytes-v1', repositoryId: REPOSITORY_ID, branch: 'refs/heads/main',
+      computedAt: '2026-11-19T03:12:08Z', commitId: COMMIT_ID, status: 'limit-reached',
+    };
+    const widget = report => widgetsById(createRepositoryWidgetProjection(
+      completeInput({ repository: source, languages: live(report) }),
+    ))['repository-languages'];
+    expect(widget(snapshot).interactive).toBe(true);
+    expect(widget({ ...snapshot, repositoryId: OTHER_REPOSITORY_ID }).interactive).toBe(false);
+  });
+
   it('projects the exact V8 inventory and complete current repository facts', () => {
     const projection = createRepositoryWidgetProjection(completeInput());
     const widgets = widgetsById(projection);
@@ -127,7 +141,7 @@ describe('V8 repository truth projection (BL-REQWEB-V8-PRODUCTION-COMPLETION-v1)
     expect(projection.receiptId).toBe(RECEIPT_ID);
     expect(projection.inventory).toEqual({
       total: 19,
-      counts: { live: 6, 'derived-live': 3, planned: 10 },
+      counts: { live: 7, 'derived-live': 3, planned: 9 },
     });
     expect(projection.widgets.map((widget) => [
       widget.widgetId,
@@ -143,13 +157,13 @@ describe('V8 repository truth projection (BL-REQWEB-V8-PRODUCTION-COMPLETION-v1)
       ['latest-commit', 'Captured commit', 'live', true],
       ['repository-collection-action', 'Repository collection', 'live', true],
       ['file-workbench', 'File workbench', 'live', true],
-      ['about-summary', 'About', 'live', false],
+      ['about-summary', 'About', 'live', true],
+      ['code-clone', 'Code', 'live', false],
       ['planned-branch-selector', 'main', 'planned', false],
       ['planned-branches-destination', 'Branches', 'planned', false],
       ['planned-tags-destination', 'Tags', 'planned', false],
       ['planned-go-to-file', 'Go to file', 'planned', false],
       ['planned-add-file', 'Add file', 'planned', false],
-      ['planned-code', 'Code', 'planned', false],
       ['planned-releases', 'Releases', 'planned', false],
       ['planned-packages-artifacts', 'Packages / Artifacts', 'planned', false],
       ['planned-contributors', 'Contributors', 'planned', false],
@@ -389,7 +403,7 @@ describe('V8 repository truth projection (BL-REQWEB-V8-PRODUCTION-COMPLETION-v1)
       .toEqual({ objectId: COMMIT_ID, shortId: '91a23c964cfa' });
   });
 
-  it('projects exactly ten reasoned, number-free, inert planned forms', () => {
+  it('projects exactly nine reasoned, number-free, inert planned forms', () => {
     const planned = createRepositoryWidgetProjection(completeInput()).widgets
       .filter((widget) => widget.status === 'planned');
 
@@ -428,12 +442,6 @@ describe('V8 repository truth projection (BL-REQWEB-V8-PRODUCTION-COMPLETION-v1)
         label: 'Add file',
         status: 'planned',
         reason: 'No write',
-      },
-      {
-        widgetId: 'planned-code',
-        label: 'Code',
-        status: 'planned',
-        reason: 'No link',
       },
       {
         widgetId: 'planned-releases',
@@ -476,6 +484,23 @@ describe('V8 repository truth projection (BL-REQWEB-V8-PRODUCTION-COMPLETION-v1)
     }
   });
 
+  it('projects the selected closed review page as currently available', () => {
+    const input = completeInput();
+    input.pullRequests.representation.state = 'closed';
+    input.pullRequests.representation.page = { after: '41' };
+    input.pullRequests.representation.pullRequests = [
+      { pullRequestId: '42', title: 'Archived review', status: 'MERGED' },
+    ];
+
+    const widgets = widgetsById(createRepositoryWidgetProjection(input));
+    expect(widgets['pull-requests-navigation'].data).toMatchObject({
+      status: 'derived-live',
+      value: 1,
+      itemIds: ['42'],
+      boundaryLabel: 'current page',
+    });
+  });
+
   it('returns detached deeply immutable output and preserves safe empty content', () => {
     const input = completeInput();
     input.rootTree.representation.entries = [
@@ -502,7 +527,7 @@ describe('V8 repository truth projection (BL-REQWEB-V8-PRODUCTION-COMPLETION-v1)
     expect(Object.isFrozen(projection.widgets)).toBe(true);
     expect(Object.isFrozen(widgets['file-workbench'])).toBe(true);
     expect(Object.isFrozen(widgets['file-workbench'].data)).toBe(true);
-    expect(Object.isFrozen(widgets['planned-code'].data)).toBe(true);
+    expect(Object.isFrozen(widgets['code-clone'].data)).toBe(true);
     expect(Object.isFrozen(projectedEntry)).toBe(true);
     expect(Object.isFrozen(projectedEntry.metadata)).toBe(true);
     expect(() => { projectedEntry.path = 'stale.md'; }).toThrow(TypeError);

@@ -1,0 +1,60 @@
+{
+  "tool": "JavaSpec 1.0.0-RC4-dev-f99233c",
+  "toolSha256": "3b19c60827779a0bbf534ee71918997e24f285d87a62da58213eaf2ef266d489",
+  "module": "code-review-domain",
+  "subject": "ReviewLineAnchor",
+  "constructorPolicy": "preserve",
+  "stages": [
+    {
+      "stage": "base",
+      "sourceSha256": "8a595497d7222b1944622e927f3f4e867ce118cc56d971abc945ffc3061320f4",
+      "specSha256": "962520ba36fa2f7446029022282d1e18cf30142c514ce08fdd6072b78dcc35d4",
+      "planSha256": "1fbef0d33e1a5e56638dfc4c8393ae6de0cde24e3e1e23f74761de9877fedfd6",
+      "generationReportSha256": "3c0633e1a56c517fbb3cc5eb088a8e8c4cecc58730dec604a07a090d2ac4588f",
+      "runReportSha256": "484c62333f2d20cc1fa06c1d6311cc65ccb4222a4837567f83bf7b47d9302b4d",
+      "results": {
+        "total": 1,
+        "passed": 1,
+        "failed": 0,
+        "broken": 0,
+        "skipped": 0,
+        "pending": 0,
+        "successful": true
+      }
+    },
+    {
+      "stage": "red",
+      "sourceSha256": "8a595497d7222b1944622e927f3f4e867ce118cc56d971abc945ffc3061320f4",
+      "specSha256": "1801f0bd3a9e244340e041fe4b4a87bd75f91177442945d995dc02292e1ef781",
+      "planSha256": "243e04118b36292eac723fead39aec9762d733dcb74faaf8a479a0ce72c4e57e",
+      "generationReportSha256": "885ddaac4ba8203a08e7411576412cab2da64be2b6e936cd22c7d049f0dce70e",
+      "runReportSha256": "14990cd48b2e243efc0c2bc2b4cebf233ffb507aae763c95b1d72eac0686305b",
+      "results": {
+        "total": 3,
+        "passed": 1,
+        "failed": 2,
+        "broken": 0,
+        "skipped": 0,
+        "pending": 0,
+        "successful": false
+      }
+    },
+    {
+      "stage": "green",
+      "sourceSha256": "3d0d627f224a7b07d3655a1a994751da7128a15c1e7c3b896b7e145ad498805e",
+      "specSha256": "1801f0bd3a9e244340e041fe4b4a87bd75f91177442945d995dc02292e1ef781",
+      "planSha256": "243e04118b36292eac723fead39aec9762d733dcb74faaf8a479a0ce72c4e57e",
+      "generationReportSha256": "5c8437aa9cbc957f0c73f4441ae327800e0f873620fbc5f4e94a37903d8afc26",
+      "runReportSha256": "711cbd5229d78151e10b2dcaad3078270c03f7cb996dc446eeb6dfda1010a06d",
+      "results": {
+        "total": 3,
+        "passed": 3,
+        "failed": 0,
+        "broken": 0,
+        "skipped": 0,
+        "pending": 0,
+        "successful": true
+      }
+    }
+  ]
+}

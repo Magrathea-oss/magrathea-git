@@ -1257,7 +1257,7 @@ final class GracefulRestartSshGitAcceptanceHarness implements AutoCloseable {
     private Path serverRepositoryDirectory() {
         String encoded = Base64.getUrlEncoder().withoutPadding()
                 .encodeToString(repositoryId.toString().getBytes(StandardCharsets.UTF_8));
-        return dataDirectory.resolve("repositories").resolve(encoded + ".git");
+        return dataDirectory.resolve("hosted-repositories").resolve(encoded + ".git");
     }
 
     private Path catalogDatabase() {

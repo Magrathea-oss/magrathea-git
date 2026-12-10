@@ -49,6 +49,10 @@ This remains an accepted persistence architecture with partial implementation ev
 ## Evidence
 - declarative repository workflow governance architecture analysis (internal)
 
+### REQ-GOV-019 tenant-facing isolation
+
+The live catalog and hosted directories contain only the prepared review sample and an ordinary control repository. The same enrolled key exchanges native Git objects with the control and receives a generic rejection for the unregistered authority name. REST listing, repository detail, and Code Review preserve the separation. The private Git ref and file hashes stay identical. [Development verification](../reports/development-review-sample.md#governance-git-isolation).
+
 ### REQ-REPO-001 initial private binding (checked 2026-07-18)
 
 - The focused production-backed scenario explicitly selects and publishes bundled `magrathea:classic` 1.0.0 through the strict public profile path, retaining its real semantic hash. [`CreateGovernedRepositoryUseCase`](../../namespace-catalog-reactive-application/src/main/java/works/magrathea/git/governance/application/CreateGovernedRepositoryUseCase.java) requires that exact installed family, version, and hash and appends authoritative binding revision 1 for the real repository UUID through the private [`LocalBareGovernanceGitStore`](../../repository-governance-reactive-infrastructure/src/main/java/works/magrathea/git/governance/infrastructure/LocalBareGovernanceGitStore.java). The acceptance authority contains exactly the profile-publication commit and binding commit.

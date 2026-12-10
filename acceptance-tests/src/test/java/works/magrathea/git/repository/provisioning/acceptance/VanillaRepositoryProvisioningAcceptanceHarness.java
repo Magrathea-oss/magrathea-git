@@ -56,7 +56,7 @@ final class VanillaRepositoryProvisioningAcceptanceHarness implements AutoClosea
             PosixFilePermission.OWNER_WRITE);
     private static final String CATALOG_DATABASE = "namespace-catalog.sqlite";
     private static final String KEY_DATABASE = "ssh-public-keys.sqlite";
-    private static final String HOSTED_DIRECTORY = "repositories";
+    private static final String HOSTED_DIRECTORY = "hosted-repositories";
 
     private final Map<String, KeyFixture> keys = new LinkedHashMap<>();
     private final List<ReplayObservation> replayObservations = new ArrayList<>();

@@ -91,9 +91,10 @@ Ability: Manage the namespace-catalog group/subgroup hierarchy and hosted reposi
   # evidence is retained for the bounded external behavior. BL-REPOSITORY-AGGREGATE-CONFORMANCE-v1
   # supersedes the earlier blanket status conclusion because it is not Repository aggregate evidence.
   # REQ-WEB-021, REQ-WEB-024..026, and REQ-WEB-028..029 remain @implemented-and-validated for
-  # their bounded external behavior. REQ-WEB-022 is @partial because stable response behavior is
-  # real but aggregate construction and persistence are absent; REQ-WEB-023 is @partial because
-  # nested route behavior is real but the stable parent is not persisted as aggregate state; and
+  # their bounded external behavior. REQ-WEB-022 retains its bounded in-process creation evidence.
+  # REQ-WEB-023 verifies the authoritative stored parent after creation and keeps namesake
+  # repositories distinct in different group scopes. Its separate JAR probe exercises restart.
+  #
   # REQ-WEB-027 is @implemented-and-validated: stable identity precedes the current
   # principal+RepositoryId ACL; evaluation is direct-first, then nearest inherited, and
   # parent and route projection occurs only post-Allow.
@@ -232,11 +233,74 @@ Ability: Manage the namespace-catalog group/subgroup hierarchy and hosted reposi
     And semantic landmarks, visible keyboard focus, readable contrast, correct link and button semantics, and non-pointer-only interaction make the shell accessible
     And desktop and mobile layouts preserve the current context, useful content, and truthful capability state without overlap or obscured controls
     And any icon is an original or generic local asset with reviewable provenance, never copied GitHub or GitLab branding, a vendor mark, or trade dress
-    And the browser retains the labelled test-only bearer substitution only in JavaScript process memory and sends it only in the Authorization header as a bearer credential
+    And Chrome executes the exact packaged script while retaining the test-only bearer in JavaScript process memory and sending it only in the Authorization header
     And no bearer is persisted in browser storage, cookies, URLs, service-worker caches, refresh state, or a server-side session
     And a page reload or close loses the memory-only test substitution and requires a fresh test-only substitution before any protected request
     And the shell provides no login interface or alternative authentication mechanism because login is excluded to speed up real local tests
     And it renders no governance, policy, or pull-request affordance for a repository unless the current HAL representation advertises the corresponding relation, because authorization filters links and capabilities not backed by an advertised current HAL relation and implemented frontend behavior are visibly disabled or text-labelled "Planned" with no working link, handler, or fabricated count
+
+  @REQ-WEB-283 @functional-requirement @non-functional-requirement @implemented-and-validated
+  Scenario: Sign in to the packaged LOCAL browser and open the native Git commit
+    Given the packaged LOCAL runtime uses an initialized administrator and its accepted SSH key
+    When a clean browser opens the LOCAL shell
+    Then the advertised sign-in form protects the catalog
+    When the operator submits invalid LOCAL credentials
+    Then the browser reports a generic denial and clears the password field
+    When the operator signs in with the installed LOCAL credentials
+    And the operator creates a root group, subgroup, and repository through the browser
+    And native Git pushes a commit through the signed-in repository's advertised SSH address
+    Then the signed-in browser shows the exact Git commit without storing browser credentials
+    When the runtime restarts and the operator reloads the exact commit page
+    Then the next LOCAL sign-in restores the same protected Git commit
+    And signing out protects the same page again
+
+  @REQ-WEB-284 @functional-requirement @non-functional-requirement @implemented-and-validated
+  Scenario: Recover an interrupted repository creation in the packaged LOCAL browser
+    The executable journey runs against the direct application and the rootless production image.
+    The image run uses trusted HTTPS and SSH through the published bridge ports.
+    Given the packaged LOCAL installation has one administrator and an accepted Git key
+    When the operator signs in and opens a nested repository creation form
+    Then browsing the nested catalog on the packaged LOCAL origin shows breadcrumbs and immediate children only
+    When hosted Git storage fails while the operator creates a repository
+    Then the browser keeps the submitted name and the catalog retains one pending creation
+    When a replacement packaged runtime starts over the same installation with hosted Git storage restored
+    Then startup completes the same pending repository before another browser request
+    And the operator replays the original form and opens the same repository from the refreshed group
+    When the administrator signs in again and pushes through the recovered SSH address
+    Then the browser and a fresh native Git clone show the exact published commit
+    When native Git advances the default branch after Code captures its commit
+    Then Code displays the captured tree, plain-text README and latest commit using bounded reads
+    And a fresh Code visit shows the new native Git snapshot without advertising Code Review before a review grant
+
+  @REQ-WEB-300 @functional-requirement @non-functional-requirement @implemented-and-validated
+  Scenario: Rehearse historical cutover through the packaged development and LOCAL browsers
+    The same journey runs against the direct executable and the rootless production image.
+    The image run uses trusted HTTPS and native SSH against replacement containers.
+    Given a stopped installation has a path-only hierarchy, legacy Group grants, a hosted repository and an unrelated stable Group
+    And the selected packaging mode is used for the original installation
+    When the operator backs up the former hosted layout and migrates the restored copy through the packaged commands
+    Then the no-login browser traverses the migrated hierarchy and displays the original native Git snapshot
+    And a native Git client clones that snapshot through the advertised SSH address and advances the same historical repository
+    When the operator restarts the restored copy in LOCAL mode and opens the original pinned page
+    Then the page requires sign-in and reopens the same historical commit for the original administrator
+    When the operator creates a VANILLA sibling from the migrated group and publishes to it with native Git
+    Then another LOCAL restart retains both Git histories, the exact creation result and the original backup
+
+  @REQ-WEB-301 @functional-requirement @non-functional-requirement @implemented-and-validated
+  Scenario Outline: Serialize competing subgroup and repository claims under one stable parent
+    Given the packaged <posture> installation has an empty stable parent in SQLite <journal> mode
+    When a subgroup and a VANILLA repository request the same sibling name while SQLite has a held writer
+    Then exactly one command returns a creation receipt and the other returns a sibling conflict
+    And the stable reservation and durable effects belong only to the winning UUID
+    When a new packaged process restarts over the same installation
+    Then the winner retains its UUID and the competing command remains rejected without additional effects
+
+    Examples:
+      | posture  | journal |
+      | LOCAL    | DELETE  |
+      | no-login | DELETE  |
+      | LOCAL    | WAL     |
+      | no-login | WAL     |
 
   @REQ-WEB-021 @functional-requirement @non-functional-requirement @implemented-and-validated
   Scenario: List repositories of a group as a bounded one-level HAL page
@@ -305,13 +369,14 @@ Ability: Manage the namespace-catalog group/subgroup hierarchy and hosted reposi
     And after both requests the real stores contain exactly this single creation result
       | durable or hosted result                              | exact count |
       | READY Repository aggregate                            | 1           |
-      | stable sibling reservation                            | 1           |
+      | stable Repository sibling reservation                 | 1           |
+      | existing stable Group sibling reservation             | 1           |
       | direct REPOSITORY_READ and REPOSITORY_PUSH grant pair | 1           |
       | COMPLETED revision-2 creation WAL                     | 1           |
       | UUID-addressed hosted JGit repository                 | 1           |
     And same-key changed-facts, missing or malformed "Idempotency-Key", sibling, parent, and infrastructure problem mappings, actual restart, failure recovery, scheduled reconciliation, UI or browser behavior, and packaged or live-socket validation remain separate later requirements and are neither exercised nor inferred here
 
-  @REQ-WEB-023 @functional-requirement @partial
+  @REQ-WEB-023 @functional-requirement @implemented-and-validated
   Scenario: Create a repository below several subgroup levels with a derived canonical path
     Given root group "engineering" has stable GroupId "e1b2c3d4-5f6a-7b8c-9d0e-f1a2b3c4d5e6"
     And subgroup "engineering/platform" has stable GroupId "a1b2c3d4-5e6f-7a8b-9c0d-1e2f3a4b5c6d"
@@ -321,6 +386,9 @@ Ability: Manage the namespace-catalog group/subgroup hierarchy and hosted reposi
     And it is listed in the "engineering/platform/security" group
     And its immutable parent GroupId is "7d1e2f3a-4b5c-6d7e-8f9a-0b1c2d3e4f5a"
     And the canonical path is derived from the immutable ancestor slugs "engineering", "platform", and "security" plus the admitted name
+    And the created repository and its reservation are stored under the returned stable parent identity
+    When the administrator creates the same repository name under "engineering/platform"
+    Then the two group listings and repository details retain distinct repository identities and canonical paths
 
   @REQ-WEB-024 @functional-requirement @non-functional-requirement @implemented-and-validated
   Scenario: Reject a duplicate repository name within the shared sibling namespace
@@ -393,7 +461,7 @@ Ability: Manage the namespace-catalog group/subgroup hierarchy and hosted reposi
     And the authoritative-only projection preserves its exact parent, name, kind, and state and derives its canonical route from the current parent route
     And the legacy-only projection remains readable without fabricating authoritative kind or state, while an exact authoritative/legacy overlap emits one detail and never a duplicate as specified by REQ-SQLITE-005 and REQ-SQLITE-007
     And each allowed detail presents its exact "repositoryId", "name", "parentGroupId", and derived "canonicalPath"
-    And each allowed detail advertises "urn:magrathea-git:rel:code-tree", "urn:magrathea-git:rel:commits", and "urn:magrathea-git:rel:pull-requests" only as current authorization-filtered affordances
+    And each allowed detail advertises "urn:magrathea-git:rel:code-tree" and "urn:magrathea-git:rel:commits" as current authorization-filtered affordances
     And no grant provenance, inherited GroupId, authorization basis, or internal decision reason appears in an allowed response or problem response
     And under one fixed problem-instance fixture every Denied and absent result is a byte-for-byte and shape-identical concealed safe 404 governed by REQ-WEB-026
     And every Denied or absent request performs zero parent resolution, canonical-route derivation, detail or navigation projection, and Git work after the identity lookup and ACL decision, when present

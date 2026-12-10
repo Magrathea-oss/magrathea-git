@@ -1,5 +1,9 @@
 package works.magrathea.git.repository.browsing.acceptance;
 
+import works.magrathea.git.git.repository.application.GitSourceInventory;
+import works.magrathea.git.git.repository.application.GitRepositoryStatistics;
+import works.magrathea.git.git.repository.application.RepositoryBrowsingResults.CommitDetail;
+import java.util.Optional;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
@@ -12,6 +16,18 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
 import java.util.UUID;
+import works.magrathea.git.git.repository.application.RepositoryBrowsingResults.RevisionComparison;
+import works.magrathea.git.git.repository.application.RepositoryBrowsingResults.BlameQuery;
+import works.magrathea.git.git.repository.application.RepositoryBrowsingResults.BranchFeed;
+import works.magrathea.git.git.repository.application.RepositoryBrowsingResults.CommitSearchPage;
+import works.magrathea.git.git.repository.application.RepositoryBrowsingResults.CommitSearchQuery;
+import works.magrathea.git.git.repository.application.RepositoryBrowsingResults.FileBlame;
+import works.magrathea.git.git.repository.application.RepositoryBrowsingResults.FileHistoryPage;
+import works.magrathea.git.git.repository.application.RepositoryBrowsingResults.FileHistoryQuery;
+import works.magrathea.git.git.repository.application.RepositoryBrowsingResults.ComparisonCommitPage;
+import works.magrathea.git.git.repository.application.RepositoryBrowsingResults.ComparisonFilePage;
+import works.magrathea.git.git.repository.application.RepositoryBrowsingResults.ComparisonPath;
+import works.magrathea.git.git.repository.application.RepositoryBrowsingResults.ComparisonMethod;
 import java.util.concurrent.atomic.AtomicLong;
 import java.util.function.Supplier;
 import reactor.core.publisher.Mono;
@@ -22,7 +38,9 @@ import works.magrathea.git.git.repository.application.RepositoryBrowsingResults.
 import works.magrathea.git.git.repository.application.RepositoryBrowsingResults.FileSnapshot;
 import works.magrathea.git.git.repository.application.RepositoryBrowsingResults.HistorySnapshot;
 import works.magrathea.git.git.repository.application.RepositoryBrowsingResults.RefReadProof;
-import works.magrathea.git.git.repository.application.RepositoryBrowsingResults.RepositoryRefSnapshot;
+import works.magrathea.git.git.repository.application.RefSearchCursor;
+import works.magrathea.git.git.repository.application.RepositoryBrowsingResults.RepositoryRefPage;
+import works.magrathea.git.git.repository.application.RepositoryBrowsingResults.RepositoryTagPage;
 import works.magrathea.git.git.repository.application.RepositoryBrowsingResults.TreeSnapshot;
 import works.magrathea.git.git.repository.application.RepositoryBrowsingUseCases;
 import works.magrathea.git.git.repository.application.RepositoryBrowsingUseCases.BrowseHistoryQuery;
@@ -473,6 +491,57 @@ final class RepositoryBrowsingProductionJourney
     private HostedRepositoryReadPort monitored(HostedRepositoryReadPort delegate) {
         return new HostedRepositoryReadPort() {
             @Override
+            public Mono<GitRepositoryStatistics> statistics(UUID id) {
+                return delegate.statistics(id);
+            }
+            @Override
+            public Mono<GitSourceInventory> defaultBranchSource(UUID id) {
+                return delegate.defaultBranchSource(id);
+            }
+
+            public Mono<BranchFeed> branchFeed(UUID id, String ref) {
+                return delegate.branchFeed(id, ref);
+            }
+
+            @Override
+            public Mono<CommitSearchPage> searchCommits(UUID id, CommitSearchQuery query) {
+                return delegate.searchCommits(id, query);
+            }
+
+            @Override
+            public Mono<FileBlame> blame(UUID id, BlameQuery query) {
+                return delegate.blame(id, query);
+            }
+
+            @Override
+            public Mono<FileHistoryPage> fileHistory(UUID id, FileHistoryQuery query) {
+                return delegate.fileHistory(id, query);
+            }
+
+            @Override
+            public Mono<RevisionComparison> compare(UUID id, String base, String head, ComparisonMethod method,
+                    ComparisonCommitPage commitPage, ComparisonFilePage filePage, boolean detectCopies, Optional<ComparisonPath> path) {
+                return delegate.compare(id, base, head, method, commitPage, filePage, detectCopies, path);
+            }
+
+            @Override
+            public Mono<CommitDetail> inspectCommit(UUID id, String commit, Optional<String> parent) {
+                return delegate.inspectCommit(id, commit, parent);
+            }
+
+            @Override
+            public Mono<TreeSnapshot> browseTreeAtCommit(UUID id, String commit, String path, int limit) {
+                recordStorage("TREE_AT_COMMIT", id);
+                return observeThread(delegate.browseTreeAtCommit(id, commit, path, limit));
+            }
+
+            @Override
+            public Mono<HistorySnapshot> browseHistoryAtCommit(UUID id, String commit, int limit) {
+                recordStorage("HISTORY_AT_COMMIT", id);
+                return observeThread(delegate.browseHistoryAtCommit(id, commit, limit));
+            }
+
+            @Override
             public Mono<TreeSnapshot> browseTree(
                     UUID selectedRepositoryId,
                     String treePath,
@@ -504,13 +573,27 @@ final class RepositoryBrowsingProductionJourney
             }
 
             @Override
-            public Mono<RepositoryRefSnapshot> discoverRefs(
+            public Mono<HistorySnapshot> browseDefaultHistory(UUID selectedRepositoryId, int commitLimit) {
+                recordStorage("HISTORY", selectedRepositoryId);
+                return observeThread(delegate.browseDefaultHistory(selectedRepositoryId, commitLimit));
+            }
+
+            @Override
+            public Mono<RepositoryRefPage> discoverRefs(
                     UUID selectedRepositoryId,
                     int branchLimit,
-                    int tagLimit) {
+                    int tagLimit, java.util.Optional<String> nameContains,
+                    java.util.Optional<RefSearchCursor> continuation, boolean branchesOnly) {
                 recordStorage("REFS", selectedRepositoryId);
                 return observeThread(delegate.discoverRefs(
-                        selectedRepositoryId, branchLimit, tagLimit));
+                        selectedRepositoryId, branchLimit, tagLimit, nameContains, continuation, branchesOnly));
+            }
+
+            @Override
+            public Mono<RepositoryTagPage> discoverTags(UUID id, int limit, java.util.Optional<String> term,
+                    java.util.Optional<RefSearchCursor> continuation) {
+                recordStorage("TAGS", id);
+                return observeThread(delegate.discoverTags(id, limit, term, continuation));
             }
         };
     }

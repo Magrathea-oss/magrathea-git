@@ -135,12 +135,9 @@ public final class ReqWeb027Steps {
                 repositoryId, name, parentGroupId, canonicalPath);
     }
 
-    @Then("each allowed detail advertises {string}, {string}, and {string} only as current authorization-filtered affordances")
-    public void requireReadAffordances(
-            String codeTree,
-            String commits,
-            String pullRequests) {
-        harness.requireReadAffordances(codeTree, commits, pullRequests);
+    @Then("each allowed detail advertises {string} and {string} as current authorization-filtered affordances")
+    public void requireReadAffordances(String codeTree, String commits) {
+        harness.requireReadAffordances(codeTree, commits);
     }
 
     @Then("no grant provenance, inherited GroupId, authorization basis, or internal decision reason appears in an allowed response or problem response")

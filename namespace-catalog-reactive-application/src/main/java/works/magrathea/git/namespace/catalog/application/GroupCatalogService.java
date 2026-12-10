@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Objects;
+import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
 import reactor.core.publisher.Flux;
@@ -13,6 +14,8 @@ import works.magrathea.git.namespace.catalog.domain.GroupId;
 import works.magrathea.git.namespace.catalog.domain.GroupSlug;
 import works.magrathea.git.namespace.catalog.domain.InstallationRootScope;
 import works.magrathea.git.namespace.catalog.domain.NamespacePath;
+import works.magrathea.git.namespace.catalog.domain.RepositoryId;
+import works.magrathea.git.namespace.catalog.domain.RepositoryName;
 import works.magrathea.git.namespace.catalog.domain.SubgroupScope;
 import works.magrathea.git.namespace.catalog.repository.application.GroupRow;
 import works.magrathea.git.namespace.catalog.repository.application.NamespaceCatalogCommandRepository;
@@ -21,6 +24,7 @@ import works.magrathea.git.namespace.catalog.repository.application.NamespaceGro
 import works.magrathea.git.namespace.catalog.repository.application.NamespaceGroupCatalogQueryRepository;
 import works.magrathea.git.namespace.catalog.repository.application.NamespaceGroupRow;
 import works.magrathea.git.namespace.catalog.repository.application.RepositoryRouteProjectionQueryRepository;
+import works.magrathea.git.namespace.catalog.repository.application.RepositoryRouteProjectionQueryRepository.After;
 import works.magrathea.git.namespace.catalog.repository.application.RepositoryRow;
 
 /**
@@ -226,13 +230,17 @@ public final class GroupCatalogService
 
     @Override
     public Mono<RepositoryPage> listRepositories(GroupId groupId, int limit) {
+        return listRepositoryWindow(groupId, Optional.empty(), limit);
+    }
+
+    private Mono<RepositoryPage> listRepositoryWindow(GroupId groupId, Optional<After> after, int limit) {
         Objects.requireNonNull(groupId, "groupId");
         if (limit <= 0) {
             throw new IllegalArgumentException("page limit must be positive");
         }
         return queries.findGroupById(groupId)
                 .flatMap(ignored -> repositoryRouteProjections
-                        .execute(groupId, Math.addExact(limit, 1))
+                        .execute(groupId, after, Math.addExact(limit, 1))
                         .map(projection -> new RepositoryListItem(
                                 projection.repositoryId().value(),
                                 projection.repositoryName().value(),
@@ -243,9 +251,16 @@ public final class GroupCatalogService
                             List<RepositoryListItem> bounded = hasMore
                                     ? List.copyOf(items.subList(0, limit))
                                     : items;
-                            return new RepositoryPage(
-                                    bounded, limit, hasMore);
+                            Optional<String> next = hasMore
+                                    ? Optional.of(continuationAfter(groupId, bounded.getLast()))
+                                    : Optional.empty();
+                            return new RepositoryPage(bounded, limit, hasMore, next);
                         }));
+    }
+
+    private static String continuationAfter(GroupId parent, RepositoryListItem last) {
+        return RepositoryPageCursor.encode(parent, new After(
+                new RepositoryName(last.name()), new RepositoryId(last.repositoryId())));
     }
 
     // ---------------------------------------------------------------------
@@ -381,8 +396,14 @@ public final class GroupCatalogService
      */
     public Mono<RepositoryCatalogPageResult> listRepositories(
             String principalId, GroupId groupId) {
+        return listRepositories(principalId, groupId, Optional.empty());
+    }
+
+    public Mono<RepositoryCatalogPageResult> listRepositories(
+            String principalId, GroupId groupId, Optional<String> cursor) {
         Objects.requireNonNull(principalId, "principalId");
         Objects.requireNonNull(groupId, "groupId");
+        Objects.requireNonNull(cursor, "cursor");
         return authorizationPort.resolveCurrentPrincipalCapabilities(
                 principalId, groupId)
                 .flatMap(caps -> {
@@ -390,7 +411,8 @@ public final class GroupCatalogService
                         return Mono.error(new GroupCatalogResourceNotFoundException(
                                 "repositories are absent or not readable"));
                     }
-                    return listRepositories(groupId, pageLimit)
+                    var after = cursor.map(token -> RepositoryPageCursor.decode(groupId, token));
+                    return listRepositoryWindow(groupId, after, pageLimit)
                             .switchIfEmpty(Mono.error(
                                     new GroupCatalogResourceNotFoundException(
                                             "group is absent or not readable")))
@@ -498,7 +520,8 @@ public final class GroupCatalogService
                                                         projection.repositoryName().value(),
                                                         projection.canonicalPath(),
                                                         projection.parentGroupId(),
-                                                        Set.copyOf(projectedCapabilities));
+                                                        Set.copyOf(projectedCapabilities),
+                                                        projection.createdAt(), projection.repositoryKind());
                                             }));
                         }));
     }

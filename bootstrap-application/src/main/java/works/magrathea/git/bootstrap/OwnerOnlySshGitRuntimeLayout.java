@@ -3,17 +3,29 @@ package works.magrathea.git.bootstrap;
 import static java.nio.file.LinkOption.NOFOLLOW_LINKS;
 
 import java.io.IOException;
+import java.nio.file.DirectoryIteratorException;
+import java.nio.file.DirectoryStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.SecureDirectoryStream;
 import java.nio.file.attribute.PosixFileAttributes;
 import java.nio.file.attribute.PosixFilePermission;
-import java.nio.file.attribute.UserPrincipal;
+import java.util.ArrayDeque;
+import java.util.Iterator;
 import java.util.Set;
 import works.magrathea.git.identity.access.infrastructure.OwnerOnlyInstallationLock;
 
 /** Read-only validation and held service lock for provisioned owner-only SSH Git data. */
 final class OwnerOnlySshGitRuntimeLayout implements AutoCloseable {
 
+    private static final int UNIX_PERMISSION_MASK = 07777;
+    private static final int UNIX_FILE_TYPE_MASK = 0170000;
+    private static final int UNIX_DIRECTORY = 0040000;
+    private static final int UNIX_REGULAR_FILE = 0100000;
+    private static final int UNIX_SYMBOLIC_LINK = 0120000;
+    private static final int OWNER_DIRECTORY_MODE = 0700;
+    private static final int OWNER_FILE_MODE = 0600;
+    private static final String SYMBOLIC_LINK_FAILURE = "SSH Git installation data contains a symbolic link";
     private static final Set<PosixFilePermission> OWNER_DIRECTORY_PERMISSIONS = Set.of(
             PosixFilePermission.OWNER_READ,
             PosixFilePermission.OWNER_WRITE,
@@ -85,6 +97,7 @@ final class OwnerOnlySshGitRuntimeLayout implements AutoCloseable {
             Path hostKey,
             boolean ownsLock) {
         try {
+            OwnerOnlyLegacyHostedRepositoryMigration.converge(root);
             Path catalog = root.resolve(OwnerOnlyProvisioningDataLayout.CATALOG_DATABASE_FILENAME);
             Path keys = root.resolve(OwnerOnlyProvisioningDataLayout.KEY_DATABASE_FILENAME);
             Path repositories = root.resolve(
@@ -137,24 +150,20 @@ final class OwnerOnlySshGitRuntimeLayout implements AutoCloseable {
 
     void secureRuntimeWrites() {
         try {
-            UserPrincipal owner = attributes(root).owner();
-            try (var paths = Files.walk(root)) {
-                for (Path path : paths.toList()) {
-                    PosixFileAttributes attributes = attributes(path);
-                    if (!attributes.owner().equals(owner)) {
-                        throw new IllegalStateException(
-                                "SSH Git runtime storage has mixed ownership");
-                    }
-                    if (attributes.isDirectory()) {
-                        Files.setPosixFilePermissions(path, OWNER_DIRECTORY_PERMISSIONS);
-                    } else if (attributes.isRegularFile()) {
-                        Files.setPosixFilePermissions(path, OWNER_FILE_PERMISSIONS);
-                    } else {
-                        throw new IllegalStateException(
-                                "SSH Git runtime storage contains an unsafe node");
-                    }
+            boolean unixModeAvailable = root.getFileSystem().supportedFileAttributeViews().contains("unix");
+            var rootEntry = entry(root, unixModeAvailable);
+            inspectTree(root, rootEntry, unixModeAvailable, (path, entry) -> {
+                if (!entry.owner().equals(rootEntry.owner())) {
+                    throw new IllegalStateException("SSH Git runtime storage has mixed ownership");
                 }
-            }
+                if (!entry.directory() && !entry.regularFile()) {
+                    throw new IllegalStateException("SSH Git runtime storage contains an unsafe node");
+                }
+                if (!unixModeAvailable || !entry.ownerOnlyPermissions()) {
+                    Files.setPosixFilePermissions(path,
+                            entry.directory() ? OWNER_DIRECTORY_PERMISSIONS : OWNER_FILE_PERMISSIONS);
+                }
+            });
             validateTree(root);
         } catch (IOException failure) {
             throw new IllegalStateException("SSH Git runtime storage could not be secured", failure);
@@ -179,46 +188,134 @@ final class OwnerOnlySshGitRuntimeLayout implements AutoCloseable {
         return path;
     }
 
-    private static void validateTree(Path root) {
+    static void validateTree(Path root) {
         try {
-            PosixFileAttributes rootAttributes = attributes(root);
-            if (!rootAttributes.isDirectory()
-                    || !rootAttributes.permissions().equals(OWNER_DIRECTORY_PERMISSIONS)) {
+            boolean unixModeAvailable = root.getFileSystem().supportedFileAttributeViews().contains("unix");
+            var rootEntry = entry(root, unixModeAvailable);
+            if (!rootEntry.directory() || !rootEntry.ownerOnlyPermissions()) {
                 throw new IllegalStateException("SSH Git installation data is not owner-only");
             }
-            UserPrincipal owner = rootAttributes.owner();
-            try (var paths = Files.walk(root)) {
-                for (Path path : paths.toList()) {
-                    PosixFileAttributes attributes = attributes(path);
-                    if (!attributes.owner().equals(owner)) {
-                        throw new IllegalStateException("SSH Git installation data has mixed ownership");
-                    }
-                    if (attributes.isDirectory()) {
-                        if (!attributes.permissions().equals(OWNER_DIRECTORY_PERMISSIONS)) {
-                            throw new IllegalStateException(
-                                    "SSH Git installation directory is not owner-only");
-                        }
-                    } else if (attributes.isRegularFile()) {
-                        if (!attributes.permissions().equals(OWNER_FILE_PERMISSIONS)) {
-                            throw new IllegalStateException(
-                                    "SSH Git installation file is not owner-only");
-                        }
-                    } else {
-                        throw new IllegalStateException(
-                                "SSH Git installation data contains an unsafe node");
-                    }
+            inspectTree(root, rootEntry, unixModeAvailable, (path, entry) -> {
+                if (!entry.owner().equals(rootEntry.owner())) {
+                    throw new IllegalStateException("SSH Git installation data has mixed ownership");
                 }
-            }
+                if (!entry.directory() && !entry.regularFile()) {
+                    throw new IllegalStateException("SSH Git installation data contains an unsafe node");
+                }
+                if (!entry.ownerOnlyPermissions()) {
+                    String kind = entry.directory() ? "directory" : "file";
+                    throw new IllegalStateException("SSH Git installation " + kind + " is not owner-only");
+                }
+            });
         } catch (IOException failure) {
             throw new IllegalStateException("SSH Git installation data is unavailable", failure);
         }
     }
 
-    private static PosixFileAttributes attributes(Path path) throws IOException {
-        if (Files.isSymbolicLink(path)) {
-            throw new IllegalStateException("SSH Git installation data contains a symbolic link");
+    private static void inspectTree(
+            Path root, EntryMode rootEntry, boolean unixModeAvailable, EntryInspection inspection) throws IOException {
+        try (var directories = new DirectoryWalk()) {
+            inspection.inspect(root, rootEntry);
+            if (rootEntry.directory()) {
+                directories.open(root);
+            }
+            for (Path path = directories.next(); path != null; path = directories.next()) {
+                var observation = entry(path, unixModeAvailable);
+                inspection.inspect(path, observation);
+                if (observation.directory()) {
+                    directories.open(path);
+                }
+            }
         }
-        return Files.readAttributes(path, PosixFileAttributes.class, NOFOLLOW_LINKS);
+    }
+
+    @FunctionalInterface
+    private interface EntryInspection {
+        void inspect(Path path, EntryMode entry) throws IOException;
+    }
+
+    private static final class DirectoryWalk implements AutoCloseable {
+        private record OpenDirectory(DirectoryStream<Path> stream, Iterator<Path> entries) {}
+
+        private final ArrayDeque<OpenDirectory> directories = new ArrayDeque<>();
+
+        void open(Path path) throws IOException {
+            var parent = directories.peek();
+            var stream = parent != null && parent.stream() instanceof SecureDirectoryStream<Path> secure
+                    ? secure.newDirectoryStream(path.getFileName(), NOFOLLOW_LINKS)
+                    : Files.newDirectoryStream(path);
+            try {
+                directories.push(new OpenDirectory(stream, stream.iterator()));
+            } catch (RuntimeException failure) {
+                try {
+                    stream.close();
+                } catch (IOException closeFailure) {
+                    failure.addSuppressed(closeFailure);
+                }
+                throw failure;
+            }
+        }
+
+        Path next() throws IOException {
+            try {
+                while (!directories.isEmpty()) {
+                    var entries = directories.peek().entries();
+                    if (entries.hasNext()) {
+                        return entries.next();
+                    }
+                    directories.pop().stream().close();
+                }
+                return null;
+            } catch (DirectoryIteratorException failure) {
+                throw failure.getCause();
+            }
+        }
+
+        @Override
+        public void close() throws IOException {
+            IOException failure = null;
+            while (!directories.isEmpty()) {
+                try {
+                    directories.pop().stream().close();
+                } catch (IOException closeFailure) {
+                    if (failure == null) {
+                        failure = closeFailure;
+                    } else {
+                        failure.addSuppressed(closeFailure);
+                    }
+                }
+            }
+            if (failure != null) {
+                throw failure;
+            }
+        }
+    }
+
+    private static EntryMode entry(Path path, boolean unixModeAvailable) throws IOException {
+        if (unixModeAvailable) {
+            var attributes = Files.readAttributes(path, "unix:mode,uid", NOFOLLOW_LINKS);
+            int mode = (int) attributes.get("mode");
+            int type = mode & UNIX_FILE_TYPE_MASK;
+            if (type == UNIX_SYMBOLIC_LINK) throw new IllegalStateException(SYMBOLIC_LINK_FAILURE);
+            boolean directory = type == UNIX_DIRECTORY;
+            int expected = directory ? OWNER_DIRECTORY_MODE : OWNER_FILE_MODE;
+            return new EntryMode(attributes.get("uid"), directory, type == UNIX_REGULAR_FILE,
+                    (mode & UNIX_PERMISSION_MASK) == expected);
+        }
+        var attributes = attributes(path);
+        boolean directory = attributes.isDirectory();
+        var expected = directory ? OWNER_DIRECTORY_PERMISSIONS : OWNER_FILE_PERMISSIONS;
+        return new EntryMode(attributes.owner(), directory, attributes.isRegularFile(), attributes.permissions().equals(expected));
+    }
+
+    private record EntryMode(Object owner, boolean directory, boolean regularFile, boolean ownerOnlyPermissions) {}
+
+    private static PosixFileAttributes attributes(Path path) throws IOException {
+        var attributes = Files.readAttributes(path, PosixFileAttributes.class, NOFOLLOW_LINKS);
+        if (attributes.isSymbolicLink()) {
+            throw new IllegalStateException(SYMBOLIC_LINK_FAILURE);
+        }
+        return attributes;
     }
 
     private static void requireRegularFile(Path path, String description) {

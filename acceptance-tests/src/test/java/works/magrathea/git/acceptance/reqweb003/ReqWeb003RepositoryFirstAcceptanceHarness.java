@@ -67,22 +67,15 @@ import tools.jackson.databind.json.JsonMapper;
 import works.magrathea.git.bootstrap.ReqWeb020SecurityBridge;
 import works.magrathea.git.bootstrap.ReqWeb020SecurityBridge.RuntimeSurface;
 import works.magrathea.git.code.review.infrastructure.SqlitePullRequestRepositoryAdapter;
-import works.magrathea.git.code.review.repository.application.ListOpenPullRequestsPort;
-import works.magrathea.git.code.review.repository.application.LoadPullRequestPort;
+import works.magrathea.git.bootstrap.CatalogReviewRepositoryContext;
+import works.magrathea.git.code.review.application.PullRequestReadService;
 import works.magrathea.git.code.review.repository.application.ResolvePrincipalReadPermissionPort;
 import works.magrathea.git.code.review.repository.application.ResolvePrincipalViewPullRequestPort;
 import works.magrathea.git.git.repository.application.RepositoryBrowsingUseCases;
-import works.magrathea.git.git.repository.application.RepositoryReadAuthorizationPort;
-import works.magrathea.git.git.repository.application.RepositoryReadAuthorizationPort.Allowed;
-import works.magrathea.git.git.repository.application.RepositoryReadAuthorizationPort.Decision;
-import works.magrathea.git.git.repository.application.RepositoryReadAuthorizationPort.Denied;
 import works.magrathea.git.git.repository.infrastructure.LocalBareHostedRepositoryProvisioningAdapter;
 import works.magrathea.git.git.repository.infrastructure.LocalBareHostedRepositoryReadAdapter;
 import works.magrathea.git.namespace.catalog.application.GroupCatalogAuthorizationPort;
 import works.magrathea.git.namespace.catalog.application.GroupCatalogService;
-import works.magrathea.git.namespace.catalog.application.RepositoryAuthorizationOutcome;
-import works.magrathea.git.namespace.catalog.application.RepositorySummaryAvailable;
-import works.magrathea.git.namespace.catalog.application.RequestRepositorySummaryUseCase;
 import works.magrathea.git.namespace.catalog.domain.Group;
 import works.magrathea.git.namespace.catalog.domain.GroupId;
 import works.magrathea.git.namespace.catalog.domain.GroupSlug;
@@ -382,7 +375,7 @@ final class ReqWeb003RepositoryFirstAcceptanceHarness implements AutoCloseable {
                         "/api/repositories/" + repositoryId))
                 .toList();
         require(repositoryRequests.stream().anyMatch(request ->
-                        request.pathAndQuery().endsWith("/tree")),
+                        request.pathAndQuery().endsWith("/tree?lastChanges=include")),
                 "Chrome did not request the real repository tree route");
         require(repositoryRequests.stream().anyMatch(request ->
                         request.pathAndQuery().endsWith("/commits")),
@@ -1006,7 +999,7 @@ final class ReqWeb003RepositoryFirstAcceptanceHarness implements AutoCloseable {
                   const identity = document.querySelector('.repository-identity');
                   const currentRef = document.querySelector(
                     '[data-widget-id="current-ref"],'
-                    + '[data-control-id="planned-branch-selector"]');
+                    + '[data-control-id="revision-selector"]');
                   const commit = document.querySelector(
                     '.commit-row,[data-widget-id="latest-commit"],'
                     + '[data-control-id="captured-commit-summary"]');
@@ -2035,8 +2028,7 @@ final class ReqWeb003RepositoryFirstAcceptanceHarness implements AutoCloseable {
             Map<String, Object> context = evidence.context();
             requireEquals(CANONICAL_PATH, context.get("canonicalPath"),
                     "journey repository identity");
-            requireEquals(MAIN_REF, context.get("selectedRef"),
-                    "journey selected ref");
+            assertDestinationRevision(evidence.destination(), context, "journey");
             require(destinationMatchesContext(evidence.destination(), context),
                     "journey visible context");
         }
@@ -2193,8 +2185,7 @@ final class ReqWeb003RepositoryFirstAcceptanceHarness implements AutoCloseable {
                     evidence.operation() + " canonical hash");
             requireEquals(CANONICAL_PATH, evidence.context().get("canonicalPath"),
                     evidence.operation() + " repository identity");
-            requireEquals(MAIN_REF, evidence.context().get("selectedRef"),
-                    evidence.operation() + " selected ref");
+            assertDestinationRevision(evidence.destination(), evidence.context(), evidence.operation());
             require(destinationMatchesContext(evidence.destination(), evidence.context()),
                     evidence.operation() + " selected section/detail");
             require(evidence.observations().responses().stream()
@@ -2957,8 +2948,11 @@ final class ReqWeb003RepositoryFirstAcceptanceHarness implements AutoCloseable {
                 + jsonString(CANONICAL_PATH)
                 + " && document.querySelector('.repository-identity h1')"
                 + "?.textContent.trim() === " + jsonString(REPOSITORY_NAME)
-                + " && document.querySelector('[data-widget-id=\"current-ref\"]')"
-                + "?.getAttribute('data-repository-ref') === " + jsonString(MAIN_REF);
+                + (destination == Destination.FILE
+                    ? " && document.querySelector('[data-selected-file-commit]')?.dataset.selectedFileCommit === "
+                        + jsonString(mainCommitId)
+                    : " && document.querySelector('[data-widget-id=\"current-ref\"]')"
+                        + "?.getAttribute('data-repository-ref') === " + jsonString(MAIN_REF));
         String specific = switch (destination) {
             case CODE -> "document.querySelector('[data-widget-id=\"code-navigation\"]')"
                     + "?.getAttribute('aria-current') === 'page'"
@@ -2974,15 +2968,15 @@ final class ReqWeb003RepositoryFirstAcceptanceHarness implements AutoCloseable {
                     + "?.getAttribute('aria-current') === 'page'"
                     + " && document.querySelectorAll('[data-pull-request-id]').length === 1"
                     + " && Boolean(document.querySelector('[data-pull-request-id=\"42\"]'))";
-            case FILE -> "document.querySelector('[data-widget-id=\"code-navigation\"]')"
-                    + "?.getAttribute('aria-current') === 'page'"
+            case FILE -> "document.querySelector('a[data-widget-id=\"code-navigation\"]')"
+                    + "?.getAttribute('aria-current') === 'location'"
                     + " && document.querySelector('.file-blob-heading')"
                     + "?.textContent.trim() === 'README.md'"
                     + " && document.querySelector('.file-blob')?.textContent.includes("
                     + jsonString("Road Runner is the repository-first") + ")";
             case PULL_REQUEST_DETAIL -> "document.querySelector("
-                    + "'[data-widget-id=\"pull-requests-navigation\"]')"
-                    + "?.getAttribute('aria-current') === 'page'"
+                    + "'a[data-widget-id=\"pull-requests-navigation\"]')"
+                    + "?.getAttribute('aria-current') === 'location'"
                     + " && document.querySelector('.pull-request-detail-heading')"
                     + "?.textContent.trim() === 'PR 42'"
                     + " && document.querySelector('.pull-request-status')"
@@ -3065,6 +3059,15 @@ final class ReqWeb003RepositoryFirstAcceptanceHarness implements AutoCloseable {
                 destination,
                 browser.evaluateMap(destinationContextExpression()),
                 observations));
+    }
+
+    private void assertDestinationRevision(Destination destination, Map<String, Object> context, String label) {
+        if (destination == Destination.FILE) {
+            requireEquals(mainCommitId, context.get("selectedFileCommit"), label + " selected file commit");
+            requireEquals("", context.get("selectedRef"), label + " file view current ref");
+        } else {
+            requireEquals(MAIN_REF, context.get("selectedRef"), label + " selected ref");
+        }
     }
 
     private static boolean destinationMatchesContext(
@@ -3262,7 +3265,9 @@ final class ReqWeb003RepositoryFirstAcceptanceHarness implements AutoCloseable {
                       ?.getAttribute('data-hal-href') ?? '',
                     selectedRef: document.querySelector('[data-widget-id="current-ref"]')
                       ?.getAttribute('data-repository-ref') ?? '',
-                    activeSection: document.querySelector('.repository-tab[aria-current="page"]')
+                    selectedFileCommit: document.querySelector('[data-selected-file-commit]')
+                      ?.dataset.selectedFileCommit ?? '',
+                    activeSection: document.querySelector('.repository-tab:is([aria-current="page"],[aria-current="location"])')
                       ?.querySelector('.repository-tab-label')?.textContent.trim() ?? '',
                     selectedDetail: (document.querySelector(
                       '.pull-request-detail-heading')?.textContent ?? '')
@@ -3709,39 +3714,33 @@ final class ReqWeb003RepositoryFirstAcceptanceHarness implements AutoCloseable {
         pullRequestStore.initialize().block();
 
         startLiveSocket();
-        RequestRepositorySummaryUseCase summaries =
-                new RequestRepositorySummaryUseCase(catalogStore, catalogStore);
-        RepositoryReadAuthorizationPort readAuthorization =
-                (principalId, canonicalRoute) -> summaries.request(
-                        principalId, path(canonicalRoute))
-                        .map(result -> {
-                            if (result instanceof RepositorySummaryAvailable available
-                                    && available.authorizationDecision().outcome()
-                                    == RepositoryAuthorizationOutcome.ALLOWED) {
-                                return (Decision) new Allowed(
-                                        available.summary().repositoryId());
-                            }
-                            return (Decision) new Denied();
-                        })
-                        .switchIfEmpty(Mono.fromSupplier(Denied::new));
-        RepositoryBrowsingUseCases browsing = new RepositoryBrowsingUseCases(
-                readAuthorization,
-                hostedReads,
-                new RepositoryBrowsingUseCases.Limits(32, 16, 16_384));
-        NamespaceCatalogRestHandler catalogHandler =
-                new NamespaceCatalogRestHandler(runtimeOrigin, catalog);
+        var browsing = new works.magrathea.git.git.repository.application.StableRepositoryBrowsingUseCases(
+                new works.magrathea.git.bootstrap.GroupCatalogRepositoryRefDiscoveryContextAcl(catalog),
+                new works.magrathea.git.bootstrap.CurrentRepositoryRefDiscoveryAuthorizationAcl(catalogStore),
+                hostedReads, new RepositoryBrowsingUseCases.Limits(32, 16, 16_384));
+        var reviews = new PullRequestReadService(new CatalogReviewRepositoryContext(catalog),
+                pullRequestStore, pullRequestStore, pullRequestStore, pullRequestStore,
+                pullRequestStore, pullRequestStore, pullRequestStore, pullRequestStore, pullRequestStore);
+        NamespaceCatalogRestHandler catalogHandler = new NamespaceCatalogRestHandler(runtimeOrigin, catalog,
+                new works.magrathea.git.web.experience.application.ReadRepositoryWebDetail(catalog,
+                        reviews::mayNavigateForAdmittedRepository));
         RepositoryBrowsingRestHandler repositoryHandler =
-                new RepositoryBrowsingRestHandler(runtimeOrigin, catalog, browsing);
-        PullRequestRestHandler pullRequestHandler = new PullRequestRestHandler(
-                runtimeOrigin,
-                catalog,
-                (ListOpenPullRequestsPort) pullRequestStore,
-                (LoadPullRequestPort) pullRequestStore,
-                (ResolvePrincipalReadPermissionPort) pullRequestStore,
-                (ResolvePrincipalViewPullRequestPort) pullRequestStore);
+                new RepositoryBrowsingRestHandler(runtimeOrigin, browsing);
+        PullRequestRestHandler pullRequestHandler = new PullRequestRestHandler(runtimeOrigin, reviews);
+        var refHandler = new works.magrathea.git.web.experience.adapter.RepositoryRefRestHandler(
+                runtimeOrigin, new works.magrathea.git.git.repository.application.StableRepositoryRefDiscoveryUseCase(
+                        new works.magrathea.git.bootstrap.GroupCatalogRepositoryRefDiscoveryContextAcl(catalog),
+                        new works.magrathea.git.bootstrap.CurrentRepositoryRefDiscoveryAuthorizationAcl(catalogStore),
+                        hostedReads, (principal, id, namespace, refs) -> reactor.core.publisher.Mono.just(
+                                new works.magrathea.git.git.repository.application.RefProtectionPort.RefPolicy(id, namespace,
+                                        works.magrathea.git.git.repository.application.RefProtectionPort.Status.NO_PROFILE, Map.of()))));
         RouterFunction<ServerResponse> protectedRoutes = surface.routes()
                 .and(catalogHandler.routes())
                 .and(repositoryHandler.routes())
+                .and(refHandler.routes())
+                .and(new works.magrathea.git.web.experience.adapter.RepositoryLanguagesRestHandler(
+                        new works.magrathea.git.analytics.application.RepositoryLanguageAnalytics(
+                                browsing, reactor.core.scheduler.Schedulers.parallel(), java.time.Clock.systemUTC())).routes())
                 .and(pullRequestHandler.routes());
         protectedBackendHandler = securedHandler(protectedRoutes, surface);
         protectedBackendClient = WebTestClient.bindToWebHandler(protectedBackendHandler)

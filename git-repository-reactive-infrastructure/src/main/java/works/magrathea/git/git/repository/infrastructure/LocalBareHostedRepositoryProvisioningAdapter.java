@@ -3,13 +3,23 @@ package works.magrathea.git.git.repository.infrastructure;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.DirectoryStream;
+import java.nio.file.FileAlreadyExistsException;
 import java.nio.file.Files;
+import java.nio.file.FileVisitResult;
 import java.nio.file.LinkOption;
 import java.nio.file.Path;
+import java.nio.file.SimpleFileVisitor;
 import java.nio.file.StandardOpenOption;
+import java.nio.file.attribute.PosixFileAttributes;
+import java.nio.file.attribute.BasicFileAttributes;
+import java.nio.file.attribute.PosixFilePermission;
+import java.nio.file.attribute.PosixFilePermissions;
 import java.util.Base64;
+import java.util.List;
 import java.util.Objects;
+import java.util.Set;
 import java.util.UUID;
+import java.util.concurrent.TimeUnit;
 import org.eclipse.jgit.lib.Constants;
 import org.eclipse.jgit.lib.Ref;
 import org.eclipse.jgit.lib.RefUpdate;
@@ -19,6 +29,7 @@ import reactor.core.publisher.Mono;
 import reactor.core.scheduler.Scheduler;
 import reactor.core.scheduler.Schedulers;
 import works.magrathea.git.git.repository.application.HostedRepositoryProvisioningPort;
+import works.magrathea.git.git.repository.application.ExistingHostedRepositoryVerificationPort;
 import works.magrathea.git.git.repository.application.HostedRepositoryReadinessPort;
 import works.magrathea.git.git.repository.application.ProvisionedHostedRepository;
 
@@ -32,6 +43,7 @@ import works.magrathea.git.git.repository.application.ProvisionedHostedRepositor
 public final class LocalBareHostedRepositoryProvisioningAdapter
         implements HostedRepositoryProvisioningPort,
                 HostedRepositoryReadinessPort,
+                ExistingHostedRepositoryVerificationPort,
                 AutoCloseable {
 
     private static final String REFTABLE_CONFIG = """
@@ -41,6 +53,23 @@ public final class LocalBareHostedRepositoryProvisioningAdapter
             [extensions]
             \trefStorage = reftable
             """;
+
+    /**
+     * The hosted storage an online creation leaves behind is part of the
+     * installation data directory, which
+     * {@code OwnerOnlySshGitRuntimeLayout.validateTree} requires to be exactly
+     * owner-only at every node. Creating it under the process file-creation mask
+     * produced {@code rwxr-xr-x} directories and {@code rw-r--r--} files, so the
+     * combined API-plus-SSH runtime failed closed on a directory the online path
+     * had served.
+     */
+    private static final Set<PosixFilePermission> OWNER_DIRECTORY_PERMISSIONS = Set.of(
+            PosixFilePermission.OWNER_READ,
+            PosixFilePermission.OWNER_WRITE,
+            PosixFilePermission.OWNER_EXECUTE);
+    private static final Set<PosixFilePermission> OWNER_FILE_PERMISSIONS = Set.of(
+            PosixFilePermission.OWNER_READ,
+            PosixFilePermission.OWNER_WRITE);
 
     private final Path root;
     private final Scheduler scheduler;
@@ -84,11 +113,70 @@ public final class LocalBareHostedRepositoryProvisioningAdapter
         return root.resolve(safe(repositoryId.toString()) + ".git");
     }
 
+    @Override
+    public Mono<UUID> verifyExisting(UUID repositoryId) {
+        return Mono.fromCallable(() -> {
+            Path directory = repositoryDirectory(repositoryId);
+            verifyPrivateExistingTree(directory);
+            long deadline = System.nanoTime() + TimeUnit.MINUTES.toNanos(5);
+            Path scratch = Files.createTempDirectory("magrathea-hosted-admission-");
+            try {
+                Path output = scratch.resolve("git-output");
+                BoundedNativeGit.runForStoppedAdmission(scratch, output,
+                        List.of("--git-dir=" + directory, "rev-parse", "--is-bare-repository", "--show-object-format"), deadline);
+                if (!Files.readAllLines(output).equals(List.of("true", "sha1"))) throw new IOException("Expected an existing bare SHA-1 repository");
+                BoundedNativeGit.runForStoppedAdmission(scratch, output,
+                        List.of("--git-dir=" + directory, "fsck", "--full", "--strict", "--no-dangling"), deadline);
+                return repositoryId;
+            } finally {
+                BoundedNativeGit.removeScratch(scratch);
+            }
+        }).subscribeOn(scheduler);
+    }
+
+    private void verifyPrivateExistingTree(Path directory) throws IOException {
+        var noFollow = LinkOption.NOFOLLOW_LINKS;
+        if (!Files.isDirectory(root, noFollow) || !Files.isDirectory(directory, noFollow)
+                || !Files.isRegularFile(directory.resolve("config"), noFollow)
+                || !Files.isDirectory(directory.resolve("objects"), noFollow)) {
+            throw new IOException("Expected existing UUID-addressed hosted storage");
+        }
+        for (String external : List.of("commondir", "objects/info/alternates", "objects/info/http-alternates")) {
+            if (!Files.notExists(directory.resolve(external), noFollow)) throw new IOException("Hosted storage has an external location");
+        }
+        var rootAttributes = Files.readAttributes(root, PosixFileAttributes.class, noFollow);
+        var owner = rootAttributes.owner();
+        if (!rootAttributes.permissions().equals(OWNER_DIRECTORY_PERMISSIONS) || !owner.equals(Files.getOwner(root.getParent(), noFollow))) {
+            throw new IOException("Hosted root is not owner-only");
+        }
+        Files.walkFileTree(directory, new SimpleFileVisitor<>() {
+            @Override
+            public FileVisitResult preVisitDirectory(Path path, BasicFileAttributes attributes) throws IOException {
+                requireOwnerOnly(path, OWNER_DIRECTORY_PERMISSIONS);
+                return FileVisitResult.CONTINUE;
+            }
+
+            @Override
+            public FileVisitResult visitFile(Path path, BasicFileAttributes attributes) throws IOException {
+                if (!attributes.isRegularFile()) throw new IOException("Hosted repository contains an unsafe entry");
+                requireOwnerOnly(path, OWNER_FILE_PERMISSIONS);
+                return FileVisitResult.CONTINUE;
+            }
+
+            private void requireOwnerOnly(Path path, Set<PosixFilePermission> permissions) throws IOException {
+                var attributes = Files.readAttributes(path, PosixFileAttributes.class, noFollow);
+                if (!attributes.owner().equals(owner) || !attributes.permissions().equals(permissions)) {
+                    throw new IOException("Hosted storage is not owner-only");
+                }
+            }
+        });
+    }
+
     private ProvisionedHostedRepository provisionSynchronously(UUID repositoryId)
             throws IOException {
         Path gitDirectory = repositoryDirectory(repositoryId);
         synchronized (provisioningLock) {
-            Files.createDirectories(root);
+            ensureOwnerOnlyRoot();
             if (Files.isSymbolicLink(gitDirectory)) {
                 throw new IOException("Hosted repository directory must not be a symbolic link");
             }
@@ -98,6 +186,8 @@ public final class LocalBareHostedRepositoryProvisioningAdapter
                 ensureSymbolicMainHead(repository);
                 requireCompatible(repository);
             }
+            secureOwnerOnlyTree(gitDirectory);
+            ensureReftableDiscoveryMarkers(gitDirectory);
         }
         return new ProvisionedHostedRepository(repositoryId);
     }
@@ -106,7 +196,7 @@ public final class LocalBareHostedRepositoryProvisioningAdapter
             provisionAndVerifyEmptySynchronously(UUID repositoryId) throws IOException {
         Path gitDirectory = repositoryDirectory(repositoryId);
         synchronized (provisioningLock) {
-            Files.createDirectories(root);
+            ensureOwnerOnlyRoot();
             if (!gitDirectory.getParent().equals(root)
                     || Files.isSymbolicLink(gitDirectory)) {
                 throw new IOException(
@@ -124,6 +214,8 @@ public final class LocalBareHostedRepositoryProvisioningAdapter
                 requireEmptyTenantRefs(repository);
                 requireEmptyTenantObjects(gitDirectory);
             }
+            secureOwnerOnlyTree(gitDirectory);
+            ensureReftableDiscoveryMarkers(gitDirectory);
         }
         return new HostedRepositoryReadinessPort.Verification(
                 repositoryId,
@@ -134,6 +226,44 @@ public final class LocalBareHostedRepositoryProvisioningAdapter
                 Constants.R_HEADS + "main",
                 HostedRepositoryReadinessPort.TenantContent.EMPTY,
                 HostedRepositoryReadinessPort.TenantContent.EMPTY);
+    }
+
+    /** Creates the hosted repositories root owner-only, or converges an existing root. */
+    private void ensureOwnerOnlyRoot() throws IOException {
+        if (!Files.exists(root, LinkOption.NOFOLLOW_LINKS)) {
+            Files.createDirectories(root);
+        } else if (!Files.isDirectory(root, LinkOption.NOFOLLOW_LINKS)) {
+            throw new IOException("Hosted repositories root must be a directory");
+        }
+        Files.setPosixFilePermissions(root, OWNER_DIRECTORY_PERMISSIONS);
+    }
+
+    /**
+     * Converges the provisioned repository tree to the owner-only installation
+     * layout: directories {@code rwx------}, regular files {@code rw-------}, and
+     * no symbolic link or other node. The walk is idempotent, so an installation
+     * whose modes were broader under the previous behavior is repaired at the
+     * next admission instead of by an operator chmod.
+     */
+    private static void secureOwnerOnlyTree(Path gitDirectory) throws IOException {
+        try (var paths = Files.walk(gitDirectory)) {
+            for (Path path : paths.toList()) {
+                if (Files.isSymbolicLink(path)) {
+                    throw new IOException(
+                            "Hosted repository storage must not contain a symbolic link");
+                }
+                PosixFileAttributes attributes = Files.readAttributes(
+                        path, PosixFileAttributes.class, LinkOption.NOFOLLOW_LINKS);
+                if (attributes.isDirectory()) {
+                    Files.setPosixFilePermissions(path, OWNER_DIRECTORY_PERMISSIONS);
+                } else if (attributes.isRegularFile()) {
+                    Files.setPosixFilePermissions(path, OWNER_FILE_PERMISSIONS);
+                } else {
+                    throw new IOException(
+                            "Hosted repository storage contains an unsafe node");
+                }
+            }
+        }
     }
 
     private static void ensureConfigured(Path gitDirectory) throws IOException {
@@ -159,6 +289,34 @@ public final class LocalBareHostedRepositoryProvisioningAdapter
         }
         Files.createDirectories(gitDirectory.resolve("branches"));
         Files.createDirectories(gitDirectory.resolve("hooks"));
+    }
+
+    /** Native Git discovers reftable directories through these compatibility files. */
+    private static void ensureReftableDiscoveryMarkers(Path gitDirectory) throws IOException {
+        Path refs = gitDirectory.resolve("refs");
+        Files.createDirectories(refs, PosixFilePermissions.asFileAttribute(OWNER_DIRECTORY_PERMISSIONS));
+        if (!Files.isDirectory(refs, LinkOption.NOFOLLOW_LINKS)) {
+            throw new IOException("Hosted reftable refs marker parent must be a local directory");
+        }
+        ensureDiscoveryFile(refs.resolve("heads"), "this repository uses the reftable format\n");
+        // The actual symbolic HEAD remains in the reftable, so publish the discovery marker last.
+        ensureDiscoveryFile(gitDirectory.resolve(Constants.HEAD), "ref: refs/heads/.invalid\n");
+    }
+
+    private static void ensureDiscoveryFile(Path path, String contents) throws IOException {
+        if (Files.isRegularFile(path, LinkOption.NOFOLLOW_LINKS)) return;
+
+        Path staged = Files.createTempFile(path.getParent(), ".reftable-marker-", ".tmp",
+                PosixFilePermissions.asFileAttribute(OWNER_FILE_PERMISSIONS));
+        try {
+            Files.writeString(staged, contents, StandardCharsets.UTF_8);
+            // A complete marker becomes visible in one operation and cannot replace an existing file.
+            Files.createLink(path, staged);
+        } catch (FileAlreadyExistsException existing) {
+            if (!Files.isRegularFile(path, LinkOption.NOFOLLOW_LINKS)) throw existing;
+        } finally {
+            Files.deleteIfExists(staged);
+        }
     }
 
     private static void ensureSymbolicMainHead(Repository repository) throws IOException {

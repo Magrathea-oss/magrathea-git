@@ -1,10 +1,14 @@
 package works.magrathea.git.code.review.repository.application;
 
 import reactor.core.publisher.Mono;
+import works.magrathea.git.code.review.domain.PullRequest;
 
-/** Closes an open pull request without changing its target ref. */
+/** Checks current individual grants and closes the named review in the same transaction. */
 @FunctionalInterface
 public interface ClosePullRequestPort {
 
-    Mono<Void> close(String repositoryId, String pullRequestId);
+    Mono<PullRequest> close(String repositoryId, String pullRequestId, String principalId);
+
+    final class Denied extends RuntimeException {}
+    final class Conflict extends RuntimeException {}
 }

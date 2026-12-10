@@ -207,7 +207,11 @@ final class LocalCredentialExchangeAcceptanceHarness implements AutoCloseable {
     void assertDiscoveryRelation(String relation) {
         JsonNode body = json(discovery.body());
         JsonNode links = body.path("_links");
-        assertEquals(1, links.size(), "Discovery advertised an unexpected link cardinality");
+        assertEquals(2, links.size(), "Anonymous discovery must contain exactly self and credential exchange");
+        JsonNode self = links.path("self");
+        assertEquals(EXPECTED_PUBLIC_ORIGIN.resolve(LocalCredentialExchangeHttpAdapter.DISCOVERY_PATH).toASCIIString(),
+                self.path("href").asText(), "The self link does not identify the configured discovery resource");
+        assertFalse(self.path("templated").asBoolean(true), "The self link is templated");
         JsonNode advertised = links.path(relation);
         assertTrue(advertised.isObject(), "The credential exchange relation is absent");
         assertFalse(advertised.path("templated").asBoolean(true), "The exchange link is templated");
@@ -780,6 +784,7 @@ final class LocalCredentialExchangeAcceptanceHarness implements AutoCloseable {
 
     private void configureProductionApplication(SpringApplication application) {
         application.setDefaultProperties(Map.ofEntries(
+                Map.entry("server.address", "127.0.0.1"),
                 Map.entry("server.port", "0"),
                 Map.entry("spring.main.banner-mode", "off"),
                 Map.entry("logging.level.root", "OFF"),

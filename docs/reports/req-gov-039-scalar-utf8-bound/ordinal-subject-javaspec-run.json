@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "metadata": {
+    "timestamp": "2026-10-24T10:39:43.517955116Z",
+    "hostname": "732f59cae167",
+    "time": 0,
+    "properties": {
+      "javaspec.report.schemaVersion": "1",
+      "javaspec.report.tool": "javaspec"
+    }
+  },
+  "summary": {
+    "total": 2,
+    "passed": 2,
+    "failed": 0,
+    "broken": 0,
+    "skipped": 0,
+    "pending": 0,
+    "successful": true
+  },
+  "specs": [
+    {
+      "name": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationOrdinalSpec",
+      "id": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationOrdinalSpec",
+      "stableId": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationOrdinalSpec",
+      "sourceFile": "src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationOrdinalSpec.java",
+      "executable": true,
+      "notExecutableReason": "",
+      "summary": {
+        "total": 2,
+        "passed": 2,
+        "failed": 0,
+        "broken": 0,
+        "skipped": 0,
+        "pending": 0,
+        "successful": true
+      },
+      "examples": [
+        {
+          "specName": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationOrdinalSpec",
+          "id": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationOrdinalSpec#it_represents_only_canonical_unsigned_decimal_ordinals",
+          "stableId": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationOrdinalSpec#it_represents_only_canonical_unsigned_decimal_ordinals",
+          "fullName": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationOrdinalSpec#it_represents_only_canonical_unsigned_decimal_ordinals",
+          "method": "it_represents_only_canonical_unsigned_decimal_ordinals",
+          "displayName": "it represents only canonical unsigned decimal ordinals",
+          "sourceOrderIndex": 0,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationOrdinalSpec.java",
+            "line": 7
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        },
+        {
+          "specName": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationOrdinalSpec",
+          "id": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationOrdinalSpec#it_enforces_the_registered_scalar_utf_8_byte_bound",
+          "stableId": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationOrdinalSpec#it_enforces_the_registered_scalar_utf_8_byte_bound",
+          "fullName": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationOrdinalSpec#it_enforces_the_registered_scalar_utf_8_byte_bound",
+          "method": "it_enforces_the_registered_scalar_utf_8_byte_bound",
+          "displayName": "it enforces the registered scalar utf 8 byte bound",
+          "sourceOrderIndex": 1,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationOrdinalSpec.java",
+            "line": 26
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        }
+      ]
+    }
+  ]
+}

@@ -47,6 +47,37 @@ export function createViewElement(tagName, { className, text, attributes } = {})
   return node;
 }
 
+export function copyButton(text, copyId, label) {
+  const button = createViewElement('button', {
+    className: 'clone-copy', text: label,
+    attributes: { type: 'button', 'data-copy': copyId },
+  });
+  const status = createViewElement('span', {
+    className: 'copy-status', attributes: { role: 'status', 'aria-live': 'polite' },
+  });
+  button.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(text);
+      status.textContent = 'Copied';
+    } catch {
+      status.textContent = 'Copy unavailable. Select and copy the text.';
+    }
+  });
+  return [button, status];
+}
+
+export const ERROR_REFERENCE_GUIDANCE = 'If the error continues, search the server log for the reference below.';
+
+export function createErrorReference(reference, marker) {
+  const help = createViewElement('div', {
+    className: 'review-failure-reference', attributes: { [marker]: '' },
+  });
+  return appendViewChildren(help,
+    createViewElement('p', { text: 'Error reference' }),
+    createViewElement('code', { text: reference }),
+    ...copyButton(reference, 'review-failure-reference', 'Copy reference'));
+}
+
 export function appendViewChildren(parent, ...children) {
   for (const child of children.flat()) {
     if (child != null) {
@@ -232,8 +263,10 @@ export function createEntityForm({
   fieldLabel,
   fieldName,
   placeholder,
+  initialValue,
   submitLabel = 'Create',
   onSubmit,
+  submissionFeedback,
 }) {
   const form = createViewElement('form', {
     className: 'create-form',
@@ -253,6 +286,7 @@ export function createEntityForm({
       type: 'text',
       name: fieldName,
       placeholder,
+      ...(initialValue ? { value: initialValue } : {}),
       required: true,
       'aria-label': fieldLabel,
     },
@@ -264,9 +298,12 @@ export function createEntityForm({
     text: submitLabel,
     attributes: { type: 'submit' },
   });
-  appendViewChildren(form, field, submit);
+  const status = submissionFeedback && createViewElement('span', {
+    className: 'create-form-status', text: submissionFeedback.initial, attributes: { role: 'status' },
+  });
+  appendViewChildren(form, field, status, submit);
 
-  form.addEventListener('submit', (event) => {
+  form.addEventListener('submit', async (event) => {
     if (typeof event?.preventDefault === 'function') {
       event.preventDefault();
     }
@@ -274,9 +311,24 @@ export function createEntityForm({
     if (value.length === 0 || typeof onSubmit !== 'function') {
       return;
     }
-    onSubmit(value);
-    if (typeof input?.value === 'string') {
+    if (!status) {
+      onSubmit(value);
       input.value = '';
+      return;
+    }
+    if (submit.getAttribute('aria-disabled') === 'true') return;
+    input.readOnly = true;
+    submit.setAttribute('aria-disabled', 'true');
+    status.textContent = submissionFeedback.pending;
+    try {
+      await onSubmit(value);
+      input.value = '';
+      status.textContent = '';
+    } catch (error) {
+      status.textContent = submissionFeedback.failure(error);
+    } finally {
+      input.readOnly = false;
+      submit.setAttribute('aria-disabled', 'false');
     }
   });
   return form;

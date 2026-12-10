@@ -2,7 +2,9 @@
 # LOCAL and OIDC authentication runtime capabilities are implemented and require
 # explicit enablement and magrathea.local-authentication.* or
 # magrathea.oidc-authentication.* properties, respectively.
-# Complete pre-bind mode/transport validation remains REQ-SEC-001.
+# ADR-0018 open web access is opt-in; the development profile also requires a
+# separate magrathea.open-access.single-operator-acknowledged=true setting.
+# REQ-SEC-001 wires mode/transport checks before the HTTP listener starts; live OIDC pre-bind metadata fetch and non-loopback TLS deployment remain unvalidated.
 magrathea:
   execution:
     metadata:

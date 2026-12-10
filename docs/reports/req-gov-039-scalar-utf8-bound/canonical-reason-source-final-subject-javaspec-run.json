@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "metadata": {
+    "timestamp": "2026-10-24T11:39:07.319855736Z",
+    "hostname": "e4f2a70c48bc",
+    "time": 0,
+    "properties": {
+      "javaspec.report.schemaVersion": "1",
+      "javaspec.report.tool": "javaspec"
+    }
+  },
+  "summary": {
+    "total": 2,
+    "passed": 2,
+    "failed": 0,
+    "broken": 0,
+    "skipped": 0,
+    "pending": 0,
+    "successful": true
+  },
+  "specs": [
+    {
+      "name": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationReasonSourceSpec",
+      "id": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationReasonSourceSpec",
+      "stableId": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationReasonSourceSpec",
+      "sourceFile": "src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationReasonSourceSpec.java",
+      "executable": true,
+      "notExecutableReason": "",
+      "summary": {
+        "total": 2,
+        "passed": 2,
+        "failed": 0,
+        "broken": 0,
+        "skipped": 0,
+        "pending": 0,
+        "successful": true
+      },
+      "examples": [
+        {
+          "specName": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationReasonSourceSpec",
+          "id": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationReasonSourceSpec#it_admits_only_exact_registered_reason_source_codes",
+          "stableId": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationReasonSourceSpec#it_admits_only_exact_registered_reason_source_codes",
+          "fullName": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationReasonSourceSpec#it_admits_only_exact_registered_reason_source_codes",
+          "method": "it_admits_only_exact_registered_reason_source_codes",
+          "displayName": "it admits only exact registered reason source codes",
+          "sourceOrderIndex": 0,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationReasonSourceSpec.java",
+            "line": 8
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        },
+        {
+          "specName": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationReasonSourceSpec",
+          "id": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationReasonSourceSpec#it_orders_platform_before_profile_independent_of_input_order",
+          "stableId": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationReasonSourceSpec#it_orders_platform_before_profile_independent_of_input_order",
+          "fullName": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationReasonSourceSpec#it_orders_platform_before_profile_independent_of_input_order",
+          "method": "it_orders_platform_before_profile_independent_of_input_order",
+          "displayName": "it orders platform before profile independent of input order",
+          "sourceOrderIndex": 1,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationReasonSourceSpec.java",
+            "line": 23
+          },
+          "status": "PASSED",
+          "detail": "",
+          "failure": null,
+          "exampleDataRows": []
+        }
+      ]
+    }
+  ]
+}

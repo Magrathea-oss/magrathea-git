@@ -93,6 +93,17 @@ Implementation evidence refreshed and checked on 2026-07-16:
 - Dedicated Cucumber [REQ-REPO-002](../../acceptance-tests/src/test/java/works/magrathea/git/acceptance/ReqRepo002AcceptanceTest.java) and [REQ-REPO-003](../../acceptance-tests/src/test/java/works/magrathea/git/acceptance/ReqRepo003AcceptanceTest.java) runners select the shared [`@implemented-and-validated` scenarios](../../src/test/resources/features/repository-creation-and-browsing.feature) with dedicated glue. The post-implementation `mvn -B verify` checkpoint passed; each current dedicated Surefire report records 158 discovered tests, zero failures, zero errors, and 157 tag-filtered skips, leaving its one selected scenario passed.
 - This is not a packaged browsing capability. Inbound HTTP and runtime-bootstrap wiring, a packaged browsing endpoint, frontend behavior, pagination, token expiry, a README rendering/privacy contract, and generalized limits/capacity remain absent. The acceptance assembly's concrete tree, history, blob, worker, and queue bounds are validation fixtures, not production sizing or a finalized public contract.
 
+`REQ-SQLITE-017` confirms that the stopped-service inspection takes its
+candidate list exclusively from Namespace Catalog records. In the packaged
+restart check, the inspection preserved catalog and Git storage bytes and a
+fresh native Git clone returned the exact previously pushed commit.
+[Operational evidence](../reports/open-development-web-access.md#inspect-historical-sibling-reservations).
+
+`REQ-SQLITE-018` adds a stopped-service Catalog operation to release one exact
+historical compatibility reservation. Its writer transaction rechecks evidence
+and changes only the compatibility row. Git storage stays under the existing
+stable repository identity. [Packaged release evidence](../reports/open-development-web-access.md#release-a-historical-sibling-reservation).
+
 ## Related ADRs
 - [ADR 0009](0009-persist-repository-governance-in-private-local-git.md)
 - [ADR 0013](0013-enroll-and-recover-the-local-administrator-offline.md)

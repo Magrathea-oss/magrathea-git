@@ -1,5 +1,6 @@
 package works.magrathea.git.namespace.catalog.application;
 
+import java.time.Instant;
 import java.util.Objects;
 import java.util.Optional;
 import works.magrathea.git.namespace.catalog.domain.GroupId;
@@ -21,7 +22,13 @@ public record RepositoryDetailProjection(
         RepositoryName repositoryName,
         String canonicalPath,
         Optional<RepositoryKind> repositoryKind,
-        Optional<RepositoryState> repositoryState) {
+        Optional<RepositoryState> repositoryState,
+        Optional<Instant> createdAt) {
+
+    public RepositoryDetailProjection(RepositoryId repositoryId, GroupId parentGroupId, RepositoryName repositoryName,
+            String canonicalPath, Optional<RepositoryKind> repositoryKind, Optional<RepositoryState> repositoryState) {
+        this(repositoryId, parentGroupId, repositoryName, canonicalPath, repositoryKind, repositoryState, Optional.empty());
+    }
 
     public RepositoryDetailProjection {
         Objects.requireNonNull(repositoryId, "repositoryId");
@@ -30,6 +37,10 @@ public record RepositoryDetailProjection(
         Objects.requireNonNull(canonicalPath, "canonicalPath");
         repositoryKind = Objects.requireNonNull(repositoryKind, "repositoryKind");
         repositoryState = Objects.requireNonNull(repositoryState, "repositoryState");
+        Objects.requireNonNull(createdAt, "createdAt");
+        if (createdAt.isPresent() && repositoryKind.isEmpty()) {
+            throw new IllegalArgumentException("A creation instant requires an authoritative catalog row");
+        }
         if (repositoryKind.isPresent() != repositoryState.isPresent()) {
             throw new IllegalArgumentException(
                     "Repository kind and state must both be authoritative or both be absent");

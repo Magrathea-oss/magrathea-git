@@ -16,6 +16,7 @@ security/reports/dependency-check/dependency-check-report.sarif
 *.db-wal
 *.sqlite
 *.sqlite3
+/.magrathea-development/
 
 # Derived Structurizr exports; docs/c4/workspace.dsl remains authoritative.
 docs/c4/export/

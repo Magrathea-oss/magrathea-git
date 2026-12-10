@@ -13,6 +13,8 @@ public interface RepositoryDetailProjectionPort {
      * <p>Authoritative-only, legacy-only, and exact authoritative/legacy overlap are supported;
      * an exact overlap emits once. Conflicting overlap fails through the typed catalog-integrity
      * boundary and never falls back to the legacy row.</p>
+     * <p>An offline-provisioned legacy repository awaiting its exact stable parent has no
+     * web detail to project.</p>
      *
      * @param repositoryId stable Repository identity
      * @return zero or one immutable detail projection

@@ -26,6 +26,7 @@ Ability: Navigate collaboration features through an original and familiar web ex
   @REQ-WEB-003 @functional-requirement @non-functional-requirement @implemented-and-validated
   Scenario: Work in a truthful, compact, and reliably navigable repository Code workspace
     Approved V8 is the visual and interaction-form authority for this production slice.
+    This visual comparison has no advertised SSH endpoint; operational cloning is covered by REQ-WEB-033.
     Given principal "alice" may view group "engineering/platform"
     And repository "road-runner" belongs to "engineering/platform"
     And the deployed service exposes authorization-filtered repository HAL responses backed by real JGit objects and refs and real SQLite catalog and pull-request records
@@ -49,22 +50,22 @@ Ability: Navigate collaboration features through an original and familiar web ex
       | engineering/platform | platform           |
     And repository cards and headings show the local name "road-runner", with owning namespace "engineering/platform" presented separately as navigable context
     And an accessible name may include parent or owning-namespace context for disambiguation, while its visible label remains local
-    And the primary-column toolbar presents these eventual forms in order:
+    And the primary-column toolbar presents these current and planned forms in order:
       | position | form                                           | visible disclosure      |
-      | 1        | current local ref selector showing "main"      | Planned · No selection  |
-      | 2        | Branches destination                           | Planned · Absent        |
-      | 3        | Tags destination                               | Planned · Absent        |
-      | 4        | Go to file input silhouette                    | Planned · No browser    |
+      | 1        | current local ref selector showing "main"      | Ready · Fixed commit    |
+      | 2        | Branches destination                           | Ready · Browse          |
+      | 3        | Tags destination                               | Ready · Browse          |
+      | 4        | Go to file link                                | Ready · Selected commit     |
       | 5        | Add file dropdown silhouette                   | Planned · No write      |
-      | 6        | final Code primary silhouette                  | Planned · No link       |
+      | 6        | final Code primary silhouette                  | Unavailable · SSH       |
     And each unavailable toolbar form is number-free and structurally inert, with its concise missing-relation reason outside the primary label
     And no unavailable form is a link, button, focus target, or handled control, and none has pointer, hover, pressed, or enabled interaction semantics
     And the final Code silhouette is a 97 by 31 CSS pixel solid "#0c776e" Magrathea-primary form with the original code icon, the exact label "Code", white icon, label, and right-aligned chevron, and no internal divider
-    And its visible "Planned · No link" disclosure and inert semantics make clear that familiar solid form is not clone, code-access, or completion evidence
+    And its visible "Unavailable · SSH" disclosure and inert semantics make clear that familiar solid form is not clone, code-access, or completion evidence
     And Refresh is completely absent, including any rendered control, DOM node, icon or sprite symbol, inventory item, action, CSS slot, reserved space, empty spacer, or interaction
     And at the approved 1311 by 790 and 1440 by 900 pixel desktop comparison viewports the compact geometry reconciles by functional zone:
       | functional zone       | target morphology                                                                 | alignment contract                                                                                           |
-      | repository toolbar    | 31 pixel visible controls, 1 pixel borders, 6 pixel radii, compact gaps, and sentence-case labels | toolbar and file-frame left and right edges coincide; control edges and planned-reason baselines align       |
+      | repository toolbar    | 31 pixel visible controls, 1 pixel borders, 6 pixel radii, compact gaps, and sentence-case labels | toolbar and file-frame left and right edges coincide; control edges and secondary text baselines align       |
       | commit row            | 47 pixel integrated row                                                           | row begins directly beneath the toolbar inside the file frame                                                |
       | file rows             | approximately 37 pixels each                                                       | rows remain compact inside the same primary-column frame                                                     |
       | primary and sidebar   | 28 pixel desktop gap                                                              | sidebar begins level with the toolbar and no toolbar item intrudes into it                                   |
@@ -90,12 +91,11 @@ Ability: Navigate collaboration features through an original and familiar web ex
     And every available repository value and action comes from the current authorized response or an advertised relation
     And any displayed number is derived only from a complete bounded response whose scope is disclosed, while a missing, incomplete, forbidden, stale, or unavailable response shows a reasoned state and never a retained or fabricated value
     And the integrated commit row and file rows use current repository data, while unsupported per-file actors, messages, and timestamps remain absent
-    And the unboxed sidebar uses ordinary headings and one-pixel separators, shows only current real response content under About, and reserves these compact eventual positions:
+    And the unboxed sidebar shows the measured Languages section, ordinary headings, one-pixel separators and current About content, and reserves these compact eventual positions:
       | sidebar disclosure   | truthful missing-data reason             |
       | Releases             | Release relation unavailable             |
       | Packages / Artifacts | Package or artifact relation unavailable |
       | Contributors         | Contributor relation unavailable         |
-      | Languages            | Language data unavailable                |
     And each unavailable sidebar disclosure is visibly "Planned", reasoned, number-free, inert, and neither enclosed by a shared card nor presented as implemented functionality
     When at both 1440 by 900 and 390 by 844 pixel browser viewports "alice" completes each available journey once with a trusted physical pointer at the rendered target and once using only the keyboard:
       | journey action                                  | expected destination                                           |

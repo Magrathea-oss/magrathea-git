@@ -5,6 +5,20 @@ const LEGACY_EXCHANGE_PATH = '/_internal/local-credential-exchange';
 const FIRST_IDEMPOTENCY_KEY = '123e4567-e89b-42d3-a456-426614174000';
 const SECOND_IDEMPOTENCY_KEY = '987f6543-e21b-42d3-a456-426614174999';
 const CANONICAL_UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
+const CREATION_PARENT = 'a1b2c3d4-5e6f-4a8b-9c0d-1e2f3a4b5c6d';
+const CREATED_REPOSITORY = 'c0a8012e-7f4b-4d3a-9e62-1b5c8f07a4d9';
+const REPOSITORY_LISTING = '/api/groups/' + CREATION_PARENT + '/repositories';
+const CREATED_LOCATION = '/api/repositories/' + CREATED_REPOSITORY;
+
+function creationResponse({ fields, status = 201, mediaType = 'application/json', location = CREATED_LOCATION } = {}) {
+  const receipt = {
+    repositoryId: CREATED_REPOSITORY, parentGroupId: CREATION_PARENT, name: 'road-runner',
+    repositoryKind: 'VANILLA', repositoryState: 'READY', canonicalPath: 'engineering/road-runner',
+    _links: { self: { href: CREATED_LOCATION, templated: false } },
+    ...fields,
+  };
+  return new Response(JSON.stringify(receipt), { status, headers: { 'Content-Type': mediaType, Location: location } });
+}
 
 function response(body = { _links: {} }, status = 200) {
   return {
@@ -17,6 +31,23 @@ function response(body = { _links: {} }, status = 200) {
 function authorization(init) {
   return new Headers(init?.headers ?? {}).get('authorization');
 }
+
+it.each([
+  ['changedText', ',changedText', ''],
+  ['patchPattern', ',changedText,patchPattern', ',changedText'],
+])('sends spaces for %s only through a template that offers the filter', async (key, offered, unavailable) => {
+  const request = vi.fn(async () => response());
+  const client = createHalClient({ request });
+  const base = '/api/repositories/' + FIRST_IDEMPOTENCY_KEY + '/commit-search';
+  const query = { commitId: 'a'.repeat(40), [key]: ' ' };
+  const template = base + '{?commitId,author,message,since,until,traversal,cursor,path';
+  const supported = template + offered + '}';
+  await client.fetchCommitSearch(supported, query);
+  expect(request.mock.calls[0][0]).toBe(base + '?commitId=' + query.commitId + '&' + key + '=%20');
+  await expect(client.fetchCommitSearch(template + unavailable + '}', query))
+    .rejects.toThrow('Invalid commit search template');
+  expect(request).toHaveBeenCalledTimes(1);
+});
 
 describe('hal-client browser security boundary (REQ-WEB-020)', () => {
   afterEach(() => {
@@ -51,7 +82,9 @@ describe('hal-client browser security boundary (REQ-WEB-020)', () => {
       const token = index === 0 ? 'test-only-memory-token-one' : 'test-only-memory-token-two';
       expect(path).not.toContain(token);
       expect(init.body).toBeUndefined();
-      expect(init.credentials).toBeUndefined();
+      expect(init.credentials).toBe('omit');
+      expect(init.mode).toBe('same-origin');
+      expect(init.redirect).toBe('error');
       expect(
         [...new Headers(init.headers ?? {}).entries()].filter(([, value]) => value.includes(token)),
       ).toEqual([['authorization', `Bearer ${token}`]]);
@@ -200,8 +233,8 @@ describe('hal-client create affordances (REQ-WEB-020)', () => {
     // The real backend advertises create-repository only on the repository-listing
     // surface. The client must follow that exact affordance while preserving the
     // REQ-WEB-020 bearer and JSON transport contract.
-    const listingHref = '/api/groups/1/repositories';
-    const createHref = '/api/groups/1/repositories/create';
+    const listingHref = REPOSITORY_LISTING;
+    const createHref = listingHref + '/create';
     const calls = [];
     const randomUUID = vi.fn(() => FIRST_IDEMPOTENCY_KEY);
     const fetchMock = vi.fn(async (path, init = {}) => {
@@ -212,7 +245,7 @@ describe('hal-client create affordances (REQ-WEB-020)', () => {
           _links: { 'urn:magrathea-git:rel:create-repository': { href: createHref } },
         });
       }
-      return response({ name: 'road-runner', _links: {} });
+      return creationResponse();
     });
     vi.stubGlobal('crypto', { randomUUID });
     vi.stubGlobal('fetch', fetchMock);
@@ -251,8 +284,8 @@ describe('hal-client create affordances (REQ-WEB-020)', () => {
   });
 
   it('reuses the pending idempotency key and byte-identical body after a lost repository POST response (REQ-WEB-022)', async () => {
-    const listingHref = '/api/groups/1/repositories';
-    const createHref = '/api/groups/1/repositories/create';
+    const listingHref = REPOSITORY_LISTING;
+    const createHref = listingHref + '/create';
     const calls = [];
     const randomUUID = vi
       .fn()
@@ -272,7 +305,7 @@ describe('hal-client create affordances (REQ-WEB-020)', () => {
         if (postAttempt === 1) {
           throw new TypeError('connection lost after repository POST dispatch');
         }
-        return response({ name: 'road-runner', _links: {} });
+        return creationResponse();
       }
       throw new Error(`unexpected request: ${init.method ?? 'GET'} ${path}`);
     });
@@ -301,6 +334,34 @@ describe('hal-client create affordances (REQ-WEB-020)', () => {
     });
   });
 
+  it.each([
+    ['accepted status', { status: 202 }],
+    ['unexpected media type', { mediaType: 'text/plain' }],
+    ['wrong parent', { fields: { parentGroupId: SECOND_IDEMPOTENCY_KEY } }],
+    ['wrong name', { fields: { name: 'coyote' } }],
+    ['pending repository', { fields: { repositoryState: 'RECOVERY_REQUIRED' } }],
+    ['different Location', { location: '/api/repositories/' + SECOND_IDEMPOTENCY_KEY }],
+    ['different self link', { fields: { _links: { self: { href: '/api/repositories/' + SECOND_IDEMPOTENCY_KEY } } } }],
+  ])('keeps the creation key until a matching READY receipt after %s', async (_label, invalid) => {
+    const randomUUID = vi.fn()
+      .mockReturnValueOnce(FIRST_IDEMPOTENCY_KEY).mockReturnValueOnce(SECOND_IDEMPOTENCY_KEY);
+    vi.stubGlobal('crypto', { randomUUID });
+    const posts = [];
+    const client = createHalClient({ request: async (_path, init) => {
+      if (init?.method === 'POST') {
+        posts.push({ key: new Headers(init.headers).get('Idempotency-Key'), body: init.body });
+        return creationResponse(posts.length === 1 ? invalid : undefined);
+      }
+      return response({ _links: { 'urn:magrathea-git:rel:create-repository': { href: REPOSITORY_LISTING } } });
+    } });
+
+    await expect(client.createRepository(REPOSITORY_LISTING, 'road-runner')).rejects.toThrow('Unconfirmed repository creation');
+    await expect(client.createRepository(REPOSITORY_LISTING, 'road-runner')).resolves.toMatchObject({ repositoryId: CREATED_REPOSITORY });
+    await client.createRepository(REPOSITORY_LISTING, 'road-runner');
+    expect(posts.map(({ body }) => body)).toEqual(Array(3).fill('{"name":"road-runner"}'));
+    expect(posts.map(({ key }) => key)).toEqual([FIRST_IDEMPOTENCY_KEY, FIRST_IDEMPOTENCY_KEY, SECOND_IDEMPOTENCY_KEY]);
+  });
+
   it('refuses to create a repository when the repository-listing advertises no create-repository affordance', async () => {
     const fetchMock = vi.fn(async (path) => response({ repositories: [], _links: {} }));
     vi.stubGlobal('fetch', fetchMock);
@@ -309,6 +370,36 @@ describe('hal-client create affordances (REQ-WEB-020)', () => {
     await expect(client.createRepository('/api/groups/1/repositories', 'road-runner')).rejects.toThrow();
     // Only the listing fetch happens; no POST is synthesized where no link is advertised.
     expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+
+  it('keeps the confirmed state in this document when tab storage cannot remove a pending entry', async () => {
+    const rows = new Map();
+    const storage = {
+      getItem: key => rows.get(key),
+      setItem: (key, value) => rows.set(key, value),
+      removeItem() { throw new Error('tab storage unavailable'); },
+    };
+    const randomUUID = vi.fn()
+      .mockReturnValueOnce(FIRST_IDEMPOTENCY_KEY).mockReturnValueOnce(SECOND_IDEMPOTENCY_KEY);
+    vi.stubGlobal('crypto', { randomUUID });
+    const keys = [];
+    const request = async (_path, init) => {
+      if (init?.method === 'POST') {
+        keys.push(new Headers(init.headers).get('Idempotency-Key'));
+        if (keys.length === 1) throw new TypeError('response lost');
+        return creationResponse();
+      }
+      return response({ _links: { 'urn:magrathea-git:rel:create-repository': { href: REPOSITORY_LISTING } } });
+    };
+    const client = createHalClient({ request, repositoryCreationStorage: storage });
+    await expect(client.createRepository(REPOSITORY_LISTING, 'road-runner')).rejects.toThrow('response lost');
+    const restored = createHalClient({ request, repositoryCreationStorage: storage });
+    expect(restored.pendingRepositoryName(REPOSITORY_LISTING)).toBe('road-runner');
+    expect(createHalClient({ request }).pendingRepositoryName(REPOSITORY_LISTING)).toBeUndefined();
+    await restored.createRepository(REPOSITORY_LISTING, 'road-runner');
+    expect(restored.pendingRepositoryName(REPOSITORY_LISTING)).toBeUndefined();
+    await restored.createRepository(REPOSITORY_LISTING, 'road-runner');
+    expect(keys).toEqual([FIRST_IDEMPOTENCY_KEY, FIRST_IDEMPOTENCY_KEY, SECOND_IDEMPOTENCY_KEY]);
   });
 
   it('refuses to create when the representation advertises no create affordance', async () => {
@@ -444,7 +535,7 @@ describe('hal-client repository code-view surfaces (REQ-WEB-001)', () => {
     ]);
   });
 
-  it('fetchFile opens the documented blob surface with the captured commit id and path', async () => {
+  it('fetchFile follows the advertised file template with the captured commit id and path', async () => {
     const calls = [];
     const fetchMock = vi.fn(async (path) => {
       calls.push(path);
@@ -458,9 +549,16 @@ describe('hal-client repository code-view surfaces (REQ-WEB-001)', () => {
       '11111111-2222-3333-4444-555555555555',
       'abc123',
       'src/main/App.java',
+      '/api/repositories/11111111-2222-3333-4444-555555555555/file{?commitId,path}',
     );
 
     expect(file.path).toBe('src/main/App.java');
+    await expect(client.fetchFile(
+      '11111111-2222-3333-4444-555555555555',
+      'abc123',
+      'src/main/App.java',
+      '/api/repositories/11111111-2222-3333-4444-555555555555/file?commitId=other&path=src%2Fmain%2FApp.java',
+    )).rejects.toThrow('File relation does not match the selected resource');
     expect(calls).toEqual([
       '/api/repositories/11111111-2222-3333-4444-555555555555/file?commitId=abc123&path=src%2Fmain%2FApp.java',
     ]);

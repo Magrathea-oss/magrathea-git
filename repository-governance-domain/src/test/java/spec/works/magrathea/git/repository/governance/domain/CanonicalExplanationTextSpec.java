@@ -3,6 +3,7 @@ package spec.works.magrathea.git.repository.governance.domain;
 import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
 import works.magrathea.git.repository.governance.domain.CanonicalExplanationText;
+import works.magrathea.git.repository.governance.domain.GovernanceLimitSet;
 
 public class CanonicalExplanationTextSpec extends CanonicalExplanationTextSpecSupport {
     public void it_preserves_well_formed_utf_16_without_normalization_and_rejects_every_other_input() {
@@ -24,8 +25,32 @@ public class CanonicalExplanationTextSpec extends CanonicalExplanationTextSpecSu
             shouldEqual(failure.getClass(), CanonicalExplanationText.InvalidText.class);
             shouldEqual(
                     failure.getMessage(),
-                    "Canonical explanation text must be non-null and contain only well-formed UTF-16.");
+                    "Canonical explanation text must be non-null, well-formed UTF-16, and within the registered scalar UTF-8 byte limit.");
         }
+    }
+
+    public void it_enforces_the_registered_unescaped_utf_8_scalar_bound() {
+        int maximum = Math.toIntExact(GovernanceLimitSet.v1()
+                .maximum(GovernanceLimitSet.Bound.SCALAR_UTF8_BYTES));
+        String asciiAtLimit = "a".repeat(maximum);
+        shouldEqual(new CanonicalExplanationText(asciiAtLimit).value(), asciiAtLimit);
+
+        String multiByteAtLimit = "\u20ac".repeat(maximum / 3) + "a";
+        shouldEqual(multiByteAtLimit.getBytes(StandardCharsets.UTF_8).length, maximum);
+        shouldEqual(new CanonicalExplanationText(multiByteAtLimit).value(), multiByteAtLimit);
+
+        String multiByteOverLimit = "\u20ac".repeat(maximum / 3 + 1);
+        shouldEqual(multiByteOverLimit.getBytes(StandardCharsets.UTF_8).length > maximum, true);
+        RuntimeException failure = constructionFailure(multiByteOverLimit);
+        shouldEqual(failure.getClass(), CanonicalExplanationText.InvalidText.class);
+        shouldEqual(
+                failure.getMessage(),
+                "Canonical explanation text must be non-null, well-formed UTF-16, and within the registered scalar UTF-8 byte limit.");
+
+        String escapedAtLimit = "\\".repeat(maximum);
+        CanonicalExplanationText escapedText = new CanonicalExplanationText(escapedAtLimit);
+        shouldEqual(escapedText.value(), escapedAtLimit);
+        shouldEqual(escapedText.canonicalJsonBytes().length > maximum, true);
     }
 
     public void it_exposes_the_canonical_json_string_as_defensive_utf_8_bytes() {

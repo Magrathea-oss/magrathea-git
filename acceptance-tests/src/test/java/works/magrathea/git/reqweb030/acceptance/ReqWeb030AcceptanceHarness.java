@@ -1,5 +1,9 @@
 package works.magrathea.git.reqweb030.acceptance;
 
+import works.magrathea.git.git.repository.application.GitSourceInventory;
+import works.magrathea.git.git.repository.application.GitRepositoryStatistics;
+import works.magrathea.git.git.repository.application.RepositoryBrowsingResults.CommitDetail;
+import java.util.Optional;
 import io.cucumber.datatable.DataTable;
 import java.io.IOException;
 import java.net.URI;
@@ -27,6 +31,18 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
 import java.util.UUID;
+import works.magrathea.git.git.repository.application.RepositoryBrowsingResults.RevisionComparison;
+import works.magrathea.git.git.repository.application.RepositoryBrowsingResults.BlameQuery;
+import works.magrathea.git.git.repository.application.RepositoryBrowsingResults.BranchFeed;
+import works.magrathea.git.git.repository.application.RepositoryBrowsingResults.CommitSearchPage;
+import works.magrathea.git.git.repository.application.RepositoryBrowsingResults.CommitSearchQuery;
+import works.magrathea.git.git.repository.application.RepositoryBrowsingResults.FileBlame;
+import works.magrathea.git.git.repository.application.RepositoryBrowsingResults.FileHistoryPage;
+import works.magrathea.git.git.repository.application.RepositoryBrowsingResults.FileHistoryQuery;
+import works.magrathea.git.git.repository.application.RepositoryBrowsingResults.ComparisonCommitPage;
+import works.magrathea.git.git.repository.application.RepositoryBrowsingResults.ComparisonFilePage;
+import works.magrathea.git.git.repository.application.RepositoryBrowsingResults.ComparisonPath;
+import works.magrathea.git.git.repository.application.RepositoryBrowsingResults.ComparisonMethod;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
@@ -70,7 +86,9 @@ import works.magrathea.git.git.repository.application.HostedRepositoryReadPort;
 import works.magrathea.git.git.repository.application.RepositoryBrowsingException;
 import works.magrathea.git.git.repository.application.RepositoryBrowsingResults.FileSnapshot;
 import works.magrathea.git.git.repository.application.RepositoryBrowsingResults.HistorySnapshot;
-import works.magrathea.git.git.repository.application.RepositoryBrowsingResults.RepositoryRefSnapshot;
+import works.magrathea.git.git.repository.application.RefSearchCursor;
+import works.magrathea.git.git.repository.application.RepositoryBrowsingResults.RepositoryRefPage;
+import works.magrathea.git.git.repository.application.RepositoryBrowsingResults.RepositoryTagPage;
 import works.magrathea.git.git.repository.application.RepositoryBrowsingResults.TreeSnapshot;
 import works.magrathea.git.git.repository.application.StableRepositoryRefDiscoveryAuthorizationPort;
 import works.magrathea.git.git.repository.application.StableRepositoryRefDiscoveryContextPort;
@@ -226,7 +244,7 @@ final class ReqWeb030AcceptanceHarness implements AutoCloseable {
         discoveryContext = new GroupCatalogRepositoryRefDiscoveryContextAcl(catalog);
         stableAcl = new CurrentRepositoryRefDiscoveryAuthorizationAcl(observedCurrentAcl);
         discovery = new StableRepositoryRefDiscoveryUseCase(
-                discoveryContext, stableAcl, observedHostedReads);
+                discoveryContext, stableAcl, observedHostedReads, (principal, id, namespace, refs) -> unexpectedRefPolicy());
     }
 
     void configurePublicOrigin(String origin) {
@@ -799,6 +817,10 @@ final class ReqWeb030AcceptanceHarness implements AutoCloseable {
         problemExchanges.add(failure);
     }
 
+    private static Mono<works.magrathea.git.git.repository.application.RefProtectionPort.RefPolicy> unexpectedRefPolicy() {
+        return Mono.error(new AssertionError("Combined ref discovery queried ref protection"));
+    }
+
     private Exchange identityMismatchExchange() {
         int authorizationCallsBefore = aclCalls.size();
         int gitCallsBefore = gitCalls.size();
@@ -809,7 +831,7 @@ final class ReqWeb030AcceptanceHarness implements AutoCloseable {
                                 "mismatched/context"));
         StableRepositoryRefDiscoveryUseCase mismatchedUseCase =
                 new StableRepositoryRefDiscoveryUseCase(
-                        mismatchedContext, stableAcl, observedHostedReads);
+                        mismatchedContext, stableAcl, observedHostedReads, (principal, id, namespace, refs) -> unexpectedRefPolicy());
         RepositoryRefRestHandler mismatchedHandler = new RepositoryRefRestHandler(
                 publicOrigin,
                 mismatchedUseCase,
@@ -827,6 +849,55 @@ final class ReqWeb030AcceptanceHarness implements AutoCloseable {
 
     private Exchange failureExchange(Throwable failure) {
         HostedRepositoryReadPort failingHosted = new HostedRepositoryReadPort() {
+            @Override
+            public Mono<GitRepositoryStatistics> statistics(UUID id) {
+                return hostedReads.statistics(id);
+            }
+            @Override
+            public Mono<GitSourceInventory> defaultBranchSource(UUID id) {
+                return hostedReads.defaultBranchSource(id);
+            }
+
+            public Mono<BranchFeed> branchFeed(UUID id, String ref) {
+                return hostedReads.branchFeed(id, ref);
+            }
+
+            @Override
+            public Mono<CommitSearchPage> searchCommits(UUID id, CommitSearchQuery query) {
+                return hostedReads.searchCommits(id, query);
+            }
+
+            @Override
+            public Mono<FileBlame> blame(UUID id, BlameQuery query) {
+                return hostedReads.blame(id, query);
+            }
+
+            @Override
+            public Mono<FileHistoryPage> fileHistory(UUID id, FileHistoryQuery query) {
+                return hostedReads.fileHistory(id, query);
+            }
+
+            @Override
+            public Mono<RevisionComparison> compare(UUID id, String base, String head, ComparisonMethod method,
+                    ComparisonCommitPage commitPage, ComparisonFilePage filePage, boolean detectCopies, Optional<ComparisonPath> path) {
+                return hostedReads.compare(id, base, head, method, commitPage, filePage, detectCopies, path);
+            }
+
+            @Override
+            public Mono<CommitDetail> inspectCommit(UUID id, String commit, Optional<String> parent) {
+                return hostedReads.inspectCommit(id, commit, parent);
+            }
+
+            @Override
+            public Mono<TreeSnapshot> browseTreeAtCommit(UUID id, String commit, String path, int limit) {
+                return hostedReads.browseTreeAtCommit(id, commit, path, limit);
+            }
+
+            @Override
+            public Mono<HistorySnapshot> browseHistoryAtCommit(UUID id, String commit, int limit) {
+                return hostedReads.browseHistoryAtCommit(id, commit, limit);
+            }
+
             @Override
             public Mono<TreeSnapshot> browseTree(
                     UUID selectedRepositoryId, String treePath, int entryLimit) {
@@ -850,14 +921,26 @@ final class ReqWeb030AcceptanceHarness implements AutoCloseable {
             }
 
             @Override
-            public Mono<RepositoryRefSnapshot> discoverRefs(
-                    UUID selectedRepositoryId, int branchLimit, int tagLimit) {
+            public Mono<HistorySnapshot> browseDefaultHistory(UUID selectedRepositoryId, int commitLimit) {
+                return hostedReads.browseDefaultHistory(selectedRepositoryId, commitLimit);
+            }
+
+            @Override
+            public Mono<RepositoryRefPage> discoverRefs(
+                    UUID selectedRepositoryId, int branchLimit, int tagLimit, java.util.Optional<String> nameContains,
+                    java.util.Optional<RefSearchCursor> continuation, boolean branchesOnly) {
+                return Mono.defer(() -> Mono.error(failure));
+            }
+
+            @Override
+            public Mono<RepositoryTagPage> discoverTags(UUID id, int limit, java.util.Optional<String> term,
+                    java.util.Optional<RefSearchCursor> continuation) {
                 return Mono.defer(() -> Mono.error(failure));
             }
         };
         StableRepositoryRefDiscoveryUseCase failingUseCase =
                 new StableRepositoryRefDiscoveryUseCase(
-                        discoveryContext, stableAcl, failingHosted);
+                        discoveryContext, stableAcl, failingHosted, (principal, id, namespace, refs) -> unexpectedRefPolicy());
         RepositoryRefRestHandler failingHandler = new RepositoryRefRestHandler(
                 publicOrigin,
                 failingUseCase,
@@ -1216,6 +1299,55 @@ final class ReqWeb030AcceptanceHarness implements AutoCloseable {
     private final class ObservedHostedReadPort implements HostedRepositoryReadPort {
         private final HostedRepositoryReadPort delegate;
 
+        @Override
+        public Mono<GitRepositoryStatistics> statistics(UUID id) {
+            return delegate.statistics(id);
+        }
+
+        public Mono<GitSourceInventory> defaultBranchSource(UUID id) {
+            return delegate.defaultBranchSource(id);
+        }
+
+        public Mono<BranchFeed> branchFeed(UUID id, String ref) {
+            return delegate.branchFeed(id, ref);
+        }
+
+        @Override
+        public Mono<CommitSearchPage> searchCommits(UUID id, CommitSearchQuery query) {
+            return delegate.searchCommits(id, query);
+        }
+
+        @Override
+        public Mono<FileBlame> blame(UUID id, BlameQuery query) {
+            return delegate.blame(id, query);
+        }
+
+        @Override
+        public Mono<FileHistoryPage> fileHistory(UUID id, FileHistoryQuery query) {
+            return delegate.fileHistory(id, query);
+        }
+
+        @Override
+        public Mono<RevisionComparison> compare(UUID id, String base, String head, ComparisonMethod method,
+                ComparisonCommitPage commitPage, ComparisonFilePage filePage, boolean detectCopies, Optional<ComparisonPath> path) {
+            return delegate.compare(id, base, head, method, commitPage, filePage, detectCopies, path);
+        }
+
+        @Override
+        public Mono<CommitDetail> inspectCommit(UUID id, String commit, Optional<String> parent) {
+            return delegate.inspectCommit(id, commit, parent);
+        }
+
+        @Override
+        public Mono<TreeSnapshot> browseTreeAtCommit(UUID id, String commit, String path, int limit) {
+            return delegate.browseTreeAtCommit(id, commit, path, limit);
+        }
+
+        @Override
+        public Mono<HistorySnapshot> browseHistoryAtCommit(UUID id, String commit, int limit) {
+            return delegate.browseHistoryAtCommit(id, commit, limit);
+        }
+
         private ObservedHostedReadPort(HostedRepositoryReadPort delegate) {
             this.delegate = delegate;
         }
@@ -1243,17 +1375,29 @@ final class ReqWeb030AcceptanceHarness implements AutoCloseable {
         }
 
         @Override
-        public Mono<RepositoryRefSnapshot> discoverRefs(
-                UUID selectedRepositoryId, int branchLimit, int tagLimit) {
+        public Mono<HistorySnapshot> browseDefaultHistory(UUID selectedRepositoryId, int commitLimit) {
+            return delegate.browseDefaultHistory(selectedRepositoryId, commitLimit);
+        }
+
+        @Override
+        public Mono<RepositoryRefPage> discoverRefs(
+                UUID selectedRepositoryId, int branchLimit, int tagLimit, java.util.Optional<String> nameContains,
+                    java.util.Optional<RefSearchCursor> continuation, boolean branchesOnly) {
             return Mono.defer(() -> {
                 long sequence = eventSequence.incrementAndGet();
                 gitCalls.add(new GitCall(
                         sequence, selectedRepositoryId, branchLimit, tagLimit));
-                return delegate.discoverRefs(selectedRepositoryId, branchLimit, tagLimit)
+                return delegate.discoverRefs(selectedRepositoryId, branchLimit, tagLimit, nameContains, continuation, branchesOnly)
                         .doOnSubscribe(ignored -> hostedSubscriptions.incrementAndGet())
                         .doOnNext(ignored -> hostedEmissions.incrementAndGet())
                         .doOnSuccess(ignored -> hostedCompletions.incrementAndGet());
             });
+        }
+
+        @Override
+        public Mono<RepositoryTagPage> discoverTags(UUID id, int limit, java.util.Optional<String> term,
+                java.util.Optional<RefSearchCursor> continuation) {
+            return delegate.discoverTags(id, limit, term, continuation);
         }
     }
 

@@ -3,7 +3,6 @@ package works.magrathea.git.governance.application;
 import java.time.Instant;
 import java.util.List;
 import java.util.Objects;
-import java.util.Optional;
 import java.util.UUID;
 import reactor.core.publisher.Mono;
 import works.magrathea.git.governance.repository.application.AcceptedReceivePackCompletion;
@@ -32,7 +31,6 @@ import works.magrathea.git.governance.repository.application.VerifiedGovernanceA
 import works.magrathea.git.governance.repository.application.VerifyRepositoryGovernanceAuthorityPort;
 import works.magrathea.git.repository.governance.domain.CompiledPolicy;
 import works.magrathea.git.repository.governance.domain.policy.Decision;
-import works.magrathea.git.repository.governance.domain.rules.InputFacts;
 
 /**
  * REQ-PUSH-001 through REQ-PUSH-003 application lifecycle around the one JGit-owned receive-pack
@@ -48,7 +46,6 @@ import works.magrathea.git.repository.governance.domain.rules.InputFacts;
  */
 public final class ExecuteGovernedReceivePackUseCase {
 
-    private static final String HEADS_PREFIX = "refs/heads/";
 
     private final ResolveCurrentPushRepositoryAuthorityPort authority;
     private final ResolveCurrentRepositoryProfileBindingPort bindings;
@@ -276,25 +273,7 @@ public final class ExecuteGovernedReceivePackUseCase {
             throw new IllegalStateException(
                     "Current binding and exact immutable published profile are inconsistent");
         }
-        return profileValidator.validate(profile.sourceYaml()).flatMap(validation -> switch (validation) {
-            case PolicyYamlValidation.Rejected ignored -> Mono.error(new IllegalStateException(
-                    "Exact immutable published profile source failed validation"));
-            case PolicyYamlValidation.Passed passed -> {
-                ValidatedPolicyProfile validated = passed.profile();
-                CompiledPolicy policy = CompiledPolicyPersistenceFields.decode(
-                        profile.normalizedSemanticFields());
-                if (!validated.family().equals(profile.family())
-                        || !validated.version().equals(profile.version())
-                        || !validated.normalizedSemanticFields().equals(profile.normalizedSemanticFields())
-                        || !validated.compiledPolicy().snapshot().semanticHash()
-                                .equals(profile.semanticHash())
-                        || !policy.snapshot().semanticHash().equals(profile.semanticHash())) {
-                    yield Mono.error(new IllegalStateException(
-                            "Exact immutable published profile integrity verification failed"));
-                }
-                yield Mono.just(new Context(binding, policy));
-            }
-        });
+        return VerifiedProfilePolicy.compile(profileValidator, profile).map(policy -> new Context(binding, policy));
     }
 
     private static RawReceivePackDenialAudit policyDenialAudit(
@@ -321,10 +300,7 @@ public final class ExecuteGovernedReceivePackUseCase {
     private static PolicyEvaluation evaluate(
             CompiledPolicy policy,
             RawReceivePackRefCommand command) {
-        String branch = command.refName().startsWith(HEADS_PREFIX)
-                ? command.refName().substring(HEADS_PREFIX.length())
-                : command.refName();
-        var evaluation = policy.evaluate(new InputFacts(branch, Optional.empty()));
+        var evaluation = DirectPushPolicy.evaluate(policy, command.refName());
         var diagnostic = evaluation.diagnostics().getFirst();
         return new PolicyEvaluation(
                 command,

@@ -4,6 +4,7 @@ import io.cucumber.java.Before;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
+import java.sql.SQLException;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -50,6 +51,7 @@ public final class RepositoryRestSteps {
     private Map<String, Object> repositoryListing;
     private Map<String, Object> adminDetailResponse;
     private Map<String, Object> aliceListingResponse;
+    private Map<String, Object> otherPlacementResponse;
     private String attemptedRepoName;
     private String alicePrincipal;
     private final Map<String, GroupId> seededGroupIds = new LinkedHashMap<>();
@@ -461,6 +463,64 @@ public final class RepositoryRestSteps {
                             + "slugs " + slug1 + ", " + slug2 + ", " + slug3
                             + " plus the admitted name");
         }
+    }
+
+    @Then("the created repository and its reservation are stored under the returned stable parent identity")
+    public void repositoryPlacementIsDurable() throws SQLException {
+        requireDurablePlacement(checkedResponse());
+    }
+
+    @When("the administrator creates the same repository name under {string}")
+    public void createSameNameInDifferentGroup(String groupPath) {
+        GroupId parent = seededGroupIds.get(groupPath);
+        if (parent == null) throw new AssertionError("A stable group fixture is required for " + groupPath);
+        var result = harness().createRepository(parent.value().toString(), (String) checkedResponse().get("name"));
+        result.requireStatus(201);
+        result.requireMediaType("application/json");
+        otherPlacementResponse = result.checkedJson();
+        if (!parent.value().toString().equals(otherPlacementResponse.get("parentGroupId"))) {
+            throw new AssertionError("Second creation returned a different stable parent than the command");
+        }
+    }
+
+    @Then("the two group listings and repository details retain distinct repository identities and canonical paths")
+    public void groupPlacementRemainsDistinct() throws SQLException {
+        var nested = checkedResponse();
+        var other = otherPlacementResponse;
+        if (nested.get("repositoryId").equals(other.get("repositoryId"))
+                || nested.get("parentGroupId").equals(other.get("parentGroupId"))
+                || nested.get("canonicalPath").equals(other.get("canonicalPath"))) {
+            throw new AssertionError("Namesake repositories have indistinct identities or placement");
+        }
+        verifyPlacementRead(nested);
+        verifyPlacementRead(other);
+        requireDurablePlacement(nested);
+        requireDurablePlacement(other);
+    }
+
+    private void verifyPlacementRead(Map<String, Object> created) {
+        String id = (String) created.get("repositoryId");
+        var detail = harness().fetchRepository(id);
+        detail.requireStatus(200);
+        var read = detail.checkedJson();
+        for (String field : List.of("repositoryId", "name", "parentGroupId", "canonicalPath")) {
+            if (!created.get(field).equals(read.get(field))) {
+                throw new AssertionError("Repository detail lost the created " + field);
+            }
+        }
+        var listing = harness().listRepositories((String) created.get("parentGroupId"));
+        listing.requireStatus(200);
+        Object expected = created.get("canonicalPath");
+        if (!(listing.checkedJson().get("repositories") instanceof List<?> rows) || rows.size() != 1
+                || !(rows.getFirst() instanceof Map<?, ?> row)
+                || !id.equals(row.get("repositoryId")) || !expected.equals(row.get("canonicalPath"))) {
+            throw new AssertionError("The direct group listing must contain just its own repository " + id);
+        }
+    }
+
+    private void requireDurablePlacement(Map<String, Object> created) throws SQLException {
+        harness().requireDurableRepositoryPlacement((String) created.get("repositoryId"),
+                (String) created.get("parentGroupId"), (String) created.get("name"), (String) created.get("canonicalPath"));
     }
 
     // =========================================================================

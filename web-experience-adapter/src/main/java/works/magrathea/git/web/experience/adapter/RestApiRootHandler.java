@@ -41,10 +41,19 @@ public final class RestApiRootHandler {
 
     private final URI publicOrigin;
     private final RestApiAuthorizationPort authorizationPort;
+    private final boolean credentialExchangeAvailable;
 
     public RestApiRootHandler(
             URI publicOrigin,
             RestApiAuthorizationPort authorizationPort) {
+        this(publicOrigin, authorizationPort, true);
+    }
+
+    public RestApiRootHandler(
+            URI publicOrigin,
+            RestApiAuthorizationPort authorizationPort,
+            boolean credentialExchangeAvailable) {
+        this.credentialExchangeAvailable = credentialExchangeAvailable;
         this.publicOrigin = Objects.requireNonNull(publicOrigin, "publicOrigin");
         this.authorizationPort = Objects.requireNonNull(
                 authorizationPort, "authorizationPort");
@@ -111,8 +120,8 @@ public final class RestApiRootHandler {
                 .self(apiUri);
 
         // local-credential-exchange is available to any principal who can authenticate
-        if (capabilities.contains(CAPABILITY_EXCHANGE_CREDENTIALS)
-                || capabilities.isEmpty()) {
+        if (credentialExchangeAvailable && (capabilities.contains(CAPABILITY_EXCHANGE_CREDENTIALS)
+                || capabilities.isEmpty())) {
             hal = hal.urnLink("local-credential-exchange",
                     publicOrigin.resolve("/_internal/local-credential-exchange"));
         }

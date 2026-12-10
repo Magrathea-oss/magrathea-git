@@ -35,6 +35,7 @@ public final class SecurityValidationSteps {
     private ListenerTransportValidator transportValidator;
     private OidcPreBindValidator oidcValidator;
     private SecurityValidationConfiguration config;
+    private SecurityStartupValidationAcceptanceHarness startupHarness;
 
     @Before("@REQ-SEC-001")
     public void prepare() throws IOException {
@@ -60,6 +61,10 @@ public final class SecurityValidationSteps {
 
     @After("@REQ-SEC-001")
     public void cleanup() throws IOException {
+        if (startupHarness != null) {
+            startupHarness.close();
+            startupHarness = null;
+        }
         if (tempDirectory != null) {
             try (var paths = Files.walk(tempDirectory)) {
                 paths.sorted(java.util.Comparator.reverseOrder())
@@ -241,9 +246,30 @@ public final class SecurityValidationSteps {
         listenerBound = validationResult instanceof SecurityValidationResult.Success;
     }
 
+    @Given("the production HTTP runtime is configured for a cleartext all-interface bind with no enabled security mode")
+    public void productionRuntimeIsUnsecuredAndCleartext() throws IOException {
+        startupHarness = new SecurityStartupValidationAcceptanceHarness();
+        startupHarness.prepareUnsecuredCleartextAllInterfaceRuntime();
+    }
+
+    @When("the production HTTP application starts")
+    public void productionApplicationStarts() {
+        startupHarness.startProductionApplication();
+    }
+
     // -------------------------------------------------------------------------
     // Then
     // -------------------------------------------------------------------------
+
+    @Then("startup fails with the aggregated security validation failure")
+    public void startupFailsWithAggregatedSecurityValidationFailure() {
+        startupHarness.requireAggregatedSecurityValidationFailure();
+    }
+
+    @Then("the configured HTTP port remains unbound")
+    public void configuredHttpPortRemainsUnbound() throws IOException {
+        startupHarness.requireHttpPortUnbound();
+    }
 
     @Then("startup succeeds after all validation")
     public void startupSucceeds() {

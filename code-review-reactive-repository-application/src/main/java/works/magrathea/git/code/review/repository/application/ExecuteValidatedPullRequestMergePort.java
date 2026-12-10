@@ -2,6 +2,7 @@ package works.magrathea.git.code.review.repository.application;
 
 import java.util.List;
 import java.util.Objects;
+import java.util.UUID;
 import reactor.core.publisher.Mono;
 import works.magrathea.git.repository.governance.domain.merge.MergeStrategy;
 
@@ -9,7 +10,32 @@ import works.magrathea.git.repository.governance.domain.merge.MergeStrategy;
 @FunctionalInterface
 public interface ExecuteValidatedPullRequestMergePort {
 
-    Mono<Result> execute(Command command);
+    /** Writes immutable candidate objects. Neither branch moves during preparation. */
+    Mono<Prepared> prepare(Command command);
+
+    /** Only the Git adapter that prepared the candidate can publish it against both expected refs. */
+    interface Prepared {
+        Result candidate();
+        Mono<Result> publish(UUID publication);
+    }
+
+    default Mono<Result> execute(Command command) {
+        return prepare(command).flatMap(prepared -> prepared.publish(UUID.randomUUID()));
+    }
+
+    /** A missing historical witness leaves recovery pending. */
+    default Mono<Boolean> witnessed(CompletePullRequestMergePort.Publication publication) {
+        return Mono.just(false);
+    }
+
+    @FunctionalInterface
+    interface PublicationGuard {
+        Mono<Result> publish(Command command, UUID publication, java.util.concurrent.Callable<Result> update);
+    }
+
+    class Rejected extends IllegalStateException {
+        public Rejected(String reason) { super(reason); }
+    }
 
     record Command(
             String repositoryId,

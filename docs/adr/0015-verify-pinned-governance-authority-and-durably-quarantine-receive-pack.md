@@ -71,7 +71,7 @@ This decision's first implementation slice fences only production in-process rec
 
 The slice does not include packaged-listener or network end-to-end validation, startup fan-out, repair or clearance, audit/quarantine-store failure recovery, multi-process claims, universal mutation admission, accepted-promotion recovery, or broader reconciliation. Hosted Git object and ref visibility remains unchanged on the four corruption denials.
 
-REQ-GOV-019 remains unchanged and `@not-implemented`; validation of non-exposure across absent tenant surfaces remains blocked and is not evidence supplied by this decision.
+[REQ-GOV-019](../../src/test/resources/features/governance-git-operational-boundaries.feature) is `@partial` through separate development verification of private-store isolation across the catalog, web, Code Review and native SSH. Webhook, import, and mirror isolation await those integrations. [Development verification](../reports/development-review-sample.md#governance-git-isolation).
 
 ## Consequences
 

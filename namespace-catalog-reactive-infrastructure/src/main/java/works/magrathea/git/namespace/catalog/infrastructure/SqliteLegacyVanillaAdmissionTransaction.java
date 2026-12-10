@@ -50,8 +50,15 @@ final class SqliteLegacyVanillaAdmissionTransaction {
         }
     }
 
-    private static Repository validateEvidence(
+    static Repository validateEvidence(
             Connection connection, RepositoryId requestedId) throws SQLException {
+        LegacyIdentity identity = validateLegacyIdentity(connection, requestedId);
+        requireExactProvisioningEvidence(connection, requestedId, identity.canonicalRoute());
+        requireNoGovernedEvidence(connection, requestedId);
+        return Repository.admitRecoveryRequired(requestedId, identity.parentId(), identity.name(), RepositoryKind.VANILLA);
+    }
+
+    static LegacyIdentity validateLegacyIdentity(Connection connection, RepositoryId requestedId) throws SQLException {
         LegacyRow legacy = readExactLegacyRow(connection, requestedId);
         RepositoryName name = exactRepositoryName(requestedId, legacy.name());
         String expectedCanonicalRoute = legacy.groupPath() + "/" + name.value();
@@ -68,13 +75,10 @@ final class SqliteLegacyVanillaAdmissionTransaction {
                 connection, requestedId, legacy.groupPath(), name.value());
         requireNoCompetingRouteClaim(
                 connection, requestedId, parentId, legacy, name.value());
-        requireExactProvisioningEvidence(
-                connection, requestedId, legacy.canonicalPath());
-        requireNoGovernedEvidence(connection, requestedId);
-
-        return Repository.admitRecoveryRequired(
-                requestedId, parentId, name, RepositoryKind.VANILLA);
+        return new LegacyIdentity(parentId, name, legacy.canonicalPath());
     }
+
+    record LegacyIdentity(GroupId parentId, RepositoryName name, String canonicalRoute) {}
 
     private static LegacyRow readExactLegacyRow(
             Connection connection, RepositoryId requestedId) throws SQLException {
@@ -82,7 +86,7 @@ final class SqliteLegacyVanillaAdmissionTransaction {
         try (PreparedStatement statement = connection.prepareStatement("""
                 SELECT repository_id, group_path, name, canonical_path
                 FROM catalog_repository
-                WHERE lower(repository_id) = ?
+                WHERE lower(repository_id) = ? LIMIT 2
                 """)) {
             statement.setString(1, requestedId.value().toString());
             try (ResultSet results = statement.executeQuery()) {
@@ -115,23 +119,28 @@ final class SqliteLegacyVanillaAdmissionTransaction {
             Connection connection,
             RepositoryId requestedId,
             String parentRoute) throws SQLException {
-        List<String> parentIds = new ArrayList<>();
+        String rawParentId;
         try (PreparedStatement statement = connection.prepareStatement("""
-                SELECT group_id
-                FROM namespace_group_catalog
-                WHERE canonical_route = ?
+                SELECT candidate.group_id, EXISTS (
+                    SELECT 1 FROM namespace_group_catalog other
+                    WHERE other.group_id = candidate.group_id COLLATE NOCASE
+                      AND other.group_id <> candidate.group_id
+                ) AS has_id_alias
+                FROM namespace_group_catalog candidate
+                WHERE candidate.canonical_route = ?
+                LIMIT 2
                 """)) {
             statement.setString(1, parentRoute);
             try (ResultSet results = statement.executeQuery()) {
-                while (results.next()) {
-                    parentIds.add(results.getString("group_id"));
+                if (!results.next() || results.getBoolean("has_id_alias")) {
+                    throw integrity(requestedId, Reason.LEGACY_VANILLA_EVIDENCE_INVALID);
+                }
+                rawParentId = results.getString("group_id");
+                if (rawParentId == null || results.next()) {
+                    throw integrity(requestedId, Reason.LEGACY_VANILLA_EVIDENCE_INVALID);
                 }
             }
         }
-        if (parentIds.size() != 1) {
-            throw integrity(requestedId, Reason.LEGACY_VANILLA_EVIDENCE_INVALID);
-        }
-        String rawParentId = parentIds.getFirst();
         try {
             UUID parsed = UUID.fromString(rawParentId);
             if (!parsed.toString().equals(rawParentId)) {
@@ -204,7 +213,7 @@ final class SqliteLegacyVanillaAdmissionTransaction {
         }
     }
 
-    private static void requireExactProvisioningEvidence(
+    static void requireExactProvisioningEvidence(
             Connection connection,
             RepositoryId requestedId,
             String canonicalRoute) throws SQLException {
@@ -212,7 +221,7 @@ final class SqliteLegacyVanillaAdmissionTransaction {
         try (PreparedStatement statement = connection.prepareStatement("""
                 SELECT repository_id, canonical_path, principal_id, key_fingerprint
                 FROM vanilla_repository_provisioning
-                WHERE lower(repository_id) = ? OR canonical_path = ?
+                WHERE lower(repository_id) = ? OR canonical_path = ? LIMIT 2
                 """)) {
             statement.setString(1, requestedId.value().toString());
             statement.setString(2, canonicalRoute);

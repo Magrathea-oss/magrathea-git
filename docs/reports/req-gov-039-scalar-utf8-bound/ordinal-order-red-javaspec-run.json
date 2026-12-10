@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "metadata": {
+    "timestamp": "2026-10-24T10:48:26.803522538Z",
+    "hostname": "c872d07616fe",
+    "time": 0,
+    "properties": {
+      "javaspec.report.schemaVersion": "1",
+      "javaspec.report.tool": "javaspec"
+    }
+  },
+  "summary": {
+    "total": 1,
+    "passed": 0,
+    "failed": 1,
+    "broken": 0,
+    "skipped": 0,
+    "pending": 0,
+    "successful": false
+  },
+  "specs": [
+    {
+      "name": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationOrdinalSpec",
+      "id": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationOrdinalSpec",
+      "stableId": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationOrdinalSpec",
+      "sourceFile": "src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationOrdinalSpec.java",
+      "executable": true,
+      "notExecutableReason": "",
+      "summary": {
+        "total": 1,
+        "passed": 0,
+        "failed": 1,
+        "broken": 0,
+        "skipped": 0,
+        "pending": 0,
+        "successful": false
+      },
+      "examples": [
+        {
+          "specName": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationOrdinalSpec",
+          "id": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationOrdinalSpec#it_orders_ordinals_by_digit_count_then_ascii_without_integer_parsing",
+          "stableId": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationOrdinalSpec#it_orders_ordinals_by_digit_count_then_ascii_without_integer_parsing",
+          "fullName": "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationOrdinalSpec#it_orders_ordinals_by_digit_count_then_ascii_without_integer_parsing",
+          "method": "it_orders_ordinals_by_digit_count_then_ascii_without_integer_parsing",
+          "displayName": "it orders ordinals by digit count then ascii without integer parsing",
+          "sourceOrderIndex": 2,
+          "source": {
+            "file": "src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationOrdinalSpec.java",
+            "line": 44
+          },
+          "status": "FAILED",
+          "detail": "Assertion failed",
+          "failure": {
+            "throwableClassName": "java.lang.AssertionError",
+            "message": "Expected equality([0, 2, 9, 10, 11, 19, 10000000000000000000000000000000, 99999999999999999999999999999999]) but got [ClassCastException]",
+            "stackTrace": [
+              "io.github.jvmspec.matcher.Matchable.assertPassed(Matchable.java:475)",
+              "io.github.jvmspec.matcher.Matchable.shouldEqual(Matchable.java:54)",
+              "io.github.jvmspec.api.AssertionDispatcher.shouldEqual(AssertionDispatcher.java:63)",
+              "io.github.jvmspec.api.ObjectBehavior.shouldEqual(ObjectBehavior.java:428)",
+              "spec.works.magrathea.git.repository.governance.domain.CanonicalExplanationOrdinalSpec.it_orders_ordinals_by_digit_count_then_ascii_without_integer_parsing(CanonicalExplanationOrdinalSpec.java:48)",
+              "java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)",
+              "java.base/java.lang.reflect.Method.invoke(Method.java:580)",
+              "io.github.jvmspec.runner.SpecRunner.invoke(SpecRunner.java:385)",
+              "io.github.jvmspec.runner.SpecRunner.runExample(SpecRunner.java:193)",
+              "io.github.jvmspec.runner.SpecRunner.runSpec(SpecRunner.java:106)",
+              "io.github.jvmspec.runner.SpecRunner.run(SpecRunner.java:63)",
+              "io.github.jvmspec.cli.RunCommandHandler.executePipeline(RunCommandHandler.java:261)",
+              "io.github.jvmspec.cli.RunCommandHandler.execute(RunCommandHandler.java:50)",
+              "io.github.jvmspec.cli.Main.run(Main.java:67)",
+              "io.github.jvmspec.cli.Main.main(Main.java:25)"
+            ]
+          },
+          "exampleDataRows": []
+        }
+      ]
+    }
+  ]
+}

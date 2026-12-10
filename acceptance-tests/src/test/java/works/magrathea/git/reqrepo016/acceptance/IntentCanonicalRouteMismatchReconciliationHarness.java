@@ -702,16 +702,16 @@ final class IntentCanonicalRouteMismatchReconciliationHarness implements AutoClo
                         && REPOSITORY_NAME.equals(repositoryName)
                         && CANONICAL_ROUTE.equals(walRoute),
                 "The declared completion route observation changed");
-        awaitObservation(
-                () -> completionRecordingDriver.snapshot().grantQueries().size() >= 1,
-                "The real completion transaction did not publish its grant query result");
-        GrantQueryObservation observed = completionRecordingDriver
-                .snapshot()
-                .grantQueries()
-                .getFirst();
+        require(probe.awaitCycleTerminal(1, TIMEOUT),
+                "Cycle 1 did not finish the transaction that checks the parent route");
+        CompletionJdbcRecording recording = completionRecordingDriver.snapshot();
+        require(recording.grantQueries().size() == 1,
+                "The real completion transaction did not publish exactly one grant query result");
+        GrantQueryObservation observed = recording.grantQueries().getFirst();
         List<CompletionJdbcOperation> parentRouteReads =
-                completionRecordingDriver.snapshot().operations().stream()
+                recording.operations().stream()
                         .filter(operation -> operation.sql() != null
+                                && operation.connectionId() == observed.connectionId()
                                 && normalizeSql(operation.sql()).contains(
                                         "FROM NAMESPACE_GROUP_CATALOG WHERE GROUP_ID = ?"))
                         .toList();
@@ -1512,6 +1512,7 @@ final class IntentCanonicalRouteMismatchReconciliationHarness implements AutoClo
 
     private Map<String, Object> productionProperties() {
         return Map.ofEntries(
+                Map.entry("server.address", "127.0.0.1"),
                 Map.entry("server.port", "0"),
                 Map.entry("spring.main.banner-mode", "off"),
                 Map.entry("logging.level.root", "OFF"),

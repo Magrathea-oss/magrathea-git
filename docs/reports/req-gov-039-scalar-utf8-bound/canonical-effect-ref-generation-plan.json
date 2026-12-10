@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "outcome": "PLANNED",
+  "exitCode": 1,
+  "proceed": false,
+  "actions": [
+    {"kind": "SPEC_SUPPORT", "path": "spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationEffectRefSpecSupport.java", "status": "PROPOSED"},
+    {"kind": "TYPE_SKELETON", "path": "works/magrathea/git/repository/governance/domain/CanonicalExplanationEffectRef.java", "status": "PROPOSED"}
+  ],
+  "appliedWrites": 0,
+  "pendingGenerationWork": 2,
+  "pendingStubs": []
+}

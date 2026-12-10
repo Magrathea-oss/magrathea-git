@@ -41,7 +41,7 @@ public final class SqliteLocalAdministratorRepository
         Path directory = OwnerOnlyInstallationLock.validateDirectory(dataDirectory);
         databasePath = directory.resolve(DATABASE_FILENAME);
         prepareDatabaseFile();
-        jdbcUrl = "jdbc:sqlite:" + databasePath;
+        jdbcUrl = "jdbc:sqlite:" + databasePath.toUri().toASCIIString();
         scheduler = Schedulers.newBoundedElastic(
                 threadCap, queueCap, "local-admin-sqlite");
     }

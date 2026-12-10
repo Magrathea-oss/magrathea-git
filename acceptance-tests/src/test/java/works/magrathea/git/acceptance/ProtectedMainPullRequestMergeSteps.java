@@ -131,10 +131,10 @@ public final class ProtectedMainPullRequestMergeSteps {
         requireEqual(2, governanceGit.commitCount().block(),
                 "real governance Git publication and binding commits");
 
-        codeReview.recordApproval(REPOSITORY_ID, "42", "alice").block();
-        codeReview.recordApproval(REPOSITORY_ID, "42", "carol").block();
-        codeReview.recordSuccessfulCheck(REPOSITORY_ID, "42", "build").block();
-        codeReview.recordSuccessfulCheck(REPOSITORY_ID, "42", "security").block();
+        codeReview.recordApproval(REPOSITORY_ID, "42", "alice", sourceObjectId, targetObjectId).block();
+        codeReview.recordApproval(REPOSITORY_ID, "42", "carol", sourceObjectId, targetObjectId).block();
+        codeReview.recordSuccessfulCheck(REPOSITORY_ID, "42", "build", sourceObjectId).block();
+        codeReview.recordSuccessfulCheck(REPOSITORY_ID, "42", "security", sourceObjectId).block();
     }
 
     @Given("principal {string} is currently authorized to merge it")

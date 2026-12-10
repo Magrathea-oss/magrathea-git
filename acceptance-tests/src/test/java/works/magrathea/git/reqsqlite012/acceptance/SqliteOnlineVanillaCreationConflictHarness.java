@@ -863,7 +863,7 @@ final class SqliteOnlineVanillaCreationConflictHarness implements AutoCloseable 
                                             JdbcOperationKind.FINGERPRINT,
                                             JdbcOperationKind.BEGIN_REQUEST,
                                             JdbcOperationKind.CONNECTION_OPEN,
-                                            JdbcOperationKind.AUTO_COMMIT_DISABLED,
+                                            JdbcOperationKind.TRANSACTION_BEGIN,
                                             JdbcOperationKind.READ,
                                             JdbcOperationKind.OTHER,
                                             JdbcOperationKind.ROLLBACK,
@@ -882,7 +882,7 @@ final class SqliteOnlineVanillaCreationConflictHarness implements AutoCloseable 
                     label() + " repeated an application boundary on the conflict path");
             require(invocationRecording.connectionCount() == 1
                             && invocationRecording.count(
-                                    JdbcOperationKind.AUTO_COMMIT_DISABLED) == 1
+                                    JdbcOperationKind.TRANSACTION_BEGIN) == 1
                             && invocationRecording.count(JdbcOperationKind.READ) == 1
                             && invocationRecording.readsOnlyTable(WAL_TABLE)
                             && invocationRecording.count(JdbcOperationKind.COMMIT) == 0
@@ -1327,7 +1327,7 @@ final class SqliteOnlineVanillaCreationConflictHarness implements AutoCloseable 
         ALLOCATION,
         RESULT_ON_NEXT,
         CONNECTION_OPEN,
-        AUTO_COMMIT_DISABLED,
+        TRANSACTION_BEGIN,
         READ,
         INSERT,
         UPDATE,
@@ -1520,7 +1520,7 @@ final class SqliteOnlineVanillaCreationConflictHarness implements AutoCloseable 
                         && arguments != null
                         && arguments.length == 1
                         && Boolean.FALSE.equals(arguments[0])) {
-                    record(connectionId, JdbcOperationKind.AUTO_COMMIT_DISABLED, null);
+                    record(connectionId, JdbcOperationKind.TRANSACTION_BEGIN, null);
                 } else if (name.equals("commit")) {
                     record(connectionId, JdbcOperationKind.COMMIT, null);
                 } else if (name.equals("rollback")) {
@@ -1570,6 +1570,15 @@ final class SqliteOnlineVanillaCreationConflictHarness implements AutoCloseable 
 
         private static JdbcOperationKind classify(String sql) {
             String normalized = sql.stripLeading().toUpperCase();
+            if (normalized.equals("BEGIN IMMEDIATE")) {
+                return JdbcOperationKind.TRANSACTION_BEGIN;
+            }
+            if (normalized.equals("COMMIT")) {
+                return JdbcOperationKind.COMMIT;
+            }
+            if (normalized.equals("ROLLBACK")) {
+                return JdbcOperationKind.ROLLBACK;
+            }
             if (normalized.startsWith("SELECT") || normalized.startsWith("WITH")) {
                 return JdbcOperationKind.READ;
             }

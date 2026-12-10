@@ -33,22 +33,13 @@ import reactor.core.publisher.Mono;
 import tools.jackson.databind.ObjectMapper;
 import tools.jackson.databind.json.JsonMapper;
 import works.magrathea.git.code.review.infrastructure.SqlitePullRequestRepositoryAdapter;
-import works.magrathea.git.code.review.repository.application.ListOpenPullRequestsPort;
-import works.magrathea.git.code.review.repository.application.LoadPullRequestPort;
-import works.magrathea.git.code.review.repository.application.ResolvePrincipalReadPermissionPort;
-import works.magrathea.git.code.review.repository.application.ResolvePrincipalViewPullRequestPort;
+import works.magrathea.git.bootstrap.CatalogReviewRepositoryContext;
+import works.magrathea.git.code.review.application.PullRequestReadService;
 import works.magrathea.git.git.repository.application.RepositoryBrowsingUseCases;
-import works.magrathea.git.git.repository.application.RepositoryReadAuthorizationPort;
-import works.magrathea.git.git.repository.application.RepositoryReadAuthorizationPort.Allowed;
-import works.magrathea.git.git.repository.application.RepositoryReadAuthorizationPort.Decision;
-import works.magrathea.git.git.repository.application.RepositoryReadAuthorizationPort.Denied;
 import works.magrathea.git.git.repository.infrastructure.LocalBareHostedRepositoryProvisioningAdapter;
 import works.magrathea.git.git.repository.infrastructure.LocalBareHostedRepositoryReadAdapter;
 import works.magrathea.git.namespace.catalog.application.GroupCatalogAuthorizationPort;
 import works.magrathea.git.namespace.catalog.application.GroupCatalogService;
-import works.magrathea.git.namespace.catalog.application.RepositoryAuthorizationOutcome;
-import works.magrathea.git.namespace.catalog.application.RepositorySummaryAvailable;
-import works.magrathea.git.namespace.catalog.application.RequestRepositorySummaryUseCase;
 import works.magrathea.git.namespace.catalog.domain.GroupId;
 import works.magrathea.git.namespace.catalog.domain.GroupSlug;
 import works.magrathea.git.namespace.catalog.domain.GroupRoute;
@@ -102,7 +93,7 @@ final class RepositoryBrowsingRestAcceptanceHarness implements AutoCloseable {
     private GroupCatalogService catalog;
     private LocalBareHostedRepositoryProvisioningAdapter provisioning;
     private LocalBareHostedRepositoryReadAdapter hostedReads;
-    private RepositoryBrowsingUseCases browsing;
+    private works.magrathea.git.git.repository.application.StableRepositoryBrowsingUseCases browsing;
     private RepositoryBrowsingRestHandler handler;
     private SqlitePullRequestRepositoryAdapter prStore;
     private WebTestClient client;
@@ -141,30 +132,11 @@ final class RepositoryBrowsingRestAcceptanceHarness implements AutoCloseable {
                 hostedRoot, 1, 32);
         hostedReads = new LocalBareHostedRepositoryReadAdapter(hostedRoot, 2, 32);
 
-        RequestRepositorySummaryUseCase summaries =
-                new RequestRepositorySummaryUseCase(catalogStore, catalogStore);
-        RepositoryReadAuthorizationPort readAuthorization =
-                (principalIdValue, canonicalRoute) -> summaries.request(
-                        principalIdValue, path(canonicalRoute))
-                        .map(result -> {
-                            if (result instanceof RepositorySummaryAvailable available
-                                    && available.authorizationDecision().outcome()
-                                    == RepositoryAuthorizationOutcome.ALLOWED) {
-                                return (Decision) new Allowed(
-                                        available.summary().repositoryId());
-                            }
-                            return (Decision) new Denied();
-                        })
-                        .switchIfEmpty(Mono.fromSupplier(Denied::new));
-
-        browsing = new RepositoryBrowsingUseCases(
-                readAuthorization, hostedReads,
-                new RepositoryBrowsingUseCases.Limits(
-                        TREE_LIMIT, HISTORY_LIMIT, BLOB_LIMIT));
-
-        handler = new RepositoryBrowsingRestHandler(
-                java.net.URI.create("https://git.example.test"),
-                catalog, browsing);
+        browsing = new works.magrathea.git.git.repository.application.StableRepositoryBrowsingUseCases(
+                new works.magrathea.git.bootstrap.GroupCatalogRepositoryRefDiscoveryContextAcl(catalog),
+                new works.magrathea.git.bootstrap.CurrentRepositoryRefDiscoveryAuthorizationAcl(catalogStore),
+                hostedReads, new RepositoryBrowsingUseCases.Limits(TREE_LIMIT, HISTORY_LIMIT, BLOB_LIMIT));
+        handler = new RepositoryBrowsingRestHandler(java.net.URI.create("https://git.example.test"), browsing);
 
         // Pull-request surface (REQ-WEB-002): a real SQLite store is seeded with
         // open PR 42 and the current principal's read/view permissions so the
@@ -173,18 +145,17 @@ final class RepositoryBrowsingRestAcceptanceHarness implements AutoCloseable {
                 "jdbc:sqlite:" + scenarioRoot.resolve("pull-requests.sqlite"), 1, 32);
         prStore.initialize().block();
 
-        PullRequestRestHandler prHandler = new PullRequestRestHandler(
-                java.net.URI.create("https://git.example.test"), catalog,
-                (ListOpenPullRequestsPort) prStore,
-                (LoadPullRequestPort) prStore,
-                (ResolvePrincipalReadPermissionPort) prStore,
-                (ResolvePrincipalViewPullRequestPort) prStore);
+        var reviews = new PullRequestReadService(new CatalogReviewRepositoryContext(catalog),
+                prStore, prStore, prStore, prStore, prStore, prStore, prStore, prStore, prStore);
+        PullRequestRestHandler prHandler = new PullRequestRestHandler(java.net.URI.create("https://git.example.test"), reviews);
 
         // The repository page and group page surfaces come from the real
         // namespace-catalog REST handler; the code-view routes come from the
         // repository-browsing handler. Both are driven through one WebTestClient.
         NamespaceCatalogRestHandler catalogHandler = new NamespaceCatalogRestHandler(
-                java.net.URI.create("https://git.example.test"), catalog);
+                java.net.URI.create("https://git.example.test"), catalog,
+                new works.magrathea.git.web.experience.application.ReadRepositoryWebDetail(catalog,
+                        reviews::mayNavigateForAdmittedRepository));
         WebHandler routes = RouterFunctions.toWebHandler(
                 handler.routes().and(catalogHandler.routes()).and(prHandler.routes()));
         WebHandler auth = exchange -> routes.handle(exchange.mutate()

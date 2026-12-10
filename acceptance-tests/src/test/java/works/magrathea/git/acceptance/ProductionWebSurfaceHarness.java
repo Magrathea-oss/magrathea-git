@@ -223,6 +223,7 @@ final class ProductionWebSurfaceHarness {
     private static void configureLocalProduction(
             SpringApplication application, Path dataDirectory) {
         application.setDefaultProperties(Map.ofEntries(
+                Map.entry("server.address", "127.0.0.1"),
                 Map.entry("server.port", "0"),
                 Map.entry("spring.main.banner-mode", "off"),
                 Map.entry("logging.level.root", "OFF"),
