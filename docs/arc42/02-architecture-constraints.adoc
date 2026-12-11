@@ -198,3 +198,14 @@ Status: *confirmed architecture / admitted executable backlog / partially implem
 |AC-T37 |Local credentials use the accepted Argon2id profile; local access tokens use the installation-specific short-lived ES256 profile and carry no permissions. P-256 signing keys use owner-only storage, atomic no-symlink lifecycle operations, bounded rotation overlap, and full old-key removal during offline recovery. |Confirmed / implemented for exchange, current-key admission, initial active key, and emergency recovery; normal rotation partial |`REQ-AUTH-002` validates issuance and initial P-256 custody. `REQ-AUTH-003` validates the exact current-key ES256 profile. `REQ-AUTH-005` validates fresh exact-profile PHC replacement, atomic fresh P-256/current-`kid` activation, removal of all predecessor key/history/temp artifacts, old-token and old-credential 401, and successful live replacement-credential exchange using the current `kid`. Normal key-rotation policy and overlap remain planned
 |AC-T38 |Local login limiting is durable and keyed by the exact `(canonical direct remote IP address, case-sensitive username)` pair; forwarded addresses are ignored. Five failures in a rolling 15-minute window close only that pair; success clears only that pair. |Confirmed / implemented-and-validated |`REQ-AUTH-002` validates canonical IPv4/IPv6 identity, pair independence, atomic concurrent fifth/sixth behavior, reopen/retry timing through 15 minutes, and durable success clear over SQLite
 |===
+
+== Suite platform candidate
+
+The G01 candidate inherits the Magrathea platform parent and targets Spring
+Boot 4.2.0 on Java 21. The product carries the synchronized parent POM under
+.mvn so a standalone source or image build can resolve the Maven model from
+the checkout. The product's normal verification profiles remain the migration
+gate. Earlier evidence below retains the Boot version from the original run.
+The executable JAR classifier and product-specific build plugins remain
+under product ownership. Verify both the real Git SSH and web listener
+after migration.
