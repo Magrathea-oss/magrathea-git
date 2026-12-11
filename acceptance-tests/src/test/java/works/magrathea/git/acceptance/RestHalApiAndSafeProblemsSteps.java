@@ -693,7 +693,8 @@ public final class RestHalApiAndSafeProblemsSteps {
         }
 
         void attach() {
-            Logger target = (Logger) LoggerFactory.getLogger("works.magrathea");
+            Logger target = (Logger) LoggerFactory.getLogger(
+                    "works.magrathea.git.web.experience.adapter.InternalFailureRecord");
             LoggerContext context = target.getLoggerContext();
             setContext(context);
             start();
