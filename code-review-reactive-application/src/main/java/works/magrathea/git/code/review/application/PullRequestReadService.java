@@ -62,7 +62,7 @@ public final class PullRequestReadService {
     /** Current collection affordance for a repository already admitted by Namespace Catalog. */
     public Mono<Boolean> mayNavigateForAdmittedRepository(String principal, UUID repositoryId) {
         return read.mayRead(repositoryId.toString(), principal)
-                .onErrorReturn(ReviewStoreBusy.class, false);
+                .onErrorMap(ReviewStoreBusy.class, CollectionUnavailable::new);
     }
 
     public Mono<ReviewActivity.Page> activity(String principal, UUID id, Optional<ReviewActivity.Key> before) {

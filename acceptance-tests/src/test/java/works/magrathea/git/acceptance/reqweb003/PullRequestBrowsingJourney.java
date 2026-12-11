@@ -517,6 +517,9 @@ final class PullRequestBrowsingJourney {
         try (var con = DriverManager.getConnection(jdbc)) {
             setGrants(con, false, true);
         }
+        var revokedLinks = get("/api/repositories/" + repository).path("_links");
+        require(!revokedLinks.has("urn:magrathea-git:rel:recover-pull-requests"),
+                "A definitive list denial must not be presented as temporary recovery");
         var checkpoint = browser.markObservations();
         browser.keyboardActivate(COLLECTION_RETRY, "Retry the continuation with a revoked listing grant");
         waitForCollectionResponse(checkpoint, 403);
@@ -664,6 +667,9 @@ final class PullRequestBrowsingJourney {
 
     private void checkBusyBrowserRead(Runnable action) throws Exception {
         ReviewStoreLock.duringExclusiveRead(jdbc, () -> {
+            var links = get("/api/repositories/" + repository).path("_links");
+            require(!links.has("urn:magrathea-git:rel:pull-requests"), "Busy admission must not assert a list grant");
+            require(links.has("urn:magrathea-git:rel:recover-pull-requests"), "Busy admission must advertise recovery");
             var checkpoint = browser.markObservations();
             action.run();
             waitForCollectionResponse(checkpoint, 503);

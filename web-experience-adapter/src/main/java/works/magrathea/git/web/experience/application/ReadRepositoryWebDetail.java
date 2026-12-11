@@ -3,6 +3,7 @@ package works.magrathea.git.web.experience.application;
 import java.util.Objects;
 import java.util.UUID;
 import reactor.core.publisher.Mono;
+import works.magrathea.git.code.review.application.PullRequestReadService.CollectionUnavailable;
 import works.magrathea.git.namespace.catalog.application.GroupCatalogService;
 import works.magrathea.git.namespace.catalog.application.RepositoryCatalogDetail;
 
@@ -20,7 +21,9 @@ public final class ReadRepositoryWebDetail {
         return catalog.findRepositoryDetail(principal, repositoryId)
                 .flatMap(repository -> reviews.mayNavigate(principal, repository.repositoryId())
                         .defaultIfEmpty(false)
-                        .map(available -> new Detail(repository, available)));
+                        .map(available -> new Detail(repository, available, false))
+                        .onErrorResume(CollectionUnavailable.class,
+                                unavailable -> Mono.just(new Detail(repository, false, true))));
     }
 
     @FunctionalInterface
@@ -28,5 +31,6 @@ public final class ReadRepositoryWebDetail {
         Mono<Boolean> mayNavigate(String principal, UUID admittedRepositoryId);
     }
 
-    public record Detail(RepositoryCatalogDetail repository, boolean reviewNavigationAvailable) {}
+    public record Detail(RepositoryCatalogDetail repository, boolean reviewNavigationAvailable,
+                         boolean reviewNavigationTemporarilyUnavailable) {}
 }

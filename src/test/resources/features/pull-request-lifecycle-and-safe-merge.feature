@@ -165,7 +165,7 @@ Ability: Collaborate through pull requests and merge against current repository 
     Then first access to Code Review on the new installation returns the current permission outcome
     When that repository has more than one page of open pull requests with tied creation times
     Then a busy review store reports a safe temporary problem for the selected continuation
-    And the mobile browser clears the previous rows and retries the same continuation by keyboard after the store recovers
+    And the busy repository advertises recovery without asserting list permission and the mobile browser retries the same continuation after recovery
     And revoking the collection grant before retry clears the retry action while individual review access remains
 
   @REQ-WEB-120 @functional-requirement @non-functional-requirement @implemented-and-validated

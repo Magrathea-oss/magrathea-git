@@ -106,6 +106,29 @@ function individualReviewResourceBase(code) {
   return code?.reviewDetailBase ?? code?.pullRequests;
 }
 
+export function recoverableReviewCollection(repository) {
+  const link = repository?._links?.['urn:magrathea-git:rel:recover-pull-requests'];
+  if (typeof link?.href !== 'string' || link.templated !== false
+      || typeof repository.repositoryId !== 'string') return null;
+  try {
+    const origin = globalThis.location?.origin ?? 'http://localhost';
+    const url = new URL(link.href, origin);
+    if (url.origin !== origin || url.username || url.password || url.search || url.hash
+        || url.pathname !== `/api/repositories/${repository.repositoryId}/pull-requests`) return null;
+    return url.href;
+  } catch { return null; }
+}
+
+export function recoverableReviewSearch(repository, base) {
+  const link = repository?._links?.['urn:magrathea-git:rel:recover-search-pull-requests'];
+  const suffix = '{?state,q,cursor}';
+  if (!base || link?.templated !== true || typeof link.href !== 'string' || !link.href.endsWith(suffix)) return null;
+  try {
+    const url = new URL(link.href.slice(0, -suffix.length), globalThis.location?.origin ?? 'http://localhost');
+    return url.href === base && !url.username && !url.password && !url.search && !url.hash ? link.href : null;
+  } catch { return null; }
+}
+
 function hrefPath(href) {
   const candidate = nonBlankString(href);
   if (candidate == null) return null;
@@ -863,6 +886,7 @@ export function createRouter({ rootEl, halClient, render, routeHistory = null })
     const resolved = repository ?? fallback ?? {};
     const parentHref = advertisedHref(parentGroup, 'self');
     const languageHref = advertisedHref(resolved, 'urn:magrathea-git:rel:languages');
+    const reviewRecovery = recoverableReviewCollection(resolved);
     return withRoute({
       kind: 'repositories',
       title: localRepositoryTitle(resolved),
@@ -906,6 +930,8 @@ export function createRouter({ rootEl, halClient, render, routeHistory = null })
         commits: relationWithFallback(resolved, fallback, COMMITS_REL),
         pullRequests: relationWithFallback(resolved, fallback, PULL_REQUESTS_REL),
         reviewDetailBase: individualReviewBase(resolved),
+        reviewRecovery,
+        reviewRecoverySearch: recoverableReviewSearch(resolved, reviewRecovery),
         closedPullRequests: advertisedHref(resolved, 'urn:magrathea-git:rel:closed-pull-requests'),
         mergedPullRequests: advertisedHref(resolved, 'urn:magrathea-git:rel:merged-pull-requests'),
         reviewSearch: advertisedHref(resolved, 'urn:magrathea-git:rel:search-pull-requests'),
@@ -1218,7 +1244,19 @@ export function createRouter({ rootEl, halClient, render, routeHistory = null })
   }
 
   function currentReviewCollectionHref() {
-    return reviewCollectionHref(state?.code, state?.route);
+    const normal = reviewCollectionHref(state?.code, state?.route);
+    if (normal) return normal;
+    const route = state?.route;
+    if (route?.kind !== 'repository-pull-requests' || route.after == null || !state?.code?.reviewRecovery) return null;
+    const base = state.code.reviewRecovery;
+    if (route.reviewState == null && route.reviewQuery == null) return base;
+    if (!state.code.reviewRecoverySearch) return null;
+    return reviewCollectionHref({
+      pullRequests: base,
+      closedPullRequests: `${base}?state=closed`,
+      mergedPullRequests: `${base}?state=merged`,
+      reviewSearch: state.code.reviewRecoverySearch,
+    }, route);
   }
 
   function pullRequestsRequestIsCurrent(pageToken, identity, requestId, href) {
@@ -1246,8 +1284,35 @@ export function createRouter({ rootEl, halClient, render, routeHistory = null })
       || (structured && (listing.pullRequests.length > 50 || listing.pullRequests.some(row =>
         typeof row?.pullRequestId !== 'string' || !row.pullRequestId || typeof row.title !== 'string'
           || !statuses.includes(row.status)))));
+    let restoredCode = state.code;
+    if (!invalid && listing != null && state.code?.reviewRecovery && !state.code?.pullRequests) {
+      try {
+        const self = advertisedHref(state.representation, 'self');
+        if (!self) throw new Error('Missing repository self link');
+        const fresh = await halClient.fetchHref(self, { readProblem: true });
+        if (!pullRequestsRequestIsCurrent(pageToken, identity, requestId, href)) return;
+        const freshCollection = advertisedHref(fresh, PULL_REQUESTS_REL);
+        if (fresh?.repositoryId !== state.representation?.repositoryId
+            || !freshCollection || new URL(freshCollection, globalThis.location?.origin ?? 'http://localhost').href
+              !== state.code.reviewRecovery) throw new Error('Collection admission changed');
+        restoredCode = {
+          ...state.code,
+          pullRequests: freshCollection,
+          closedPullRequests: advertisedHref(fresh, 'urn:magrathea-git:rel:closed-pull-requests'),
+          mergedPullRequests: advertisedHref(fresh, 'urn:magrathea-git:rel:merged-pull-requests'),
+          reviewSearch: advertisedHref(fresh, 'urn:magrathea-git:rel:search-pull-requests'),
+          reviewRecovery: null,
+          reviewRecoverySearch: null,
+        };
+      } catch {
+        if (!pullRequestsRequestIsCurrent(pageToken, identity, requestId, href)) return;
+        navigate({ ...state, pullRequests: { ...resultFromFailure(), loading: false } });
+        return;
+      }
+    }
     navigate({
       ...state,
+      code: restoredCode,
       pullRequests: {
         ...(invalid ? resultFromFailure() : result),
         ...(result.issue === 'review-collection-unavailable' || result.failureReference

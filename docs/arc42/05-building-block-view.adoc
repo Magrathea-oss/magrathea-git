@@ -900,3 +900,7 @@ The Git Repository file read port returns a `FileBlobIdentity` in a bounded snap
 === Individual review navigation, G01 candidate
 
 Namespace Catalog admits the repository before Web Experience advertises a repository-scoped individual review path template. Code Review retains the current per-review authorization and storage authority; the collection relation remains separately gated. The browser validates the advertised origin and repository scope before requesting an individual review. The focused conversation story passes in the current candidate; broader browser and reactor qualification remains open. See xref:../reports/pull-request-conversation.md#g01-individual-navigation-reconciliation[the review navigation evidence].
+
+=== Collection admission recovery, G01 candidate
+
+Code Review distinguishes a temporarily busy permission store from a definitive list denial. Web Experience presents explicitly temporary recovery relations for an already admitted repository; the browser validates their origin and repository scope. A continued read rechecks current Code Review authority, and restored navigation comes from a fresh authorized repository representation. This is a recovery projection, not a new authorization or storage authority. See xref:../reports/pull-request-read-boundary.md#temporary-collection-admission-recovery-in-the-g01-candidate[collection recovery evidence].

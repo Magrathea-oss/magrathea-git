@@ -484,6 +484,13 @@ public final class NamespaceCatalogRestHandler {
                         .urnTemplateLink("review-activity",
                                 URI.create(PullRequestRestHandler.REVIEW_ACTIVITY_TEMPLATE.formatted(repositoryId)), "before");
             }
+            if (projection.reviewNavigationTemporarilyUnavailable()) {
+                hal = hal.urnLink("recover-pull-requests",
+                        URI.create(REPOSITORY_PULL_REQUESTS_TEMPLATE.formatted(repositoryId)))
+                        .urnTemplateLink("recover-search-pull-requests",
+                                URI.create(REPOSITORY_PULL_REQUESTS_TEMPLATE.formatted(repositoryId)),
+                                "state", "q", "cursor");
+            }
             hal = hal.urnTemplateLink("file",
                     URI.create(String.format(RepositoryBrowsingRestHandler.FILE_TEMPLATE, repositoryId)),
                     "commitId", "path");

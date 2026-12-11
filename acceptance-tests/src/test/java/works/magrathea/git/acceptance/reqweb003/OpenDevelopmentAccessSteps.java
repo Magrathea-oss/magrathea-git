@@ -9431,7 +9431,7 @@ public final class OpenDevelopmentAccessSteps {
     @Then("a busy review store reports a safe temporary problem for the selected continuation")
     public void showBusyReviewStore() throws Exception { reviewJourney.checkBusyCollectionProblem(); }
 
-    @Then("the mobile browser clears the previous rows and retries the same continuation by keyboard after the store recovers")
+    @Then("the busy repository advertises recovery without asserting list permission and the mobile browser retries the same continuation after recovery")
     public void retryBusyReviewPage() throws Exception { reviewJourney.retryBusyCollection(); }
 
     @Then("an unexpected collection failure shows the exact logged reference in place of the old review rows")
