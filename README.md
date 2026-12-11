@@ -787,7 +787,7 @@ Unexpected failures in **Go to file** and **Search history** also show the logge
 
 ## Build and verification
 
-The container build pins its OCI base-image indexes, verifies the Node archive and uses the checked-in Maven Wrapper. Runtime packages come only from the signed Ubuntu snapshot `20261210T120000Z`. Refresh the image digests and snapshot together with the build and runtime qualification. The default Maven archive timestamp is `1796904000`; override `SOURCE_DATE_EPOCH` explicitly for a qualified release. Compare independent Podman builds with the same `--timestamp` and build argument before claiming identical image output.
+The container build pins its OCI base-image indexes, verifies the Node archive and uses the checked-in Maven Wrapper. Runtime packages come only from the signed Ubuntu snapshot `20261210T120000Z`. Refresh the image digests and snapshot together with the build and runtime qualification. The default Maven archive timestamp is `1796904000`; override `SOURCE_DATE_EPOCH` explicitly for a qualified release. Compare independent Podman builds with the same `--source-date-epoch` and `--rewrite-timestamp` options before claiming identical image output.
 
 ```bash
 # Java reactor, Cucumber, and javaspec verification

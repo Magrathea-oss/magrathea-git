@@ -1,6 +1,10 @@
 # syntax=docker/dockerfile:1
 FROM docker.io/library/maven:3.9.11-eclipse-temurin-21@sha256:6fdc855a6ed81d288ca7ca37ac6ff5e9308b612485c0801d70b25a858c83d237 AS build
 ARG SOURCE_DATE_EPOCH=1796904000
+ARG UBUNTU_SNAPSHOT=20261210T120000Z
+COPY scripts/apt-snapshot-install.sh /tmp/apt-snapshot-install.sh
+RUN /bin/sh /tmp/apt-snapshot-install.sh "$UBUNTU_SNAPSHOT" unzip \
+    && rm -f /tmp/apt-snapshot-install.sh
 
 # Pin Node.js 22.x LTS for graphical-web-frontend (npm ci / npm run build / npm run package:static)
 ENV NODE_VERSION=22.14.0
