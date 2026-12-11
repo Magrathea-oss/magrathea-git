@@ -2019,7 +2019,10 @@ public final class OpenDevelopmentAccessSteps {
     public void visitDedicatedFileOnMobile() { directories.visitDedicatedFileOnMobile(); }
 
     @Then("the section links load their own commit and repository context")
-    public void loadFileNavigationSections() { directories.loadFileNavigationSections(); }
+    public void loadFileNavigationSections() throws Exception {
+        grantIndependentReviewRead();
+        directories.loadFileNavigationSections();
+    }
 
     @When("storage becomes unavailable while reopening the file")
     public void reopenFileWithUnavailableStorage() throws Exception { directories.reopenFileWithUnavailableStorage(); }
