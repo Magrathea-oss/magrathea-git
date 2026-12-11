@@ -5,6 +5,7 @@ FROM maven:3.9.11-eclipse-temurin-21 AS build
 ENV NODE_VERSION=22.14.0
 RUN curl -fsSL "https://nodejs.org/dist/v${NODE_VERSION}/node-v${NODE_VERSION}-linux-x64.tar.gz" \
         -o /tmp/node.tar.gz \
+    && echo '9d942932535988091034dc94cc5f42b6dc8784d6366df3a36c4c9ccb3996f0c2  /tmp/node.tar.gz' | sha256sum -c - \
     && mkdir -p /opt/node \
     && tar -xzf /tmp/node.tar.gz -C /opt/node --strip-components=1 \
     && ln -s /opt/node/bin/node /usr/local/bin/node \
