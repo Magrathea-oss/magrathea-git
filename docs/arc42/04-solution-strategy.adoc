@@ -432,7 +432,11 @@ the checked-out definitions and carries no new validation claims.
 
 === Current work / Resume here
 
-P00 reviewed b36a60ede76c1aa9cdd3d0b304d3c227294a0ffa. G01 begins by reproducing
-the Java 21 baseline with ./mvnw -B --no-transfer-progress verify. Preserve
-the packaged SSH and same-origin application acceptance profiles, the browser
-build toolchain and exact HTTP, identity and persistence regressions.
+The G01 candidate uses Spring Boot 4.2.0 on Java 21. Replay
+`./mvnw -B --no-transfer-progress verify` with native Git, SSH and Chromium.
+The packaged LOCAL authentication, anonymous denial and persistent SSH
+push/clone profile is exercised across a restart. The archive acceptance
+fixture uses a synchronous native fetch before tightening file permissions.
+The baseline and candidate both expose open web acceptance failures for
+REQ-WEB-242, REQ-WEB-243 and REQ-WEB-278. Preserve these scenarios as active
+gates and track the before/after receipts in the suite coordination dossier.

@@ -21,9 +21,6 @@ import java.util.UUID;
 import java.util.zip.GZIPInputStream;
 import java.util.zip.ZipInputStream;
 import org.apache.commons.compress.archivers.tar.TarArchiveInputStream;
-import org.eclipse.jgit.api.Git;
-import org.eclipse.jgit.storage.file.FileRepositoryBuilder;
-import org.eclipse.jgit.transport.RefSpec;
 import org.springframework.http.ContentDisposition;
 import tools.jackson.databind.json.JsonMapper;
 
@@ -298,12 +295,13 @@ final class ArchiveDownloadJourney {
     }
 
     private void fetchSource(boolean includeTags) throws Exception {
-        var refs = new ArrayList<>(List.of(new RefSpec("+refs/heads/main:refs/heads/main")));
-        if (includeTags) refs.add(new RefSpec("+refs/tags/*:refs/tags/*"));
-        try (var repository = new FileRepositoryBuilder().setGitDir(hosted.toFile()).setBare().build();
-                var target = new Git(repository)) {
-            target.fetch().setRemote(seed.toUri().toString()).setRefSpecs(refs).call();
+        // Keep fixture publication synchronous before the owner-only permission walk.
+        var arguments = new ArrayList<>(List.of("--git-dir=" + hosted, "fetch", "--no-tags",
+                "--no-auto-maintenance", seed.toUri().toString(), "+refs/heads/main:refs/heads/main"));
+        if (includeTags) {
+            arguments.add("+refs/tags/*:refs/tags/*");
         }
+        git(arguments.toArray(String[]::new));
     }
 
     void publishTaggedSource() throws Exception {
