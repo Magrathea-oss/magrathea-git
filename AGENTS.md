@@ -1,8 +1,19 @@
 # Repository Agent Policy
 
+## Suite roadmap precedence
+
+The current Magrathea suite roadmap supersedes legacy named agent workflows in
+this file. References to `bdd-java`, `story-driven`, `spec-driven` and their
+planner or scaffolder are historical process labels, not requirements to invoke
+particular agents or skills. Continue story-driven Cucumber/Gherkin and
+specification-driven JavaSpec practice; preserve requirement IDs, architecture
+boundaries and evidence. Dataset-specific provenance rules apply when dataset
+work is explicitly in scope. Never infer a passed gate from an unavailable tool
+or an unexecuted test.
+
 ## Delivery model
 
-This repository uses the active `bdd-java` workflow. Requirements and executable behavior are the implementation plan; do not create or maintain `PLAN.md`.
+Requirements and executable behavior are the implementation plan; do not create or maintain `PLAN.md`.
 
 ## Behavior classification
 
