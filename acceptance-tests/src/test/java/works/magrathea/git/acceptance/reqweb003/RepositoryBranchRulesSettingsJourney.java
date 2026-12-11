@@ -105,7 +105,8 @@ final class RepositoryBranchRulesSettingsJourney {
 
     private void readRule(String ref, String... statements) {
         String details = row(ref);
-        browser.keyboardActivate(details + ".querySelector('summary')", "Read exact rule for " + ref);
+        browser.waitForExpression("!!(" + details + ")?.querySelector('summary')", "The exact branch rule is ready for " + ref);
+        browser.keyboardActivate("(" + details + ")?.querySelector('summary')", "Read exact rule for " + ref);
         String condition = details + ".open";
         for (String expected : statements) {
             condition += " && " + details + ".innerText.includes(" + JSON.writeValueAsString(expected) + ")";
