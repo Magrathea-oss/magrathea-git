@@ -123,6 +123,22 @@ public final class HalRepresentation {
         return putLink("urn:magrathea-git:rel:" + name, href, true);
     }
 
+    /** Advertises a single path-segment expansion without asserting access to its instances. */
+    public HalRepresentation urnPathTemplateLink(String name, URI baseUri, String variable) {
+        checkNotBuilt();
+        Objects.requireNonNull(name, "name");
+        Objects.requireNonNull(baseUri, "baseUri");
+        Objects.requireNonNull(variable, "variable");
+        URI normalized = normalize(baseUri);
+        if (normalized.getRawQuery() != null || normalized.getRawFragment() != null
+                || normalized.getRawPath().endsWith("/")
+                || !SAFE_TEMPLATE_VARIABLE.matcher(variable).matches()) {
+            throw new IllegalArgumentException("Invalid path template base or variable");
+        }
+        return putLink("urn:magrathea-git:rel:" + name,
+                normalized.toASCIIString() + "{/" + variable + "}", true);
+    }
+
     /** Builds the immutable HAL representation. */
     public Map<String, Object> build() {
         built = true;

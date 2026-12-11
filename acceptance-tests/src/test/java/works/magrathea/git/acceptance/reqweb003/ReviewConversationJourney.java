@@ -100,6 +100,15 @@ final class ReviewConversationJourney {
 
     private static String body(int i) { return i == 0 ? "Please keep <b>these words</b>\non two lines." : "Comment " + i; }
 
+    void checkIndividualTemplate() throws Exception {
+        var links = get("/api/repositories/" + repo).path("_links");
+        require(!links.has("urn:magrathea-git:rel:pull-requests"), "The list remains unadvertised");
+        var template = links.path("urn:magrathea-git:rel:pull-request-detail");
+        require(template.path("templated").asBoolean(false), "Individual review link must be templated");
+        require(template.path("href").asText().equals(origin + "/api/repositories/" + repo
+                + "/pull-requests{/pullRequestId}"), "Individual review template differs from its repository scope");
+    }
+
     private static void comment(Connection con, String repository, String review, long id, String author, String body) throws Exception {
         try (var row = con.prepareStatement("INSERT INTO pull_request_comment(repository_id,pull_request_id,comment_id,author_id,body,created_at) VALUES(?,?,?,?,?,?)")) {
             row.setString(1, repository);

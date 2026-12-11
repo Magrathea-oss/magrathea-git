@@ -86,7 +86,7 @@ export function createReviewConversationView(state, router) {
       const list = createViewElement('ol', { className: 'review-comments', attributes: { 'aria-label': 'Review comments' } });
       for (const comment of comments) {
         const row = createViewElement('li', { attributes: { 'data-comment-id': comment.id } });
-        const location = canFollowCommentLocation(comment, state.pullRequestDetail?.representation, state.code?.pullRequests)
+        const location = canFollowCommentLocation(comment, state.pullRequestDetail?.representation, (state.code?.reviewDetailBase ?? state.code?.pullRequests))
           && format({ kind: 'repository-pull-request', repositoryId, pullRequestId, fileComment: comment.id });
         appendViewChildren(row, createViewElement('strong', { text: comment.authorId }),
           createViewElement('time', { text: new Date(comment.createdAt).toLocaleString(), attributes: { datetime: comment.createdAt } }),

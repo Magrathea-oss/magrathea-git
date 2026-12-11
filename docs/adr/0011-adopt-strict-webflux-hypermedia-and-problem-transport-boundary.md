@@ -77,6 +77,10 @@ Implementation evidence refreshed and checked on 2026-07-17:
 
 - Current status checked on 2026-09-30 at the `REQ-API-004` slice: a mapped `internal-error` problem produced no server-side record, so the deployed catalog API failure was undiagnosable from the outside. `NamespaceCatalogRestHandler`, `RepositoryBrowsingRestHandler`, `PullRequestRestHandler`, and `RepositoryRefRestHandler` now build that one problem through `InternalFailureRecord`, which writes a single error-level entry carrying the response `instance` correlation identifier and the bounded underlying failure chain. The transport response stays sanitized under this decision; the record is operator-facing. Story BDD evidence: meaningful RED failed at the correlated-record assertion with every response assertion passing, focused GREEN passes 1 scenario/12 reported steps, and the 26-module acceptance reactor passes with `Tests run: 17285, Failures: 0, Errors: 0`.
 
+## Individual review navigation under independent grants
+
+The repository representation may advertise a path template for an already-known individual review independently of the collection relation. This is a navigation description, not a permission grant. Code Review reauthorizes the selected review on every request; the collection remains unadvertised without its own grant. The browser checks the template's origin and repository scope before expansion. The current G01 candidate has focused REQ-WEB-048 browser evidence; the affected broader reactor remains a separate gate. [Evidence](../reports/pull-request-conversation.md#g01-individual-navigation-reconciliation).
+
 ## Related ADRs
 - [ADR 0001](0001-platform-and-product-architecture-constraints.md)
 - [ADR 0002](0002-organize-as-co-deployed-bounded-contexts.md)

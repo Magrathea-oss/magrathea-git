@@ -485,12 +485,13 @@ function createRepositoryIdentity({ state, router, widgets }) {
   return header;
 }
 
-function createRepositoryTab({ widget, rel, href, halHref, active, parentOfCurrent = false, onActivate, showDataState = true }) {
+function createRepositoryTab({ widget, rel, href, halHref, active, parentOfCurrent = false, localParent = false, onActivate, showDataState = true }) {
   const item = createViewElement('li', { className: 'repository-tab-item' });
+  const mayNavigateToParent = parentOfCurrent && localParent;
   const linkAvailable = (!active || parentOfCurrent)
-    && widget.interactive
+    && (widget.interactive || mayNavigateToParent)
     && href != null
-    && halHref != null
+    && (halHref != null || mayNavigateToParent)
     && typeof onActivate === 'function';
   const attributes = widgetAttributes(widget, {
     ...(active ? { 'aria-current': parentOfCurrent ? 'location' : 'page' } : {}),
@@ -593,6 +594,7 @@ function createRepositoryTabs({ state, router, widgets }) {
       halHref: code.pullRequests,
       active: activeSection === 'pull-requests',
       parentOfCurrent: individualReview,
+      localParent: code.reviewDetailBase != null,
       showDataState: showDataState && !(activeSection === 'pull-requests' && state.pullRequests?.retryRequest != null),
       onActivate: typeof router?.goPullRequests === 'function'
         ? () => { void router.goPullRequests(); }
@@ -3245,7 +3247,7 @@ function createPullRequestWorkspace({ state, router }) {
     const reviewHref = (position = {}) => repositoryRouteHref(state, 'repository-pull-request', {
       pullRequestId: pr.pullRequestId, ...position,
     });
-    const links = reviewWorkspaceLinks(state.route, pr, state.code?.pullRequests);
+    const links = reviewWorkspaceLinks(state.route, pr, (state.code?.reviewDetailBase ?? state.code?.pullRequests));
     if (links.length > 1 || (links.length === 1 && !links[0].current)) appendViewChildren(section, createReviewNavigation(links));
     if (conversation) {
       appendViewChildren(section, createReviewConversationView(state, router));
@@ -3268,7 +3270,7 @@ function createPullRequestWorkspace({ state, router }) {
       return section;
     }
     const { filePage, fileComment, layout } = state.route ?? {};
-    const changedFiles = () => createReviewFilesView(router, Boolean(commentSubmissionResource(pr, state.code.pullRequests)), {
+    const changedFiles = () => createReviewFilesView(router, Boolean(commentSubmissionResource(pr, (state.code.reviewDetailBase ?? state.code.pullRequests))), {
       filePage, fileComment, layout,
       hrefForPage: page => reviewHref({ filePage: page, ...(layout ? { layout } : {}) }),
       hrefForLayout: selected => reviewHref({
@@ -3292,17 +3294,17 @@ function createPullRequestWorkspace({ state, router }) {
         text: messages[closedNotice.result], attributes: { role: 'status', tabindex: '-1', 'data-review-close-result': '' },
       }));
     }
-    const close = closeReviewResource(pr, state.code?.pullRequests);
+    const close = closeReviewResource(pr, (state.code?.reviewDetailBase ?? state.code?.pullRequests));
     if (close && typeof router?.closeReview === 'function') appendViewChildren(section, createReviewClosingView(router, close.href));
     let content = section;
-    const reviewers = reviewersResource(pr, state.code?.pullRequests);
+    const reviewers = reviewersResource(pr, (state.code?.reviewDetailBase ?? state.code?.pullRequests));
     if (reviewers) {
       const columns = createViewElement('div', { className: 'review-columns' });
       content = createViewElement('div', { className: 'review-content' });
       appendViewChildren(columns, createReviewersPanel(router, reviewers.href), content);
       appendViewChildren(section, columns);
     }
-    if (evidenceResource(pr, state.code?.pullRequests)) {
+    if (evidenceResource(pr, (state.code?.reviewDetailBase ?? state.code?.pullRequests))) {
       appendViewChildren(content, createReviewEvidenceView(router, comparison => state.code?.compare &&
         repositoryRouteHref(state, 'repository-compare', comparison)));
     }

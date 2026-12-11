@@ -472,7 +472,9 @@ public final class NamespaceCatalogRestHandler {
                     URI.create(String.format(REPOSITORY_CODE_TREE_TEMPLATE, repositoryId)))
                     .urnLink("commits",
                             URI.create(String.format(REPOSITORY_COMMITS_TEMPLATE, repositoryId)))
-                    .urnLink("repository-web-shell", URI.create("/"));
+                    .urnLink("repository-web-shell", URI.create("/"))
+                    .urnPathTemplateLink("pull-request-detail",
+                            URI.create(REPOSITORY_PULL_REQUESTS_TEMPLATE.formatted(repositoryId)), "pullRequestId");
             if (projection.reviewNavigationAvailable()) {
                 var reviews = REPOSITORY_PULL_REQUESTS_TEMPLATE.formatted(repositoryId);
                 hal = hal.urnLink("pull-requests", URI.create(reviews))

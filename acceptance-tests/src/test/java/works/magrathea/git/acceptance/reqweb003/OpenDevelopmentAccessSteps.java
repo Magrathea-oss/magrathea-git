@@ -9246,6 +9246,9 @@ public final class OpenDevelopmentAccessSteps {
         conversation.seed();
     }
 
+    @When("the admitted repository advertises an individual review template without a collection link")
+    public void inspectIndividualReviewTemplate() throws Exception { conversation.checkIndividualTemplate(); }
+
     @When("a closed review in a governed repository has two comment pages and an individual view grant")
     public void seedGovernedConversation() throws Exception {
         freshReviewRead();

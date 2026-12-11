@@ -198,6 +198,7 @@ Ability: Collaborate through pull requests and merge against current repository 
     When a clean browser opens the packaged application without a bearer through its shell entry paths
     And the operator creates a root group, subgroup, and repository through the browser
     And a closed review has two pages of attributed comments and a view grant without a list grant
+    And the admitted repository advertises an individual review template without a collection link
     Then its detail advertises a conversation scoped to that review with ordered attributed and dated comments
     And the desktop and mobile browser can read both comment pages and restore the selected page
     And an empty conversation and a foreign cursor yield distinct outcomes without exposing other reviews

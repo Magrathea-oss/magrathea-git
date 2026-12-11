@@ -87,6 +87,25 @@ function advertisedHref(representation, rel) {
   return link?.href ?? null;
 }
 
+// This relation addresses one already-known review; it does not authorize listing.
+export function individualReviewBase(repository) {
+  const link = repository?._links?.['urn:magrathea-git:rel:pull-request-detail'];
+  const suffix = '{/pullRequestId}';
+  if (link?.templated !== true || typeof link.href !== 'string' || !link.href.endsWith(suffix)
+      || typeof repository.repositoryId !== 'string') return null;
+  try {
+    const origin = globalThis.location?.origin ?? 'http://localhost';
+    const url = new URL(link.href.slice(0, -suffix.length), origin);
+    if (url.origin !== origin || url.username || url.password || url.search || url.hash
+        || url.pathname !== `/api/repositories/${repository.repositoryId}/pull-requests`) return null;
+    return url.href;
+  } catch { return null; }
+}
+
+function individualReviewResourceBase(code) {
+  return code?.reviewDetailBase ?? code?.pullRequests;
+}
+
 function hrefPath(href) {
   const candidate = nonBlankString(href);
   if (candidate == null) return null;
@@ -886,6 +905,7 @@ export function createRouter({ rootEl, halClient, render, routeHistory = null })
         commitLookup: advertisedHref(repository, 'urn:magrathea-git:rel:commit-lookup'),
         commits: relationWithFallback(resolved, fallback, COMMITS_REL),
         pullRequests: relationWithFallback(resolved, fallback, PULL_REQUESTS_REL),
+        reviewDetailBase: individualReviewBase(resolved),
         closedPullRequests: advertisedHref(resolved, 'urn:magrathea-git:rel:closed-pull-requests'),
         mergedPullRequests: advertisedHref(resolved, 'urn:magrathea-git:rel:merged-pull-requests'),
         reviewSearch: advertisedHref(resolved, 'urn:magrathea-git:rel:search-pull-requests'),
@@ -1646,7 +1666,7 @@ export function createRouter({ rootEl, halClient, render, routeHistory = null })
 
   async function loadPullRequestDetail(pageToken, identity, pullRequestId) {
     if (!repositoryPageIsCurrent(pageToken, identity)) return;
-    const href = state?.code?.pullRequests;
+    const href = individualReviewResourceBase(state?.code);
     const requestId = ++pullRequestDetailSequence;
     const canFetch = nonBlankString(href) != null
       && nonBlankString(pullRequestId) != null
@@ -1672,7 +1692,7 @@ export function createRouter({ rootEl, halClient, render, routeHistory = null })
     }
     if (!repositoryPageIsCurrent(pageToken, identity)
       || requestId !== pullRequestDetailSequence
-      || state?.code?.pullRequests !== href) return;
+      || individualReviewResourceBase(state?.code) !== href) return;
 
     const responseId = nonBlankString(String(representation?.pullRequestId ?? ''));
     const responseRepositoryId = nonBlankString(representation?.repositoryId);
@@ -1821,7 +1841,7 @@ export function createRouter({ rootEl, halClient, render, routeHistory = null })
     await loadPullRequestDetail(pageToken, identity, route.pullRequestId);
     if (!current()) return;
     let detail = state.pullRequestDetail;
-    const collection = state.code?.pullRequests;
+    const collection = individualReviewResourceBase(state.code);
     const resource = conversationResource(detail?.representation, collection);
     let page = null;
     let issue = detail?.issue;
@@ -3322,7 +3342,7 @@ export function createRouter({ rootEl, halClient, render, routeHistory = null })
   // browser-history entry.
   function reviewerContext(expected) {
     const route = state?.route;
-    const resource = reviewersResource(state?.pullRequestDetail?.representation, state?.code?.pullRequests);
+    const resource = reviewersResource(state?.pullRequestDetail?.representation, individualReviewResourceBase(state?.code));
     if (route?.kind !== 'repository-pull-request' || !resource || resource.href !== expected) throw new Error('Reviewers unavailable');
     return { route, resource, token: activePageToken };
   }
@@ -3372,7 +3392,7 @@ export function createRouter({ rootEl, halClient, render, routeHistory = null })
     const route = state?.route;
     const detail = state?.pullRequestDetail?.representation;
     const checks = route?.checks === true;
-    const resource = (checks ? reviewChecksResource : evidenceResource)(detail, state?.code?.pullRequests);
+    const resource = (checks ? reviewChecksResource : evidenceResource)(detail, individualReviewResourceBase(state?.code));
     if (route?.kind !== 'repository-pull-request' || !resource) throw new Error('Review evidence unavailable');
     if (checks) after = route.checkAfter ? { kind: 'CHECK', name: route.checkAfter } : undefined;
     const token = activePageToken;
@@ -3400,7 +3420,7 @@ export function createRouter({ rootEl, halClient, render, routeHistory = null })
 
   async function confirmReviewMerge(offer) {
     const route = state?.route;
-    const resource = evidenceResource(state?.pullRequestDetail?.representation, state?.code?.pullRequests);
+    const resource = evidenceResource(state?.pullRequestDetail?.representation, individualReviewResourceBase(state?.code));
     if (route?.kind !== 'repository-pull-request' || !resource || offer.href !== new URL('merge', resource).href) {
       throw new Error('Merge unavailable');
     }
@@ -3417,7 +3437,7 @@ export function createRouter({ rootEl, halClient, render, routeHistory = null })
   async function closeReview(href) {
     const route = state?.route;
     const detail = state?.pullRequestDetail?.representation;
-    const resource = closeReviewResource(detail, state?.code?.pullRequests);
+    const resource = closeReviewResource(detail, individualReviewResourceBase(state?.code));
     if (route?.kind !== 'repository-pull-request' || resource?.href !== href || !resource) {
       throw new Error('Close unavailable');
     }
@@ -3442,7 +3462,7 @@ export function createRouter({ rootEl, halClient, render, routeHistory = null })
 
   async function approveReviewRevision(href, revision) {
     const route = state?.route;
-    const resource = evidenceResource(state?.pullRequestDetail?.representation, state?.code?.pullRequests);
+    const resource = evidenceResource(state?.pullRequestDetail?.representation, individualReviewResourceBase(state?.code));
     if (route?.kind !== 'repository-pull-request' || !resource || href !== resource.href + '/approval') {
       throw new Error('Approval unavailable');
     }
@@ -3454,7 +3474,7 @@ export function createRouter({ rootEl, halClient, render, routeHistory = null })
 
   function reviewThreadResource(comment) {
     if (!['repository-review-conversation', 'repository-pull-request'].includes(state?.route?.kind)) return null;
-    return threadResource(comment, conversationResource(state.pullRequestDetail?.representation, state?.code?.pullRequests));
+    return threadResource(comment, conversationResource(state.pullRequestDetail?.representation, individualReviewResourceBase(state?.code)));
   }
 
   async function readReviewThread(comment, after) {
@@ -3492,7 +3512,7 @@ export function createRouter({ rootEl, halClient, render, routeHistory = null })
   async function readReviewCommits() {
     const route = state?.route;
     const detail = state?.pullRequestDetail?.representation;
-    const resource = reviewCommitsResource(detail, state?.code?.pullRequests);
+    const resource = reviewCommitsResource(detail, individualReviewResourceBase(state?.code));
     if (route?.kind !== 'repository-pull-request' || !route.commitPage || !resource) throw new Error('Review commits unavailable');
     const token = activePageToken;
     const current = () => pageIsCurrent(token) && state.routeHref === descriptorHref(route)
@@ -3512,9 +3532,9 @@ export function createRouter({ rootEl, halClient, render, routeHistory = null })
   async function readReviewFiles(after) {
     const route = state?.route;
     const detail = state?.pullRequestDetail?.representation;
-    const resource = reviewFilesResource(detail, state?.code?.pullRequests);
+    const resource = reviewFilesResource(detail, individualReviewResourceBase(state?.code));
     if (route?.kind !== 'repository-pull-request' || !resource) throw new Error('Review files unavailable');
-    const url = route.fileComment ? reviewFileLocationResource(detail, state.code.pullRequests, route.fileComment)
+    const url = route.fileComment ? reviewFileLocationResource(detail, individualReviewResourceBase(state.code), route.fileComment)
       : reviewFilesUrl(resource, route.filePage, after);
     if (!url) throw new Error('Review files unavailable');
     const token = activePageToken;
@@ -3536,7 +3556,7 @@ export function createRouter({ rootEl, halClient, render, routeHistory = null })
   async function readReviewPatchSummary(href, base) {
     const route = state?.route;
     const detail = state?.pullRequestDetail?.representation;
-    const resource = reviewFilesResource(detail, state?.code?.pullRequests);
+    const resource = reviewFilesResource(detail, individualReviewResourceBase(state?.code));
     if (route?.kind !== 'repository-pull-request' || !resource || href !== reviewPatchSummaryUrl(resource).href) {
       throw new Error('Recorded patch summary unavailable');
     }
@@ -3562,7 +3582,7 @@ export function createRouter({ rootEl, halClient, render, routeHistory = null })
   async function downloadReviewPatch(href) {
     const route = state?.route;
     const detail = state?.pullRequestDetail?.representation;
-    const resource = reviewFilesResource(detail, state?.code?.pullRequests);
+    const resource = reviewFilesResource(detail, individualReviewResourceBase(state?.code));
     if (route?.kind !== 'repository-pull-request' || !resource || href !== reviewPatchUrl(resource).href) {
       throw new Error('Recorded diff download unavailable');
     }
@@ -3582,7 +3602,7 @@ export function createRouter({ rootEl, halClient, render, routeHistory = null })
   async function readCurrentReviewLocation(href, recorded) {
     const route = state?.route;
     const detail = state?.pullRequestDetail?.representation;
-    const address = reviewFileLocationResource(detail, state?.code?.pullRequests, route?.fileComment);
+    const address = reviewFileLocationResource(detail, individualReviewResourceBase(state?.code), route?.fileComment);
     if (!address || href !== address.href + '/current') throw new Error('Current review location unavailable');
     const token = activePageToken;
     const current = () => pageIsCurrent(token) && state.routeHref === descriptorHref(route)
@@ -3602,7 +3622,7 @@ export function createRouter({ rootEl, halClient, render, routeHistory = null })
   async function submitInlineComment(body, anchor, filePage) {
     const route = state?.route;
     const detail = state?.pullRequestDetail?.representation;
-    const href = commentSubmissionResource(detail, state?.code?.pullRequests);
+    const href = commentSubmissionResource(detail, individualReviewResourceBase(state?.code));
     if (route?.kind !== 'repository-pull-request' || !href) throw new Error('Submission unavailable');
     const token = activePageToken;
     const receipt = await halClient.submitComment(href, route, body, anchor, filePage > 1 ? filePage : undefined);

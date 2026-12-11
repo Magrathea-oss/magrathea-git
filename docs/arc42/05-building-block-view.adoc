@@ -896,3 +896,7 @@ For REQ-WEB-296, Git Repository extends the immutable search query with the ance
 Git Repository owns exact object IDs in tree entries and uses native `--find-object` to select their history within the admitted graph. The stable application verifies the full query. Web Experience projects the typed object field and the captured submodule shortcut from authorized reads. See xref:../reports/repository-commit-search.md#find-an-exact-git-object-in-history[REQ-WEB-253].
 
 The Git Repository file read port returns a `FileBlobIdentity` in a bounded snapshot or a typed preview-limit outcome. Its scope binds stable repository, captured commit and literal path, and the application validates that scope. Web Experience projects the identity after current READ and opens the existing object-history query. xref:../reports/repository-commit-search.md#open-object-history-from-a-file[file object history evidence].
+
+=== Individual review navigation, G01 candidate
+
+Namespace Catalog admits the repository before Web Experience advertises a repository-scoped individual review path template. Code Review retains the current per-review authorization and storage authority; the collection relation remains separately gated. The browser validates the advertised origin and repository scope before requesting an individual review. The focused conversation story passes in the current candidate; broader browser and reactor qualification remains open. See xref:../reports/pull-request-conversation.md#g01-individual-navigation-reconciliation[the review navigation evidence].
