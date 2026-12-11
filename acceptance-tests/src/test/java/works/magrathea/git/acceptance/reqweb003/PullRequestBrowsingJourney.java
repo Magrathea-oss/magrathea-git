@@ -55,7 +55,6 @@ final class PullRequestBrowsingJourney {
     void seedClosedReviews() throws Exception { seedTerminalReviews(52); }
 
     private void seedTerminalReviews(int count) throws Exception {
-        listing = get("/api/repositories/" + repository).path("_links").path("urn:magrathea-git:rel:pull-requests").path("href").asText();
         try (var db = DriverManager.getConnection(jdbc);
                 var insert = db.prepareStatement("""
                         INSERT INTO pull_request(repository_id,pull_request_id,source_ref,target_ref,source_tip,target_tip,title,status,created_at)
@@ -80,6 +79,8 @@ final class PullRequestBrowsingJourney {
             insertClosedFixture(insert, UUID.randomUUID().toString(), "foreign-terminal", "MERGED", 600);
             db.commit();
         }
+        listing = get("/api/repositories/" + repository).path("_links").path("urn:magrathea-git:rel:pull-requests").path("href").asText();
+        require(!listing.isBlank(), "Missing catalog relation");
     }
 
     private static void insertClosedFixture(java.sql.PreparedStatement statement, String repositoryId, String id,
@@ -413,9 +414,6 @@ final class PullRequestBrowsingJourney {
     }
 
     void seed() throws Exception {
-        var detail = get("/api/repositories/" + repository);
-        listing = detail.path("_links").path("urn:magrathea-git:rel:pull-requests").path("href").asText();
-        require(!listing.isBlank(), "Missing catalog relation");
         try (var con = DriverManager.getConnection(jdbc); var insert = con.prepareStatement("""
                 INSERT INTO pull_request(repository_id,pull_request_id,source_ref,target_ref,source_tip,target_tip,title,status,created_at)
                 VALUES(?,?,'refs/heads/topic','refs/heads/main',?,?,?, ?,?)
@@ -440,6 +438,9 @@ final class PullRequestBrowsingJourney {
             setGrants(con, true, true);
             con.commit();
         }
+        var detail = get("/api/repositories/" + repository);
+        listing = detail.path("_links").path("urn:magrathea-git:rel:pull-requests").path("href").asText();
+        require(!listing.isBlank(), "Missing catalog relation");
     }
 
     void checkPages() throws Exception {
