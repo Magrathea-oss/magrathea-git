@@ -215,7 +215,7 @@ public final class NamespaceCatalogRestHandler {
             Supplier<UUID> problemInstanceIds,
             Function<String, Optional<URI>> sshCloneLink) {
         this(publicOrigin, service, readyCreation, pageLimit, problemInstanceIds, sshCloneLink,
-                new ReadRepositoryWebDetail(service, (principal, repository) -> Mono.just(false)));
+                new ReadRepositoryWebDetail(service, (principal, repository) -> Mono.empty()));
     }
 
     public NamespaceCatalogRestHandler(
@@ -557,6 +557,9 @@ public final class NamespaceCatalogRestHandler {
         result.put("repositoryId", detail.repositoryId().toString());
         result.put("name", detail.name());
         result.put("canonicalPath", detail.canonicalPath());
+        if (capabilities.contains(CAPABILITY_READ_REPOSITORY) && projection.reviewNavigationDenied()) {
+            result.put("reviewCollectionAccess", "denied");
+        }
         detail.createdAt().ifPresent(instant -> result.put("createdAt", instant.toString()));
         if (detail.parentGroupId() != null) {
             result.put("parentGroupId", detail.parentGroupId().value().toString());

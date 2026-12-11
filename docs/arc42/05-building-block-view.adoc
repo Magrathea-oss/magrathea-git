@@ -904,3 +904,7 @@ Namespace Catalog admits the repository before Web Experience advertises a repos
 === Collection admission recovery, G01 candidate
 
 Code Review distinguishes a temporarily busy permission store from a definitive list denial. Web Experience presents explicitly temporary recovery relations for an already admitted repository; the browser validates their origin and repository scope. A continued read rechecks current Code Review authority, and restored navigation comes from a fresh authorized repository representation. This is a recovery projection, not a new authorization or storage authority. See xref:../reports/pull-request-read-boundary.md#temporary-collection-admission-recovery-in-the-g01-candidate[collection recovery evidence].
+
+=== Development review setup projection, G01 candidate
+
+For an already admitted repository, Web Experience may report a definitive current collection denial without advertising the collection link. The open-development browser uses that explicit result to describe the existing stopped-service setup command. Empty permission decisions and temporary store failures do not assert denial. The Code Review and Namespace Catalog authorities and their per-request checks remain unchanged. See xref:../reports/development-review-enablement.md#confirmed-denial-in-the-g01-candidate[development review enablement].

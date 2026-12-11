@@ -282,3 +282,7 @@ The history response uses `Cache-Control: no-store` for its current tag labels. 
 ### Temporary collection admission recovery, G01 candidate
 
 A temporarily unavailable Code Review permission lookup is distinct from a denial. The repository representation may provide separate recovery relations only for that temporary state. They describe a retry target and do not assert list authorization; the collection query must resolve current authority. The browser scopes recovery to the admitted repository, preserves the selected continuation, and refreshes the authorized repository representation after a successful retry. Definitive denial does not advertise these recovery relations. [Recovery scope](../reports/pull-request-read-boundary.md#temporary-collection-admission-recovery-in-the-g01-candidate).
+
+### Confirmed collection denial, G01 candidate
+
+The repository detail may describe the current principal's definitive collection denial without advertising a collection relation. This presentation state is not an authorization grant. An empty decision stays unknown and a busy lookup remains temporary. The open-development console can show its existing stopped-service setup command for a confirmed denial. [Enablement evidence](../reports/development-review-enablement.md#confirmed-denial-in-the-g01-candidate).

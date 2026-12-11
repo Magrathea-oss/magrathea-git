@@ -1225,7 +1225,13 @@ export function createRouter({ rootEl, halClient, render, routeHistory = null })
   async function fetchPullRequestsResult(href, repositoryId) {
     if (nonBlankString(href) == null
       || typeof halClient?.fetchPullRequests !== 'function') {
-      return resultFromFailure();
+      return {
+        ...resultFromFailure(),
+        ...(nonBlankString(href) == null && repositoryId != null
+          && state?.representation?.repositoryId === repositoryId
+          && state.representation.reviewCollectionAccess === 'denied'
+          ? { setupRepositoryId: repositoryId } : {}),
+      };
     }
     try {
       return {
@@ -1721,7 +1727,12 @@ export function createRouter({ rootEl, halClient, render, routeHistory = null })
     navigate({
       ...state,
       section: 'pull-requests',
-      pullRequests: { representation: null, offline: !canFetch, loading: canFetch },
+      pullRequests: { representation: null, offline: !canFetch, loading: canFetch,
+        ...(!canFetch && nonBlankString(href) == null
+          && state?.representation?.reviewCollectionAccess === 'denied'
+          && canonicalUuid(state?.representation?.repositoryId) != null
+          ? { setupRepositoryId: state.representation.repositoryId } : {}),
+      },
     });
     if (!canFetch) return;
     const cursorParameter = state.route?.reviewState != null || state.route?.reviewQuery != null ? '&cursor=' : '?after=';

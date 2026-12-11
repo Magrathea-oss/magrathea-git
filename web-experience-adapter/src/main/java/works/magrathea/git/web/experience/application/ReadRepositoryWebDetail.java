@@ -20,10 +20,10 @@ public final class ReadRepositoryWebDetail {
     public Mono<Detail> read(String principal, UUID repositoryId) {
         return catalog.findRepositoryDetail(principal, repositoryId)
                 .flatMap(repository -> reviews.mayNavigate(principal, repository.repositoryId())
-                        .defaultIfEmpty(false)
-                        .map(available -> new Detail(repository, available, false))
+                        .map(available -> new Detail(repository, available, false, !available))
+                        .defaultIfEmpty(new Detail(repository, false, false, false))
                         .onErrorResume(CollectionUnavailable.class,
-                                unavailable -> Mono.just(new Detail(repository, false, true))));
+                                unavailable -> Mono.just(new Detail(repository, false, true, false))));
     }
 
     @FunctionalInterface
@@ -32,5 +32,5 @@ public final class ReadRepositoryWebDetail {
     }
 
     public record Detail(RepositoryCatalogDetail repository, boolean reviewNavigationAvailable,
-                         boolean reviewNavigationTemporarilyUnavailable) {}
+                         boolean reviewNavigationTemporarilyUnavailable, boolean reviewNavigationDenied) {}
 }

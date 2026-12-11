@@ -299,7 +299,7 @@ Ability: Collaborate through pull requests and merge against current repository 
     Given an initialized single-operator installation explicitly enables and acknowledges open web access
     When a clean browser opens the packaged application without a bearer through its shell entry paths
     And the operator creates a root group, subgroup, and repository through the browser
-    Then the denied browser listing shows the development launcher command for this repository
+    Then the current repository confirms collection denial and the browser shows its development launcher command
     And a running installation refuses local review enablement and the browser still lacks the grant
     When the installation owner enables Code Review for that repository and restarts the web application
     Then the reloaded browser offers New pull request and only that repository and principal have gained review access

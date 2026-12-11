@@ -8127,8 +8127,15 @@ public final class OpenDevelopmentAccessSteps {
         return new LocalReviewEnablementJourney(data, repositoryId, administrator);
     }
 
-    @Then("the denied browser listing shows the development launcher command for this repository")
+    @Then("the current repository confirms collection denial and the browser shows its development launcher command")
     public void checkReviewSetupHint() throws Exception {
+        var response = get("/api/repositories/" + repositoryId);
+        require(response.statusCode() == 200, "The repository detail must be admitted");
+        var repository = new ObjectMapper().readTree(response.body());
+        require("denied".equals(repository.path("reviewCollectionAccess").asText()),
+                "A definitive collection denial must be distinguished from unavailable admission");
+        require(!repository.path("_links").has("urn:magrathea-git:rel:pull-requests"),
+                "A denied collection must not be advertised");
         browser.navigate(origin + "/#/repositories/" + repositoryId + "/pull-requests");
         browser.waitForText("Pull requests unavailable");
         String command = "bash scripts/dev-web.sh --acknowledge-single-operator --enable-code-review " + repositoryId;

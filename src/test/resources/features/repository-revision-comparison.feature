@@ -19,6 +19,7 @@ Feature: Compare two revisions within an authorized Git repository
     Given an initialized single-operator installation explicitly enables and acknowledges open web access
     When a clean browser opens the packaged application without a bearer through its shell entry paths
     And the operator creates a root group, subgroup, and repository through the browser
+    And the installation owner enables Code Review for that repository and restarts the web application
     And Git contains distinct default and selected commits with branches and typed tags
     And the inspected history includes a merge with distinct parents and binary and oversized changes
     Then comparing the diverging tips agrees with native Git for both comparison methods

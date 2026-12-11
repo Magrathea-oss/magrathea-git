@@ -54,3 +54,9 @@ The full reactor passed 27 Maven projects in 06:20 min. The build log and 198 Su
 | `magrathea-enable-review-ui-final.log` | `4c4d9941e787e1a3a21a644ae8ecfe7b52046fca6ce1624e5b50451be12b25ac` |
 | `magrathea-enable-review-launcher.log` | `f0b0268262687a1c7159a34f7b513e463f8970df73a751353872855853bf69f0` |
 | `magrathea-enable-review-c4.log` | `d05ebcd23a088f040ce6480dc4ea688329cde208538581c3f9047a388381e7e4` |
+
+## Confirmed denial in the G01 candidate
+
+The repository detail identifies a definitive current collection denial separately from a busy or empty permission decision. The no-login development browser uses this indication to show the repository-specific stopped-service enablement command without constructing or advertising a list URI. The prompt is limited to the explicit open development mode; other modes do not show it. Code Review retains authorization and the launcher retains the stopped-service and identity checks. Temporary admission failure does not become a denial or a setup suggestion. The G01 focused and full-reactor qualification are recorded separately.
+
+The refreshed REQ-WEB-051 story first failed because definitive denial was not represented. The affected Java 21 reactor then passed REQ-WEB-037, 048, 051, 056, 110, 155, 157 and 278 plus 87 REQ-ARCH-001 cases: 95 executed, no failures, with 4,303 repeated-discovery skips; SHA-256 `d6fe3d01aafadb41f68be6f2f092cfb6a0e8f99efa00b50c98cb772fbf2c715b`. The busy-store story asserts no denial indication and no development setup prompt. Vitest passed 526 tests; SHA-256 `1c6c6dd4eb661198086ac49cd21d28082ab537739c70d37ec4f334eda1af631a`. G01 full-reactor and image qualification remain open.

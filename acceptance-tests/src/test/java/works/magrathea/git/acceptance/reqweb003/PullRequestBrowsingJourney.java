@@ -667,7 +667,9 @@ final class PullRequestBrowsingJourney {
 
     private void checkBusyBrowserRead(Runnable action) throws Exception {
         ReviewStoreLock.duringExclusiveRead(jdbc, () -> {
-            var links = get("/api/repositories/" + repository).path("_links");
+            var detail = get("/api/repositories/" + repository);
+            require(!detail.has("reviewCollectionAccess"), "Busy admission must not be presented as a denial");
+            var links = detail.path("_links");
             require(!links.has("urn:magrathea-git:rel:pull-requests"), "Busy admission must not assert a list grant");
             require(links.has("urn:magrathea-git:rel:recover-pull-requests"), "Busy admission must advertise recovery");
             var checkpoint = browser.markObservations();
