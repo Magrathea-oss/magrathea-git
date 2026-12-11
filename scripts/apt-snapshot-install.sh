@@ -19,3 +19,5 @@ apt-get -o Dir::Etc::sourcelist="$list_path" -o Dir::Etc::sourceparts=- install 
 rm -rf /var/lib/apt/lists/*
 # Package-manager logs contain wall-clock timestamps and are not runtime data.
 rm -f /var/log/alternatives.log /var/log/apt/history.log /var/log/apt/term.log /var/log/dpkg.log
+# This ldconfig acceleration cache is rebuilt when ldconfig runs.
+rm -f /var/cache/ldconfig/aux-cache
