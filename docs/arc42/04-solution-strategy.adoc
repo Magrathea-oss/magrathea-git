@@ -377,3 +377,62 @@ Status: *confirmed architecture / partially implementation-informed*. ADR-0011 t
 * Use direct peer IP identity for the durable login limiter and ignore forwarded headers. Serialize concurrent threshold updates in SQLite, retain state across reopen, and clear only the successful exact pair.
 
 The current executable inventory is exactly *157 requirements: 128 implemented-and-validated, 5 implemented-not-e2e-validated, 9 partial, 1 placeholder, and 16 not implemented*, with zero `needs-review`. The generated xref:appendix-requirements.adoc[requirements appendix] owns the current denominator and per-ID reconciliation; historical release targets are not current implementation counts.
+
+[[suite-roadmap]]
+== Suite roadmap and delivery evidence
+
+The suite targets Spring Boot 4.2.x on Java 21 (D02, G01). The inspected P00
+revision uses Boot 4.1.0. ADR 0003 and application ports retain the bounded
+JGit/JDBC/filesystem boundaries. The Git service owns stable repository,
+namespace and identity mapping, ref authorization, review and Release
+metadata. Git objects/refs, SQLite current state, private Governance Git and
+audit/recovery state retain their distinct authorities.
+
+* G04/G12 preserve LOCAL, issuer/subject OIDC binding, fixed SSH transport
+  user and key identity, current grants, protected refs and stable IDs.
+  Confirm the real installed clone/fetch/push journey and exercise revocation,
+  failed publication, retry and coordinated restart.
+* G13 owns a forge vertical including governance, branch/tag operations,
+  browsing, review, approval/merge and issues. A Forge Release owns lifecycle,
+  the exact tag/commit and associated immutable Registry asset identities.
+  Browser evidence must check real authorization and stale-commit handling.
+  Atomic multi-ref push, Smart HTTP and HA each require their own accepted
+  scope/ADR and real protocol, race and recovery evidence. The current model
+  permits one writer and one ref command for a push.
+* G14 owns outbound events and inbound result projections, delegated
+  authorization, versioned/idempotent callbacks, backup/restore and optional
+  provider failure. A result binds the exact commit and attempt.
+  G21 owns the first real Jenkins/Keycloak workflow and G27 the native suite.
+* G17 depends on a Git/Registry boundary through G02/G14. The working proposal
+  keeps Git transports and ref authority in Git and LFS blob/registry authority
+  in Registry. The boundary requires an accepted ADR and coordinated
+  authorization before implementation.
+* G05 and G29 qualify scheduler capacity and reactive behavior. G28 qualifies
+  installation, browser UI, rollback and operator workflows in the declared
+  deployment profiles.
+
+BG-1 and BG-2 are assigned to G12/G13, BG-3 and BG-5 to G12/G14, BG-4 to
+G01/G04/G05/G29 and BG-6 to G13. The existing forge and repository-view gap
+appendices distinguish executable admissions, bounded kernels, deliberate
+differences and research candidates. G13 owns the dispositions for fork,
+import/export with G14, global search, notifications with G14, wiki/Pages,
+collaboration and repository lifecycle. Research candidates require explicit
+admission before gating release. Preserve every admitted source ID.
+
+The observed implementation includes real JGit and Apache SSHD listeners,
+SQLite catalog and grants, guarded creation/recovery, repository browsing and
+same-repository review. The stored
+xref:../reports/r110-packaged-runtime-evidence.md[packaged runtime evidence] and
+xref:appendix-implementation-status-and-evidence.adoc[ARC42 evidence appendix]
+apply to their named builds and profiles. Report selections and skipped tests
+do not establish all Gherkin or all client/runtime modes at P00. Older table
+totals and the live executable inventory can differ. The
+xref:appendix-suite-goal-traceability.adoc[P00 source cross-reference] records
+the checked-out definitions and carries no new validation claims.
+
+=== Current work / Resume here
+
+P00 reviewed b36a60ede76c1aa9cdd3d0b304d3c227294a0ffa. G01 begins by reproducing
+the Java 21 baseline with ./mvnw -B --no-transfer-progress verify. Preserve
+the packaged SSH and same-origin application acceptance profiles, the browser
+build toolchain and exact HTTP, identity and persistence regressions.

@@ -1,0 +1,1151 @@
+= Suite Goal Traceability
+:toc:
+
+This cross-reference assigns suite work to the product sources below. The feature
+definitions and domain specifications own the behavior. Status words in this appendix
+are declarations in source. P00 performed static inspection. Runtime evidence and
+validation boundaries are described in Chapter 4 and the existing evidence records.
+Line numbers locate definitions in the recorded P00 baseline.
+
+== cross-repository-integration.feature
+
+link:../../src/test/resources/features/cross-repository-integration.feature[Source]
+
+Source labels — UC-CROSS-REPOSITORY-INTEGRATION.
+
+[cols="2,1,2,4",options="header"]
+|===
+|Requirement ID |Goal |Declared status |Definition lines
+|REQ-GOV-036.1 |G14 |placeholder |5
+|REQ-GOV-036.2 |G14 |partial |17
+|REQ-GOV-036.3 |G14 |partial |26
+|===
+
+== declarative-policy-yaml-safety.feature
+
+link:../../src/test/resources/features/declarative-policy-yaml-safety.feature[Source]
+
+Source labels — UC-DECLARATIVE-POLICY-ENGINE.
+
+[cols="2,1,2,4",options="header"]
+|===
+|Requirement ID |Goal |Declared status |Definition lines
+|REQ-GOV-025 |G13 |implemented-and-validated |7
+|REQ-GOV-026 |G13 |implemented-and-validated |25
+|REQ-GOV-027 |G13 |implemented-and-validated |33
+|===
+
+== domain-driven-architecture.feature
+
+link:../../src/test/resources/features/domain-driven-architecture.feature[Source]
+
+[cols="2,1,2,4",options="header"]
+|===
+|Requirement ID |Goal |Declared status |Definition lines
+|REQ-ARCH-001 |G05 |implemented-and-validated |7
+|REQ-ARCH-002 |G05 |implemented-and-validated |13
+|REQ-ARCH-003 |G05 |implemented-and-validated |69
+|REQ-ARCH-004 |G05 |implemented-and-validated |107
+|REQ-ARCH-005 |G05 |implemented-and-validated |127
+|===
+
+== full-git-flow-and-bounded-workflow-variants.feature
+
+link:../../src/test/resources/features/full-git-flow-and-bounded-workflow-variants.feature[Source]
+
+Source labels — UC-BOUNDED-WORKFLOW-VARIANTS.
+
+[cols="2,1,2,4",options="header"]
+|===
+|Requirement ID |Goal |Declared status |Definition lines
+|REQ-GOV-028 |G13 |implemented-and-validated |9
+|REQ-GOV-029 |G13 |implemented-and-validated |32
+|REQ-GOV-030 |G13 |not-implemented |49
+|REQ-GOV-031 |G13 |implemented-and-validated |97
+|REQ-GOV-032.1 |G13 |implemented-and-validated |120
+|REQ-GOV-032.2 |G13 |implemented-and-validated |131
+|REQ-GOV-033.1 |G13 |implemented-and-validated |152
+|REQ-GOV-033.2 |G13 |implemented-and-validated |162
+|REQ-GOV-033.3 |G13 |implemented-and-validated |169
+|REQ-GOV-033.4 |G13 |implemented-and-validated |176
+|REQ-GOV-033.5 |G13 |implemented-and-validated |183
+|REQ-GOV-033.6 |G13 |implemented-and-validated |190
+|REQ-GOV-034.1 |G13 |not-implemented |208
+|REQ-GOV-034.2 |G13 |not-implemented |216
+|REQ-GOV-034.3 |G13 |not-implemented |225
+|REQ-GOV-034.4 |G13 |not-implemented |234
+|REQ-GOV-034.5 |G13 |not-implemented |243
+|REQ-GOV-034.6 |G13 |not-implemented |259
+|REQ-GOV-034.7 |G13 |not-implemented |273
+|REQ-GOV-034.8 |G13 |not-implemented |283
+|REQ-GOV-035 |G13 |partial |294
+|REQ-GOV-037 |G13 |not-implemented |317
+|REQ-GOV-038 |G13 |not-implemented |341
+|REQ-GOV-039 |G13 |not-implemented |360
+|REQ-GOV-040 |G13 |not-implemented |549
+|REQ-GOV-041 |G13 |implemented-and-validated |576
+|===
+
+== git-flow-profile-lifecycle.feature
+
+link:../../src/test/resources/features/git-flow-profile-lifecycle.feature[Source]
+
+Source labels — UC-GIT-FLOW-PROFILE.
+
+[cols="2,1,2,4",options="header"]
+|===
+|Requirement ID |Goal |Declared status |Definition lines
+|REQ-GOV-014 |G13 |implemented-and-validated |8
+|REQ-GOV-015 |G13 |implemented-and-validated |18
+|REQ-GOV-016 |G13 |implemented-and-validated |34
+|REQ-GOV-017 |G13 |implemented-and-validated |70
+|===
+
+== git-import-inventory.feature
+
+link:../../src/test/resources/features/git-import-inventory.feature[Source]
+
+Source labels — UC-GIT-IMPORT-INVENTORY.
+
+[cols="2,1,2,4",options="header"]
+|===
+|Requirement ID |Goal |Declared status |Definition lines
+|REQ-GIT-IMPORT-001 |G14 |implemented-and-validated |8
+|REQ-GIT-IMPORT-002 |G14 |implemented-and-validated |16
+|REQ-GIT-IMPORT-003 |G14 |implemented-and-validated |29
+|REQ-GIT-IMPORT-004 |G14 |implemented-and-validated |36
+|REQ-GIT-IMPORT-005 |G14 |implemented-and-validated |50
+|REQ-GIT-IMPORT-006 |G14 |implemented-and-validated |69
+|REQ-GIT-IMPORT-007 |G14 |implemented-and-validated |83
+|REQ-GIT-IMPORT-008 |G14 |implemented-and-validated |103
+|REQ-GIT-IMPORT-009 |G14 |implemented-and-validated |114
+|REQ-GIT-IMPORT-017 |G14 |implemented-and-validated |122
+|REQ-GIT-IMPORT-010 |G14 |implemented-and-validated |132
+|REQ-GIT-IMPORT-011 |G14 |implemented-and-validated |144
+|REQ-GIT-IMPORT-012 |G14 |implemented-and-validated |153
+|REQ-GIT-IMPORT-013 |G14 |implemented-and-validated |168
+|REQ-GIT-IMPORT-014 |G14 |implemented-and-validated |184
+|REQ-GIT-IMPORT-015 |G14 |implemented-and-validated |197
+|REQ-GIT-IMPORT-016 |G14 |implemented-and-validated |207
+|===
+
+== github-familiar-original-web-navigation.feature
+
+link:../../src/test/resources/features/github-familiar-original-web-navigation.feature[Source]
+
+Source labels — UC-WEB-NAVIGATION.
+
+[cols="2,1,2,4",options="header"]
+|===
+|Requirement ID |Goal |Declared status |Definition lines
+|REQ-WEB-001 |G12 |implemented-and-validated |7
+|REQ-WEB-002 |G12 |implemented-and-validated |18
+|REQ-WEB-003 |G12 |implemented-and-validated |27
+|===
+
+== governance-git-operational-boundaries.feature
+
+link:../../src/test/resources/features/governance-git-operational-boundaries.feature[Source]
+
+Source labels — UC-GOVERNANCE-PERSISTENCE.
+
+[cols="2,1,2,4",options="header"]
+|===
+|Requirement ID |Goal |Declared status |Definition lines
+|REQ-GOV-018 |G14 |implemented-and-validated |7
+|REQ-GOV-019 |G14 |partial |16
+|REQ-GOV-020 |G14 |partial |42
+|===
+
+== namespace-sibling-reservation-inspection.feature
+
+link:../../src/test/resources/features/namespace-sibling-reservation-inspection.feature[Source]
+
+[cols="2,1,2,4",options="header"]
+|===
+|Requirement ID |Goal |Declared status |Definition lines
+|REQ-SQLITE-017 |G12 |implemented-and-validated |5
+|REQ-SQLITE-018 |G12 |implemented-and-validated |14
+|===
+
+== nested-groups-and-inherited-permissions.feature
+
+link:../../src/test/resources/features/nested-groups-and-inherited-permissions.feature[Source]
+
+Source labels — UC-NAMESPACE-ORGANIZATION.
+
+[cols="2,1,2,4",options="header"]
+|===
+|Requirement ID |Goal |Declared status |Definition lines
+|REQ-NS-001 |G12 |implemented-and-validated |7
+|REQ-NS-002 |G12 |implemented-and-validated |15
+|REQ-NS-003 |G12 |implemented-and-validated |23
+|REQ-NS-004 |G12 |implemented-and-validated |31
+|===
+
+== open-development-web-access.feature
+
+link:../../src/test/resources/features/open-development-web-access.feature[Source]
+
+[cols="2,1,2,4",options="header"]
+|===
+|Requirement ID |Goal |Declared status |Definition lines
+|REQ-WEB-303 |G13 |implemented-and-validated |7
+|REQ-WEB-288 |G13 |implemented-and-validated |17
+|REQ-WEB-287 |G13 |implemented-and-validated |28
+|REQ-WEB-281 |G13 |implemented-and-validated |40
+|REQ-WEB-286 |G13 |implemented-and-validated |51
+|REQ-WEB-166 |G13 |implemented-and-validated |63
+|REQ-WEB-298 |G13 |implemented-and-validated |72
+|REQ-WEB-299 |G13 |implemented-and-validated |82
+|REQ-WEB-141 |G13 |implemented-and-validated |95
+|REQ-WEB-146 |G13 |implemented-and-validated |104
+|REQ-WEB-033 |G13 |implemented-and-validated |118
+|REQ-WEB-034 |G13 |implemented-and-validated |142
+|REQ-WEB-150 |G13 |implemented-and-validated |156
+|REQ-AUTH-007 |G12 |implemented-and-validated |166
+|REQ-SEC-003 |G12 |implemented-and-validated |178
+|===
+
+== pragmatic-cqrs-metadata-behavior.feature
+
+link:../../src/test/resources/features/pragmatic-cqrs-metadata-behavior.feature[Source]
+
+Source labels — UC-METADATA-CQRS.
+
+[cols="2,1,2,4",options="header"]
+|===
+|Requirement ID |Goal |Declared status |Definition lines
+|REQ-CQRS-001 |G13 |implemented-and-validated |7
+|REQ-CQRS-002 |G13 |implemented-and-validated |19
+|REQ-CQRS-003 |G13 |implemented-and-validated |31
+|===
+
+== pull-request-lifecycle-and-safe-merge.feature
+
+link:../../src/test/resources/features/pull-request-lifecycle-and-safe-merge.feature[Source]
+
+Source labels — UC-PULL-REQUESTS.
+
+[cols="2,1,2,4",options="header"]
+|===
+|Requirement ID |Goal |Declared status |Definition lines
+|REQ-PR-001 |G13 |implemented-and-validated |7
+|REQ-PR-002 |G13 |implemented-and-validated |18
+|REQ-PR-003 |G13 |implemented-and-validated |25
+|REQ-PR-004 |G13 |implemented-and-validated |33
+|REQ-PR-005 |G13 |implemented-and-validated |44
+|REQ-PR-011 |G13 |implemented-and-validated |58
+|REQ-PR-012 |G13 |implemented-and-validated |74
+|REQ-PR-006 |G13 |implemented-and-validated |87
+|REQ-WEB-047 |G13 |implemented-and-validated |96
+|REQ-WEB-155 |G13 |implemented-and-validated |109
+|REQ-WEB-157 |G13 |implemented-and-validated |121
+|REQ-WEB-278 |G13 |implemented-and-validated |133
+|REQ-WEB-156 |G13 |implemented-and-validated |145
+|REQ-WEB-110 |G13 |implemented-and-validated |161
+|REQ-WEB-120 |G13 |implemented-and-validated |172
+|REQ-WEB-149 |G13 |implemented-and-validated |183
+|REQ-WEB-048 |G13 |implemented-and-validated |196
+|REQ-WEB-112 |G13 |implemented-and-validated |208
+|REQ-WEB-121 |G13 |implemented-and-validated |219
+|REQ-PR-007 |G13 |implemented-and-validated |229
+|REQ-PR-008 |G13 |implemented-and-validated |241
+|REQ-WEB-049 |G13 |implemented-and-validated |256
+|REQ-WEB-050 |G13 |implemented-and-validated |269
+|REQ-PR-009 |G13 |implemented-and-validated |283
+|REQ-WEB-051 |G13 |implemented-and-validated |297
+|REQ-WEB-158 |G13 |implemented-and-validated |309
+|REQ-WEB-280 |G13 |implemented-and-validated |326
+|REQ-WEB-159 |G13 |implemented-and-validated |342
+|REQ-WEB-160 |G13 |implemented-and-validated |359
+|REQ-WEB-161 |G13 |implemented-and-validated |375
+|REQ-WEB-162 |G13 |implemented-and-validated |390
+|REQ-WEB-171 |G13 |implemented-and-validated |406
+|REQ-WEB-172 |G13 |implemented-and-validated |417
+|REQ-WEB-279 |G13 |implemented-and-validated |433
+|REQ-WEB-179 |G13 |implemented-and-validated |449
+|REQ-WEB-163 |G13 |implemented-and-validated |463
+|REQ-WEB-164 |G13 |implemented-and-validated |479
+|REQ-WEB-165 |G13 |implemented-and-validated |496
+|REQ-WEB-052 |G13 |implemented-and-validated |512
+|REQ-WEB-111 |G13 |implemented-and-validated |528
+|REQ-WEB-127 |G13 |implemented-and-validated |543
+|REQ-WEB-053 |G13 |implemented-and-validated |558
+|REQ-WEB-115 |G13 |implemented-and-validated |576
+|REQ-WEB-126 |G13 |implemented-and-validated |592
+|REQ-PR-010 |G13 |implemented-and-validated |608
+|REQ-WEB-054 |G13 |implemented-and-validated |619
+|REQ-WEB-055 |G13 |implemented-and-validated |635
+|REQ-WEB-114 |G13 |implemented-and-validated |649
+|REQ-WEB-125 |G13 |implemented-and-validated |664
+|REQ-WEB-056 |G13 |implemented-and-validated |678
+|REQ-WEB-113 |G13 |implemented-and-validated |693
+|REQ-WEB-119 |G13 |implemented-and-validated |707
+|REQ-WEB-057 |G13 |implemented-and-validated |720
+|REQ-WEB-058 |G13 |implemented-and-validated |739
+|REQ-WEB-059 |G13 |implemented-and-validated |756
+|REQ-PR-013 |G13 |implemented-and-validated |773
+|REQ-WEB-060 |G13 |implemented-and-validated |789
+|REQ-WEB-061 |G13 |implemented-and-validated |805
+|REQ-WEB-062 |G13 |implemented-and-validated |821
+|REQ-PR-014 |G13 |implemented-and-validated |833
+|REQ-WEB-063 |G13 |implemented-and-validated |844
+|REQ-WEB-116 |G13 |implemented-and-validated |855
+|REQ-WEB-124 |G13 |implemented-and-validated |862
+|===
+
+== push-authorization-and-protected-default-branch.feature
+
+link:../../src/test/resources/features/push-authorization-and-protected-default-branch.feature[Source]
+
+Source labels — UC-SSH-PUSH.
+
+[cols="2,1,2,4",options="header"]
+|===
+|Requirement ID |Goal |Declared status |Definition lines
+|REQ-PUSH-001 |G12 |implemented-not-e2e-validated |7
+|REQ-PUSH-002 |G12 |implemented-not-e2e-validated |20
+|REQ-PUSH-003 |G12 |implemented-not-e2e-validated |38
+|REQ-PUSH-004 |G12 |implemented-not-e2e-validated |58
+|REQ-PUSH-005 |G12 |implemented-not-e2e-validated |88
+|===
+
+== repository-analytics.feature
+
+link:../../src/test/resources/features/repository-analytics.feature[Source]
+
+[cols="2,1,2,4",options="header"]
+|===
+|Requirement ID |Goal |Declared status |Definition lines
+|REQ-WEB-187 |G13 |implemented-and-validated |7
+|REQ-WEB-188 |G13 |implemented-and-validated |20
+|===
+
+== repository-annotated-tag-creation.feature
+
+link:../../src/test/resources/features/repository-annotated-tag-creation.feature[Source]
+
+[cols="2,1,2,4",options="header"]
+|===
+|Requirement ID |Goal |Declared status |Definition lines
+|REQ-WEB-196 |G13 |implemented-and-validated |5
+|===
+
+== repository-branch-audit-recovery.feature
+
+link:../../src/test/resources/features/repository-branch-audit-recovery.feature[Source]
+
+[cols="2,1,2,4",options="header"]
+|===
+|Requirement ID |Goal |Declared status |Definition lines
+|REQ-WEB-204 |G13 |implemented-and-validated |5
+|===
+
+== repository-branch-audit.feature
+
+link:../../src/test/resources/features/repository-branch-audit.feature[Source]
+
+[cols="2,1,2,4",options="header"]
+|===
+|Requirement ID |Goal |Declared status |Definition lines
+|REQ-WEB-203 |G13 |implemented-and-validated |5
+|===
+
+== repository-branch-creation.feature
+
+link:../../src/test/resources/features/repository-branch-creation.feature[Source]
+
+[cols="2,1,2,4",options="header"]
+|===
+|Requirement ID |Goal |Declared status |Definition lines
+|REQ-WEB-200 |G13 |implemented-and-validated |5
+|===
+
+== repository-branch-rules-settings.feature
+
+link:../../src/test/resources/features/repository-branch-rules-settings.feature[Source]
+
+[cols="2,1,2,4",options="header"]
+|===
+|Requirement ID |Goal |Declared status |Definition lines
+|REQ-WEB-206 |G13 |implemented-and-validated |5
+|===
+
+== repository-commit-authors.feature
+
+link:../../src/test/resources/features/repository-commit-authors.feature[Source]
+
+[cols="2,1,2,4",options="header"]
+|===
+|Requirement ID |Goal |Declared status |Definition lines
+|REQ-WEB-185 |G13 |implemented-and-validated |6
+|REQ-WEB-186 |G13 |implemented-and-validated |21
+|REQ-WEB-240 |G13 |implemented-and-validated |34
+|===
+
+== repository-commit-inspection.feature
+
+link:../../src/test/resources/features/repository-commit-inspection.feature[Source]
+
+[cols="2,1,2,4",options="header"]
+|===
+|Requirement ID |Goal |Declared status |Definition lines
+|REQ-WEB-036 |G13 |implemented-and-validated |4
+|REQ-WEB-082 |G13 |implemented-and-validated |16
+|REQ-WEB-129 |G13 |implemented-and-validated |26
+|REQ-WEB-097 |G13 |implemented-and-validated |36
+|REQ-WEB-226 |G13 |implemented-and-validated |51
+|REQ-WEB-238 |G13 |implemented-and-validated |63
+|REQ-WEB-224 |G13 |implemented-and-validated |76
+|REQ-WEB-255 |G13 |implemented-and-validated |89
+|REQ-WEB-256 |G13 |implemented-and-validated |102
+|REQ-WEB-098 |G13 |implemented-and-validated |116
+|REQ-WEB-118 |G13 |implemented-and-validated |134
+|REQ-WEB-123 |G13 |implemented-and-validated |148
+|REQ-WEB-099 |G13 |implemented-and-validated |162
+|REQ-WEB-100 |G13 |implemented-and-validated |175
+|REQ-WEB-285 |G13 |implemented-and-validated |187
+|REQ-WEB-257 |G13 |implemented-and-validated |200
+|REQ-WEB-258 |G13 |implemented-and-validated |210
+|REQ-WEB-259 |G13 |implemented-and-validated |220
+|REQ-WEB-260 |G13 |implemented-and-validated |230
+|REQ-WEB-261 |G13 |implemented-and-validated |240
+|REQ-WEB-262 |G13 |implemented-and-validated |252
+|REQ-WEB-169 |G13 |implemented-and-validated |262
+|REQ-WEB-170 |G13 |implemented-and-validated |273
+|REQ-WEB-177 |G13 |implemented-and-validated |285
+|REQ-WEB-180 |G13 |implemented-and-validated |297
+|REQ-WEB-148 |G13 |implemented-and-validated |309
+|REQ-WEB-101 |G13 |implemented-and-validated |321
+|REQ-WEB-102 |G13 |implemented-and-validated |334
+|REQ-WEB-103 |G13 |implemented-and-validated |345
+|REQ-WEB-104 |G13 |implemented-and-validated |356
+|REQ-WEB-184 |G13 |implemented-and-validated |370
+|REQ-WEB-105 |G13 |implemented-and-validated |382
+|REQ-WEB-106 |G13 |implemented-and-validated |394
+|REQ-WEB-131 |G13 |implemented-and-validated |407
+|REQ-WEB-154 |G13 |implemented-and-validated |417
+|REQ-WEB-218 |G13 |implemented-and-validated |428
+|===
+
+== repository-commit-search.feature
+
+link:../../src/test/resources/features/repository-commit-search.feature[Source]
+
+[cols="2,1,2,4",options="header"]
+|===
+|Requirement ID |Goal |Declared status |Definition lines
+|REQ-WEB-040 |G13 |implemented-and-validated |5
+|REQ-WEB-176 |G13 |implemented-and-validated |17
+|REQ-WEB-221 |G13 |implemented-and-validated |29
+|REQ-WEB-294 |G13 |implemented-and-validated |41
+|REQ-WEB-290 |G13 |implemented-and-validated |52
+|REQ-WEB-291 |G13 |implemented-and-validated |63
+|REQ-WEB-296 |G13 |implemented-and-validated |74
+|REQ-WEB-225 |G13 |implemented-and-validated |85
+|REQ-WEB-252 |G13 |implemented-and-validated |97
+|REQ-WEB-253 |G13 |implemented-and-validated |109
+|REQ-WEB-041 |G13 |implemented-and-validated |121
+|REQ-WEB-078 |G13 |implemented-and-validated |132
+|REQ-WEB-137 |G13 |implemented-and-validated |143
+|REQ-WEB-237 |G13 |implemented-and-validated |153
+|===
+
+== repository-creation-and-browsing.feature
+
+link:../../src/test/resources/features/repository-creation-and-browsing.feature[Source]
+
+Source labels — UC-REPOSITORY-COLLABORATION.
+
+[cols="2,1,2,4",options="header"]
+|===
+|Requirement ID |Goal |Declared status |Definition lines
+|REQ-REPO-001 |G12 |implemented-and-validated |7
+|REQ-REPO-005 |G12 |implemented-and-validated |17
+|REQ-REPO-008 |G12 |implemented-and-validated |80
+|REQ-REPO-009 |G12 |implemented-and-validated |141
+|REQ-REPO-010 |G12 |implemented-and-validated |203
+|REQ-REPO-011 |G12 |implemented-and-validated |296
+|REQ-REPO-012 |G12 |implemented-and-validated |406
+|REQ-REPO-013 |G12 |implemented-and-validated |507
+|REQ-REPO-007 |G12 |implemented-and-validated |619
+|REQ-REPO-006 |G12 |implemented-and-validated |675
+|REQ-REPO-002 |G12 |implemented-and-validated |732
+|REQ-REPO-003 |G12 |implemented-and-validated |749
+|REQ-REPO-014 |G12 |implemented-and-validated |767
+|REQ-REPO-015 |G12 |implemented-and-validated |872
+|REQ-REPO-016 |G12 |implemented-and-validated |985
+|===
+
+== repository-creation-date.feature
+
+link:../../src/test/resources/features/repository-creation-date.feature[Source]
+
+[cols="2,1,2,4",options="header"]
+|===
+|Requirement ID |Goal |Declared status |Definition lines
+|REQ-WEB-045 |G13 |implemented-and-validated |7
+|REQ-SQLITE-016 |G12 |implemented-and-validated |18
+|===
+
+== repository-default-branch-setting.feature
+
+link:../../src/test/resources/features/repository-default-branch-setting.feature[Source]
+
+[cols="2,1,2,4",options="header"]
+|===
+|Requirement ID |Goal |Declared status |Definition lines
+|REQ-WEB-205 |G13 |implemented-and-validated |5
+|REQ-WEB-222 |G13 |implemented-and-validated |21
+|REQ-WEB-223 |G13 |implemented-and-validated |34
+|===
+
+== repository-file-blame.feature
+
+link:../../src/test/resources/features/repository-file-blame.feature[Source]
+
+[cols="2,1,2,4",options="header"]
+|===
+|Requirement ID |Goal |Declared status |Definition lines
+|REQ-WEB-039 |G13 |implemented-and-validated |5
+|REQ-WEB-080 |G13 |implemented-and-validated |18
+|REQ-WEB-135 |G13 |implemented-and-validated |28
+|REQ-WEB-220 |G13 |implemented-and-validated |38
+|REQ-WEB-250 |G13 |implemented-and-validated |50
+|REQ-WEB-233 |G13 |implemented-and-validated |62
+|REQ-WEB-266 |G13 |implemented-and-validated |74
+|===
+
+== repository-file-history.feature
+
+link:../../src/test/resources/features/repository-file-history.feature[Source]
+
+[cols="2,1,2,4",options="header"]
+|===
+|Requirement ID |Goal |Declared status |Definition lines
+|REQ-WEB-038 |G13 |implemented-and-validated |5
+|REQ-WEB-251 |G13 |implemented-and-validated |19
+|REQ-WEB-079 |G13 |implemented-and-validated |32
+|REQ-WEB-134 |G13 |implemented-and-validated |42
+|REQ-WEB-234 |G13 |implemented-and-validated |52
+|===
+
+== repository-governance-profile-lifecycle.feature
+
+link:../../src/test/resources/features/repository-governance-profile-lifecycle.feature[Source]
+
+Source labels — UC-REPOSITORY-GOVERNANCE.
+
+[cols="2,1,2,4",options="header"]
+|===
+|Requirement ID |Goal |Declared status |Definition lines
+|REQ-GOV-001 |G13 |implemented-and-validated |8
+|REQ-GOV-002 |G13 |implemented-and-validated |17
+|REQ-GOV-003 |G13 |implemented-and-validated |27
+|REQ-GOV-004 |G13 |implemented-and-validated |34
+|REQ-GOV-005 |G13 |implemented-and-validated |42
+|REQ-GOV-006 |G13 |implemented-and-validated |50
+|REQ-GOV-007 |G13 |implemented-and-validated |58
+|===
+
+== repository-governed-branch-mutations.feature
+
+link:../../src/test/resources/features/repository-governed-branch-mutations.feature[Source]
+
+[cols="2,1,2,4",options="header"]
+|===
+|Requirement ID |Goal |Declared status |Definition lines
+|REQ-WEB-202 |G13 |implemented-and-validated |5
+|===
+
+== repository-governed-tag-mutations.feature
+
+link:../../src/test/resources/features/repository-governed-tag-mutations.feature[Source]
+
+[cols="2,1,2,4",options="header"]
+|===
+|Requirement ID |Goal |Declared status |Definition lines
+|REQ-WEB-199 |G13 |implemented-and-validated |5
+|===
+
+== repository-governed-web-files.feature
+
+link:../../src/test/resources/features/repository-governed-web-files.feature[Source]
+
+[cols="2,1,2,4",options="header"]
+|===
+|Requirement ID |Goal |Declared status |Definition lines
+|REQ-WEB-214 |G13 |implemented-and-validated |5
+|REQ-WEB-228 |G13 |implemented-and-validated |21
+|REQ-WEB-269 |G13 |implemented-and-validated |37
+|REQ-WEB-271 |G13 |implemented-and-validated |53
+|===
+
+== repository-languages.feature
+
+link:../../src/test/resources/features/repository-languages.feature[Source]
+
+[cols="2,1,2,4",options="header"]
+|===
+|Requirement ID |Goal |Declared status |Definition lines
+|REQ-WEB-043 |G13 |implemented-and-validated |7
+|REQ-WEB-143 |G13 |implemented-and-validated |22
+|REQ-WEB-241 |G13 |implemented-and-validated |32
+|===
+
+== repository-merged-branch-deletion.feature
+
+link:../../src/test/resources/features/repository-merged-branch-deletion.feature[Source]
+
+[cols="2,1,2,4",options="header"]
+|===
+|Requirement ID |Goal |Declared status |Definition lines
+|REQ-WEB-201 |G13 |implemented-and-validated |5
+|===
+
+== repository-policy-bootstrap-and-protected-main.feature
+
+link:../../src/test/resources/features/repository-policy-bootstrap-and-protected-main.feature[Source]
+
+Source labels — UC-REPOSITORY-POLICY-ENFORCEMENT.
+
+[cols="2,1,2,4",options="header"]
+|===
+|Requirement ID |Goal |Declared status |Definition lines
+|REQ-GOV-008 |G13 |implemented-and-validated |8
+|REQ-GOV-009 |G13 |implemented-and-validated |17
+|REQ-GOV-010 |G13 |implemented-and-validated |26
+|REQ-GOV-011 |G13 |implemented-and-validated |36
+|REQ-GOV-012 |G13 |implemented-and-validated |45
+|REQ-GOV-013 |G13 |implemented-and-validated |61
+|===
+
+== repository-policy-panel.feature
+
+link:../../src/test/resources/features/repository-policy-panel.feature[Source]
+
+Source labels — UC-REPOSITORY-POLICY-PANEL.
+
+[cols="2,1,2,4",options="header"]
+|===
+|Requirement ID |Goal |Declared status |Definition lines
+|REQ-GOV-021 |G13 |implemented-and-validated |7
+|REQ-GOV-022 |G13 |not-implemented |16
+|REQ-GOV-023 |G13 |implemented-and-validated |25
+|REQ-GOV-024 |G13 |implemented-and-validated |34
+|===
+
+== repository-profile-source.feature
+
+link:../../src/test/resources/features/repository-profile-source.feature[Source]
+
+[cols="2,1,2,4",options="header"]
+|===
+|Requirement ID |Goal |Declared status |Definition lines
+|REQ-WEB-042 |G13 |implemented-and-validated |7
+|REQ-WEB-145 |G13 |implemented-and-validated |20
+|REQ-WEB-246 |G13 |implemented-and-validated |34
+|REQ-WEB-302 |G13 |implemented-and-validated |46
+|===
+
+== repository-push-activity.feature
+
+link:../../src/test/resources/features/repository-push-activity.feature[Source]
+
+[cols="2,1,2,4",options="header"]
+|===
+|Requirement ID |Goal |Declared status |Definition lines
+|REQ-WEB-189 |G13 |implemented-and-validated |6
+|===
+
+== repository-review-activity.feature
+
+link:../../src/test/resources/features/repository-review-activity.feature[Source]
+
+[cols="2,1,2,4",options="header"]
+|===
+|Requirement ID |Goal |Declared status |Definition lines
+|REQ-WEB-190 |G13 |implemented-and-validated |6
+|REQ-WEB-191 |G13 |implemented-and-validated |20
+|REQ-WEB-192 |G13 |implemented-and-validated |38
+|===
+
+== repository-revision-comparison.feature
+
+link:../../src/test/resources/features/repository-revision-comparison.feature[Source]
+
+[cols="2,1,2,4",options="header"]
+|===
+|Requirement ID |Goal |Declared status |Definition lines
+|REQ-WEB-235 |G13 |implemented-and-validated |5
+|REQ-WEB-037 |G13 |implemented-and-validated |18
+|REQ-WEB-081 |G13 |implemented-and-validated |31
+|REQ-WEB-128 |G13 |implemented-and-validated |41
+|REQ-WEB-151 |G13 |implemented-and-validated |51
+|REQ-WEB-272 |G13 |implemented-and-validated |62
+|REQ-WEB-273 |G13 |implemented-and-validated |74
+|REQ-WEB-289 |G13 |implemented-and-validated |86
+|REQ-WEB-152 |G13 |implemented-and-validated |98
+|REQ-WEB-277 |G13 |implemented-and-validated |110
+|REQ-WEB-153 |G13 |implemented-and-validated |122
+|REQ-WEB-167 |G13 |implemented-and-validated |133
+|REQ-WEB-295 |G13 |implemented-and-validated |144
+|REQ-WEB-168 |G13 |implemented-and-validated |155
+|REQ-WEB-181 |G13 |implemented-and-validated |166
+|REQ-WEB-182 |G13 |implemented-and-validated |176
+|REQ-WEB-217 |G13 |implemented-and-validated |188
+|REQ-WEB-263 |G13 |implemented-and-validated |200
+|REQ-WEB-219 |G13 |implemented-and-validated |211
+|===
+
+== repository-revision-selection.feature
+
+link:../../src/test/resources/features/repository-revision-selection.feature[Source]
+
+[cols="2,1,2,4",options="header"]
+|===
+|Requirement ID |Goal |Declared status |Definition lines
+|REQ-REPO-017 |G12 |implemented-and-validated |8
+|REQ-WEB-035 |G13 |implemented-and-validated |20
+|REQ-WEB-064 |G13 |implemented-and-validated |34
+|REQ-WEB-065 |G13 |implemented-and-validated |46
+|REQ-WEB-247 |G13 |implemented-and-validated |58
+|REQ-WEB-066 |G13 |implemented-and-validated |71
+|REQ-WEB-067 |G13 |implemented-and-validated |85
+|REQ-WEB-183 |G13 |implemented-and-validated |96
+|REQ-WEB-068 |G13 |implemented-and-validated |107
+|REQ-WEB-264 |G13 |implemented-and-validated |118
+|REQ-WEB-265 |G13 |implemented-and-validated |129
+|REQ-WEB-175 |G13 |implemented-and-validated |140
+|REQ-WEB-178 |G13 |implemented-and-validated |151
+|REQ-WEB-248 |G13 |implemented-and-validated |163
+|REQ-WEB-267 |G13 |implemented-and-validated |176
+|REQ-WEB-236 |G13 |implemented-and-validated |187
+|REQ-WEB-069 |G13 |implemented-and-validated |199
+|REQ-WEB-070 |G13 |implemented-and-validated |210
+|REQ-WEB-144 |G13 |implemented-and-validated |221
+|REQ-WEB-071 |G13 |implemented-and-validated |232
+|REQ-WEB-072 |G13 |implemented-and-validated |243
+|REQ-WEB-073 |G13 |implemented-and-validated |254
+|REQ-WEB-074 |G13 |implemented-and-validated |265
+|REQ-WEB-147 |G13 |implemented-and-validated |276
+|REQ-WEB-075 |G13 |implemented-and-validated |287
+|REQ-WEB-130 |G13 |implemented-and-validated |298
+|REQ-WEB-076 |G13 |implemented-and-validated |308
+|REQ-WEB-133 |G13 |implemented-and-validated |318
+|REQ-WEB-077 |G13 |implemented-and-validated |328
+|REQ-WEB-136 |G13 |implemented-and-validated |338
+|REQ-WEB-083 |G13 |implemented-and-validated |347
+|REQ-WEB-084 |G13 |implemented-and-validated |363
+|REQ-WEB-085 |G13 |implemented-and-validated |379
+|REQ-WEB-276 |G13 |implemented-and-validated |395
+|REQ-WEB-086 |G13 |implemented-and-validated |408
+|REQ-WEB-139 |G13 |implemented-and-validated |421
+|REQ-WEB-140 |G13 |implemented-and-validated |434
+|REQ-WEB-087 |G13 |implemented-and-validated |445
+|REQ-WEB-275 |G13 |implemented-and-validated |460
+|REQ-WEB-088 |G13 |implemented-and-validated |473
+|REQ-WEB-274 |G13 |implemented-and-validated |487
+|REQ-WEB-292 |G13 |implemented-and-validated |499
+|REQ-WEB-293 |G13 |implemented-and-validated |511
+|REQ-WEB-297 |G13 |implemented-and-validated |523
+|REQ-WEB-089 |G13 |implemented-and-validated |535
+|REQ-WEB-090 |G13 |implemented-and-validated |547
+|REQ-WEB-091 |G13 |implemented-and-validated |561
+|REQ-WEB-092 |G13 |implemented-and-validated |574
+|REQ-WEB-117 |G13 |implemented-and-validated |588
+|REQ-WEB-122 |G13 |implemented-and-validated |601
+|REQ-WEB-093 |G13 |implemented-and-validated |614
+|REQ-WEB-094 |G13 |implemented-and-validated |628
+|REQ-WEB-095 |G13 |implemented-and-validated |642
+|REQ-WEB-096 |G13 |implemented-and-validated |658
+|REQ-WEB-138 |G13 |implemented-and-validated |670
+|REQ-WEB-239 |G13 |implemented-and-validated |682
+|REQ-WEB-242 |G13 |implemented-and-validated |696
+|REQ-WEB-243 |G13 |implemented-and-validated |709
+|REQ-WEB-244 |G13 |implemented-and-validated |722
+|REQ-WEB-245 |G13 |implemented-and-validated |735
+|REQ-WEB-173 |G13 |implemented-and-validated |747
+|REQ-WEB-107 |G13 |implemented-and-validated |758
+|REQ-WEB-254 |G13 |implemented-and-validated |769
+|REQ-WEB-174 |G13 |implemented-and-validated |780
+|REQ-WEB-108 |G13 |implemented-and-validated |791
+|REQ-WEB-109 |G13 |implemented-and-validated |801
+|REQ-WEB-132 |G13 |implemented-and-validated |814
+|REQ-WEB-229 |G13 |implemented-and-validated |823
+|REQ-WEB-230 |G13 |implemented-and-validated |836
+|===
+
+== repository-search-capacity.feature
+
+link:../../src/test/resources/features/repository-search-capacity.feature[Source]
+
+[cols="2,1,2,4",options="header"]
+|===
+|Requirement ID |Goal |Declared status |Definition lines
+|REQ-WEB-207 |G13 |implemented-and-validated |5
+|===
+
+== repository-share-links.feature
+
+link:../../src/test/resources/features/repository-share-links.feature[Source]
+
+[cols="2,1,2,4",options="header"]
+|===
+|Requirement ID |Goal |Declared status |Definition lines
+|REQ-WEB-193 |G13 |implemented-and-validated |7
+|===
+
+== repository-source-archive-attributes.feature
+
+link:../../src/test/resources/features/repository-source-archive-attributes.feature[Source]
+
+[cols="2,1,2,4",options="header"]
+|===
+|Requirement ID |Goal |Declared status |Definition lines
+|REQ-WEB-216 |G13 |implemented-and-validated |5
+|REQ-WEB-249 |G13 |implemented-and-validated |17
+|REQ-WEB-231 |G13 |implemented-and-validated |28
+|REQ-WEB-232 |G13 |implemented-and-validated |40
+|===
+
+== repository-statistics.feature
+
+link:../../src/test/resources/features/repository-statistics.feature[Source]
+
+[cols="2,1,2,4",options="header"]
+|===
+|Requirement ID |Goal |Declared status |Definition lines
+|REQ-WEB-044 |G13 |implemented-and-validated |7
+|REQ-WEB-046 |G13 |implemented-and-validated |21
+|REQ-WEB-142 |G13 |implemented-and-validated |33
+|===
+
+== repository-tag-audit-inspection.feature
+
+link:../../src/test/resources/features/repository-tag-audit-inspection.feature[Source]
+
+[cols="2,1,2,4",options="header"]
+|===
+|Requirement ID |Goal |Declared status |Definition lines
+|REQ-WEB-198 |G13 |implemented-and-validated |5
+|===
+
+== repository-tag-audit.feature
+
+link:../../src/test/resources/features/repository-tag-audit.feature[Source]
+
+[cols="2,1,2,4",options="header"]
+|===
+|Requirement ID |Goal |Declared status |Definition lines
+|REQ-WEB-197 |G13 |implemented-and-validated |5
+|===
+
+== repository-tag-creation.feature
+
+link:../../src/test/resources/features/repository-tag-creation.feature[Source]
+
+[cols="2,1,2,4",options="header"]
+|===
+|Requirement ID |Goal |Declared status |Definition lines
+|REQ-WEB-194 |G13 |implemented-and-validated |5
+|===
+
+== repository-tag-deletion.feature
+
+link:../../src/test/resources/features/repository-tag-deletion.feature[Source]
+
+[cols="2,1,2,4",options="header"]
+|===
+|Requirement ID |Goal |Declared status |Definition lines
+|REQ-WEB-195 |G13 |implemented-and-validated |5
+|===
+
+== repository-web-file-audit.feature
+
+link:../../src/test/resources/features/repository-web-file-audit.feature[Source]
+
+[cols="2,1,2,4",options="header"]
+|===
+|Requirement ID |Goal |Declared status |Definition lines
+|REQ-WEB-215 |G13 |implemented-and-validated |5
+|===
+
+== repository-web-file-destinations.feature
+
+link:../../src/test/resources/features/repository-web-file-destinations.feature[Source]
+
+[cols="2,1,2,4",options="header"]
+|===
+|Requirement ID |Goal |Declared status |Definition lines
+|REQ-WEB-213 |G13 |implemented-and-validated |5
+|===
+
+== repository-web-file-edit.feature
+
+link:../../src/test/resources/features/repository-web-file-edit.feature[Source]
+
+[cols="2,1,2,4",options="header"]
+|===
+|Requirement ID |Goal |Declared status |Definition lines
+|REQ-WEB-208 |G13 |implemented-and-validated |5
+|===
+
+== repository-web-file-lifecycle.feature
+
+link:../../src/test/resources/features/repository-web-file-lifecycle.feature[Source]
+
+[cols="2,1,2,4",options="header"]
+|===
+|Requirement ID |Goal |Declared status |Definition lines
+|REQ-WEB-209 |G13 |implemented-and-validated |5
+|REQ-WEB-227 |G13 |implemented-and-validated |19
+|REQ-WEB-268 |G13 |implemented-and-validated |32
+|===
+
+== repository-web-file-upload.feature
+
+link:../../src/test/resources/features/repository-web-file-upload.feature[Source]
+
+[cols="2,1,2,4",options="header"]
+|===
+|Requirement ID |Goal |Declared status |Definition lines
+|REQ-WEB-211 |G13 |implemented-and-validated |5
+|REQ-WEB-212 |G13 |implemented-and-validated |20
+|REQ-WEB-270 |G13 |implemented-and-validated |30
+|===
+
+== repository-web-first-commit.feature
+
+link:../../src/test/resources/features/repository-web-first-commit.feature[Source]
+
+[cols="2,1,2,4",options="header"]
+|===
+|Requirement ID |Goal |Declared status |Definition lines
+|REQ-WEB-210 |G13 |implemented-and-validated |5
+|===
+
+== rest-hal-api-and-safe-problems.feature
+
+link:../../src/test/resources/features/rest-hal-api-and-safe-problems.feature[Source]
+
+Source labels — UC-REST-HAL-API.
+
+[cols="2,1,2,4",options="header"]
+|===
+|Requirement ID |Goal |Declared status |Definition lines
+|REQ-API-001 |G14 |implemented-and-validated |7
+|REQ-API-002 |G14 |implemented-and-validated |20
+|REQ-API-003 |G14 |implemented-and-validated |33
+|REQ-API-004 |G14 |implemented-and-validated |52
+|===
+
+== restricted-ssh-git-services.feature
+
+link:../../src/test/resources/features/restricted-ssh-git-services.feature[Source]
+
+Source labels — UC-SSH-GIT-SERVICES.
+
+[cols="2,1,2,4",options="header"]
+|===
+|Requirement ID |Goal |Declared status |Definition lines
+|REQ-SSH-SVC-001 |G12 |implemented-and-validated |7
+|REQ-SSH-SVC-002 |G12 |implemented-and-validated |16
+|REQ-SSH-SVC-003 |G12 |implemented-and-validated |25
+|REQ-SSH-SVC-004 |G12 |implemented-and-validated |41
+|===
+
+== sqlite-operational-boundaries.feature
+
+link:../../src/test/resources/features/sqlite-operational-boundaries.feature[Source]
+
+Source labels — UC-SQLITE-OPERATIONS.
+
+[cols="2,1,2,4",options="header"]
+|===
+|Requirement ID |Goal |Declared status |Definition lines
+|REQ-SQLITE-024 |G12 |implemented-and-validated |7
+|REQ-SQLITE-025 |G12 |implemented-and-validated |15
+|REQ-SQLITE-022 |G12 |implemented-and-validated |22
+|REQ-SQLITE-023 |G12 |implemented-and-validated |30
+|REQ-SQLITE-020 |G12 |implemented-and-validated |44
+|REQ-SQLITE-021 |G12 |implemented-and-validated |52
+|REQ-SQLITE-019 |G12 |implemented-and-validated |64
+|REQ-SQLITE-015 |G12 |implemented-and-validated |76
+|REQ-SQLITE-001 |G12 |implemented-and-validated |102
+|REQ-SQLITE-002 |G12 |implemented-and-validated |116
+|REQ-SQLITE-003 |G12 |implemented-and-validated |130
+|REQ-SQLITE-004 |G12 |implemented-and-validated |144
+|REQ-SQLITE-005 |G12 |implemented-and-validated |153
+|REQ-SQLITE-006 |G12 |implemented-and-validated |168
+|REQ-SQLITE-007 |G12 |implemented-and-validated |209
+|REQ-SQLITE-008 |G12 |implemented-and-validated |231
+|REQ-SQLITE-009 |G12 |implemented-and-validated |251
+|REQ-SQLITE-010 |G12 |implemented-and-validated |281
+|REQ-SQLITE-011 |G12 |implemented-and-validated |309
+|REQ-SQLITE-012 |G12 |implemented-and-validated |363
+|REQ-SQLITE-014 |G12 |implemented-and-validated |399
+|REQ-SQLITE-013 |G12 |implemented-and-validated |413
+|===
+
+== ssh-public-key-identity.feature
+
+link:../../src/test/resources/features/ssh-public-key-identity.feature[Source]
+
+Source labels — UC-SSH-IDENTITY.
+
+[cols="2,1,2,4",options="header"]
+|===
+|Requirement ID |Goal |Declared status |Definition lines
+|REQ-SSH-ID-001 |G12 |implemented-and-validated |6
+|REQ-SSH-ID-002 |G12 |implemented-and-validated |13
+|REQ-SSH-ID-003 |G12 |implemented-and-validated |20
+|REQ-SSH-ID-004 |G12 |implemented-and-validated |32
+|===
+
+== stateless-local-and-oidc-security.feature
+
+link:../../src/test/resources/features/stateless-local-and-oidc-security.feature[Source]
+
+Source labels — UC-STATELESS-API-SECURITY.
+
+[cols="2,1,2,4",options="header"]
+|===
+|Requirement ID |Goal |Declared status |Definition lines
+|REQ-AUTH-001 |G12 |implemented-and-validated |7
+|REQ-AUTH-002 |G12 |implemented-and-validated |20
+|REQ-AUTH-003 |G12 |implemented-and-validated |58
+|REQ-AUTH-004 |G12 |implemented-and-validated |90
+|REQ-AUTH-008 |G12 |implemented-and-validated |123
+|REQ-AUTH-005 |G12 |implemented-and-validated |135
+|REQ-AUTH-006 |G12 |implemented-and-validated |163
+|REQ-SEC-001 |G12 |implemented-and-validated |177
+|REQ-SEC-002 |G12 |implemented-and-validated |200
+|REQ-REACTIVE-001 |G05 |implemented-and-validated |207
+|===
+
+== vanilla-git-over-ssh.feature
+
+link:../../src/test/resources/features/vanilla-git-over-ssh.feature[Source]
+
+Source labels — UC-VANILLA-GIT-OVER-SSH.
+
+[cols="2,1,2,4",options="header"]
+|===
+|Requirement ID |Goal |Declared status |Definition lines
+|REQ-REPO-004 |G12 |implemented-and-validated |11
+|REQ-SSH-SVC-007 |G12 |implemented-and-validated |42
+|REQ-SSH-SVC-008 |G12 |implemented-and-validated |74
+|REQ-SSH-SVC-011 |G12 |implemented-and-validated |125
+|REQ-SSH-SVC-018 |G12 |implemented-and-validated |134
+|REQ-SSH-SVC-015 |G12 |implemented-and-validated |148
+|REQ-SSH-SVC-013 |G12 |implemented-and-validated |154
+|REQ-SSH-SVC-014 |G12 |implemented-and-validated |166
+|REQ-SSH-SVC-019 |G12 |implemented-and-validated |178
+|REQ-SSH-SVC-012 |G12 |implemented-and-validated |192
+|REQ-SSH-SVC-010 |G12 |implemented-and-validated |204
+|REQ-SSH-SVC-005 |G12 |implemented-and-validated |210
+|REQ-SSH-SVC-006 |G12 |implemented-and-validated |235
+|REQ-SSH-SVC-009 |G12 |implemented-and-validated |257
+|REQ-SSH-SVC-016 |G12 |implemented-and-validated |271
+|REQ-SSH-SVC-017 |G12 |implemented-and-validated |277
+|===
+
+== vanilla-graphical-web.feature
+
+link:../../src/test/resources/features/vanilla-graphical-web.feature[Source]
+
+Source labels — UC-VANILLA-GRAPHICAL-WEB.
+
+[cols="2,1,2,4",options="header"]
+|===
+|Requirement ID |Goal |Declared status |Definition lines
+|REQ-WEB-010 |G12 |implemented-and-validated |103
+|REQ-WEB-011 |G12 |implemented-and-validated |114
+|REQ-WEB-012 |G12 |implemented-and-validated |125
+|REQ-WEB-013 |G12 |implemented-and-validated |135
+|REQ-WEB-014 |G12 |implemented-and-validated |145
+|REQ-WEB-015 |G12 |implemented-and-validated |157
+|REQ-WEB-016 |G12 |implemented-and-validated |167
+|REQ-WEB-017 |G12 |implemented-and-validated |176
+|REQ-WEB-018 |G12 |partial |188
+|REQ-WEB-019 |G12 |implemented-and-validated |201
+|REQ-WEB-020 |G12 |partial |210
+|REQ-WEB-283 |G13 |implemented-and-validated |243
+|REQ-WEB-284 |G12 |implemented-and-validated |258
+|REQ-WEB-300 |G13 |implemented-and-validated |276
+|REQ-WEB-301 |G13 |implemented-and-validated |290
+|REQ-WEB-021 |G12 |implemented-and-validated |306
+|REQ-WEB-022 |G12 |partial |320
+|REQ-WEB-023 |G12 |implemented-and-validated |380
+|REQ-WEB-024 |G12 |implemented-and-validated |394
+|REQ-WEB-025 |G12 |implemented-and-validated |408
+|REQ-WEB-026 |G12 |implemented-and-validated |419
+|REQ-WEB-027 |G12 |implemented-and-validated |433
+|REQ-WEB-028 |G12 |implemented-and-validated |474
+|REQ-WEB-029 |G12 |implemented-and-validated |488
+|REQ-WEB-030 |G12 |implemented-and-validated |497
+|REQ-WEB-031 |G12 |implemented-and-validated |535
+|REQ-WEB-032 |G12 |implemented-and-validated |584
+|===
+
+== Focused specifications
+
+These files retain their domain or mechanism scope. The assigned goal must preserve
+their behavior and reconcile relevant examples with product acceptance at its own gate.
+
+[cols="4,1",options="header"]
+|===
+|Specification |Goal
+|link:../../code-review-domain/src/test/java/spec/works/magrathea/git/code/review/domain/DiscussionProgressSpec.java[DiscussionProgressSpec] |G13
+|link:../../code-review-domain/src/test/java/spec/works/magrathea/git/code/review/domain/PullRequestCommentSpec.java[PullRequestCommentSpec] |G13
+|link:../../code-review-domain/src/test/java/spec/works/magrathea/git/code/review/domain/PullRequestIdSpec.java[PullRequestIdSpec] |G13
+|link:../../code-review-domain/src/test/java/spec/works/magrathea/git/code/review/domain/PullRequestSpec.java[PullRequestSpec] |G13
+|link:../../code-review-domain/src/test/java/spec/works/magrathea/git/code/review/domain/PullRequestStatusSpec.java[PullRequestStatusSpec] |G13
+|link:../../code-review-domain/src/test/java/spec/works/magrathea/git/code/review/domain/ReviewLineAnchorSpec.java[ReviewLineAnchorSpec] |G13
+|link:../../code-review-domain/src/test/java/spec/works/magrathea/git/code/review/domain/ReviewedRevisionSpec.java[ReviewedRevisionSpec] |G13
+|link:../../identity-access-domain/src/test/java/spec/works/magrathea/git/identity/access/domain/DirectRemoteIpAddressSpec.java[DirectRemoteIpAddressSpec] |G13
+|link:../../identity-access-domain/src/test/java/spec/works/magrathea/git/identity/access/domain/ExternalSubjectKeySpec.java[ExternalSubjectKeySpec] |G13
+|link:../../identity-access-domain/src/test/java/spec/works/magrathea/git/identity/access/domain/LocalLoginAttemptKeySpec.java[LocalLoginAttemptKeySpec] |G13
+|link:../../identity-access-domain/src/test/java/spec/works/magrathea/git/identity/access/domain/LocalLoginRollingLimiterSpec.java[LocalLoginRollingLimiterSpec] |G13
+|link:../../namespace-catalog-domain/src/test/java/spec/works/magrathea/git/namespace/catalog/domain/GroupSpec.java[GroupSpec] |G13
+|link:../../namespace-catalog-domain/src/test/java/spec/works/magrathea/git/namespace/catalog/domain/NamespacePathSpec.java[NamespacePathSpec] |G13
+|link:../../namespace-catalog-domain/src/test/java/spec/works/magrathea/git/namespace/catalog/domain/RepositoryIdSpec.java[RepositoryIdSpec] |G13
+|link:../../namespace-catalog-domain/src/test/java/spec/works/magrathea/git/namespace/catalog/domain/RepositoryKindSpec.java[RepositoryKindSpec] |G13
+|link:../../namespace-catalog-domain/src/test/java/spec/works/magrathea/git/namespace/catalog/domain/RepositoryNameSpec.java[RepositoryNameSpec] |G13
+|link:../../namespace-catalog-domain/src/test/java/spec/works/magrathea/git/namespace/catalog/domain/RepositoryReadinessMismatchSpec.java[RepositoryReadinessMismatchSpec] |G13
+|link:../../namespace-catalog-domain/src/test/java/spec/works/magrathea/git/namespace/catalog/domain/RepositoryReadinessVerificationSpec.java[RepositoryReadinessVerificationSpec] |G13
+|link:../../namespace-catalog-domain/src/test/java/spec/works/magrathea/git/namespace/catalog/domain/RepositoryRouteSpec.java[RepositoryRouteSpec] |G13
+|link:../../namespace-catalog-domain/src/test/java/spec/works/magrathea/git/namespace/catalog/domain/RepositorySpec.java[RepositorySpec] |G13
+|link:../../namespace-catalog-domain/src/test/java/spec/works/magrathea/git/namespace/catalog/domain/RepositoryStateSpec.java[RepositoryStateSpec] |G13
+|link:../../repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationEffectRefSpec.java[CanonicalExplanationEffectRefSpec] |G13
+|link:../../repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationEvidenceSpec.java[CanonicalExplanationEvidenceSpec] |G13
+|link:../../repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationHashSpec.java[CanonicalExplanationHashSpec] |G13
+|link:../../repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationIdentifierSpec.java[CanonicalExplanationIdentifierSpec] |G13
+|link:../../repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationOrdinalSpec.java[CanonicalExplanationOrdinalSpec] |G13
+|link:../../repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationReasonSourceSpec.java[CanonicalExplanationReasonSourceSpec] |G13
+|link:../../repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationRefSpec.java[CanonicalExplanationRefSpec] |G13
+|link:../../repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationRevisionSpec.java[CanonicalExplanationRevisionSpec] |G13
+|link:../../repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationSidecarMetadataKindSpec.java[CanonicalExplanationSidecarMetadataKindSpec] |G13
+|link:../../repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationTextSpec.java[CanonicalExplanationTextSpec] |G13
+|link:../../repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationValueSpec.java[CanonicalExplanationValueSpec] |G13
+|link:../../repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CanonicalExplanationViewSpec.java[CanonicalExplanationViewSpec] |G13
+|link:../../repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/CompiledPolicySpec.java[CompiledPolicySpec] |G13
+|link:../../repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/GovernanceLimitSetSpec.java[GovernanceLimitSetSpec] |G13
+|link:../../repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/NextSchemaCapabilityCompletenessSpec.java[NextSchemaCapabilityCompletenessSpec] |G13
+|link:../../repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/ProfileFamilyContinuitySpec.java[ProfileFamilyContinuitySpec] |G13
+|link:../../repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/ProfileSelectionSpec.java[ProfileSelectionSpec] |G13
+|link:../../repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/SemanticPolicyHashSpec.java[SemanticPolicyHashSpec] |G13
+|link:../../repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/parity/DiffSpec.java[DiffSpec] |G13
+|link:../../repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/parity/EvidenceSpec.java[EvidenceSpec] |G13
+|link:../../repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/parity/PublicPrimitiveSpec.java[PublicPrimitiveSpec] |G13
+|link:../../repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/parity/ReasonSpec.java[ReasonSpec] |G13
+|link:../../repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/parity/SemanticEquivalenceVerifierSpec.java[SemanticEquivalenceVerifierSpec] |G13
+|link:../../repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/parity/SemanticParityResultSpec.java[SemanticParityResultSpec] |G13
+|link:../../repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/parity/SemanticResultSpec.java[SemanticResultSpec] |G13
+|link:../../repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/parity/TransactionEffectSpec.java[TransactionEffectSpec] |G13
+|link:../../repository-governance-domain/src/test/java/spec/works/magrathea/git/repository/governance/domain/parity/TransactionGroupSpec.java[TransactionGroupSpec] |G13
+|link:../../repository-governance-reactive-application/src/test/java/spec/works/magrathea/git/governance/application/CompiledPolicyPersistenceFieldsSpec.java[CompiledPolicyPersistenceFieldsSpec] |G13
+|link:../../repository-governance-reactive-infrastructure/src/test/java/spec/works/magrathea/git/governance/infrastructure/StrictPolicyYamlValidatorSpec.java[StrictPolicyYamlValidatorSpec] |G13
+|===

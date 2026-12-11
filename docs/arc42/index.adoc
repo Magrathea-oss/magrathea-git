@@ -19,6 +19,7 @@ This index is the architecture hub for Magrathea Git. It links the ARC42 chapter
 * xref:11-risks-and-technical-debt.adoc[11. Risks and Technical Debt]
 * xref:12-glossary.adoc[12. Glossary]
 * xref:appendix-requirements.adoc[Appendix: Executable Requirements]
+* xref:appendix-suite-goal-traceability.adoc[Appendix: Suite Goal Traceability]
 * xref:appendix-complete-forge-experience-gap-analysis.adoc[Appendix: Complete Forge Experience Gap Analysis]
 * xref:appendix-gitlab-open-repository-view-gap-analysis.adoc[Appendix: GitLab Open Repository View Gap Analysis]
 * xref:appendix-implementation-status-and-evidence.adoc[Appendix: Implementation Status and Evidence]
