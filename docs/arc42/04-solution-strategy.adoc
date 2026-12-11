@@ -437,6 +437,8 @@ The G01 candidate uses Spring Boot 4.2.0 on Java 21. Replay
 The packaged LOCAL authentication, anonymous denial and persistent SSH
 push/clone profile is exercised across a restart. The archive acceptance
 fixture uses a synchronous native fetch before tightening file permissions.
-The baseline and candidate both expose open web acceptance failures for
-REQ-WEB-242, REQ-WEB-243 and REQ-WEB-278. Preserve these scenarios as active
-gates and track the before/after receipts in the suite coordination dossier.
+The history retry fixture separates document navigation and waits for the
+independent README reads before asserting the exact continued request.
+The baseline and candidate both expose open API and web acceptance failures.
+Keep their scenarios active and consult the failure comparison and replay
+commands in the suite coordination dossier.

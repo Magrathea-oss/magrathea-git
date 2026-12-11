@@ -129,9 +129,12 @@ final class CommitHistoryPagingJourney {
         require(newer.equals(steps.revisionJson("/commits?ref=" + URLEncoder.encode(SOURCE, StandardCharsets.UTF_8))
                 .path("capturedTip").asText()), "The branch must move before retrying the captured window");
         var observed = recovery.recover(request, FIRST + "?.querySelector('.commit-object-link')");
-        require(expected.subList(PAGE_SIZE, expected.size()).equals(browser.evaluate(VISIBLE_IDS))
-                && observed.requests().stream().allMatch(read -> request.equals(read.pathAndQuery())),
-                "The browser retry must only read the original ordered continuation");
+        var actualRows = browser.evaluate(VISIBLE_IDS);
+        var expectedRows = expected.subList(PAGE_SIZE, expected.size());
+        var otherReads = observed.requests().stream().map(ReqWeb003CdpBrowser.BrowserRequest::pathAndQuery)
+                .filter(path -> !request.equals(path)).toList();
+        require(expectedRows.equals(actualRows), "The browser retry returned different rows: " + actualRows);
+        require(otherReads.isEmpty(), "The browser retry issued other reads: " + otherReads);
         recovery.requireClearedReference(REFERENCE);
     }
 
@@ -144,13 +147,21 @@ final class CommitHistoryPagingJourney {
     }
 
     private String failUnexpectedContinuation(RepositoryReadRecovery recovery, Path catalog) throws Exception {
+        browser.navigate("about:blank");
+        var opening = browser.markObservations();
         browser.navigate(route);
         browser.waitForExpression("!!" + NEXT + " && " + FIRST + "?.dataset.historyCommit==='" + selected + "'",
                 "The captured first history page offers an older window");
+        require(browser.waitFor(() -> browser.observationsSince(opening).responses().stream().anyMatch(reply ->
+                        reply.status() == 200 && reply.pathAndQuery().contains("/file?commitId=")
+                                && reply.pathAndQuery().endsWith("&path=README.md")),
+                "The first history page completes its independent README read"),
+                "The first history page did not finish loading the fixture README");
         String request = endpoint + "?commitId=" + selected + "&cursor=" + cursor;
+        // The root tree starts a separate README read before the history retry.
         recovery.failInternalRead((String) browser.evaluate(NEXT + ".href"),
                 () -> browser.keyboardActivate(NEXT, "Open the captured older history page"), request, catalog,
-                REFERENCE, "/tree?");
+                REFERENCE, "/file?commitId=");
         return request;
     }
 
