@@ -3220,7 +3220,10 @@ public final class OpenDevelopmentAccessSteps {
     public void distinguishMissingCodeDefault() throws Exception { defaultCodeRecovery.checkMissingTip(); }
 
     @Then("retrying initial revisions restores Code and its latest commit at the same captured default even if HEAD moves")
-    public void recoverCodeAfterDefaultDiscovery() throws Exception { defaultCodeRecovery.recoverFromRevisions(); }
+    public void recoverCodeAfterDefaultDiscovery() throws Exception {
+        grantIndependentReviewRead();
+        defaultCodeRecovery.recoverFromRevisions();
+    }
 
     @Then("a root tree retry preserves its already selected Git commit and leaves revision discovery alone")
     public void recoverCapturedCodeTree() throws Exception { defaultCodeRecovery.recoverCapturedTree(); }
@@ -3229,7 +3232,22 @@ public final class OpenDevelopmentAccessSteps {
     public void denyCodeDefaultRecovery() throws Exception { defaultCodeRecovery.denyRetry(); }
 
     @When("initial Code recovers its captured commit while the symbolic default changes")
-    public void recoverCodeForHistoryNavigation() throws Exception { defaultCodeRecovery.recoverInitialCode(); }
+    public void recoverCodeForHistoryNavigation() throws Exception {
+        grantIndependentReviewRead();
+        defaultCodeRecovery.recoverInitialCode();
+    }
+
+    private void grantIndependentReviewRead() throws Exception {
+        try (var connection = DriverManager.getConnection("jdbc:sqlite:" + data.resolve("pull-requests.sqlite"));
+                var statement = connection.prepareStatement("""
+                        INSERT OR REPLACE INTO pull_request_read_permission(repository_id, principal_id, allowed)
+                        VALUES (?, ?, 1)
+                        """)) {
+            statement.setString(1, repositoryId);
+            statement.setString(2, administrator.toString());
+            statement.executeUpdate();
+        }
+    }
 
     @Then("the recovered Code tab keeps its current address and its Commits link opens the captured history")
     public void openRecoveredCodeHistory() throws Exception { defaultCodeRecovery.openCapturedHistory(); }
