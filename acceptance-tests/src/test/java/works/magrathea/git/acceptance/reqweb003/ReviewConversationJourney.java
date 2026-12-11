@@ -70,7 +70,10 @@ final class ReviewConversationJourney {
     }
 
     void seed() throws Exception {
-        var collection = get("/api/repositories/" + repo).path("_links").path("urn:magrathea-git:rel:pull-requests").path("href").asText();
+        var repositoryDetail = get("/api/repositories/" + repo);
+        require(!repositoryDetail.path("_links").has("urn:magrathea-git:rel:pull-requests"),
+                "A denied collection must not be advertised");
+        String collection = "/api/repositories/" + repo + "/pull-requests";
         detail = collection + "/" + ENCODED;
         require(steps.get(collection).statusCode() == 403, "Unexpected list grant");
         try (var con = DriverManager.getConnection(jdbc)) {
