@@ -17,3 +17,5 @@ done
 apt-get -o APT::Update::Error-Mode=any -o Dir::Etc::sourcelist="$list_path" -o Dir::Etc::sourceparts=- update
 apt-get -o Dir::Etc::sourcelist="$list_path" -o Dir::Etc::sourceparts=- install -y --no-install-recommends "$@"
 rm -rf /var/lib/apt/lists/*
+# Package-manager logs contain wall-clock timestamps and are not runtime data.
+rm -f /var/log/alternatives.log /var/log/apt/history.log /var/log/apt/term.log /var/log/dpkg.log
