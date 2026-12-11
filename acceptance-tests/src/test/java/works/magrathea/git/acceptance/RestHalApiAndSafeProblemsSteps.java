@@ -680,6 +680,7 @@ public final class RestHalApiAndSafeProblemsSteps {
 
         private final List<String> messages = new CopyOnWriteArrayList<>();
         private Logger logger;
+        private Level previousLevel;
 
         @Override
         protected void append(ILoggingEvent event) {
@@ -698,6 +699,8 @@ public final class RestHalApiAndSafeProblemsSteps {
             LoggerContext context = target.getLoggerContext();
             setContext(context);
             start();
+            previousLevel = target.getLevel();
+            target.setLevel(Level.ERROR);
             target.addAppender(this);
             logger = target;
         }
@@ -706,6 +709,7 @@ public final class RestHalApiAndSafeProblemsSteps {
             Logger attached = logger;
             if (attached != null) {
                 attached.detachAppender(this);
+                attached.setLevel(previousLevel);
             }
             stop();
             logger = null;
