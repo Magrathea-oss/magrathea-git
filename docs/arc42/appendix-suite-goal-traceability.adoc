@@ -5,7 +5,7 @@ This cross-reference assigns suite work to the product sources below. The featur
 definitions and domain specifications own the behavior. Status words in this appendix
 are declarations in source. P00 performed static inspection. Runtime evidence and
 validation boundaries are described in Chapter 4 and the existing evidence records.
-Line numbers locate definitions in the recorded P00 baseline.
+Line numbers locate definitions in the source revision used for this generation.
 
 == cross-repository-integration.feature
 
