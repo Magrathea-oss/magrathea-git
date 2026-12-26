@@ -1,0 +1,50 @@
+[[section-building-block-view]]
+== Building Block View
+
+Detailed module walkthroughs live in link:../05-building-block-view.adoc[legacy Chapter 5]
+and link:../../c4/workspace.dsl[Structurizr C4 `workspace.dsl`].
+
+=== Level 1 — Hexagonal Bounded Contexts
+
+[mermaid]
+----
+flowchart TB
+    subgraph Inbound["Inbound Adapters"]
+        WEB["web-experience-adapter (WebFlux HAL + graphical-web-frontend SPA)"]
+        SSH["ssh-transport-reactive-* (MINA SSHD)"]
+        BOOT["bootstrap-application (Composition Root, ACLs, Offline CLI, Reconcilers)"]
+    end
+    subgraph Core["Hexagonal Bounded Contexts (domain -> repo-app -> app -> infra)"]
+        IAM["identity-access-*"]
+        NS["namespace-catalog-*"]
+        REPO["git-repository-*"]
+        GOV["repository-governance-*"]
+        CR["code-review-*"]
+        ANA["repository-analytics-reactive-application"]
+    end
+    subgraph Verification["Executable BDD Verification"]
+        ACC["acceptance-tests (Cucumber Story BDD)"]
+        SPEC["*Spec.java (JavaSpec Spec BDD)"]
+    end
+    WEB --> BOOT
+    SSH --> BOOT
+    BOOT --> IAM
+    BOOT --> NS
+    BOOT --> REPO
+    BOOT --> GOV
+    BOOT --> CR
+    BOOT --> ANA
+    ACC -. verifies .-> BOOT
+    SPEC -. verifies .-> Core
+----
+
+=== Hexagonal Layer Contract
+[cols="2,4",options="header"]
+|===
+|Layer Suffix |Responsibility
+|`*-domain` |Pure Java 21 aggregates, value objects, invariants, and domain services (zero Spring/Reactor/I/O).
+|`*-reactive-repository-application` |Reactive repository/port interfaces and immutable persistence records.
+|`*-reactive-application` |Reactive use-case orchestration over `Mono`/`Flux` and domain ports.
+|`*-reactive-infrastructure` |SQLite JDBC, JGit, MINA SSHD, SnakeYAML, and crypto adapters on bounded schedulers.
+|`web-experience-adapter` / `bootstrap-application` |Thin WebFlux HAL/Problem handlers, static SPA packaging, cross-context ACLs, and Spring wiring.
+|===

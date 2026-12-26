@@ -1,0 +1,20 @@
+[[section-deployment-view]]
+== Deployment View
+
+Detailed deployment constraints are preserved in link:../07-deployment-view.adoc[legacy Chapter 7].
+
+[mermaid]
+----
+flowchart LR
+    subgraph Container["Rootless Container (eclipse-temurin:21-jre, UID 10001)"]
+        APP["bootstrap-application.jar (WebFlux :8080, SSHD :2222)"]
+        GITBIN["native git binary (bundle/shallow ops)"]
+        APP --> GITBIN
+    end
+    VOL["Persistent Volume /var/lib/magrathea-git (0700)"]
+    APP --> VOL
+----
+
+* **Ports:** `8080` (HTTP WebFlux API + SPA), `2222` (embedded Git over SSH).
+* **Storage:** Owner-only data volume (`/var/lib/magrathea-git`) holding `.installation.lock`, SQLite catalog/auth/review databases, UUID-addressed bare JGit repositories, and private Governance Git.
+* **Packaging:** Multi-stage `Dockerfile` (pinned Maven Wrapper `3.9.11` + Node `22.14.0` + signed Ubuntu APT snapshot).

@@ -1,0 +1,28 @@
+[[section-introduction-and-goals]]
+== Introduction and Goals
+
+=== Requirements Overview
+**Magrathea Git** is a self-hosted Git collaboration server organized as
+co-deployed Hexagonal DDD bounded contexts on **Java 21** and **Spring Boot 4.2
+WebFlux**. Detailed legacy chapter prose is preserved in
+link:../01-introduction-and-goals.adoc[legacy Chapter 1], and the executable
+requirement catalog lives in link:../appendix-requirements.adoc[Appendix A].
+
+=== Quality Goals
+[cols="1,3,4",options="header"]
+|===
+|Priority |Quality Goal |Description
+|1 |Storage & identity integrity |Separate SQLite metadata authority from UUID-addressed bare JGit storage with durable WAL/reconciliation.
+|2 |Non-blocking reactive isolation |Keep WebFlux event loops non-blocking; isolate JGit, SQLite, SSHD, and Argon2id work on bounded schedulers.
+|3 |Hexagonal domain purity |Enforce zero Spring/Reactor/I/O dependencies inside `*-domain` modules, verified via JavaSpec.
+|4 |Executable BDD honesty |Drive every behavior through Cucumber `.feature` scenarios with explicit anti-fake status tags.
+|===
+
+=== Stakeholders
+[cols="2,4",options="header"]
+|===
+|Role |Expectations
+|Developers |Reliable Git-over-SSH hosting, nested namespaces, code browsing, diffs, and pull-request review.
+|Suite integrators |Stable HAL+JSON / RFC 9457 contracts, LOCAL/OIDC auth boundaries, and CI/CD / Registry integration hooks.
+|Maintainers |Strict Hexagonal module boundaries, reproducible Spring Boot 4.2 builds, and auditable Cucumber/JavaSpec evidence.
+|===

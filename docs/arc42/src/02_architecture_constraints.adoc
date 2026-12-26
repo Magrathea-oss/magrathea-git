@@ -1,0 +1,14 @@
+[[section-architecture-constraints]]
+== Architecture Constraints
+
+Detailed constraint history is preserved in link:../02-architecture-constraints.adoc[legacy Chapter 2].
+
+[cols="2,4",options="header"]
+|===
+|Constraint |Background
+|Java 21 & Spring Boot 4.2.0 |Aligned centrally via `.mvn/magrathea-platform.xml` (`magrathea-platform-parent:1.0.0`) and Maven Wrapper `3.9.11`.
+|Hexagonal Architecture |Each bounded context separates `*-domain`, `*-reactive-repository-application`, `*-reactive-application`, and `*-reactive-infrastructure`.
+|Cucumber & JavaSpec BDD |Application behavior is specified in `src/test/resources/features/*.feature` (Cucumber); pure domains use JavaSpec (`*Spec.java`).
+|Single-node durable storage |Metadata authority uses SQLite JDBC `3.50.3.0`; Git objects/refs use bare JGit `7.3.0` reftable format; governance policies use private local Governance Git.
+|Restricted SSH transport |Apache MINA SSHD `2.16.0` dispatches only `git-upload-pack` and `git-receive-pack` under fixed user `git`; shell access is forbidden.
+|===

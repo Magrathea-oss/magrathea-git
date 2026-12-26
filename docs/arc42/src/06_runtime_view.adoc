@@ -1,0 +1,29 @@
+[[section-runtime-view]]
+== Runtime View
+
+Detailed runtime flows are preserved in link:../06-runtime-view.adoc[legacy Chapter 6].
+
+=== Durable VANILLA Creation & Separate-JVM Recovery (`REQ-REPO-008` / `REQ-REPO-009`)
+
+[mermaid]
+----
+sequenceDiagram
+    participant Client
+    participant Web as WebFlux Adapter
+    participant NS as Namespace Catalog (SQLite)
+    participant Git as Hosted Storage (JGit)
+    participant Rec as Startup Reconciler
+    Client->>Web: POST repository (Idempotency-Key)
+    Web->>NS: Begin WAL INTENT + aggregate RECOVERY_REQUIRED + grants
+    NS-->>Web: Pending intent committed
+    Web->>Git: Provision & verify UUID-addressed bare repo
+    Git-->>Web: Compatible repo verified
+    alt Normal completion
+        Web->>NS: Commit READY + WAL COMPLETED
+        Web-->>Client: 201 Created (HAL)
+    else Restart before SQLite commit
+        Rec->>NS: ApplicationReadyEvent discovers INTENT
+        Rec->>Git: Re-verify existing UUID bare repo
+        Rec->>NS: Commit READY + WAL COMPLETED (revision 2)
+    end
+----

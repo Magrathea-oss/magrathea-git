@@ -1,0 +1,11 @@
+[[section-solution-strategy]]
+== Solution Strategy
+
+Detailed solution strategy and Spring Boot 4.2 verification entry points live in
+link:../04-solution-strategy.adoc[legacy Chapter 4].
+
+* **Hexagonal DDD Modular Monolith (ADR 0002):** Co-deploy 7 bounded contexts inside one Spring Boot 4.2 WebFlux executable JAR (`bootstrap-application`), preserving strict Maven module dependency boundaries and cross-context ACLs.
+* **Reactive Core with Bounded Blocking Isolation (ADR 0003):** Keep WebFlux routers and reactive use cases non-blocking; isolate synchronous SQLite, JGit, SSHD, and Argon2id operations on bounded elastic schedulers.
+* **Split Authority & Durable WAL (ADR 0004, ADR 0007, ADR 0010):** SQLite owns catalog/group/repository/grant/review state; UUID-addressed bare JGit owns Git objects/refs; pending creations recover via startup and bounded scheduled reconciliation.
+* **Declarative Governance in Private Git (ADR 0008, ADR 0009, ADR 0016):** Persist immutable YAML governance profiles in a private local Governance Git repository evaluated through pure domain compilers.
+* **Executable BDD Verification:** Pair Cucumber Story BDD (`acceptance-tests`, 62 `.feature` files) with pure-domain JavaSpec (`50 *Spec.java`) and Vitest (`graphical-web-frontend`).

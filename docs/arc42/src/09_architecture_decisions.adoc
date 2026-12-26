@@ -1,0 +1,81 @@
+[[section-design-decisions]]
+== Architecture Decisions
+
+Legacy narrative notes are preserved in link:../09-architecture-decisions.adoc[legacy Chapter 9].
+
+[cols="1,5,3",options="header"]
+|===
+|ADR |Title |Status
+
+|link:../../adr/0001-platform-and-product-architecture-constraints.md[0001]
+|Adopt Phase 1 platform and product architecture constraints
+|Accepted
+
+|link:../../adr/0002-organize-as-co-deployed-bounded-contexts.md[0002]
+|Organize the initial system as co-deployed bounded contexts
+|Proposed — Needs Review
+
+|link:../../adr/0003-isolate-synchronous-repository-work-from-reactive-orchestration.md[0003]
+|Isolate synchronous repository work from reactive orchestration
+|Accepted
+
+|link:../../adr/0004-separate-metadata-and-git-storage-authority.md[0004]
+|Separate metadata authority from Git object and ref authority
+|Accepted
+
+|link:../../adr/0005-restrict-ssh-to-public-key-git-service-dispatch.md[0005]
+|Restrict SSH to public-key Git service dispatch
+|Accepted
+
+|link:../../adr/0006-embed-java-ssh-endpoint.md[0006]
+|Embed a Java SSH endpoint with separate network exposure
+|Proposed — Needs Review
+
+|link:../../adr/0007-apply-pragmatic-cqrs-over-one-metadata-store.md[0007]
+|Apply pragmatic CQRS with an initial SQLite metadata store
+|Accepted
+
+|link:../../adr/0008-evaluate-optional-repository-git-flow-governance.md[0008]
+|Adopt declarative repository governance profiles
+|Accepted
+
+|link:../../adr/0009-persist-repository-governance-in-private-local-git.md[0009]
+|Persist Repository Governance authority in a private local Git store
+|Accepted
+
+|link:../../adr/0010-use-durable-mutation-fence-for-recoverable-cross-store-migration.md[0010]
+|Use a durable mutation fence for recoverable cross-store migration
+|Accepted
+
+|link:../../adr/0011-adopt-strict-webflux-hypermedia-and-problem-transport-boundary.md[0011]
+|Adopt a strict WebFlux hypermedia and problem transport boundary
+|Accepted
+
+|link:../../adr/0012-select-one-stateless-local-or-oidc-security-mode.md[0012]
+|Select one stateless LOCAL or OIDC security mode
+|Accepted
+
+|link:../../adr/0013-enroll-and-recover-the-local-administrator-offline.md[0013]
+|Enroll and recover the local administrator offline
+|Accepted
+
+|link:../../adr/0014-govern-receive-pack-as-one-quarantined-server-atomic-operation.md[0014]
+|Govern receive-pack as one quarantined server-atomic operation
+|Accepted
+
+|link:../../adr/0015-verify-pinned-governance-authority-and-durably-quarantine-receive-pack.md[0015]
+|Verify pinned Governance Git authority and durably quarantine receive-pack
+|Accepted
+
+|link:../../adr/0016-unify-repository-governance-around-a-capability-complete-workflow-neutral-policy-model.md[0016]
+|Unify Repository Governance around a workflow-neutral policy model
+|Accepted
+
+|link:../../adr/0017-deliver-the-first-local-first-vanilla-graphical-release.md[0017]
+|Deliver the first local-first vanilla graphical release
+|Accepted
+
+|link:../../adr/0018-grant-the-administrator-full-catalog-authority-and-anonymous-equality-in-the-open-posture.md[0018]
+|Grant administrator full catalog authority and anonymous equality in open posture
+|Accepted (2026-09-27)
+|===

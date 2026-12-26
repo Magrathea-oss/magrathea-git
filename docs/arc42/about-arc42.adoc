@@ -1,0 +1,7 @@
+[role="arc42help"]
+****
+This documentation follows the official https://arc42.org/[arc42] architecture
+documentation template (v8.2). All 12 core chapters remain lean and
+architectural; executable Cucumber requirements, verification receipts,
+gap analyses, and baseline reports are indexed in **Appendices**.
+****

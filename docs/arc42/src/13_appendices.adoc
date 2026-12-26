@@ -1,0 +1,62 @@
+[[section-appendices]]
+== Appendices
+
+Every supporting document outside the 12 core arc42 sections is indexed here.
+The **sole exception** is the link:../../usermanual/index.adoc[User Manual],
+linked directly from link:../../../README.md[README.md].
+
+[cols="1,3,5",options="header"]
+|===
+|Appendix |Document |Purpose
+|Appendix A |link:../appendix-requirements.adoc[Executable Requirements (Cucumber)] |Master Cucumber `.feature` requirements inventory and status classification.
+|Appendix B |link:../appendix-implementation-status-and-evidence.adoc[Implementation Status & Evidence] |Qualification evidence matrix across stories and specifications.
+|Appendix C |link:../appendix-suite-goal-traceability.adoc[Suite Goal Traceability] |Magrathea Suite P00/G01–G30 requirement-to-goal traceability.
+|Appendix D |link:../appendix-complete-forge-experience-gap-analysis.adoc[Complete Forge Gap Analysis] |Candidate `FORGE-*` roadmap capabilities and gaps.
+|Appendix E |link:../appendix-gitlab-open-repository-view-gap-analysis.adoc[Open Repository View Gap Analysis] |69-row `ORV-*` repository browsing gap analysis.
+|Appendix F |link:../index.adoc[Legacy Baseline Chapters (`01`–`12`)] |Original detailed chapters retained verbatim alongside the modular arc42 layout.
+|Appendix G |link:../legacy-readme-status.md[Legacy README Status Archive] |Historical status wall archived from the former root `README.md`.
+|===
+
+=== Supporting Evidence & Research Directories
+
+* link:../../reports/[`docs/reports/`] — Capability verification, browser, CLI, and container reports.
+* link:../../analysis/[`docs/analysis/`] — Technical deep-dive analyses.
+* link:../../research/[`docs/research/`] — Protocol, UX, and governance research notes.
+* link:../../dataset/[`docs/dataset/`] — BDD dataset curation manifests (`manifest.jsonl`).
+
+=== Baseline Receipts (`docs/baseline-*-receipt.md`)
+
+* link:../../baseline-complete-forge-experience-gap-receipt.md[`docs/baseline-complete-forge-experience-gap-receipt.md`]
+* link:../../baseline-gitlab-open-repository-view-gap-research-receipt.md[`docs/baseline-gitlab-open-repository-view-gap-research-receipt.md`]
+* link:../../baseline-governance-vocabulary-evolution-receipt.md[`docs/baseline-governance-vocabulary-evolution-receipt.md`]
+* link:../../baseline-governance-vocabulary-rename-receipt.md[`docs/baseline-governance-vocabulary-rename-receipt.md`]
+* link:../../baseline-repository-aggregate-conformance-receipt.md[`docs/baseline-repository-aggregate-conformance-receipt.md`]
+* link:../../baseline-repository-aggregate-subordinate-decisions-receipt.md[`docs/baseline-repository-aggregate-subordinate-decisions-receipt.md`]
+* link:../../baseline-repository-bounded-batch-reconciliation-receipt.md[`docs/baseline-repository-bounded-batch-reconciliation-receipt.md`]
+* link:../../baseline-repository-reconciliation-creator-push-principal-mismatch-receipt.md[`docs/baseline-repository-reconciliation-creator-push-principal-mismatch-receipt.md`]
+* link:../../baseline-repository-reconciliation-current-grant-revocation-receipt.md[`docs/baseline-repository-reconciliation-current-grant-revocation-receipt.md`]
+* link:../../baseline-repository-reconciliation-intent-canonical-route-mismatch-receipt.md[`docs/baseline-repository-reconciliation-intent-canonical-route-mismatch-receipt.md`]
+* link:../../baseline-repository-reconciliation-reservation-owner-mismatch-receipt.md[`docs/baseline-repository-reconciliation-reservation-owner-mismatch-receipt.md`]
+* link:../../baseline-repository-reconciliation-second-authorization-revocation-receipt.md[`docs/baseline-repository-reconciliation-second-authorization-revocation-receipt.md`]
+* link:../../baseline-repository-scheduled-single-candidate-reconciliation-receipt.md[`docs/baseline-repository-scheduled-single-candidate-reconciliation-receipt.md`]
+* link:../../baseline-repository-separate-jvm-reconciliation-receipt.md[`docs/baseline-repository-separate-jvm-reconciliation-receipt.md`]
+* link:../../baseline-repository-startup-reconciliation-receipt.md[`docs/baseline-repository-startup-reconciliation-receipt.md`]
+* link:../../baseline-reqweb-forge-ux-manual-failure-receipt.md[`docs/baseline-reqweb-forge-ux-manual-failure-receipt.md`]
+* link:../../baseline-reqweb-forge-ux-structure-receipt.md[`docs/baseline-reqweb-forge-ux-structure-receipt.md`]
+* link:../../baseline-reqweb-forge-ux-v3-approval-receipt.md[`docs/baseline-reqweb-forge-ux-v3-approval-receipt.md`]
+* link:../../baseline-reqweb-forge-ux-widgets-icons-receipt.md[`docs/baseline-reqweb-forge-ux-widgets-icons-receipt.md`]
+* link:../../baseline-reqweb-github-familiar-ia-receipt.md[`docs/baseline-reqweb-github-familiar-ia-receipt.md`]
+* link:../../baseline-reqweb-github-familiar-visual-receipt.md[`docs/baseline-reqweb-github-familiar-visual-receipt.md`]
+* link:../../baseline-reqweb-local-labels-and-capability-depth-receipt.md[`docs/baseline-reqweb-local-labels-and-capability-depth-receipt.md`]
+* link:../../baseline-reqweb-step1-receipt.md[`docs/baseline-reqweb-step1-receipt.md`]
+* link:../../baseline-reqweb-v4-icon-control-layout-receipt.md[`docs/baseline-reqweb-v4-icon-control-layout-receipt.md`]
+* link:../../baseline-reqweb-v5-github-code-reference-receipt.md[`docs/baseline-reqweb-v5-github-code-reference-receipt.md`]
+* link:../../baseline-reqweb-v6-widget-morphology-receipt.md[`docs/baseline-reqweb-v6-widget-morphology-receipt.md`]
+* link:../../baseline-reqweb-v7-column-alignment-no-refresh-receipt.md[`docs/baseline-reqweb-v7-column-alignment-no-refresh-receipt.md`]
+* link:../../baseline-reqweb-v8-code-button-fidelity-receipt.md[`docs/baseline-reqweb-v8-code-button-fidelity-receipt.md`]
+* link:../../baseline-reqweb-v8-production-completion-receipt.md[`docs/baseline-reqweb-v8-production-completion-receipt.md`]
+* link:../../baseline-reqweb-v9-common-template-axis-receipt.md[`docs/baseline-reqweb-v9-common-template-axis-receipt.md`]
+* link:../../baseline-reqweb020-forge-template-receipt.md[`docs/baseline-reqweb020-forge-template-receipt.md`]
+* link:../../baseline-reqweb020-spa-ui-continuation-receipt.md[`docs/baseline-reqweb020-spa-ui-continuation-receipt.md`]
+* link:../../baseline-stable-group-permission-grant-migration-receipt.md[`docs/baseline-stable-group-permission-grant-migration-receipt.md`]
+* link:../../baseline-visual-preview-no-login-receipt.md[`docs/baseline-visual-preview-no-login-receipt.md`]

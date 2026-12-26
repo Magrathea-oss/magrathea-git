@@ -1,0 +1,34 @@
+= Magrathea Git — User Manual
+:doctype: article
+:toc: left
+:icons: font
+:sectlinks:
+:imagesdir: images
+
+End-user and operator guide for running **Magrathea Git**, configuring `LOCAL`
+or `OIDC` access, pushing repositories over SSH, browsing code, and reviewing
+pull requests. For architecture, see
+link:../arc42/arc42-template.adoc[arc42 Architecture Documentation].
+
+== Quick Start
+
+[source,sh]
+----
+./mvnw -B --no-transfer-progress verify
+----
+
+== Core Workflows
+
+=== 1. Administrator Initialization & Authentication
+* Initialize the local administrator offline via `bootstrap-application` CLI before starting in `LOCAL` mode, or configure an external RFC 9068 `OIDC` issuer.
+* For single-operator local loopback evaluation, opt-in open web access is documented in ADR 0018.
+
+=== 2. Git over SSH (`:2222`)
+* Enroll an OpenSSH public key (Ed25519/RSA) for your principal.
+* Clone and push using the fixed `git` transport username (`ssh://git@127.0.0.1:2222/<group>/<repo>.git`); interactive shells are disabled by design.
+
+=== 3. Web Browsing & Pull Request Review (`:8080`)
+* Browse nested groups, repository trees, commits, blame, diffs, and archives through the packaged Vanilla JS web experience (`/`).
+* Open pull requests, post inline line-anchored comments, track check runs, and verify merge readiness.
+
+NOTE: TODO: capture screenshot of live web UI workflows (`images/01-namespace-catalog.png`, `images/02-repository-browsing.png`, `images/03-pull-request-review.png`) from a running build.

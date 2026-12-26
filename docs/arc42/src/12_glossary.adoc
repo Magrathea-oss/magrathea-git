@@ -1,0 +1,15 @@
+[[section-glossary]]
+== Glossary
+
+Extended domain glossary is preserved in link:../12-glossary.adoc[legacy Chapter 12].
+
+[cols="2,5",options="header"]
+|===
+|Term |Definition
+|Bounded Context |Self-contained Hexagonal DDD subsystem (`identity-access`, `namespace-catalog`, `git-repository`, `repository-governance`, `code-review`, `ssh-transport`, `repository-analytics`).
+|Governance Git |Private local bare Git repository storing immutable YAML governance profiles for `GOVERNED` repositories (ADR 0009).
+|HAL+JSON |Hypermedia Application Language JSON representation exposing authorization-filtered `_links` affordances (ADR 0011).
+|Installation Lock |Owner-only POSIX lock (`OwnerOnlyInstallationLock`) preventing concurrent multi-process corruption of single-node SQLite and bare Git storage.
+|JavaSpec / Cucumber |Dual BDD verification stack: JavaSpec (`*Spec.java`) specifies pure domain modules; Cucumber (`.feature`) specifies executable application stories.
+|VANILLA vs GOVERNED |Repository governance modes: `VANILLA` allows standard Git operations; `GOVERNED` enforces declarative YAML workflow policies.
+|===

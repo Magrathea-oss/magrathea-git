@@ -1,0 +1,20 @@
+[[section-quality-scenarios]]
+== Quality Requirements
+
+Detailed historical quality records live in link:../10-quality-requirements.adoc[legacy Chapter 10].
+
+=== Quality Tree
+* **Reliability & Durability** — crash/restart recovery via SQLite WAL + startup/scheduled reconcilers, owner-only installation lock.
+* **Security** — public-key-only SSH dispatch, stateless ES256/OIDC bearer auth, fail-closed 404 concealment, zero credential leakage in logs/receipts.
+* **Maintainability** — strict Hexagonal module boundaries across 7 bounded contexts, pure JavaSpec domains, executable Cucumber suites.
+* **Performance & Responsiveness** — non-blocking WebFlux event loops, bounded blocking schedulers, bounded pagination.
+
+=== Quality Scenarios
+[cols="2,3,3,2",options="header"]
+|===
+|Category |Scenario / Stimulus |Response |Measure
+|Reliability |Graceful separate-JVM restart after post-Git fault (`REQ-REPO-009`) |Child B recovers pending `RECOVERY_REQUIRED` repository solely via `ApplicationReadyEvent` |100% pass across 5/5 repeats; 0 surviving descendant processes; unchanged hosted bytes
+|Security |Unauthenticated request to `/api/groups` in `LOCAL` mode |Request denied fail-closed without leaking catalog data |HTTP `401 Unauthorized` + RFC 9457 Problem JSON
+|Maintainability |Pure domain behavior change in `*-domain` modules |Verified via JavaSpec without Spring/Reactor runtime |100% green across 50 `*Spec.java` suites (0 Spring/Reactor imports)
+|Usability |Web repository browsing, diff, blame, and PR review (`graphical-web-frontend`) |Renders from packaged SPA with zero runtime framework dependencies |526 Vitest unit tests passing; packaged browser Cucumber journeys green
+|===

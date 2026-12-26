@@ -1,0 +1,15 @@
+[[section-technical-risks]]
+== Risks and Technical Debt
+
+Full historical risk register (`R-01` through `R-110`) is preserved in
+link:../11-risks-and-technical-debt.adoc[legacy Chapter 11].
+
+[cols="1,3,1,2,3",options="header"]
+|===
+|ID |Item |Type |Impact |Mitigation / Status
+|R-28 |OWASP Dependency-Check baseline blocked (NVD HTTP 429 without `NVD_API_KEY`) |Risk |High |Supply `NVD_API_KEY` in CI/local `-Psecurity` runs to establish valid CVE coverage.
+|R-GOV |ADR-0016 governance items (`REQ-GOV-030`, `034.1..8`, `037..040`) and universal ADR-0010 durable fence still incomplete |Debt |High |Tracked under Suite Goals G12–G13 in `appendix-suite-goal-traceability.adoc`.
+|R-PUSH |`REQ-PUSH-001..005` validated in-process only; governed SSH-listener E2E pending |Risk |High |Tracked under Suite Goal G12–G13.
+|R-UI |Unused React/TS scaffold (`frontend/`) coexists alongside active `graphical-web-frontend/` |Debt |Low |Retire or archive `frontend/` once packaging boundary is finalized (G28).
+|R-STUB |`git-repository-domain` and `git-repository-reactive-repository-application` remain 2-line stubs |Debt |Medium |Extract domain invariants from `git-repository-reactive-application` as part of G12/G13.
+|===

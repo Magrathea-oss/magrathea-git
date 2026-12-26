@@ -1,0 +1,27 @@
+[[section-context-and-scope]]
+== Context and Scope
+
+Detailed context notes are preserved in link:../03-system-scope-and-context.adoc[legacy Chapter 3]
+and modeled in link:../../c4/workspace.dsl[Structurizr C4 `workspace.dsl`].
+
+=== Business & System Context
+
+[mermaid]
+----
+flowchart LR
+    DEV["Developer (Git CLI / Browser)"] -->|SSH git-upload/receive-pack| GIT["Magrathea Git"]
+    DEV -->|HTTPS / HAL+JSON + SPA| GIT
+    ADMIN["Operator (Offline CLI)"] -->|Admin init / recovery / import| GIT
+    OIDC["External OIDC IdP (Keycloak / Magrathea Identity)"] -.->|RFC 9068 JWT / JWKS| GIT
+    GIT -.->|Events / Webhooks (G14)| CICD["CI/CD (Jenkins / Magrathea CI/CD)"]
+----
+
+=== Technical Context
+[cols="2,2,2,2",options="header"]
+|===
+|Partner |Input |Output |Protocol
+|Git CLI client |SSH public-key auth, packfiles, refs |Packfiles, refs, hook status |Git over SSH (port 2222)
+|Web browser / API client |Bearer token (LOCAL/OIDC) or dev posture, HAL requests |SPA static assets, HAL+JSON, RFC 9457 problems |HTTP/HTTPS (port 8080)
+|OIDC Provider (optional) |JWKS / issuer metadata |Verified RFC 9068 bearer claims |HTTPS / OIDC
+|Local host filesystem |SQLite catalog, bare JGit repos, Governance Git |Owner-only durable files & locks |POSIX filesystem
+|===

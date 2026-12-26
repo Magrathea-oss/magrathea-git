@@ -1,0 +1,10 @@
+[[section-concepts]]
+== Cross-cutting Concepts
+
+Detailed cross-cutting concepts are preserved in link:../08-crosscutting-concepts.adoc[legacy Chapter 8].
+
+* **Hexagonal Ports & Adapters:** Strict inward dependency direction; cross-context interaction passes through explicit ACLs in `bootstrap-application`.
+* **Reactive Concurrency & Isolation:** Zero blocking calls on Reactor Netty event loops; dedicated bounded schedulers for SQLite, JGit, SSH, signing, and Argon2id credential verification.
+* **Security Modes (ADR 0012, ADR 0013, ADR 0018):** Stateless `LOCAL` ES256 bearer auth, external `OIDC` RFC 9068 bearer auth, offline local-admin initialization/recovery, and opt-in loopback-only single-operator open dev posture.
+* **Hypermedia & Error Handling (ADR 0011):** Authorization-filtered HAL+JSON affordances and safe RFC 9457 Problem Details (concealing absent vs unauthorized repositories behind generic 404).
+* **Testing Strategy (Cucumber + JavaSpec):** Story BDD via Cucumber (`acceptance-tests`, 62 `.feature` files), Spec BDD via JavaSpec (`50 *Spec.java`), and Vitest for `graphical-web-frontend`.
