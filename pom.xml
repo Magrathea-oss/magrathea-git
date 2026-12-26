@@ -51,14 +51,14 @@
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
 
-    <cucumber.version>7.34.4</cucumber.version>
+    <cucumber.version>7.34.9</cucumber.version>
     <javaspec.version>1.0.0-RC4</javaspec.version>
     <jacoco.version>0.8.13</jacoco.version>
     <dependency-check.version>12.2.2</dependency-check.version>
     <jgit.version>7.3.0.202506031305-r</jgit.version>
     <snakeyaml-engine.version>3.0.1</snakeyaml-engine.version>
     <sshd.version>2.16.0</sshd.version>
-    <sqlite-jdbc.version>3.50.3.0</sqlite-jdbc.version>
+    <sqlite-jdbc.version>3.55.0.0</sqlite-jdbc.version>
     <maven.compiler.release>${java.version}</maven.compiler.release>
   </properties>
 

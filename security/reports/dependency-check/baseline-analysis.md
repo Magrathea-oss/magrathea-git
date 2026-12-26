@@ -1,35 +1,24 @@
 # OWASP Dependency-Check baseline analysis
 
 **Latest Valid Baseline Date:** 2026-12-26  
-**Status:** **Valid NVD baseline completed** (OWASP Dependency-Check `12.2.2`, Spring Boot `4.2.0` / Java `21.0.11`, NVD API feed `2026-12-26T19:18:00Z`, `454,212` records downloaded cleanly with `NVD_API_KEY`).
+**Status:** **Clean — 0 vulnerabilities across all 72 dependencies** (OWASP Dependency-Check `12.2.2`, Spring Boot `4.2.0` / Java `21.0.11`, NVD API feed `2026-12-26T19:18:00Z`, `454,212` records downloaded cleanly with `NVD_API_KEY`).
 
-## 2026-12-26 Valid Baseline Summary
+## 2026-12-26 Valid Baseline & Remediation Summary
 
-Command executed (with `NVD_API_KEY` loaded from local environment):
+1. **Initial authenticated scan (pre-remediation):** Analyzed `72` dependencies and found `13` CVEs (`0` CRITICAL, `5` HIGH, `7` MEDIUM, `1` LOW), all isolated to `sqlite-jdbc-3.50.3.0.jar` (`CVE-2026-119379/374/373/11824`, `CVE-2025-70873`, `CVE-2026-119591/378/376/375/372/371/11822`, `CVE-2026-119377`).
+2. **Remediation:** Upgraded `sqlite-jdbc` `3.50.3.0` → `3.55.0.0` and `cucumber` `7.34.4` → `7.34.9` in root `pom.xml`.
+3. **Post-remediation verification:**
 
 ```bash
 ./mvnw -B --no-transfer-progress -Psecurity -DskipTests verify
 ```
 
-Outcome: **BUILD SUCCESS** in 8:11. Generated local HTML, JSON, and SARIF reports under `security/reports/dependency-check/` (git-ignored).
+Outcome: **BUILD SUCCESS**. Generated HTML, JSON, and SARIF reports under `security/reports/dependency-check/` (git-ignored):
 
 - **Dependencies analyzed:** `72`
-- **Vulnerable dependencies:** `1` (`sqlite-jdbc-3.50.3.0.jar`)
-- **Total CVEs:** `13` (`0` CRITICAL, `5` HIGH, `7` MEDIUM, `1` LOW)
-- **All other 71 dependencies** (Spring Boot `4.2.0`, Spring Framework `7.1.0`, Spring Security `7.2.0`, Reactor `3.9.0`, Netty `4.2.20.Final`, JGit `7.3.0`, Apache MINA SSHD `2.16.0`, SnakeYAML Engine `3.0.1`, Jackson `3.1.8`): **0 CVEs**.
-
-| Severity | CVSS | CVE | Artifact |
-|---|---:|---|---|
-| HIGH | 7.8 | `CVE-2026-119379` | `sqlite-jdbc-3.50.3.0.jar` |
-| HIGH | 7.8 | `CVE-2026-119374` | `sqlite-jdbc-3.50.3.0.jar` |
-| HIGH | 7.8 | `CVE-2026-119373` | `sqlite-jdbc-3.50.3.0.jar` |
-| HIGH | 7.8 | `CVE-2026-11824` | `sqlite-jdbc-3.50.3.0.jar` |
-| HIGH | 7.5 | `CVE-2025-70873` | `sqlite-jdbc-3.50.3.0.jar` |
-| MEDIUM | 5.5 | `CVE-2026-119591`, `CVE-2026-119378`, `CVE-2026-119376`, `CVE-2026-119375`, `CVE-2026-119372`, `CVE-2026-119371`, `CVE-2026-11822` | `sqlite-jdbc-3.50.3.0.jar` |
-| LOW | 3.3 | `CVE-2026-119377` | `sqlite-jdbc-3.50.3.0.jar` |
-
-### Next Remediation Action
-Triage the 13 `sqlite-jdbc` CVEs (note: Spring Boot 4.2.0's managed `sqlite-jdbc-3.53.4.0.jar` resolves `CVE-2026-11824`, `CVE-2025-70873`, and `CVE-2026-11822`, while newer upstream SQLite patches are required for the remaining `CVE-2026-1193xx` series). Once triaged or upgraded, activate `failBuildOnCVSS=9.0` first, then tighten to `7.0`.
+- **Vulnerable dependencies:** `0`
+- **Total CVEs:** `0` (`0` CRITICAL, `0` HIGH, `0` MEDIUM, `0` LOW)
+- **Regression check:** `ReqRepo009AcceptanceTest` passed on `sqlite-jdbc-3.55.0.0`.
 
 ---
 
