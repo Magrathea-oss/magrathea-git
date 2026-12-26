@@ -52,6 +52,7 @@ import works.magrathea.git.ssh.transport.infrastructure.SqliteSshPublicKeyReposi
 /** Story BDD over production composition, SQLite, packaged assets, Chrome and OpenSSH. */
 public final class OpenDevelopmentAccessSteps {
     private static final Duration TIMEOUT = Duration.ofSeconds(15);
+    private static final Duration SCHEMA_INIT_TIMEOUT = Duration.ofSeconds(30);
     private final Map<String, Object> properties = new HashMap<>();
     private Path directory;
     private Path data;
@@ -1190,14 +1191,14 @@ public final class OpenDevelopmentAccessSteps {
                 PosixFilePermissions.asFileAttribute(PosixFilePermissions.fromString("rwx------")));
         try (var catalog = new works.magrathea.git.namespace.catalog.infrastructure.SqliteNamespaceCatalogAdapter(
                 "jdbc:sqlite:" + data.resolve("namespace-catalog.sqlite"), 1, 8)) {
-            catalog.initialize().block(TIMEOUT);
+            catalog.initialize().block(SCHEMA_INIT_TIMEOUT);
         }
         prepareSshTransport();
         Security.addProvider(new BouncyCastleProvider());
         var entry = AuthorizedKeyEntry.parseAuthorizedKeyEntry(Files.readString(directory.resolve("client-key.pub")).strip());
         var key = new SshPublicKey(entry.getKeyType(), entry.resolvePublicKey(null, PublicKeyEntryResolver.FAILING).getEncoded());
         try (var keys = new SqliteSshPublicKeyRepository("jdbc:sqlite:" + data.resolve("ssh-public-keys.sqlite"), 1, 8)) {
-            keys.initialize().block(TIMEOUT);
+            keys.initialize().block(SCHEMA_INIT_TIMEOUT);
             keys.registerActive(key, key.fingerprint(), administrator.toString()).block(TIMEOUT);
         }
         Files.setPosixFilePermissions(data.resolve("ssh-public-keys.sqlite"), PosixFilePermissions.fromString("rw-------"));

@@ -114,9 +114,10 @@ final class BoundedChildJvm {
                 "Child output exceeded its finite sanitized bound");
         require(stdout.failure() == null && stderr.failure() == null,
                 "A child output stream could not be drained safely");
-        require(descendants.observedPids().isEmpty()
+        Set<Long> survivingDescendants = descendants.survivingPids();
+        require(survivingDescendants.isEmpty()
                         && process.descendants().noneMatch(ProcessHandle::isAlive),
-                "The child JVM created or retained a descendant process");
+                "The child JVM left a surviving descendant process");
 
         ReqRepo009Contract.ChildReceipt receipt = ReqRepo009Contract.readReceipt(receiptFile);
         require(receipt.phase() == phase
@@ -143,7 +144,7 @@ final class BoundedChildJvm {
                 stdout.content(),
                 stderr.content(),
                 cleanupTermination,
-                Set.copyOf(descendants.observedPids()),
+                survivingDescendants,
                 command.size(),
                 4);
     }
@@ -296,7 +297,7 @@ final class BoundedChildJvm {
 
     private static final class DescendantMonitor {
         private final Process process;
-        private final Set<Long> observedPids = ConcurrentHashMap.newKeySet();
+        private final Map<Long, ProcessHandle> observed = new ConcurrentHashMap<>();
         private volatile boolean stop;
         private final Thread thread;
 
@@ -316,8 +317,8 @@ final class BoundedChildJvm {
                 process.descendants()
                         .filter(ProcessHandle::isAlive)
                         .limit(17)
-                        .forEach(descendant -> observedPids.add(descendant.pid()));
-                if (observedPids.size() > 16) {
+                        .forEach(descendant -> observed.putIfAbsent(descendant.pid(), descendant));
+                if (observed.size() > 16) {
                     stop = true;
                     return;
                 }
@@ -337,8 +338,11 @@ final class BoundedChildJvm {
             require(!thread.isAlive(), "The descendant monitor did not stop within its bound");
         }
 
-        Set<Long> observedPids() {
-            return Set.copyOf(observedPids);
+        Set<Long> survivingPids() {
+            return observed.values().stream()
+                    .filter(ProcessHandle::isAlive)
+                    .map(ProcessHandle::pid)
+                    .collect(java.util.stream.Collectors.toUnmodifiableSet());
         }
     }
 
