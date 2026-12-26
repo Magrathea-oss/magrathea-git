@@ -7,7 +7,7 @@ link:../11-risks-and-technical-debt.adoc[legacy Chapter 11].
 [cols="1,3,1,2,3",options="header"]
 |===
 |ID |Item |Type |Impact |Mitigation / Status
-|R-28 |OWASP Dependency-Check baseline blocked (NVD HTTP 429 without `NVD_API_KEY`) |Risk |High |Supply `NVD_API_KEY` in CI/local `-Psecurity` runs to establish valid CVE coverage.
+|R-28 |OWASP Dependency-Check baseline completed on 2026-12-26 (`72` deps, `0` CRITICAL; `13` CVEs — 5 HIGH, 7 MEDIUM, 1 LOW — isolated to `sqlite-jdbc-3.50.3.0.jar`) |Risk |Medium |Triage/upgrade `sqlite-jdbc` and enable CVSS gate in `-Psecurity` once resolved (see `security/reports/dependency-check/baseline-analysis.md`).
 |R-GOV |ADR-0016 governance items (`REQ-GOV-030`, `034.1..8`, `037..040`) and universal ADR-0010 durable fence still incomplete |Debt |High |Tracked under Suite Goals G12–G13 in `appendix-suite-goal-traceability.adoc`.
 |R-PUSH |`REQ-PUSH-001..005` validated in-process only; governed SSH-listener E2E pending |Risk |High |Tracked under Suite Goal G12–G13.
 |R-UI |Unused React/TS scaffold (`frontend/`) coexists alongside active `graphical-web-frontend/` |Debt |Low |Retire or archive `frontend/` once packaging boundary is finalized (G28).
